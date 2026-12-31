@@ -27,25 +27,17 @@
       "@id": "part1:LA_SpatialUnit.level",
       "@type": "@id"
     },
-    "area": {
-      "@id": "part1:LA_SpatialUnit.area",
-      "@context": {
-        "areaSize": "part1:LA_AreaValue.areaSize",
-        "ladmType": {
-          "@id": "part1:LA_AreaValue.type",
-          "@type": "@id"
-        }
-      }
+    "area": "part1:LA_SpatialUnit.area",
+    "areaSize": "part1:LA_AreaValue.areaSize",
+    "areaType": {
+      "@id": "part1:LA_AreaValue.type",
+      "@type": "@id"
     },
-    "volume": {
-      "@id": "part1:LA_SpatialUnit.volume",
-      "@context": {
-        "volumeSize": "part1:LA_VolumeValue.volumeSize",
-        "ladmType": {
-          "@id": "part1:LA_VolumeValue.type",
-          "@type": "@id"
-        }
-      }
+    "volume": "part1:LA_SpatialUnit.volume",
+    "volumeSize": "part1:LA_VolumeValue.volumeSize",
+    "volumeType": {
+      "@id": "part1:LA_VolumeValue.type",
+      "@type": "@id"
     }
   }
 }

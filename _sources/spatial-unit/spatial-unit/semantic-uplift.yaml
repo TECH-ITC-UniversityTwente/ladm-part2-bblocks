@@ -1,3 +1,5 @@
 additionalSteps:
 - type: jq
-  code: if (.properties | type) == "object" then .properties |= walk(if type == "object" and has("type") then (.ladmType = .type | del(.type)) else . end) else . end
+  code: if (.properties | type) == "object" then .properties |= ((if has("area") then .area |= map(if type == "object" and has("type") then (.areaType = .type | del(.type)) else . end) else . end) | (if
+    has("volume") then .volume |= map(if type == "object" and has("type") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == "object" and has("type") then (.ladmType = .type
+    | del(.type)) else . end)) else . end
