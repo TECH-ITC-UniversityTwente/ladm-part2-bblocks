@@ -1,0 +1,61 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_ParcelUseType"@en ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of parcel usage"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#agricultural>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#industrial>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#vacant>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#mixed>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#other> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential> a skos:Concept ;
+    skos:prefLabel "residential"@en ;
+    skos:notation "residential" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel used for residential purposes"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#agricultural> a skos:Concept ;
+    skos:prefLabel "agricultural"@en ;
+    skos:notation "agricultural" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel used for agricultural purposes"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#industrial> a skos:Concept ;
+    skos:prefLabel "industrial"@en ;
+    skos:notation "industrial" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel used for industrial purposes"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#vacant> a skos:Concept ;
+    skos:prefLabel "vacant"@en ;
+    skos:notation "vacant" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel with no specific purpose of use"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#mixed> a skos:Concept ;
+    skos:prefLabel "mixed"@en ;
+    skos:notation "mixed" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel used for multiple purposes"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#other> a skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel used for other purposes"@en .
+

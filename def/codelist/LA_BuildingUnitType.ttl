@@ -1,0 +1,30 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_BuildingUnitType"@en ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of building unit"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#shared>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#shared> a skos:Concept ;
+    skos:prefLabel "shared"@en ;
+    skos:notation "shared" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition """The shared part(s) in building unit (also called common property or joint ownership), e.g., entrance, stairs, ground parcel. 
+A shared unit with a common threshold (entrance), and a ground parcel."""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual> a skos:Concept ;
+    skos:prefLabel "individual"@en ;
+    skos:notation "individual" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "The individual part(s) in building unit, e.g., apartment"@en .
+

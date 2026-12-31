@@ -1,0 +1,45 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_AreaType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of area"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#nonOfficalArea>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#calculatedArea>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea> a skos:Concept ;
+    skos:prefLabel "officialArea"@en ;
+    skos:notation "officialArea" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Official area of spatial unit recorded at land registry"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#nonOfficalArea> a skos:Concept ;
+    skos:prefLabel "nonOfficalArea"@en ;
+    skos:notation "nonOfficalArea" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Nonofficial area of spatial unit"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#calculatedArea> a skos:Concept ;
+    skos:prefLabel "calculatedArea"@en ;
+    skos:notation "calculatedArea" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Calculated area of spatial unit"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> a skos:Concept ;
+    skos:prefLabel "surveyedArea"@en ;
+    skos:notation "surveyedArea" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Surveyed area of spatial unit"@en .
+

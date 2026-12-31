@@ -16,7 +16,7 @@ allOf:
       const: LA_BAUnit
     properties:
       allOf:
-      - $ref: ../../core/versioned-object/schema.yaml
+      - $ref: bblocks://ogc.ladm.swg.core.versioned-object
       - type: object
         required:
         - uID

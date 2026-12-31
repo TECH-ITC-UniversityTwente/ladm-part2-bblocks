@@ -1,0 +1,17 @@
+{
+  "name": "Tellaria code list extensions",
+  "abstract": "National extensions of the LADM code lists for Tellaria, the fictional jurisdiction of the worked example, in English and French. Each national scheme is derived from a generic LADM scheme; each concept is narrower than, matches, or extends a generic value.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "model",
+  "version": "0.1",
+  "tags": [
+    "ladm",
+    "codelist",
+    "tellaria"
+  ],
+  "group": "Tellaria profile",
+  "dependsOn": [
+    "bblocks://ogc.ladm.swg.vocabulary.codelists"
+  ]
+}

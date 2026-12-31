@@ -1,0 +1,47 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_PartyType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of party"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> a skos:Concept ;
+    skos:prefLabel "naturalPerson"@en ;
+    skos:notation "naturalPerson" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A natural person who is entitled to the peaceful enjoyment of his possessions. No one shall be deprived of his possessions except in the public interest and subject to the conditions provided for by law and by the general principles of international law."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson> a skos:Concept ;
+    skos:prefLabel "nonNaturalPerson"@en ;
+    skos:notation "nonNaturalPerson" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """Nonnatural person as s opposed to a natural person.
+Nonnatural person acts in unity with respect to having specific right recorded."""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit> a skos:Concept ;
+    skos:prefLabel "baunit"@en ;
+    skos:notation "baunit" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Baunit play role of party, that is, one baunit has rights (or RRR) on another baunit, e.g., municipality and state"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group> a skos:Concept ;
+    skos:prefLabel "group"@en ;
+    skos:notation "group" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """Any number of parties, forming together a single, distinct entity, e.g., company, church or community 
+A group is a collection of members that may or may not be explicitly identified."""@en .
+

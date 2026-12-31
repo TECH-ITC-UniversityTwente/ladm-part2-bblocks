@@ -19,5 +19,9 @@
     "ladm",
     "rrr"
   ],
-  "group": "Administrative"
+  "group": "Administrative",
+  "isDescribedBy": [
+    "bblocks://ogc.ladm.swg.vocabulary.part1",
+    "bblocks://ogc.ladm.swg.vocabulary.part2"
+  ]
 }

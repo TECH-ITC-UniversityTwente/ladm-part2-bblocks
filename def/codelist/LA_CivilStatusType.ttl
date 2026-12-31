@@ -1,0 +1,45 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_CivilStatusType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "The civil status type of party"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#married>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#unmarried>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#divorced>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#civilPartner> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#married> a skos:Concept ;
+    skos:prefLabel "married"@en ;
+    skos:notation "married" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Culturally and often legally recognized union between people, biological gender"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#unmarried> a skos:Concept ;
+    skos:prefLabel "unmarried"@en ;
+    skos:notation "unmarried" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Not married"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#divorced> a skos:Concept ;
+    skos:prefLabel "divorced"@en ;
+    skos:notation "divorced" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person who is no longer married because the marriage has been (legally) ended"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#civilPartner> a skos:Concept ;
+    skos:prefLabel "civilPartner"@en ;
+    skos:notation "civilPartner" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Civil partner"@en .
+

@@ -15,7 +15,7 @@ examples:
             "namespace": "https://id.registry.tellaria.example/rrr/",
             "localId": "R-0002"
           },
-          "type": "https://defs.ladm.example/codelist/LA_RightType/ownership",
+          "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
           "share": {
             "numerator": 1,
             "denominator": 1
@@ -62,3 +62,5 @@ examples:
           "beginEvent": "https://id.registry.tellaria.example/source/D-2010-0561"
         }
       }
+    shacl-closure:
+    - ../../profiles/tellaria/codelists/data.ttl

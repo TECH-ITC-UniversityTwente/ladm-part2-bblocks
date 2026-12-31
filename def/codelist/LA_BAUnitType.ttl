@@ -1,0 +1,30 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_BAUnitType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of basic administrative units"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#leasedUnit> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> a skos:Concept ;
+    skos:prefLabel "basicAdministrativeUnit"@en ;
+    skos:notation "basicAdministrativeUnit" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """A land parcel or group of land parcels in one ownership. 
+A basic property unit (BPU) is defined by ownership and homogeneous real property rights, and may be made up of several parcels. It is the basic unit of ownership that is recorded in the land books or land registers."""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#leasedUnit> a skos:Concept ;
+    skos:prefLabel "leasedUnit"@en ;
+    skos:notation "leasedUnit" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A basic administrative unit that is leased by its owner to a third party"@en .
+

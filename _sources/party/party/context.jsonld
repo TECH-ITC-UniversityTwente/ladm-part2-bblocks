@@ -1,0 +1,48 @@
+{
+  "@context": {
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "LA_Party": "part1:LA_Party",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "ladmType": {
+      "@id": "part1:LA_Party.type",
+      "@type": "@id"
+    },
+    "pID": "part1:LA_Party.pID",
+    "name": "part1:LA_Party.name",
+    "extPID": "part1:LA_Party.extPID",
+    "role": {
+      "@id": "part1:LA_Party.role",
+      "@type": "@id"
+    },
+    "humanSex": {
+      "@id": "part1:LA_Party.humanSex",
+      "@type": "@id"
+    },
+    "civilStatus": {
+      "@id": "part1:LA_Party.civilStatus",
+      "@type": "@id"
+    },
+    "photo": {
+      "@id": "part1:LA_Party.photo",
+      "@type": "@id"
+    },
+    "fingerPrint": {
+      "@id": "part1:LA_Party.fingerPrint",
+      "@type": "@id"
+    },
+    "signature": {
+      "@id": "part1:LA_Party.signature",
+      "@type": "@id"
+    },
+    "unit": {
+      "@id": "part1:LA_Party.unit",
+      "@type": "@id"
+    }
+  }
+}

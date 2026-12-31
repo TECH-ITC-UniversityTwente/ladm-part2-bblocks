@@ -15,8 +15,8 @@ examples:
             "namespace": "https://id.registry.tellaria.example/source/",
             "localId": "D-2018-0233"
           },
-          "type": "https://defs.ladm.example/codelist/LA_AdministrativeSourceType/deed",
-          "availabilityStatus": "https://defs.ladm.example/codelist/LA_AvailabilityStatusType/documentAvailable",
+          "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed",
+          "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
           "submission": "2018-06-01T14:00:00Z",
           "acceptance": "2018-06-12T09:00:00Z",
           "recordation": "2018-06-12T09:00:00Z",

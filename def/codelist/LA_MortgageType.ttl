@@ -1,0 +1,37 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_MortgageType"@en ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of mortgage"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#linear>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#microcredit> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#linear> a skos:Concept ;
+    skos:prefLabel "linear"@en ;
+    skos:notation "linear" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A linear mortgage allows land or property owners pay an equal monthly amount each month that they are paying off their loan"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment> a skos:Concept ;
+    skos:prefLabel "levelPayment"@en ;
+    skos:notation "levelPayment" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A level payment"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#microcredit> a skos:Concept ;
+    skos:prefLabel "microcredit"@en ;
+    skos:notation "microcredit" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A microcredit is a very small loan given to those who do not have a steady source of income, collateral, or any credit history"@en .
+

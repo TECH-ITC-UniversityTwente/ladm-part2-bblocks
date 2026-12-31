@@ -1,0 +1,53 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_AvailabilityStatusType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "the type of availability status"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentConverted>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentDestroyed>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentIncomplete>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentUnknown>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentConverted> a skos:Concept ;
+    skos:prefLabel "archiveDocumentConverted"@en ;
+    skos:notation "archiveDocumentConverted" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Archive document is converted and quality checked: the document has been converted correctly. E.g. analogue to digital conversion or digital to digital conversion or analogue to digital conversion by scanning and optical character recognition (ocr). The converted digital version is classified as the legally valid original."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentDestroyed> a skos:Concept ;
+    skos:prefLabel "archiveDocumentDestroyed"@en ;
+    skos:notation "archiveDocumentDestroyed" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The existence of the archive document is known, but the archive document is destroyed. E.g., fire or water damage (and all kind of disaster)"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentIncomplete> a skos:Concept ;
+    skos:prefLabel "archiveDocumentIncomplete"@en ;
+    skos:notation "archiveDocumentIncomplete" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Archive document is converted and quality checked: the document has not been converted correctly.Archive document is incomplete. E.g., part of the document disappeared without backup"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentUnknown> a skos:Concept ;
+    skos:prefLabel "archiveDocumentUnknown"@en ;
+    skos:notation "archiveDocumentUnknown" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The existence of the archive document is known, but the archive its existence is known. In this case the document cannot be classified"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> a skos:Concept ;
+    skos:prefLabel "documentAvailable"@en ;
+    skos:notation "documentAvailable" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Archive document is available (default value)"@en .
+

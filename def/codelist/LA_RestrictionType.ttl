@@ -1,0 +1,71 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_RestrictionType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of restriction"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#adminPublicServitude>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#monument>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#monumentPartly>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#noBuilding>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitudePartly> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#adminPublicServitude> a skos:Concept ;
+    skos:prefLabel "adminPublicServitude"@en ;
+    skos:notation "adminPublicServitude" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A servitude that grants certain rights in favour of the public at large, or in some class of indeterminate individuals. a particular immovable property."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#monument> a skos:Concept ;
+    skos:prefLabel "monument"@en ;
+    skos:notation "monument" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A building with restriction(s) in maintenance to avoid that the building changed or not kept in good condition"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#monumentPartly> a skos:Concept ;
+    skos:prefLabel "monumentPartly"@en ;
+    skos:notation "monumentPartly" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Part of monument is subject to a restriction"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage> a skos:Concept ;
+    skos:prefLabel "mortgage"@en ;
+    skos:notation "mortgage" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Mortgage restriction"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#noBuilding> a skos:Concept ;
+    skos:prefLabel "noBuilding"@en ;
+    skos:notation "noBuilding" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Entitlement to refrain from building"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude> a skos:Concept ;
+    skos:prefLabel "servitude"@en ;
+    skos:notation "servitude" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) A state based or non-state-based entitlement to refrain from doing something. 
+(2) An easement: a right enjoyed by one landowner (the dominant tenement) over that of another (the servient tenement), for instance a right of access or for the passage of water or electricity
+(3) a right by which something (such as a piece of land) owned by one person is subject to a specified use or enjoyment by another"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitudePartly> a skos:Concept ;
+    skos:prefLabel "servitudePartly"@en ;
+    skos:notation "servitudePartly" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A part of basic administrative unit is subject to servitude restriction"@en .
+

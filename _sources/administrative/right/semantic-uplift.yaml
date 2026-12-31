@@ -1,0 +1,3 @@
+additionalSteps:
+- type: jq
+  code: if (.properties | type) == "object" then .properties |= walk(if type == "object" and has("type") then (.ladmType = .type | del(.type)) else . end) else . end

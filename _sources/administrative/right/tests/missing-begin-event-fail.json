@@ -10,7 +10,7 @@
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0002"
     },
-    "type": "https://defs.ladm.example/codelist/LA_RightType/ownership",
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
     "party": "https://id.registry.tellaria.example/party/G-01",
     "unit": "https://id.registry.tellaria.example/baunit/B-102",
     "source": [

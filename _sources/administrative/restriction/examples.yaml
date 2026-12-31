@@ -16,7 +16,7 @@ examples:
             "namespace": "https://id.registry.tellaria.example/rrr/",
             "localId": "R-0006"
           },
-          "type": "https://defs.ladm.example/codelist/LA_RestrictionType/servitude",
+          "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude",
           "partyRequired": true,
           "description": "Right of way along the footpath to A-105",
           "party": "https://id.registry.tellaria.example/party/P-15",

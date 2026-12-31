@@ -1,0 +1,51 @@
+{
+  "@context": {
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "LA_SpatialUnit": "part1:LA_SpatialUnit",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "suID": "part1:LA_SpatialUnit.suID",
+    "label": "part1:LA_SpatialUnit.label",
+    "dimension": {
+      "@id": "part1:LA_SpatialUnit.dimension",
+      "@type": "@id"
+    },
+    "surfaceRelation": {
+      "@id": "part1:LA_SpatialUnit.surfaceRelation",
+      "@type": "@id"
+    },
+    "extAddressID": {
+      "@id": "part1:LA_SpatialUnit.extAddressID",
+      "@type": "@id"
+    },
+    "level": {
+      "@id": "part1:LA_SpatialUnit.level",
+      "@type": "@id"
+    },
+    "area": {
+      "@id": "part1:LA_SpatialUnit.area",
+      "@context": {
+        "areaSize": "part1:LA_AreaValue.areaSize",
+        "ladmType": {
+          "@id": "part1:LA_AreaValue.type",
+          "@type": "@id"
+        }
+      }
+    },
+    "volume": {
+      "@id": "part1:LA_SpatialUnit.volume",
+      "@context": {
+        "volumeSize": "part1:LA_VolumeValue.volumeSize",
+        "ladmType": {
+          "@id": "part1:LA_VolumeValue.type",
+          "@type": "@id"
+        }
+      }
+    }
+  }
+}

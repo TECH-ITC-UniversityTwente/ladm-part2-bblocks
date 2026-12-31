@@ -1,0 +1,37 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_ResponsibilityType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of responsibility"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#monumentMaintenance>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#servitudeObjectMaintenance>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#waterwayMaintenance> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#monumentMaintenance> a skos:Concept ;
+    skos:prefLabel "monumentMaintenance"@en ;
+    skos:notation "monumentMaintenance" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A responsibility to maintain monument(s) on land"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#servitudeObjectMaintenance> a skos:Concept ;
+    skos:prefLabel "servitudeObjectMaintenance"@en ;
+    skos:notation "servitudeObjectMaintenance" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A responsibility to maintain any servitude object on land"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#waterwayMaintenance> a skos:Concept ;
+    skos:prefLabel "waterwayMaintenance"@en ;
+    skos:notation "waterwayMaintenance" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A responsibility to maintain waterway(s) on land"@en .
+

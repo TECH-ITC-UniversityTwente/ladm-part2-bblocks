@@ -1,0 +1,77 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_GroupPartyType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of group party"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#tribe>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#association>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#family>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#baunitGroup>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#municipality>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#state>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#farmerCooperation>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#churchCommunity> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#tribe> a skos:Concept ;
+    skos:prefLabel "tribe"@en ;
+    skos:notation "tribe" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A social group in a traditional society consisting of people with the same language, culture, religion, etc., living in a particular area and often having one leader known as a chief"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#association> a skos:Concept ;
+    skos:prefLabel "association"@en ;
+    skos:notation "association" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A number of unified people focusing on a common activity in a non-profit approach."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#family> a skos:Concept ;
+    skos:prefLabel "family"@en ;
+    skos:notation "family" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A group consisting of one or two parents, their children and close relations"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#baunitGroup> a skos:Concept ;
+    skos:prefLabel "baunitGroup"@en ;
+    skos:notation "baunitGroup" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A number of baunit units forming a group, e.g., a municipality, province. A basic administrative unit may play the role of a party because it may hold a right of easement over another, usually neighbouring, spatial unit."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#municipality> a skos:Concept ;
+    skos:prefLabel "municipality"@en ;
+    skos:notation "municipality" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "a town, city or district with its own local government; the group of officials who govern it"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#state> a skos:Concept ;
+    skos:prefLabel "state"@en ;
+    skos:notation "state" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "a country considered as an organized political community controlled by one government"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#farmerCooperation> a skos:Concept ;
+    skos:prefLabel "farmerCooperation"@en ;
+    skos:notation "farmerCooperation" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Farmer cooperation"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#churchCommunity> a skos:Concept ;
+    skos:prefLabel "churchCommunity"@en ;
+    skos:notation "churchCommunity" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "a church for a particular area or group of people, especially one that welcomes people from different Christian denominations (= branches of Christianity)"@en .
+

@@ -26,3 +26,5 @@ examples:
           "beginEvent": "https://id.registry.tellaria.example/source/D-2010-0560"
         }
       }
+    shacl-closure:
+    - ../../profiles/tellaria/codelists/data.ttl

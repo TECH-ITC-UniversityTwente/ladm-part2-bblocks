@@ -19,5 +19,8 @@
     "ladm",
     "versioning"
   ],
-  "group": "Core"
+  "group": "Core",
+  "isDescribedBy": [
+    "bblocks://ogc.ladm.swg.vocabulary.part1"
+  ]
 }

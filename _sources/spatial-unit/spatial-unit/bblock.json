@@ -19,5 +19,8 @@
     "ladm",
     "spatial-unit"
   ],
-  "group": "Spatial unit"
+  "group": "Spatial unit",
+  "isDescribedBy": [
+    "bblocks://ogc.ladm.swg.vocabulary.part1"
+  ]
 }

@@ -10,12 +10,12 @@
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "G-99"
     },
-    "type": "https://defs.ladm.example/codelist/LA_PartyType/group",
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group",
     "groupID": {
       "namespace": "https://id.registry.tellaria.example/group/",
       "localId": "G-99"
     },
-    "groupType": "https://defs.ladm.example/codelist/LA_GroupPartyType/family",
+    "groupType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#family",
     "parties": [
       {
         "party": "https://id.registry.tellaria.example/party/P-02"

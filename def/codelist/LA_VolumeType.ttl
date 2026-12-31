@@ -1,0 +1,45 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_VolumeType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of volume"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#officialVolume>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#nonOfficalVolume>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#calculatedVolume>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#surveyedVolume> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#officialVolume> a skos:Concept ;
+    skos:prefLabel "officialVolume"@en ;
+    skos:notation "officialVolume" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Official volume of spatial unit recorded at land registry"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#nonOfficalVolume> a skos:Concept ;
+    skos:prefLabel "nonOfficalVolume"@en ;
+    skos:notation "nonOfficalVolume" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Nonofficial volume of spatial unit"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#calculatedVolume> a skos:Concept ;
+    skos:prefLabel "calculatedVolume"@en ;
+    skos:notation "calculatedVolume" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Calculated volume of spatial unit"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#surveyedVolume> a skos:Concept ;
+    skos:prefLabel "surveyedVolume"@en ;
+    skos:notation "surveyedVolume" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Surveyed volume of spatial unit"@en .
+

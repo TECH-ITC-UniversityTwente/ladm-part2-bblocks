@@ -1,0 +1,57 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://defs.tellaria.example/codelist/LA_AdministrativeSourceType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_AdministrativeSourceType (Tellaria)"@en, "LA_AdministrativeSourceType (Tellaria)"@fr ;
+    prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    skos:editorialNote "Fictional national extension used by the Tellaria scenario."@en .
+
+<https://defs.tellaria.example/codelist/LA_GroupPartyType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_GroupPartyType (Tellaria)"@en, "LA_GroupPartyType (Tellaria)"@fr ;
+    prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:editorialNote "Fictional national extension used by the Tellaria scenario."@en .
+
+<https://defs.tellaria.example/codelist/LA_ResponsibilityType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_ResponsibilityType (Tellaria)"@en, "LA_ResponsibilityType (Tellaria)"@fr ;
+    prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    skos:editorialNote "Fictional national extension used by the Tellaria scenario."@en .
+
+<https://defs.tellaria.example/codelist/LA_RestrictionType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_RestrictionType (Tellaria)"@en, "LA_RestrictionType (Tellaria)"@fr ;
+    prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:editorialNote "Fictional national extension used by the Tellaria scenario."@en .
+
+<https://defs.tellaria.example/codelist/LA_RightType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_RightType (Tellaria)"@en, "LA_RightType (Tellaria)"@fr ;
+    prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:editorialNote "Fictional national extension used by the Tellaria scenario."@en .
+
+<https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity> a skos:Concept ;
+    skos:prefLabel "marital community"@en, "communauté conjugale"@fr ;
+    skos:definition "Two spouses who hold property together under Tellaria's marital property law."@en ;
+    skos:inScheme <https://defs.tellaria.example/codelist/LA_GroupPartyType> ;
+    skos:broader <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#family> .
+
+<https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> a skos:Concept ;
+    skos:prefLabel "apartment right"@en, "droit d'appartement"@fr ;
+    skos:definition "Ownership of an apartment unit together with a share in the parcel and the common parts."@en ;
+    skos:inScheme <https://defs.tellaria.example/codelist/LA_RightType> ;
+    skos:broader <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> .
+
+<https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone> a skos:Concept ;
+    skos:prefLabel "heritage zone"@en, "zone patrimoniale"@fr ;
+    skos:definition "A public-law restriction set by a municipality to protect the character of an area."@en ;
+    skos:inScheme <https://defs.tellaria.example/codelist/LA_RestrictionType> ;
+    skos:broadMatch <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#monument> .
+
+<https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance> a skos:Concept ;
+    skos:prefLabel "maintenance of common parts"@en, "entretien des parties communes"@fr ;
+    skos:definition "The duty of an owners' association to maintain the common parts of an apartment building."@en ;
+    skos:inScheme <https://defs.tellaria.example/codelist/LA_ResponsibilityType> .
+
+<https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit> a skos:Concept ;
+    skos:prefLabel "subdivision permit"@en, "permis de lotir"@fr ;
+    skos:definition "A municipal permit that allows a parcel to be subdivided."@en ;
+    skos:inScheme <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType> .
+

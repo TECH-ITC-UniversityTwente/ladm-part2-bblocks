@@ -18,7 +18,7 @@ allOf:
       - LA_GroupParty
     properties:
       allOf:
-      - $ref: ../../core/versioned-object/schema.yaml
+      - $ref: bblocks://ogc.ladm.swg.core.versioned-object
       - type: object
         required:
         - pID

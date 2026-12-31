@@ -15,14 +15,14 @@ examples:
             "namespace": "https://id.registry.tellaria.example/rrr/",
             "localId": "R-0003"
           },
-          "type": "https://defs.ladm.example/codelist/LA_RestrictionType/mortgage",
+          "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage",
           "amount": {
             "value": 240000,
             "currency": "EUR"
           },
           "interestRate": 2.9,
           "ranking": 1,
-          "mortgageType": "https://defs.ladm.example/codelist/LA_MortgageType/levelPayment",
+          "mortgageType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment",
           "party": "https://id.registry.tellaria.example/party/P-04",
           "unit": "https://id.registry.tellaria.example/baunit/B-102",
           "right": [

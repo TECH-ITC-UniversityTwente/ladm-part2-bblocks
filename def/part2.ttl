@@ -1,0 +1,101 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix part2: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> a owl:Ontology ;
+    dct:title "LADM Part 2 terms (provisional)"@en ;
+    dct:description "Provisional OWL terms for the classes and attributes of ISO 19152-2:2025 used by the LADM Part 2 building blocks. Pending a decision by the OGC LADM DWG and SWG on a permanent namespace; the ISO/TC 211 namespace is not available."@en ;
+    owl:versionInfo "0.1 (provisional)" ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:editorialNote "Definitions are taken from the UML model of ISO 19152-2:2025 (ISO/TC 211 harmonised model). Terms minted from association roles carry their own definition and an editorial note."@en .
+
+part2:LA_Mortgage a owl:Class ;
+    rdfs:label "LA_Mortgage"@en ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "lien on real property used to secure a debt"@en ;
+    rdfs:subClassOf part1:LA_Restriction .
+
+part2:LA_LegalSpaceParcel a owl:Class ;
+    rdfs:label "LA_LegalSpaceParcel"@en ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "the legal space of parcel"@en ;
+    rdfs:subClassOf part1:LA_SpatialUnit .
+
+part2:LA_LegalSpaceBuildingUnit a owl:Class ;
+    rdfs:label "LA_LegalSpaceBuildingUnit"@en ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "component of building (the legal, recorded or informal space of the physical entity)"@en ;
+    rdfs:subClassOf part1:LA_SpatialUnit .
+
+part2:LA_Mortgage.amount a owl:ObjectProperty ;
+    rdfs:label "LA_Mortgage.amount"@en ;
+    rdfs:domain part2:LA_Mortgage ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "the amount of money of the mortgage"@en .
+
+part2:LA_Mortgage.interestRate a owl:DatatypeProperty ;
+    rdfs:label "LA_Mortgage.interestRate"@en ;
+    rdfs:domain part2:LA_Mortgage ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    rdfs:range xsd:decimal ;
+    skos:definition "interest rate of the mortgage (percentage)"@en .
+
+part2:LA_Mortgage.ranking a owl:DatatypeProperty ;
+    rdfs:label "LA_Mortgage.ranking"@en ;
+    rdfs:domain part2:LA_Mortgage ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the ranking order if more than one mortgage applies to a right"@en .
+
+part2:LA_Mortgage.type a owl:ObjectProperty ;
+    rdfs:label "LA_Mortgage.type"@en ;
+    rdfs:domain part2:LA_Mortgage ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of the mortgage"@en .
+
+part2:LA_Mortgage.right a owl:ObjectProperty ;
+    rdfs:label "LA_Mortgage.right"@en ;
+    rdfs:domain part2:LA_Mortgage ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    rdfs:range part1:LA_Right ;
+    skos:definition "a right encumbered by the mortgage"@en ;
+    skos:editorialNote "Minted from the association mortgageRight (role 'right') in ISO 19152-2."@en .
+
+part2:LA_LegalSpaceParcel.type a owl:ObjectProperty ;
+    rdfs:label "LA_LegalSpaceParcel.type"@en ;
+    rdfs:domain part2:LA_LegalSpaceParcel ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of parcel usage"@en .
+
+part2:LA_LegalSpaceBuildingUnit.type a owl:ObjectProperty ;
+    rdfs:label "LA_LegalSpaceBuildingUnit.type"@en ;
+    rdfs:domain part2:LA_LegalSpaceBuildingUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of the building unit"@en .
+
+part2:LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID a owl:ObjectProperty ;
+    rdfs:label "LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID"@en ;
+    rdfs:domain part2:LA_LegalSpaceBuildingUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "the identifier of the building unit"@en .
+

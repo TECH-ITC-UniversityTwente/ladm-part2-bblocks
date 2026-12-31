@@ -13,6 +13,14 @@ Status: work in progress. The blocks and examples are informative, not normative
 
 Block identifiers start with `ogc.ladm.swg.`.
 
+## Provisional namespace
+
+The terms for the LADM classes, attributes and code lists are published in this register under
+`https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/` (`def/part1`, `def/part2` and `def/codelist/`).
+This namespace is **provisional**: no ISO/TC 211 namespace exists for ISO 19152-1 and ISO 19152-2, and the
+OGC LADM DWG and SWG have not yet decided on a permanent one. When they do, the terms will move and an
+equivalence mapping from the old terms will be published. Definitions are taken from the UML model of ISO 19152-1 and ISO 19152-2.
+
 ## Related work
 
 - [ladm-schemas](https://github.com/svranic/ladm-schemas) - JSON Schemas for LADM on JSON-FG, used as the starting point for these blocks.

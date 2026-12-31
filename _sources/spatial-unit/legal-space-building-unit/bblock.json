@@ -20,5 +20,9 @@
     "spatial-unit",
     "building"
   ],
-  "group": "Spatial unit"
+  "group": "Spatial unit",
+  "isDescribedBy": [
+    "bblocks://ogc.ladm.swg.vocabulary.part1",
+    "bblocks://ogc.ladm.swg.vocabulary.part2"
+  ]
 }

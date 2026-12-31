@@ -1,0 +1,283 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix part2: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> a <http://www.w3.org/2002/07/owl#Ontology> ;
+    sh:declare [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+        [ sh:prefix "prov" ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ,
+        [ sh:prefix "part1" ; sh:namespace "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#"^^xsd:anyURI ] .
+
+part1:LA_Party.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_Party.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_Party.type is not a concept of LA_PartyType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> . }
+            }""" ;
+    ] .
+
+part1:LA_Party.role-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_Party.role ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_Party.role is not a concept of LA_PartyRoleType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.role> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> . }
+            }""" ;
+    ] .
+
+part1:LA_Party.humanSex-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_Party.humanSex ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_Party.humanSex is not a concept of LA_HumanSexesType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.humanSex> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> . }
+            }""" ;
+    ] .
+
+part1:LA_Party.civilStatus-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_Party.civilStatus ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_Party.civilStatus is not a concept of LA_CivilStatusType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.civilStatus> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> . }
+            }""" ;
+    ] .
+
+part1:LA_GroupParty.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_GroupParty.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_GroupParty.type is not a concept of LA_GroupPartyType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> . }
+            }""" ;
+    ] .
+
+part1:LA_BAUnit.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_BAUnit.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_BAUnit.type is not a concept of LA_BAUnitType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> . }
+            }""" ;
+    ] .
+
+part1:LA_Right.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_Right.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> . }
+            }""" ;
+    ] .
+
+part1:LA_Restriction.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_Restriction.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> . }
+            }""" ;
+    ] .
+
+part1:LA_Responsibility.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_Responsibility.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Responsibility.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> . }
+            }""" ;
+    ] .
+
+part1:LA_AdministrativeSource.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_AdministrativeSource.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> . }
+            }""" ;
+    ] .
+
+part1:LA_Source.availabilityStatus-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_Source.availabilityStatus ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_Source.availabilityStatus is not a concept of LA_AvailabilityStatusType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.availabilityStatus> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> . }
+            }""" ;
+    ] .
+
+part1:LA_AreaValue.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_AreaValue.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_AreaValue.type is not a concept of LA_AreaType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AreaValue.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> . }
+            }""" ;
+    ] .
+
+part1:LA_VolumeValue.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_VolumeValue.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_VolumeValue.type is not a concept of LA_VolumeType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_VolumeValue.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> . }
+            }""" ;
+    ] .
+
+part1:LA_SpatialUnit.dimension-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_SpatialUnit.dimension ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_SpatialUnit.dimension is not a concept of LA_DimensionType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.dimension> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> . }
+            }""" ;
+    ] .
+
+part1:LA_SpatialUnit.surfaceRelation-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_SpatialUnit.surfaceRelation ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_SpatialUnit.surfaceRelation is not a concept of LA_SurfaceRelationType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.surfaceRelation> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> . }
+            }""" ;
+    ] .
+
+part1:LA_GroupParty-sharesShape a sh:NodeShape ;
+    sh:targetSubjectsOf part1:LA_GroupParty.parties ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The shares of the members of a group party must add up to 1." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;
+        sh:select """
+            SELECT $this (SUM(?n / ?d) AS ?total) WHERE {
+                $this part1:LA_GroupParty.parties ?m .
+                ?m part1:LA_PartyMember.share ?f .
+                ?f part1:Fraction.numerator ?n ; part1:Fraction.denominator ?d .
+            }
+            GROUP BY $this
+            HAVING (SUM(?n / ?d) != 1)""" ;
+    ] .
+

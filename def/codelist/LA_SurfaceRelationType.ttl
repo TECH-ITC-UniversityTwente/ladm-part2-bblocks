@@ -1,0 +1,45 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_SurfaceRelationType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of surface relation"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#mixed>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#below>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#above>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#onSurface> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#mixed> a skos:Concept ;
+    skos:prefLabel "mixed"@en ;
+    skos:notation "mixed" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The spatial unit has mixed relation with Earth surface. It has at least two of the following relationships: below surface, above surface and on surface"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#below> a skos:Concept ;
+    skos:prefLabel "below"@en ;
+    skos:notation "below" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The spatial unit is below the earth surface"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#above> a skos:Concept ;
+    skos:prefLabel "above"@en ;
+    skos:notation "above" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The spatial unit is above the earth surface"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#onSurface> a skos:Concept ;
+    skos:prefLabel "onSurface"@en ;
+    skos:notation "onSurface" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The spatial unit is on surface of the earth"@en .
+

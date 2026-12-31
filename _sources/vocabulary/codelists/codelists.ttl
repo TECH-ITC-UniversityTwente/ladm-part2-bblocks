@@ -1,0 +1,1009 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_PartyType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of party"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> a skos:Concept ;
+    skos:prefLabel "naturalPerson"@en ;
+    skos:notation "naturalPerson" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A natural person who is entitled to the peaceful enjoyment of his possessions. No one shall be deprived of his possessions except in the public interest and subject to the conditions provided for by law and by the general principles of international law."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson> a skos:Concept ;
+    skos:prefLabel "nonNaturalPerson"@en ;
+    skos:notation "nonNaturalPerson" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """Nonnatural person as s opposed to a natural person.
+Nonnatural person acts in unity with respect to having specific right recorded."""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit> a skos:Concept ;
+    skos:prefLabel "baunit"@en ;
+    skos:notation "baunit" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Baunit play role of party, that is, one baunit has rights (or RRR) on another baunit, e.g., municipality and state"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group> a skos:Concept ;
+    skos:prefLabel "group"@en ;
+    skos:notation "group" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """Any number of parties, forming together a single, distinct entity, e.g., company, church or community 
+A group is a collection of members that may or may not be explicitly identified."""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_PartyRoleType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of party role"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#bank>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#licensedSurveyor>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#grassroot>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#moneyProvider>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#citizen>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#registrar>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#supervisingSurveyor>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#paralegal>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#proxy>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#stateAdministrator>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#employee>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#employer>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#notary>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#conveyancer>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#farmer>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#other>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#buyer>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#seller>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#owner> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#bank> a skos:Concept ;
+    skos:prefLabel "bank"@en ;
+    skos:notation "bank" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) organization that provides various financial services for land administration
+(2) an establishment for the custody, loan, exchange, or issue of money, for the extension of credit, and for facilitating the transmission of funds"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#licensedSurveyor> a skos:Concept ;
+    skos:prefLabel "licensedSurveyor"@en ;
+    skos:notation "licensedSurveyor" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) person, who is registered through a license, is bound to act according to the standards of a professional association
+(2) a person technically qualified to measure, draw sketch map/map according to the scale of plots and holding license from the Director, Land Records & Survey to carry out work relating to survey and settlement and such other work as is assigned to him from time to time"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#grassroot> a skos:Concept ;
+    skos:prefLabel "grassroot"@en ;
+    skos:notation "grassroot" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "type of volunteer surveyor"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#moneyProvider> a skos:Concept ;
+    skos:prefLabel "moneyProvider"@en ;
+    skos:notation "moneyProvider" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Any money provider other than the bank"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#citizen> a skos:Concept ;
+    skos:prefLabel "citizen"@en ;
+    skos:notation "citizen" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person who has the legal right to belong to a particular country"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#registrar> a skos:Concept ;
+    skos:prefLabel "registrar"@en ;
+    skos:notation "registrar" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Employee whose job is to keep official records at land registry"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#supervisingSurveyor> a skos:Concept ;
+    skos:prefLabel "supervisingSurveyor"@en ;
+    skos:notation "supervisingSurveyor" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "person who is a registered surveyor and supervises the activities of surveyors"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#paralegal> a skos:Concept ;
+    skos:prefLabel "paralegal"@en ;
+    skos:notation "paralegal" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "person, who has knowledge of surveying and make surveys but not a full expertise"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#proxy> a skos:Concept ;
+    skos:prefLabel "proxy"@en ;
+    skos:notation "proxy" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person who is authorized to act for another"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#stateAdministrator> a skos:Concept ;
+    skos:prefLabel "stateAdministrator"@en ;
+    skos:notation "stateAdministrator" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A government or regulatory agency, or official, who oversees and enforces state-level rules and regulations regarding securities transactions."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#employee> a skos:Concept ;
+    skos:prefLabel "employee"@en ;
+    skos:notation "employee" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person who is paid to work for a land administration organisation"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#employer> a skos:Concept ;
+    skos:prefLabel "employer"@en ;
+    skos:notation "employer" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person or organisation that pays people to work for them in land administration domain"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#notary> a skos:Concept ;
+    skos:prefLabel "notary"@en ;
+    skos:notation "notary" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Person, especially a lawyer, with official authority to be a witness when somebody signs a document and to make this document legally acceptable"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#conveyancer> a skos:Concept ;
+    skos:prefLabel "conveyancer"@en ;
+    skos:notation "conveyancer" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) person (lawyer) who is an expert in conveyancing, which is a method whereby rights in land are transferred from one owner to another. The rights may be full ownership or a mortgage, charge or lease, etc.
+(2) drawing deeds, leases, or other writings for transferring the title to property"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#farmer> a skos:Concept ;
+    skos:prefLabel "farmer"@en ;
+    skos:notation "farmer" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person who manages a farm and/or produces food"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#other> a skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "other"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#buyer> a skos:Concept ;
+    skos:prefLabel "buyer"@en ;
+    skos:notation "buyer" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:editorialNote "No definition in the UML model."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#seller> a skos:Concept ;
+    skos:prefLabel "seller"@en ;
+    skos:notation "seller" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:editorialNote "No definition in the UML model."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#owner> a skos:Concept ;
+    skos:prefLabel "owner"@en ;
+    skos:notation "owner" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:editorialNote "No definition in the UML model."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_GroupPartyType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of group party"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#tribe>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#association>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#family>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#baunitGroup>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#municipality>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#state>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#farmerCooperation>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#churchCommunity> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#tribe> a skos:Concept ;
+    skos:prefLabel "tribe"@en ;
+    skos:notation "tribe" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A social group in a traditional society consisting of people with the same language, culture, religion, etc., living in a particular area and often having one leader known as a chief"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#association> a skos:Concept ;
+    skos:prefLabel "association"@en ;
+    skos:notation "association" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A number of unified people focusing on a common activity in a non-profit approach."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#family> a skos:Concept ;
+    skos:prefLabel "family"@en ;
+    skos:notation "family" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A group consisting of one or two parents, their children and close relations"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#baunitGroup> a skos:Concept ;
+    skos:prefLabel "baunitGroup"@en ;
+    skos:notation "baunitGroup" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A number of baunit units forming a group, e.g., a municipality, province. A basic administrative unit may play the role of a party because it may hold a right of easement over another, usually neighbouring, spatial unit."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#municipality> a skos:Concept ;
+    skos:prefLabel "municipality"@en ;
+    skos:notation "municipality" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "a town, city or district with its own local government; the group of officials who govern it"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#state> a skos:Concept ;
+    skos:prefLabel "state"@en ;
+    skos:notation "state" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "a country considered as an organized political community controlled by one government"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#farmerCooperation> a skos:Concept ;
+    skos:prefLabel "farmerCooperation"@en ;
+    skos:notation "farmerCooperation" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Farmer cooperation"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#churchCommunity> a skos:Concept ;
+    skos:prefLabel "churchCommunity"@en ;
+    skos:notation "churchCommunity" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "a church for a particular area or group of people, especially one that welcomes people from different Christian denominations (= branches of Christianity)"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_HumanSexesType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of human sexes"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#unknown>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#Male>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#Female>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#doesNotApply>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#other> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#unknown> a skos:Concept ;
+    skos:prefLabel "0 - unknown"@en ;
+    skos:notation "0 - unknown" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The gender type is unknown, biological gender"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#Male> a skos:Concept ;
+    skos:prefLabel "1 - Male"@en ;
+    skos:notation "1 - Male" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Belonging to the sex that does not lay eggs or give birth to babies, biological gender"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#Female> a skos:Concept ;
+    skos:prefLabel "2 - Female"@en ;
+    skos:notation "2 - Female" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Belonging to the sex that can lay eggs or give birth to babies"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#doesNotApply> a skos:Concept ;
+    skos:prefLabel "9 - doesNotApply"@en ;
+    skos:notation "9 - doesNotApply" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The gender type does not apply, e.g., in case of a nonnatural person, biological gender"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#other> a skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Other gender type"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_CivilStatusType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "The civil status type of party"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#married>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#unmarried>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#divorced>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#civilPartner> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#married> a skos:Concept ;
+    skos:prefLabel "married"@en ;
+    skos:notation "married" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Culturally and often legally recognized union between people, biological gender"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#unmarried> a skos:Concept ;
+    skos:prefLabel "unmarried"@en ;
+    skos:notation "unmarried" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Not married"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#divorced> a skos:Concept ;
+    skos:prefLabel "divorced"@en ;
+    skos:notation "divorced" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person who is no longer married because the marriage has been (legally) ended"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType#civilPartner> a skos:Concept ;
+    skos:prefLabel "civilPartner"@en ;
+    skos:notation "civilPartner" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_CivilStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Civil partner"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_BAUnitType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of basic administrative units"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#leasedUnit> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> a skos:Concept ;
+    skos:prefLabel "basicAdministrativeUnit"@en ;
+    skos:notation "basicAdministrativeUnit" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """A land parcel or group of land parcels in one ownership. 
+A basic property unit (BPU) is defined by ownership and homogeneous real property rights, and may be made up of several parcels. It is the basic unit of ownership that is recorded in the land books or land registers."""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#leasedUnit> a skos:Concept ;
+    skos:prefLabel "leasedUnit"@en ;
+    skos:notation "leasedUnit" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A basic administrative unit that is leased by its owner to a third party"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_RightType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of right"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#agriActivity>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#commonOwnership>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#customaryType>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#fireWood>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#fishing>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#grazing>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#hunting>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#informalOccupation>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#lease>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#occupation>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownershipAssumed>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#superficies>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#usufruct>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#waterRights>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#tenancy> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#agriActivity> a skos:Concept ;
+    skos:prefLabel "agriActivity"@en ;
+    skos:notation "agriActivity" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Right to farm"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#commonOwnership> a skos:Concept ;
+    skos:prefLabel "commonOwnership"@en ;
+    skos:notation "commonOwnership" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Holding the ownership (of related baunits) together e.g., within an organization, enterprise, community or State indivisibly rather than in the names of the individual members or groups of members as common property"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#customaryType> a skos:Concept ;
+    skos:prefLabel "customaryType"@en ;
+    skos:notation "customaryType" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) the holding of land in accordance with customary law
+(2) Customary land tenure is characterized by its largely unwritten nature; it is based on local practices and norms, and is flexible, negotiable and location specific. Its principles stem from rights established through first clearance of land or conquest. Customary systems are usually managed by traditional rulers or a council of elders"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#fireWood> a skos:Concept ;
+    skos:prefLabel "fireWood"@en ;
+    skos:notation "fireWood" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Right to harvest firewood, formal or informal"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#fishing> a skos:Concept ;
+    skos:prefLabel "fishing"@en ;
+    skos:notation "fishing" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Right to fish in area of related baunits (spatial units) formal or informal"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#grazing> a skos:Concept ;
+    skos:prefLabel "grazing"@en ;
+    skos:notation "grazing" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) Right to cattle grazing in an area
+(2) the right of a user to allow their livestock to feed (graze) in a given area"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#hunting> a skos:Concept ;
+    skos:prefLabel "hunting"@en ;
+    skos:notation "hunting" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Right to hunting, formal or informal"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#informalOccupation> a skos:Concept ;
+    skos:prefLabel "informalOccupation"@en ;
+    skos:notation "informalOccupation" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Right to occupy a piece of land in good or in bad faith, without formal proof, not documented"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#lease> a skos:Concept ;
+    skos:prefLabel "lease"@en ;
+    skos:notation "lease" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) Right to lease a piece of land
+(2) a legal agreement that allows you to use a building, a piece of equipment or some land for a period of time, usually in return for rent"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#occupation> a skos:Concept ;
+    skos:prefLabel "occupation"@en ;
+    skos:notation "occupation" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Right to occupy a piece of land in good faith, formal"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> a skos:Concept ;
+    skos:prefLabel "ownership"@en ;
+    skos:notation "ownership" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) Ownership is essentially a legal process that depends on ‘title’, that, is the
+evidence that proves who has the right to property.
+(2) Collection of rights to use and enjoy property, including right to transmit it to others. The complete dominion, title, or proprietary right in a thing or claim.
+(3) The right to grant a lease, an easement, or a security interest and other lesser rights"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownershipAssumed> a skos:Concept ;
+    skos:prefLabel "ownershipAssumed"@en ;
+    skos:notation "ownershipAssumed" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Ownership assumed, but formal proof missing"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#superficies> a skos:Concept ;
+    skos:prefLabel "superficies"@en ;
+    skos:notation "superficies" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) the right to erect and have buildings or plantings on someone else's land. This means that one party (the leaseholder) is allowed to erect structures and plantings on the land of another party (the land owner), which at the end of the right of superficies becomes the property of the land owner by means of accession.
+(2) Real property right which enables its proprietor - the ‘superficiary’ - to have or acquire for himself buildings, constructions or plants (vegetation) in, on or above an immovable thing owned by someone else"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#usufruct> a skos:Concept ;
+    skos:prefLabel "usufruct"@en ;
+    skos:notation "usufruct" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) the legal right of using and enjoying the fruits or profits of something belonging to another
+(2) Temporary right to use and enjoy the benefit and gain of the property of another, without changing the character of the property"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#waterRights> a skos:Concept ;
+    skos:prefLabel "waterRights"@en ;
+    skos:notation "waterRights" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) to use/take the water (or groundwater) up to reasonable limits in the associated baunits (spatial units).
+(2) right of a user to use water from a water source, e.g., a river, stream, pond or source of groundwater."""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#tenancy> a skos:Concept ;
+    skos:prefLabel "tenancy"@en ;
+    skos:notation "tenancy" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """1) Right to rent a land or a property for a period of time
+(2) the right to live or work in a building or on land that you rent"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_RestrictionType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of restriction"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#adminPublicServitude>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#monument>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#monumentPartly>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#noBuilding>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitudePartly> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#adminPublicServitude> a skos:Concept ;
+    skos:prefLabel "adminPublicServitude"@en ;
+    skos:notation "adminPublicServitude" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A servitude that grants certain rights in favour of the public at large, or in some class of indeterminate individuals. a particular immovable property."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#monument> a skos:Concept ;
+    skos:prefLabel "monument"@en ;
+    skos:notation "monument" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A building with restriction(s) in maintenance to avoid that the building changed or not kept in good condition"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#monumentPartly> a skos:Concept ;
+    skos:prefLabel "monumentPartly"@en ;
+    skos:notation "monumentPartly" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Part of monument is subject to a restriction"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage> a skos:Concept ;
+    skos:prefLabel "mortgage"@en ;
+    skos:notation "mortgage" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Mortgage restriction"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#noBuilding> a skos:Concept ;
+    skos:prefLabel "noBuilding"@en ;
+    skos:notation "noBuilding" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Entitlement to refrain from building"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude> a skos:Concept ;
+    skos:prefLabel "servitude"@en ;
+    skos:notation "servitude" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) A state based or non-state-based entitlement to refrain from doing something. 
+(2) An easement: a right enjoyed by one landowner (the dominant tenement) over that of another (the servient tenement), for instance a right of access or for the passage of water or electricity
+(3) a right by which something (such as a piece of land) owned by one person is subject to a specified use or enjoyment by another"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitudePartly> a skos:Concept ;
+    skos:prefLabel "servitudePartly"@en ;
+    skos:notation "servitudePartly" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A part of basic administrative unit is subject to servitude restriction"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_ResponsibilityType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of responsibility"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#monumentMaintenance>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#servitudeObjectMaintenance>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#waterwayMaintenance> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#monumentMaintenance> a skos:Concept ;
+    skos:prefLabel "monumentMaintenance"@en ;
+    skos:notation "monumentMaintenance" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A responsibility to maintain monument(s) on land"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#servitudeObjectMaintenance> a skos:Concept ;
+    skos:prefLabel "servitudeObjectMaintenance"@en ;
+    skos:notation "servitudeObjectMaintenance" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A responsibility to maintain any servitude object on land"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType#waterwayMaintenance> a skos:Concept ;
+    skos:prefLabel "waterwayMaintenance"@en ;
+    skos:notation "waterwayMaintenance" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A responsibility to maintain waterway(s) on land"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_AdministrativeSourceType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of administrative source"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#agriLease>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#agriNotaryStatement>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#mortgage>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#title>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#agriConsent> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#agriLease> a skos:Concept ;
+    skos:prefLabel "agriLease"@en ;
+    skos:notation "agriLease" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A legal document for the agricultural lease which is an agreement between the owner (lessor) and leasee that stipulates the terms of use for a piece of farmland"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#agriNotaryStatement> a skos:Concept ;
+    skos:prefLabel "agriNotaryStatement"@en ;
+    skos:notation "agriNotaryStatement" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "An agricultural legal document verified by a notary public"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> a skos:Concept ;
+    skos:prefLabel "deed"@en ;
+    skos:notation "deed" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A legal document laying out the conditions which land is transferred."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#mortgage> a skos:Concept ;
+    skos:prefLabel "mortgage"@en ;
+    skos:notation "mortgage" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) A legal document to secure payment of a debt or other financial obligation
+(2) the conveyance of a property by a debtor (called the mortgagor) to a creditor (called the mortgagee) as security for a financial loan with the provision that the property shall be returned when the loan is paid off by a certain date. In some legal systems there is provision that the mortgagee has the power to sell the concerned property when the interest is not paid in time and the loan is not paid off by a certain date in accordance with the agreed stipulations"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#title> a skos:Concept ;
+    skos:prefLabel "title"@en ;
+    skos:notation "title" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """The evidence of a person’s right to property.
+A legal document for the registration -of title to land. In title system each land parcel is identified on a map and the rights associated with it are recorded on the register. In addition, the name of the owner is recorded. When the whole of the land is subject to transfer, only the name of the owner need be changed"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#agriConsent> a skos:Concept ;
+    skos:prefLabel "agriConsent"@en ;
+    skos:notation "agriConsent" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A legal agreement document for the agricultural content which is given to a third party by the owner"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_AvailabilityStatusType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "the type of availability status"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentConverted>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentDestroyed>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentIncomplete>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentUnknown>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentConverted> a skos:Concept ;
+    skos:prefLabel "archiveDocumentConverted"@en ;
+    skos:notation "archiveDocumentConverted" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Archive document is converted and quality checked: the document has been converted correctly. E.g. analogue to digital conversion or digital to digital conversion or analogue to digital conversion by scanning and optical character recognition (ocr). The converted digital version is classified as the legally valid original."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentDestroyed> a skos:Concept ;
+    skos:prefLabel "archiveDocumentDestroyed"@en ;
+    skos:notation "archiveDocumentDestroyed" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The existence of the archive document is known, but the archive document is destroyed. E.g., fire or water damage (and all kind of disaster)"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentIncomplete> a skos:Concept ;
+    skos:prefLabel "archiveDocumentIncomplete"@en ;
+    skos:notation "archiveDocumentIncomplete" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Archive document is converted and quality checked: the document has not been converted correctly.Archive document is incomplete. E.g., part of the document disappeared without backup"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#archiveDocumentUnknown> a skos:Concept ;
+    skos:prefLabel "archiveDocumentUnknown"@en ;
+    skos:notation "archiveDocumentUnknown" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The existence of the archive document is known, but the archive its existence is known. In this case the document cannot be classified"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> a skos:Concept ;
+    skos:prefLabel "documentAvailable"@en ;
+    skos:notation "documentAvailable" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Archive document is available (default value)"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_AreaType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of area"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#nonOfficalArea>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#calculatedArea>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea> a skos:Concept ;
+    skos:prefLabel "officialArea"@en ;
+    skos:notation "officialArea" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Official area of spatial unit recorded at land registry"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#nonOfficalArea> a skos:Concept ;
+    skos:prefLabel "nonOfficalArea"@en ;
+    skos:notation "nonOfficalArea" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Nonofficial area of spatial unit"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#calculatedArea> a skos:Concept ;
+    skos:prefLabel "calculatedArea"@en ;
+    skos:notation "calculatedArea" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Calculated area of spatial unit"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> a skos:Concept ;
+    skos:prefLabel "surveyedArea"@en ;
+    skos:notation "surveyedArea" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Surveyed area of spatial unit"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_VolumeType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of volume"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#officialVolume>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#nonOfficalVolume>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#calculatedVolume>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#surveyedVolume> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#officialVolume> a skos:Concept ;
+    skos:prefLabel "officialVolume"@en ;
+    skos:notation "officialVolume" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Official volume of spatial unit recorded at land registry"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#nonOfficalVolume> a skos:Concept ;
+    skos:prefLabel "nonOfficalVolume"@en ;
+    skos:notation "nonOfficalVolume" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Nonofficial volume of spatial unit"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#calculatedVolume> a skos:Concept ;
+    skos:prefLabel "calculatedVolume"@en ;
+    skos:notation "calculatedVolume" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Calculated volume of spatial unit"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType#surveyedVolume> a skos:Concept ;
+    skos:prefLabel "surveyedVolume"@en ;
+    skos:notation "surveyedVolume" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_VolumeType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Surveyed volume of spatial unit"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_DimensionType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of dimension"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#0D>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#1D>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#liminal> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#0D> a skos:Concept ;
+    skos:prefLabel "0D"@en ;
+    skos:notation "0D" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "zero-dimensional spatial unit where just one point is recorded (and size/area and/or text description)"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#1D> a skos:Concept ;
+    skos:prefLabel "1D"@en ;
+    skos:notation "1D" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "one-dimensional spatial unit, (multi) curve is recorded, e.g., polyline"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> a skos:Concept ;
+    skos:prefLabel "2D"@en ;
+    skos:notation "2D" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "two-dimensional spatial unit (multi) surface is recorded, e.g., polygon"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D> a skos:Concept ;
+    skos:prefLabel "3D"@en ;
+    skos:notation "3D" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "three-dimensional spatial unit, (multi) solid is recorded, e.g., polyhedron"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#liminal> a skos:Concept ;
+    skos:prefLabel "liminal"@en ;
+    skos:notation "liminal" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Spatial unit on the threshold between 2D and 3D representations"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_SurfaceRelationType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of surface relation"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#mixed>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#below>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#above>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#onSurface> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#mixed> a skos:Concept ;
+    skos:prefLabel "mixed"@en ;
+    skos:notation "mixed" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The spatial unit has mixed relation with Earth surface. It has at least two of the following relationships: below surface, above surface and on surface"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#below> a skos:Concept ;
+    skos:prefLabel "below"@en ;
+    skos:notation "below" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The spatial unit is below the earth surface"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#above> a skos:Concept ;
+    skos:prefLabel "above"@en ;
+    skos:notation "above" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The spatial unit is above the earth surface"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType#onSurface> a skos:Concept ;
+    skos:prefLabel "onSurface"@en ;
+    skos:notation "onSurface" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SurfaceRelationType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The spatial unit is on surface of the earth"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_MortgageType"@en ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of mortgage"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#linear>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#microcredit> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#linear> a skos:Concept ;
+    skos:prefLabel "linear"@en ;
+    skos:notation "linear" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A linear mortgage allows land or property owners pay an equal monthly amount each month that they are paying off their loan"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment> a skos:Concept ;
+    skos:prefLabel "levelPayment"@en ;
+    skos:notation "levelPayment" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A level payment"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#microcredit> a skos:Concept ;
+    skos:prefLabel "microcredit"@en ;
+    skos:notation "microcredit" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A microcredit is a very small loan given to those who do not have a steady source of income, collateral, or any credit history"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_ParcelUseType"@en ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of parcel usage"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#agricultural>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#industrial>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#vacant>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#mixed>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#other> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential> a skos:Concept ;
+    skos:prefLabel "residential"@en ;
+    skos:notation "residential" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel used for residential purposes"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#agricultural> a skos:Concept ;
+    skos:prefLabel "agricultural"@en ;
+    skos:notation "agricultural" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel used for agricultural purposes"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#industrial> a skos:Concept ;
+    skos:prefLabel "industrial"@en ;
+    skos:notation "industrial" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel used for industrial purposes"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#vacant> a skos:Concept ;
+    skos:prefLabel "vacant"@en ;
+    skos:notation "vacant" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel with no specific purpose of use"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#mixed> a skos:Concept ;
+    skos:prefLabel "mixed"@en ;
+    skos:notation "mixed" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel used for multiple purposes"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#other> a skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "A parcel used for other purposes"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_BuildingUnitType"@en ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of building unit"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#shared>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#shared> a skos:Concept ;
+    skos:prefLabel "shared"@en ;
+    skos:notation "shared" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition """The shared part(s) in building unit (also called common property or joint ownership), e.g., entrance, stairs, ground parcel. 
+A shared unit with a common threshold (entrance), and a ground parcel."""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual> a skos:Concept ;
+    skos:prefLabel "individual"@en ;
+    skos:notation "individual" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "The individual part(s) in building unit, e.g., apartment"@en .
+

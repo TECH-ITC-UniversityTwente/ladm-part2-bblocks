@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "LA_Mortgage": "part2:LA_Mortgage",
+    "amount": {
+      "@id": "part2:LA_Mortgage.amount",
+      "@context": {
+        "value": "rdf:value",
+        "currency": "schema:currency"
+      }
+    },
+    "interestRate": "part2:LA_Mortgage.interestRate",
+    "ranking": "part2:LA_Mortgage.ranking",
+    "right": {
+      "@id": "part2:LA_Mortgage.right",
+      "@type": "@id"
+    },
+    "mortgageType": {
+      "@id": "part2:LA_Mortgage.type",
+      "@type": "@id"
+    }
+  }
+}

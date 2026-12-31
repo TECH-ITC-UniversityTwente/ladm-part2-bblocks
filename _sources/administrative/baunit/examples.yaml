@@ -18,7 +18,7 @@ examples:
             "localId": "B-102"
           },
           "name": "3 Mill Lane",
-          "type": "https://defs.ladm.example/codelist/LA_BAUnitType/basicAdministrativeUnit",
+          "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit",
           "su": [
             "https://id.cadastre.tellaria.example/spatialunit/A-102/v/1"
           ],

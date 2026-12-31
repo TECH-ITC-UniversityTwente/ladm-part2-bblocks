@@ -17,7 +17,7 @@ examples:
             "namespace": "https://id.registry.tellaria.example/party/",
             "localId": "P-01"
           },
-          "type": "https://defs.ladm.example/codelist/LA_PartyType/naturalPerson",
+          "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson",
           "name": "Anna Berg",
           "extPID": [
             {
@@ -45,10 +45,10 @@ examples:
             "namespace": "https://id.registry.tellaria.example/party/",
             "localId": "P-04"
           },
-          "type": "https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson",
+          "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson",
           "name": "Northbank Ltd",
           "role": [
-            "https://defs.ladm.example/codelist/LA_PartyRoleType/bank"
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#bank"
           ],
           "beginLifespanVersion": "2018-06-12T09:00:00Z",
           "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234"
@@ -72,7 +72,7 @@ examples:
             "namespace": "https://id.registry.tellaria.example/party/",
             "localId": "P-15"
           },
-          "type": "https://defs.ladm.example/codelist/LA_PartyType/baunit",
+          "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit",
           "name": "Owner of B-105",
           "unit": [
             "https://id.registry.tellaria.example/baunit/B-105"

@@ -1,0 +1,16 @@
+{
+  "type": "Feature",
+  "featureType": "LA_Party",
+  "id": "https://id.registry.tellaria.example/party/P-97",
+  "geometry": null,
+  "place": null,
+  "time": null,
+  "properties": {
+    "pID": {
+      "namespace": "https://id.registry.tellaria.example/party/",
+      "localId": "P-97"
+    },
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#alien",
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101"
+  }
+}

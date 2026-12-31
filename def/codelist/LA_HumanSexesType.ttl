@@ -1,0 +1,53 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_HumanSexesType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of human sexes"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#unknown>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#Male>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#Female>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#doesNotApply>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#other> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#unknown> a skos:Concept ;
+    skos:prefLabel "0 - unknown"@en ;
+    skos:notation "0 - unknown" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The gender type is unknown, biological gender"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#Male> a skos:Concept ;
+    skos:prefLabel "1 - Male"@en ;
+    skos:notation "1 - Male" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Belonging to the sex that does not lay eggs or give birth to babies, biological gender"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#Female> a skos:Concept ;
+    skos:prefLabel "2 - Female"@en ;
+    skos:notation "2 - Female" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Belonging to the sex that can lay eggs or give birth to babies"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#doesNotApply> a skos:Concept ;
+    skos:prefLabel "9 - doesNotApply"@en ;
+    skos:notation "9 - doesNotApply" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "The gender type does not apply, e.g., in case of a nonnatural person, biological gender"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType#other> a skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_HumanSexesType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Other gender type"@en .
+

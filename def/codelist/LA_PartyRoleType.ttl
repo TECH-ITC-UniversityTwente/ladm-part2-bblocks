@@ -1,0 +1,168 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_PartyRoleType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of party role"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#bank>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#licensedSurveyor>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#grassroot>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#moneyProvider>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#citizen>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#registrar>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#supervisingSurveyor>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#paralegal>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#proxy>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#stateAdministrator>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#employee>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#employer>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#notary>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#conveyancer>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#farmer>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#other>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#buyer>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#seller>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#owner> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#bank> a skos:Concept ;
+    skos:prefLabel "bank"@en ;
+    skos:notation "bank" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) organization that provides various financial services for land administration
+(2) an establishment for the custody, loan, exchange, or issue of money, for the extension of credit, and for facilitating the transmission of funds"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#licensedSurveyor> a skos:Concept ;
+    skos:prefLabel "licensedSurveyor"@en ;
+    skos:notation "licensedSurveyor" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) person, who is registered through a license, is bound to act according to the standards of a professional association
+(2) a person technically qualified to measure, draw sketch map/map according to the scale of plots and holding license from the Director, Land Records & Survey to carry out work relating to survey and settlement and such other work as is assigned to him from time to time"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#grassroot> a skos:Concept ;
+    skos:prefLabel "grassroot"@en ;
+    skos:notation "grassroot" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "type of volunteer surveyor"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#moneyProvider> a skos:Concept ;
+    skos:prefLabel "moneyProvider"@en ;
+    skos:notation "moneyProvider" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Any money provider other than the bank"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#citizen> a skos:Concept ;
+    skos:prefLabel "citizen"@en ;
+    skos:notation "citizen" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person who has the legal right to belong to a particular country"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#registrar> a skos:Concept ;
+    skos:prefLabel "registrar"@en ;
+    skos:notation "registrar" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Employee whose job is to keep official records at land registry"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#supervisingSurveyor> a skos:Concept ;
+    skos:prefLabel "supervisingSurveyor"@en ;
+    skos:notation "supervisingSurveyor" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "person who is a registered surveyor and supervises the activities of surveyors"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#paralegal> a skos:Concept ;
+    skos:prefLabel "paralegal"@en ;
+    skos:notation "paralegal" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "person, who has knowledge of surveying and make surveys but not a full expertise"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#proxy> a skos:Concept ;
+    skos:prefLabel "proxy"@en ;
+    skos:notation "proxy" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person who is authorized to act for another"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#stateAdministrator> a skos:Concept ;
+    skos:prefLabel "stateAdministrator"@en ;
+    skos:notation "stateAdministrator" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A government or regulatory agency, or official, who oversees and enforces state-level rules and regulations regarding securities transactions."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#employee> a skos:Concept ;
+    skos:prefLabel "employee"@en ;
+    skos:notation "employee" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person who is paid to work for a land administration organisation"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#employer> a skos:Concept ;
+    skos:prefLabel "employer"@en ;
+    skos:notation "employer" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person or organisation that pays people to work for them in land administration domain"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#notary> a skos:Concept ;
+    skos:prefLabel "notary"@en ;
+    skos:notation "notary" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Person, especially a lawyer, with official authority to be a witness when somebody signs a document and to make this document legally acceptable"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#conveyancer> a skos:Concept ;
+    skos:prefLabel "conveyancer"@en ;
+    skos:notation "conveyancer" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition """(1) person (lawyer) who is an expert in conveyancing, which is a method whereby rights in land are transferred from one owner to another. The rights may be full ownership or a mortgage, charge or lease, etc.
+(2) drawing deeds, leases, or other writings for transferring the title to property"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#farmer> a skos:Concept ;
+    skos:prefLabel "farmer"@en ;
+    skos:notation "farmer" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "A person who manages a farm and/or produces food"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#other> a skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "other"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#buyer> a skos:Concept ;
+    skos:prefLabel "buyer"@en ;
+    skos:notation "buyer" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:editorialNote "No definition in the UML model."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#seller> a skos:Concept ;
+    skos:prefLabel "seller"@en ;
+    skos:notation "seller" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:editorialNote "No definition in the UML model."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#owner> a skos:Concept ;
+    skos:prefLabel "owner"@en ;
+    skos:notation "owner" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:editorialNote "No definition in the UML model."@en .
+

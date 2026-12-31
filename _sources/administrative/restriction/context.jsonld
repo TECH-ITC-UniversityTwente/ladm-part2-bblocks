@@ -1,0 +1,16 @@
+{
+  "@context": {
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "LA_Restriction": "part1:LA_Restriction",
+    "ladmType": {
+      "@id": "part1:LA_Restriction.type",
+      "@type": "@id"
+    },
+    "partyRequired": "part1:LA_Restriction.partyRequired"
+  }
+}

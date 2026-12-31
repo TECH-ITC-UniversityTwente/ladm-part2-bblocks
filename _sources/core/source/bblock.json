@@ -19,5 +19,8 @@
     "ladm",
     "source"
   ],
-  "group": "Core"
+  "group": "Core",
+  "isDescribedBy": [
+    "bblocks://ogc.ladm.swg.vocabulary.part1"
+  ]
 }

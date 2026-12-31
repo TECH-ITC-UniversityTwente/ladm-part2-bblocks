@@ -1,0 +1,53 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_DimensionType"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of dimension"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#0D>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#1D>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#liminal> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#0D> a skos:Concept ;
+    skos:prefLabel "0D"@en ;
+    skos:notation "0D" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "zero-dimensional spatial unit where just one point is recorded (and size/area and/or text description)"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#1D> a skos:Concept ;
+    skos:prefLabel "1D"@en ;
+    skos:notation "1D" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "one-dimensional spatial unit, (multi) curve is recorded, e.g., polyline"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> a skos:Concept ;
+    skos:prefLabel "2D"@en ;
+    skos:notation "2D" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "two-dimensional spatial unit (multi) surface is recorded, e.g., polygon"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D> a skos:Concept ;
+    skos:prefLabel "3D"@en ;
+    skos:notation "3D" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "three-dimensional spatial unit, (multi) solid is recorded, e.g., polyhedron"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#liminal> a skos:Concept ;
+    skos:prefLabel "liminal"@en ;
+    skos:notation "liminal" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType> ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    skos:definition "Spatial unit on the threshold between 2D and 3D representations"@en .
+

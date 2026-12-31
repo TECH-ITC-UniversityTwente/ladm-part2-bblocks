@@ -1,0 +1,63 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix part2: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2/shapes> a <http://www.w3.org/2002/07/owl#Ontology> ;
+    sh:declare [ sh:prefix "skos" ; sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ] ,
+        [ sh:prefix "prov" ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ,
+        [ sh:prefix "part1" ; sh:namespace "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#"^^xsd:anyURI ] .
+
+part2:LA_Mortgage.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part2:LA_Mortgage.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_Mortgage.type is not a concept of LA_MortgageType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType> . }
+            }""" ;
+    ] .
+
+part2:LA_LegalSpaceParcel.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part2:LA_LegalSpaceParcel.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_LegalSpaceParcel.type is not a concept of LA_ParcelUseType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_LegalSpaceParcel.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType> . }
+            }""" ;
+    ] .
+
+part2:LA_LegalSpaceBuildingUnit.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part2:LA_LegalSpaceBuildingUnit.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_LegalSpaceBuildingUnit.type is not a concept of LA_BuildingUnitType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_LegalSpaceBuildingUnit.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType> . }
+            }""" ;
+    ] .
+

@@ -14,7 +14,7 @@ allOf:
       - parties
       properties:
         type:
-          const: https://defs.ladm.example/codelist/LA_PartyType/group
+          const: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group
         groupID:
           $ref: ../../core/datatypes/schema.yaml#/$defs/Oid
         groupType:

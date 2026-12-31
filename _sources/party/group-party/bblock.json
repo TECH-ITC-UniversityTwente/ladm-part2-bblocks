@@ -19,5 +19,8 @@
     "ladm",
     "party"
   ],
-  "group": "Party"
+  "group": "Party",
+  "isDescribedBy": [
+    "bblocks://ogc.ladm.swg.vocabulary.part1"
+  ]
 }
