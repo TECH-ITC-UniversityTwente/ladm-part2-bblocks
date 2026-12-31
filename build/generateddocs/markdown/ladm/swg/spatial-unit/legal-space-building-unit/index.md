@@ -16,8 +16,9 @@ Code values are concept URIs; labels are looked up from the code list.
 ### Semantic uplift
 
 The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
-`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` inside `properties`
+before the JSON-LD context is applied: to `areaType` and `volumeType` in area and volume values, and to
+`ladmType` everywhere else. Clients that turn this JSON into RDF must run the
 same step; it is published with the block.
 
 ## Examples
@@ -132,7 +133,7 @@ Ground-floor apartment of Mill Court. The footprint is in place; the height rang
     "area": [
       {
         "areaSize": 85,
-        "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea"
+        "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea"
       }
     ],
     "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D",
@@ -163,7 +164,8 @@ Ground-floor apartment of Mill Court. The footprint is in place; the height rang
     dct:spatial [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 500506 5800010 ) ( 500516 5800010 ) ( 500516 5.800018e+06 ) ( 500506 5.800018e+06 ) ( 500506 5800010 ) ) ) ] ;
     ns1:CoordinateReferenceSystemCRS "http://www.opengis.net/def/crs/EPSG/0/25832" ;
-    part1:LA_SpatialUnit.area [ part2:LA_LegalSpaceBuildingUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> ] ;
+    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 85 ;
+            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> ] ;
     part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D> ;
     part1:LA_SpatialUnit.extAddressID <https://id.ashford.tellaria.example/address/ML-9A> ;
     part1:LA_SpatialUnit.label "9A" ;
@@ -319,6 +321,16 @@ Links to the schema:
     "LA_SpatialUnit": "part1:LA_SpatialUnit",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "areaSize": "part1:LA_AreaValue.areaSize",
+    "areaType": {
+      "@id": "part1:LA_AreaValue.type",
+      "@type": "@id"
+    },
+    "volumeSize": "part1:LA_VolumeValue.volumeSize",
+    "volumeType": {
+      "@id": "part1:LA_VolumeValue.type",
+      "@type": "@id"
+    },
     "extPhysicalBuildingUnitID": {
       "@id": "part2:LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID",
       "@type": "@id"

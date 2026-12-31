@@ -107,6 +107,8 @@
       "@type": "@id"
     },
     "LA_Mortgage": "part2:LA_Mortgage",
+    "value": "rdf:value",
+    "currency": "schema:currency",
     "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",

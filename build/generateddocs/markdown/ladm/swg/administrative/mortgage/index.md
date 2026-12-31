@@ -20,8 +20,9 @@ Code values are concept URIs; labels are looked up from the code list.
 ### Semantic uplift
 
 The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
-`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` inside `properties`
+before the JSON-LD context is applied: to `areaType` and `volumeType` in area and volume values, and to
+`ladmType` everywhere else. Clients that turn this JSON into RDF must run the
 same step; it is published with the block.
 
 ## Examples
@@ -106,6 +107,8 @@ same step; it is published with the block.
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix part2: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://id.registry.tellaria.example/rrr/R-0003> a geojson:Feature,
@@ -118,7 +121,8 @@ same step; it is published with the block.
     part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage> ;
     part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/M-2018-0234> ;
     part1:VersionedObject.beginLifespanVersion "2018-06-12T09:30:00+00:00"^^xsd:dateTime ;
-    part2:LA_Mortgage.amount [ ] ;
+    part2:LA_Mortgage.amount [ rdf:value 240000 ;
+            schema:currency "EUR" ] ;
     part2:LA_Mortgage.interestRate 2.9e+00 ;
     part2:LA_Mortgage.ranking 1 ;
     part2:LA_Mortgage.right <https://id.registry.tellaria.example/rrr/R-0002> ;
@@ -168,6 +172,8 @@ allOf:
           x-jsonld-type: '@id'
 x-jsonld-extra-terms:
   LA_Mortgage: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage
+  value: http://www.w3.org/1999/02/22-rdf-syntax-ns#value
+  currency: https://schema.org/currency
 x-jsonld-prefixes:
   part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
@@ -301,6 +307,8 @@ Links to the schema:
       "@type": "@id"
     },
     "LA_Mortgage": "part2:LA_Mortgage",
+    "value": "rdf:value",
+    "currency": "schema:currency",
     "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",

@@ -11,7 +11,8 @@
     dct:spatial [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 500506 5800010 ) ( 500516 5800010 ) ( 500516 5.800018e+06 ) ( 500506 5.800018e+06 ) ( 500506 5800010 ) ) ) ] ;
     ns1:CoordinateReferenceSystemCRS "http://www.opengis.net/def/crs/EPSG/0/25832" ;
-    part1:LA_SpatialUnit.area [ part2:LA_LegalSpaceBuildingUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> ] ;
+    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 85 ;
+            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> ] ;
     part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D> ;
     part1:LA_SpatialUnit.extAddressID <https://id.ashford.tellaria.example/address/ML-9A> ;
     part1:LA_SpatialUnit.label "9A" ;

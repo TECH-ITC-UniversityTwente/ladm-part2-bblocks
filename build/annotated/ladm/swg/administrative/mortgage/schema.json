@@ -49,7 +49,9 @@
     }
   ],
   "x-jsonld-extra-terms": {
-    "LA_Mortgage": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage"
+    "LA_Mortgage": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage",
+    "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#value",
+    "currency": "https://schema.org/currency"
   },
   "x-jsonld-prefixes": {
     "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",

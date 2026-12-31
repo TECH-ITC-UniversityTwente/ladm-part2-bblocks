@@ -260,7 +260,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_1_1.ttl",
-              "size": 16,
+              "size": 18,
               "isError": false,
               "message": "Output Turtle example_1_1.ttl created"
             }

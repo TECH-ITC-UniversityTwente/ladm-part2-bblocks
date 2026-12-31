@@ -19,8 +19,9 @@ Code values are concept URIs; labels are looked up from the code list.
 ### Semantic uplift
 
 The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
-`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` inside `properties`
+before the JSON-LD context is applied: to `areaType` and `volumeType` in area and volume values, and to
+`ladmType` everywhere else. Clients that turn this JSON into RDF must run the
 same step; it is published with the block.
 
 ## Schema
@@ -96,6 +97,14 @@ x-jsonld-extra-terms:
   LA_SpatialUnit: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit
   namespace: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace
   localId: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId
+  areaSize: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AreaValue.areaSize
+  areaType:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AreaValue.type
+    x-jsonld-type: '@id'
+  volumeSize: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_VolumeValue.volumeSize
+  volumeType:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_VolumeValue.type
+    x-jsonld-type: '@id'
 x-jsonld-prefixes:
   part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
   part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
@@ -261,6 +270,16 @@ Links to the schema:
     "LA_SpatialUnit": "part1:LA_SpatialUnit",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "areaSize": "part1:LA_AreaValue.areaSize",
+    "areaType": {
+      "@id": "part1:LA_AreaValue.type",
+      "@type": "@id"
+    },
+    "volumeSize": "part1:LA_VolumeValue.volumeSize",
+    "volumeType": {
+      "@id": "part1:LA_VolumeValue.type",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",

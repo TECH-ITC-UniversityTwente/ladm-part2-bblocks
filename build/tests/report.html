@@ -72,9 +72,9 @@
     <body>
         <div class="container">
             <h1 class="title">Building blocks validation report</h1>
-            <small class="datetime">Generated at 2026-12-31T15:58:58.882566+00:00</small>
-                <p class="summary fw-semibold text-danger">
-                    Number of passing building blocks: 17 / 19 (89.47%)
+            <small class="datetime">Generated at 2026-12-31T16:16:21.659393+00:00</small>
+                <p class="summary fw-semibold text-success">
+                    Number of passing building blocks: 19 / 19 (100%)
                 </p>
             <div class="text-end small" id="expand-collapse">
                 <a href="#" class="expand-all">Expand all</a>
@@ -2539,7 +2539,7 @@ On instance[&#x27;properties&#x27;][&#x27;parties&#x27;]:
                         </div>
                         <div class="accordion-item bblock-report" data-bblock-id="ogc.ladm.swg.spatial-unit.legal-space-building-unit" id="bblock-ogc.ladm.swg.spatial-unit.legal-space-building-unit">
                             <h2 class="accordion-header bblock-title anchor-container">
-                                <button class="accordion-button " type="button"
+                                <button class="accordion-button collapsed" type="button"
                                     data-bs-toggle="collapse"
                                     data-bs-target="#bblock-collapse-ogc\.ladm\.swg\.spatial-unit\.legal-space-building-unit">
                                     <div class="flex-fill">
@@ -2548,16 +2548,16 @@ On instance[&#x27;properties&#x27;][&#x27;parties&#x27;]:
                                         <a class="anchor" href="#bblock-ogc.ladm.swg.spatial-unit.legal-space-building-unit">¶</a>
                                     </div>
 
-                                    <span class="badge text-bg-danger me-2">
-                                            Tests Failed
-                                            (0% passed)
+                                    <span class="badge text-bg-success me-2">
+                                            Passed
+                                            (100% passed)
                                     </span>
                                 </button>
                             </h2>
-                            <div class="accordion-collapse collapse show" id="bblock-collapse-ogc.ladm.swg.spatial-unit.legal-space-building-unit">
+                            <div class="accordion-collapse collapse " id="bblock-collapse-ogc.ladm.swg.spatial-unit.legal-space-building-unit">
                                 <div class="accordion-body">
-                                        <p class="summary fw-semibold text-danger">
-                                            Test passed: 0 / 1
+                                        <p class="summary fw-semibold text-success">
+                                            Test passed: 1 / 1
                                         </p>
                                         <div class="card mb-2 validation-item " id="item-ogc.ladm.swg.spatial-unit.legal-space-building-unit-1">
                                             <div class="card-body">
@@ -2573,7 +2573,7 @@ On instance[&#x27;properties&#x27;][&#x27;parties&#x27;]:
                                                     <span class="badge bg-secondary example">Example</span>
                                                     <a class="anchor" href="#item-ogc.ladm.swg.spatial-unit.legal-space-building-unit-1">¶</a>
                                                     <div class="float-end">
-                                                            <span class="badge text-bg-danger me-2">Failed</span>
+                                                            <span class="badge text-bg-success me-2">Passed</span>
                                                     </div>
                                                 </div>
                                                 <div class="card-text mt-2 validation-text collapse" id="uid-21">
@@ -2624,7 +2624,7 @@ On instance[&#x27;properties&#x27;][&#x27;parties&#x27;]:
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_AdministrativeSource.type-codeShape: *none*
- - Shape part1:LA_AreaValue.type-codeShape: *none*
+ - Shape part1:LA_AreaValue.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;/part1:LA_SpatialUnit.area
  - Shape part1:LA_BAUnit.type-codeShape: *none*
  - Shape part1:LA_GroupParty-sharesShape: *none*
  - Shape part1:LA_GroupParty.type-codeShape: *none*
@@ -2642,18 +2642,11 @@ On instance[&#x27;properties&#x27;][&#x27;parties&#x27;]:
 </div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part2/shapes.shacl: 1 violation</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part2:LA_LegalSpaceBuildingUnit.type-codeShape
-  Focus node: _:cb7b1a17aeeb4f140cx17
-  Value: &lt;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea&gt;
-  Message: Value of LA_LegalSpaceBuildingUnit.type is not a concept of LA_BuildingUnitType, nor of a code list derived from it.</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part2/shapes.shacl: no results</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part2/shapes.shacl:
- - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;/part1:LA_SpatialUnit.area
+ - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;
  - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*
  - Shape part2:LA_Mortgage.type-codeShape: *none*
 </div>
@@ -2671,7 +2664,7 @@ On instance[&#x27;properties&#x27;][&#x27;parties&#x27;]:
                         </div>
                         <div class="accordion-item bblock-report" data-bblock-id="ogc.ladm.swg.spatial-unit.legal-space-parcel" id="bblock-ogc.ladm.swg.spatial-unit.legal-space-parcel">
                             <h2 class="accordion-header bblock-title anchor-container">
-                                <button class="accordion-button " type="button"
+                                <button class="accordion-button collapsed" type="button"
                                     data-bs-toggle="collapse"
                                     data-bs-target="#bblock-collapse-ogc\.ladm\.swg\.spatial-unit\.legal-space-parcel">
                                     <div class="flex-fill">
@@ -2680,16 +2673,16 @@ On instance[&#x27;properties&#x27;][&#x27;parties&#x27;]:
                                         <a class="anchor" href="#bblock-ogc.ladm.swg.spatial-unit.legal-space-parcel">¶</a>
                                     </div>
 
-                                    <span class="badge text-bg-danger me-2">
-                                            Tests Failed
-                                            (0% passed)
+                                    <span class="badge text-bg-success me-2">
+                                            Passed
+                                            (100% passed)
                                     </span>
                                 </button>
                             </h2>
-                            <div class="accordion-collapse collapse show" id="bblock-collapse-ogc.ladm.swg.spatial-unit.legal-space-parcel">
+                            <div class="accordion-collapse collapse " id="bblock-collapse-ogc.ladm.swg.spatial-unit.legal-space-parcel">
                                 <div class="accordion-body">
-                                        <p class="summary fw-semibold text-danger">
-                                            Test passed: 0 / 1
+                                        <p class="summary fw-semibold text-success">
+                                            Test passed: 1 / 1
                                         </p>
                                         <div class="card mb-2 validation-item " id="item-ogc.ladm.swg.spatial-unit.legal-space-parcel-1">
                                             <div class="card-body">
@@ -2705,7 +2698,7 @@ On instance[&#x27;properties&#x27;][&#x27;parties&#x27;]:
                                                     <span class="badge bg-secondary example">Example</span>
                                                     <a class="anchor" href="#item-ogc.ladm.swg.spatial-unit.legal-space-parcel-1">¶</a>
                                                     <div class="float-end">
-                                                            <span class="badge text-bg-danger me-2">Failed</span>
+                                                            <span class="badge text-bg-success me-2">Passed</span>
                                                     </div>
                                                 </div>
                                                 <div class="card-text mt-2 validation-text collapse" id="uid-22">
@@ -2756,7 +2749,7 @@ On instance[&#x27;properties&#x27;][&#x27;parties&#x27;]:
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_AdministrativeSource.type-codeShape: *none*
- - Shape part1:LA_AreaValue.type-codeShape: *none*
+ - Shape part1:LA_AreaValue.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;/part1:LA_SpatialUnit.area
  - Shape part1:LA_BAUnit.type-codeShape: *none*
  - Shape part1:LA_GroupParty-sharesShape: *none*
  - Shape part1:LA_GroupParty.type-codeShape: *none*
@@ -2774,19 +2767,12 @@ On instance[&#x27;properties&#x27;][&#x27;parties&#x27;]:
 </div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part2/shapes.shacl: 1 violation</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part2:LA_LegalSpaceParcel.type-codeShape
-  Focus node: _:cb81732d7b7d499d21x17
-  Value: &lt;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea&gt;
-  Message: Value of LA_LegalSpaceParcel.type is not a concept of LA_ParcelUseType, nor of a code list derived from it.</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part2/shapes.shacl: no results</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part2/shapes.shacl:
  - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*
- - Shape part2:LA_LegalSpaceParcel.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;/part1:LA_SpatialUnit.area
+ - Shape part2:LA_LegalSpaceParcel.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;
  - Shape part2:LA_Mortgage.type-codeShape: *none*
 </div>
                                                                     <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>

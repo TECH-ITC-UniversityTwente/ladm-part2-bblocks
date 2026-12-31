@@ -88,6 +88,16 @@
     "LA_SpatialUnit": "part1:LA_SpatialUnit",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "areaSize": "part1:LA_AreaValue.areaSize",
+    "areaType": {
+      "@id": "part1:LA_AreaValue.type",
+      "@type": "@id"
+    },
+    "volumeSize": "part1:LA_VolumeValue.volumeSize",
+    "volumeType": {
+      "@id": "part1:LA_VolumeValue.type",
+      "@type": "@id"
+    },
     "extPhysicalBuildingUnitID": {
       "@id": "part2:LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID",
       "@type": "@id"
