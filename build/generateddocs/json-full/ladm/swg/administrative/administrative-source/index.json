@@ -23,27 +23,44 @@
     "source"
   ],
   "group": "Administrative",
+  "isDescribedBy": [
+    "ogc.ladm.swg.vocabulary.part1"
+  ],
   "shaclShapes": {
     "ogc.geo.features.feature": [
       "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ],
+    "ogc.ladm.swg.vocabulary.part1": [
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
     ]
   },
   "dependsOn": [
     "ogc.ladm.swg.core.datatypes",
-    "ogc.ladm.swg.core.source"
+    "ogc.ladm.swg.core.source",
+    "ogc.ladm.swg.vocabulary.part1"
   ],
   "dateOfLastChange": "2026-12-31",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/context.jsonld",
   "schema": {
     "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/schema.yaml",
     "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/schema.json"
   },
   "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/administrative-source/schema.yaml",
-  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/context.jsonld",
+  "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/administrative-source/context.jsonld",
   "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/resolvedProperties.json",
   "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/administrative-source/",
   "validationPassed": true,
   "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/administrative-source/",
-  "description": "References to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n",
+  "semanticUplift": {
+    "additionalSteps": [
+      {
+        "type": "jq",
+        "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+        "stage": "pre"
+      }
+    ]
+  },
+  "description": "References to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n\n### Semantic uplift\n\nThe JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute\ncalled `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside\n`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the\nsame step; it is published with the block.\n",
   "examples": [
     {
       "title": "Deed of sale for A-102 (D-2018-0233)",
@@ -51,25 +68,25 @@
         {
           "language": "json",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/administrative-source/example_1_1.json",
-          "sizeBytes": 765,
-          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_AdministrativeSource\",\n  \"id\": \"https://id.registry.tellaria.example/source/D-2018-0233\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"sID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/source/\",\n      \"localId\": \"D-2018-0233\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_AdministrativeSourceType/deed\",\n    \"availabilityStatus\": \"https://defs.ladm.example/codelist/LA_AvailabilityStatusType/documentAvailable\",\n    \"submission\": \"2018-06-01T14:00:00Z\",\n    \"acceptance\": \"2018-06-12T09:00:00Z\",\n    \"recordation\": \"2018-06-12T09:00:00Z\",\n    \"maintype\": \"documentDigital\",\n    \"conveyancer\": [\n      \"https://id.registry.tellaria.example/party/P-12\"\n    ]\n  }\n}\n"
+          "sizeBytes": 847,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_AdministrativeSource\",\n  \"id\": \"https://id.registry.tellaria.example/source/D-2018-0233\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"sID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/source/\",\n      \"localId\": \"D-2018-0233\"\n    },\n    \"type\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed\",\n    \"availabilityStatus\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable\",\n    \"submission\": \"2018-06-01T14:00:00Z\",\n    \"acceptance\": \"2018-06-12T09:00:00Z\",\n    \"recordation\": \"2018-06-12T09:00:00Z\",\n    \"maintype\": \"documentDigital\",\n    \"conveyancer\": [\n      \"https://id.registry.tellaria.example/party/P-12\"\n    ]\n  }\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/administrative-source/example_1_1.jsonld",
-          "sizeBytes": 921,
-          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_AdministrativeSource\",\n  \"id\": \"https://id.registry.tellaria.example/source/D-2018-0233\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"sID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/source/\",\n      \"localId\": \"D-2018-0233\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_AdministrativeSourceType/deed\",\n    \"availabilityStatus\": \"https://defs.ladm.example/codelist/LA_AvailabilityStatusType/documentAvailable\",\n    \"submission\": \"2018-06-01T14:00:00Z\",\n    \"acceptance\": \"2018-06-12T09:00:00Z\",\n    \"recordation\": \"2018-06-12T09:00:00Z\",\n    \"maintype\": \"documentDigital\",\n    \"conveyancer\": [\n      \"https://id.registry.tellaria.example/party/P-12\"\n    ]\n  }\n}"
+          "sizeBytes": 1007,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_AdministrativeSource\",\n  \"id\": \"https://id.registry.tellaria.example/source/D-2018-0233\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"sID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/source/\",\n      \"localId\": \"D-2018-0233\"\n    },\n    \"availabilityStatus\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable\",\n    \"submission\": \"2018-06-01T14:00:00Z\",\n    \"acceptance\": \"2018-06-12T09:00:00Z\",\n    \"recordation\": \"2018-06-12T09:00:00Z\",\n    \"maintype\": \"documentDigital\",\n    \"conveyancer\": [\n      \"https://id.registry.tellaria.example/party/P-12\"\n    ],\n    \"ladmType\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed\"\n  }\n}"
         },
         {
           "language": "ttl",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/administrative-source/example_1_1.ttl",
-          "sizeBytes": 272,
-          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n\n<https://id.registry.tellaria.example/source/D-2018-0233> a <file:///github/workspace/LA_AdministrativeSource>,\n        <https://defs.ladm.example/codelist/LA_AdministrativeSourceType/deed>,\n        geojson:Feature .\n\n"
+          "sizeBytes": 1147,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://id.registry.tellaria.example/source/D-2018-0233> a geojson:Feature,\n        part1:LA_AdministrativeSource ;\n    part1:LA_AdministrativeSource.conveyancer <https://id.registry.tellaria.example/party/P-12> ;\n    part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ;\n    part1:LA_Source.acceptance \"2018-06-12T09:00:00+00:00\"^^xsd:dateTime ;\n    part1:LA_Source.availabilityStatus <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> ;\n    part1:LA_Source.maintype \"documentDigital\" ;\n    part1:LA_Source.recordation \"2018-06-12T09:00:00+00:00\"^^xsd:dateTime ;\n    part1:LA_Source.sID [ part1:Oid.localId \"D-2018-0233\" ;\n            part1:Oid.namespace \"https://id.registry.tellaria.example/source/\" ] ;\n    part1:LA_Source.submission \"2018-06-01T14:00:00+00:00\"^^xsd:dateTime .\n\n"
         }
       ]
     }
   ],
-  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_AdministrativeSource\nallOf:\n- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/schema.yaml\n- type: object\n  properties:\n    featureType:\n      const: LA_AdministrativeSource\n    properties:\n      type: object\n      required:\n      - type\n      - conveyancer\n      properties:\n        type:\n          $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n          description: LA_AdministrativeSourceType.\n        text:\n          type: string\n          format: uri\n          description: Link to the content of the document.\n        rootOfTitle:\n          type: boolean\n        conveyancer:\n          type: array\n          minItems: 1\n          items:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n          description: Association conveyancerSource [1..*].\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.administrative.administrative-source\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_AdministrativeSource\nallOf:\n- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/schema.yaml\n- type: object\n  properties:\n    featureType:\n      const: LA_AdministrativeSource\n    properties:\n      type: object\n      required:\n      - type\n      - conveyancer\n      properties:\n        type:\n          $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n          description: LA_AdministrativeSourceType.\n        text:\n          type: string\n          format: uri\n          description: Link to the content of the document.\n          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.text\n          x-jsonld-type: '@id'\n        rootOfTitle:\n          type: boolean\n          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.rootOfTitle\n        conveyancer:\n          type: array\n          minItems: 1\n          items:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n          description: Association conveyancerSource [1..*].\n          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.conveyancer\n          x-jsonld-type: '@id'\nx-jsonld-extra-terms:\n  LA_AdministrativeSource: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource\n  ladmType:\n    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type\n    x-jsonld-type: '@id'\nx-jsonld-prefixes:\n  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#\n  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#\n  xsd: http://www.w3.org/2001/XMLSchema#\n  prov: http://www.w3.org/ns/prov#\n  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\n  schema: https://schema.org/\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.administrative.administrative-source\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
   "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
   "gitPath": "_sources/administrative/administrative-source"
 }

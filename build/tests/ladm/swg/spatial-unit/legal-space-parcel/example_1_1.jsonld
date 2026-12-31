@@ -39,20 +39,20 @@
       "localId": "A-102"
     },
     "label": "A-102",
-    "type": [
-      "https://defs.ladm.example/codelist/LA_ParcelUseType/residential"
-    ],
     "area": [
       {
         "areaSize": 480,
-        "type": "https://defs.ladm.example/codelist/LA_AreaType/officialArea"
+        "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
       }
     ],
-    "dimension": "https://defs.ladm.example/codelist/LA_DimensionType/2D",
+    "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
     "extAddressID": [
       "https://id.ashford.tellaria.example/address/ML-3"
     ],
     "beginLifespanVersion": "1998-05-14T08:00:00Z",
-    "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031"
+    "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
+    "ladmType": [
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
+    ]
   }
 }

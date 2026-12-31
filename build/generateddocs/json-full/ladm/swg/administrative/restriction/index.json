@@ -23,26 +23,43 @@
     "rrr"
   ],
   "group": "Administrative",
+  "isDescribedBy": [
+    "ogc.ladm.swg.vocabulary.part1"
+  ],
   "shaclShapes": {
     "ogc.geo.features.feature": [
       "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ],
+    "ogc.ladm.swg.vocabulary.part1": [
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
     ]
   },
   "dependsOn": [
-    "ogc.ladm.swg.administrative.rrr"
+    "ogc.ladm.swg.administrative.rrr",
+    "ogc.ladm.swg.vocabulary.part1"
   ],
   "dateOfLastChange": "2026-12-31",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/context.jsonld",
   "schema": {
     "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/schema.yaml",
     "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/schema.json"
   },
   "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/restriction/schema.yaml",
-  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/context.jsonld",
+  "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/restriction/context.jsonld",
   "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/resolvedProperties.json",
   "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/restriction/",
   "validationPassed": true,
   "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/restriction/",
-  "description": "References to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n",
+  "semanticUplift": {
+    "additionalSteps": [
+      {
+        "type": "jq",
+        "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+        "stage": "pre"
+      }
+    ]
+  },
+  "description": "References to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n\n### Semantic uplift\n\nThe JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute\ncalled `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside\n`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the\nsame step; it is published with the block.\n",
   "examples": [
     {
       "title": "Right of way across B-104 for the owner of B-105 (R-0006)",
@@ -51,25 +68,25 @@
         {
           "language": "json",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/restriction/example_1_1.json",
-          "sizeBytes": 817,
-          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Restriction\",\n  \"id\": \"https://id.registry.tellaria.example/rrr/R-0006\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"rID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/rrr/\",\n      \"localId\": \"R-0006\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_RestrictionType/servitude\",\n    \"partyRequired\": true,\n    \"description\": \"Right of way along the footpath to A-105\",\n    \"party\": \"https://id.registry.tellaria.example/party/P-15\",\n    \"unit\": \"https://id.registry.tellaria.example/baunit/B-104\",\n    \"source\": [\n      \"https://id.registry.tellaria.example/source/D-2004-0118\"\n    ],\n    \"beginLifespanVersion\": \"2004-03-08T11:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2004-0118\"\n  }\n}\n"
+          "sizeBytes": 858,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Restriction\",\n  \"id\": \"https://id.registry.tellaria.example/rrr/R-0006\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"rID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/rrr/\",\n      \"localId\": \"R-0006\"\n    },\n    \"type\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude\",\n    \"partyRequired\": true,\n    \"description\": \"Right of way along the footpath to A-105\",\n    \"party\": \"https://id.registry.tellaria.example/party/P-15\",\n    \"unit\": \"https://id.registry.tellaria.example/baunit/B-104\",\n    \"source\": [\n      \"https://id.registry.tellaria.example/source/D-2004-0118\"\n    ],\n    \"beginLifespanVersion\": \"2004-03-08T11:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2004-0118\"\n  }\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/restriction/example_1_1.jsonld",
-          "sizeBytes": 963,
-          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Restriction\",\n  \"id\": \"https://id.registry.tellaria.example/rrr/R-0006\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"rID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/rrr/\",\n      \"localId\": \"R-0006\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_RestrictionType/servitude\",\n    \"partyRequired\": true,\n    \"description\": \"Right of way along the footpath to A-105\",\n    \"party\": \"https://id.registry.tellaria.example/party/P-15\",\n    \"unit\": \"https://id.registry.tellaria.example/baunit/B-104\",\n    \"source\": [\n      \"https://id.registry.tellaria.example/source/D-2004-0118\"\n    ],\n    \"beginLifespanVersion\": \"2004-03-08T11:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2004-0118\"\n  }\n}"
+          "sizeBytes": 1008,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Restriction\",\n  \"id\": \"https://id.registry.tellaria.example/rrr/R-0006\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"rID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/rrr/\",\n      \"localId\": \"R-0006\"\n    },\n    \"partyRequired\": true,\n    \"description\": \"Right of way along the footpath to A-105\",\n    \"party\": \"https://id.registry.tellaria.example/party/P-15\",\n    \"unit\": \"https://id.registry.tellaria.example/baunit/B-104\",\n    \"source\": [\n      \"https://id.registry.tellaria.example/source/D-2004-0118\"\n    ],\n    \"beginLifespanVersion\": \"2004-03-08T11:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2004-0118\",\n    \"ladmType\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude\"\n  }\n}"
         },
         {
           "language": "ttl",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/restriction/example_1_1.ttl",
-          "sizeBytes": 251,
-          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n\n<https://id.registry.tellaria.example/rrr/R-0006> a <file:///github/workspace/LA_Restriction>,\n        <https://defs.ladm.example/codelist/LA_RestrictionType/servitude>,\n        geojson:Feature .\n\n"
+          "sizeBytes": 1113,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://id.registry.tellaria.example/rrr/R-0006> a geojson:Feature,\n        part1:LA_Restriction ;\n    part1:LA_RRR.description \"Right of way along the footpath to A-105\" ;\n    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-15> ;\n    part1:LA_RRR.rID [ part1:Oid.localId \"R-0006\" ;\n            part1:Oid.namespace \"https://id.registry.tellaria.example/rrr/\" ] ;\n    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2004-0118> ;\n    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-104> ;\n    part1:LA_Restriction.partyRequired true ;\n    part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude> ;\n    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2004-0118> ;\n    part1:VersionedObject.beginLifespanVersion \"2004-03-08T11:00:00+00:00\"^^xsd:dateTime .\n\n"
         }
       ]
     }
   ],
-  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_Restriction\nallOf:\n- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.yaml\n- type: object\n  properties:\n    featureType:\n      enum:\n      - LA_Restriction\n      - LA_Mortgage\n    properties:\n      type: object\n      properties:\n        partyRequired:\n          type: boolean\n        type:\n          description: LA_RestrictionType.\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.administrative.restriction\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_Restriction\nallOf:\n- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.yaml\n- type: object\n  properties:\n    featureType:\n      enum:\n      - LA_Restriction\n      - LA_Mortgage\n    properties:\n      type: object\n      properties:\n        partyRequired:\n          type: boolean\n          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.partyRequired\n        type:\n          description: LA_RestrictionType.\nx-jsonld-extra-terms:\n  LA_Restriction: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction\n  ladmType:\n    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.type\n    x-jsonld-type: '@id'\nx-jsonld-prefixes:\n  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#\n  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#\n  xsd: http://www.w3.org/2001/XMLSchema#\n  prov: http://www.w3.org/ns/prov#\n  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\n  schema: https://schema.org/\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.administrative.restriction\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
   "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
   "gitPath": "_sources/administrative/restriction"
 }

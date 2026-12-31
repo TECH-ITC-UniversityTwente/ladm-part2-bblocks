@@ -13,6 +13,13 @@ A group of parties with a shared interest, such as a couple or an association (I
 redefines `LA_Party.type`; this encoding keeps `type` for the LA_PartyType value (always *group*) and
 uses `groupType` for the kind of group.
 
+### Semantic uplift
+
+The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
+`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+same step; it is published with the block.
+
 ## Examples
 
 ### Couple owning A-102 (G-01)
@@ -31,7 +38,7 @@ Ben and Clara Okafor, each with a share of 1/2. The group type is a Tellaria val
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "G-01"
     },
-    "type": "https://defs.ladm.example/codelist/LA_PartyType/group",
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group",
     "name": "Okafor couple",
     "groupID": {
       "namespace": "https://id.registry.tellaria.example/group/",
@@ -76,7 +83,6 @@ Ben and Clara Okafor, each with a share of 1/2. The group type is a Tellaria val
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "G-01"
     },
-    "type": "https://defs.ladm.example/codelist/LA_PartyType/group",
     "name": "Okafor couple",
     "groupID": {
       "namespace": "https://id.registry.tellaria.example/group/",
@@ -100,7 +106,8 @@ Ben and Clara Okafor, each with a share of 1/2. The group type is a Tellaria val
       }
     ],
     "beginLifespanVersion": "2018-06-12T09:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233"
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group"
   }
 }
 ```
@@ -108,10 +115,26 @@ Ben and Clara Okafor, each with a share of 1/2. The group type is a Tellaria val
 #### ttl
 ```ttl
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/party/G-01> a <file:///github/workspace/LA_GroupParty>,
-        <https://defs.ladm.example/codelist/LA_PartyType/group>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/party/G-01> a geojson:Feature,
+        part1:LA_GroupParty ;
+    part1:LA_GroupParty.groupID [ part1:Oid.localId "G-01" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/group/" ] ;
+    part1:LA_GroupParty.parties [ part1:LA_PartyMember.party <https://id.registry.tellaria.example/party/P-02> ;
+            part1:LA_PartyMember.share [ part1:Fraction.denominator 2 ;
+                    part1:Fraction.numerator 1 ] ],
+        [ part1:LA_PartyMember.party <https://id.registry.tellaria.example/party/P-03> ;
+            part1:LA_PartyMember.share [ part1:Fraction.denominator 2 ;
+                    part1:Fraction.numerator 1 ] ] ;
+    part1:LA_GroupParty.type <https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity> ;
+    part1:LA_Party.name "Okafor couple" ;
+    part1:LA_Party.pID [ part1:Oid.localId "G-01" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/party/" ] ;
+    part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2018-0233> ;
+    part1:VersionedObject.beginLifespanVersion "2018-06-12T09:00:00+00:00"^^xsd:dateTime .
 
 
 ```
@@ -135,13 +158,16 @@ allOf:
       - parties
       properties:
         type:
-          const: https://defs.ladm.example/codelist/LA_PartyType/group
+          const: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group
         groupID:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.groupID
         groupType:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
           description: LA_GroupPartyType. Named 'type' in ISO 19152-1, where it redefines
             LA_Party.type; renamed here so that both values can be given.
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.type
+          x-jsonld-type: '@id'
         parties:
           type: array
           minItems: 2
@@ -154,12 +180,27 @@ allOf:
             properties:
               party:
                 $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
+                x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.party
+                x-jsonld-type: '@id'
               share:
                 $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction
+                x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.share
               beginLifespanVersion:
                 $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
               endLifespanVersion:
                 $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.parties
+x-jsonld-extra-terms:
+  LA_GroupParty: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty
+  numerator: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.numerator
+  denominator: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.denominator
+x-jsonld-prefixes:
+  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
+  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  schema: https://schema.org/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.party.group-party
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
@@ -264,12 +305,104 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "LA_Party": "part1:LA_Party",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "ladmType": {
+      "@id": "part1:LA_Party.type",
+      "@type": "@id"
+    },
+    "groupID": "part1:LA_GroupParty.groupID",
+    "groupType": {
+      "@id": "part1:LA_GroupParty.type",
+      "@type": "@id"
+    },
+    "parties": {
+      "@context": {
+        "party": {
+          "@id": "part1:LA_PartyMember.party",
+          "@type": "@id"
+        },
+        "share": "part1:LA_PartyMember.share"
+      },
+      "@id": "part1:LA_GroupParty.parties"
+    },
+    "LA_GroupParty": "part1:LA_GroupParty",
+    "numerator": "part1:Fraction.numerator",
+    "denominator": "part1:Fraction.denominator",
+    "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "quality": "part1:VersionedObject.quality",
+    "responsibleParty": "part1:VersionedObject.source",
+    "beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "pID": "part1:LA_Party.pID",
+    "name": "part1:LA_Party.name",
+    "extPID": "part1:LA_Party.extPID",
+    "role": {
+      "@id": "part1:LA_Party.role",
+      "@type": "@id"
+    },
+    "humanSex": {
+      "@id": "part1:LA_Party.humanSex",
+      "@type": "@id"
+    },
+    "civilStatus": {
+      "@id": "part1:LA_Party.civilStatus",
+      "@type": "@id"
+    },
+    "photo": {
+      "@id": "part1:LA_Party.photo",
+      "@type": "@id"
+    },
+    "fingerPrint": {
+      "@id": "part1:LA_Party.fingerPrint",
+      "@type": "@id"
+    },
+    "signature": {
+      "@id": "part1:LA_Party.signature",
+      "@type": "@id"
+    },
+    "unit": {
+      "@id": "part1:LA_Party.unit",
+      "@type": "@id"
+    },
     "@version": 1.1
   }
 }

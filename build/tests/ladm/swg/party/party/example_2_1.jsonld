@@ -11,12 +11,12 @@
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-04"
     },
-    "type": "https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson",
     "name": "Northbank Ltd",
     "role": [
-      "https://defs.ladm.example/codelist/LA_PartyRoleType/bank"
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#bank"
     ],
     "beginLifespanVersion": "2018-06-12T09:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234"
+    "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson"
   }
 }

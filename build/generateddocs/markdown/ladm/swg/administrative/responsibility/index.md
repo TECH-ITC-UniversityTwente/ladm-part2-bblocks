@@ -13,6 +13,13 @@ References to other objects are URIs. A reference that serves as legal evidence 
 version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
 Code values are concept URIs; labels are looked up from the code list.
 
+### Semantic uplift
+
+The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
+`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+same step; it is published with the block.
+
 ## Examples
 
 ### Maintenance of the common parts of Mill Court (R-0011)
@@ -59,14 +66,14 @@ A Tellaria responsibility type with no generic counterpart.
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0011"
     },
-    "type": "https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance",
     "party": "https://id.registry.tellaria.example/party/P-08",
     "unit": "https://id.registry.tellaria.example/baunit/B-106",
     "source": [
       "https://id.registry.tellaria.example/source/D-2010-0560"
     ],
     "beginLifespanVersion": "2010-09-20T09:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2010-0560"
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2010-0560",
+    "ladmType": "https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance"
   }
 }
 ```
@@ -74,10 +81,19 @@ A Tellaria responsibility type with no generic counterpart.
 #### ttl
 ```ttl
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/rrr/R-0011> a <file:///github/workspace/LA_Responsibility>,
-        <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/rrr/R-0011> a geojson:Feature,
+        part1:LA_Responsibility ;
+    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-08> ;
+    part1:LA_RRR.rID [ part1:Oid.localId "R-0011" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
+    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0560> ;
+    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106> ;
+    part1:LA_Responsibility.type <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2010-0560> ;
+    part1:VersionedObject.beginLifespanVersion "2010-09-20T09:00:00+00:00"^^xsd:dateTime .
 
 
 ```
@@ -98,6 +114,18 @@ allOf:
       properties:
         type:
           description: LA_ResponsibilityType.
+x-jsonld-extra-terms:
+  LA_Responsibility: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Responsibility
+  ladmType:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Responsibility.type
+    x-jsonld-type: '@id'
+x-jsonld-prefixes:
+  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
+  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  schema: https://schema.org/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.responsibility
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
@@ -202,12 +230,75 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "LA_RRR": "part1:LA_RRR",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "numerator": "part1:Fraction.numerator",
+    "denominator": "part1:Fraction.denominator",
+    "LA_Responsibility": "part1:LA_Responsibility",
+    "ladmType": {
+      "@id": "part1:LA_Responsibility.type",
+      "@type": "@id"
+    },
+    "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "quality": "part1:VersionedObject.quality",
+    "responsibleParty": "part1:VersionedObject.source",
+    "beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "rID": "part1:LA_RRR.rID",
+    "description": "part1:LA_RRR.description",
+    "share": "part1:LA_RRR.share",
+    "shareCheck": "part1:LA_RRR.shareCheck",
+    "timeSpec": "part1:LA_RRR.timeSpec",
+    "party": {
+      "@id": "part1:LA_RRR.party",
+      "@type": "@id"
+    },
+    "unit": {
+      "@id": "part1:LA_RRR.unit",
+      "@type": "@id"
+    },
+    "source": {
+      "@id": "part1:LA_RRR.source",
+      "@type": "@id"
+    },
     "@version": 1.1
   }
 }

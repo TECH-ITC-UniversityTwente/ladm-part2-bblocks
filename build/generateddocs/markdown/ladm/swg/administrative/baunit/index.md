@@ -13,6 +13,13 @@ References to other objects are URIs. A reference that serves as legal evidence 
 version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
 Code values are concept URIs; labels are looked up from the code list.
 
+### Semantic uplift
+
+The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
+`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+same step; it is published with the block.
+
 ## Examples
 
 ### BAUnit B-102
@@ -32,7 +39,7 @@ The Registry's BAUnit refers to parcel A-102 in the Cadastre. Because the refere
       "localId": "B-102"
     },
     "name": "3 Mill Lane",
-    "type": "https://defs.ladm.example/codelist/LA_BAUnitType/basicAdministrativeUnit",
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit",
     "su": [
       "https://id.cadastre.tellaria.example/spatialunit/A-102/v/1"
     ],
@@ -59,12 +66,12 @@ The Registry's BAUnit refers to parcel A-102 in the Cadastre. Because the refere
       "localId": "B-102"
     },
     "name": "3 Mill Lane",
-    "type": "https://defs.ladm.example/codelist/LA_BAUnitType/basicAdministrativeUnit",
     "su": [
       "https://id.cadastre.tellaria.example/spatialunit/A-102/v/1"
     ],
     "beginLifespanVersion": "2018-06-12T09:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233"
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit"
   }
 }
 ```
@@ -72,10 +79,18 @@ The Registry's BAUnit refers to parcel A-102 in the Cadastre. Because the refere
 #### ttl
 ```ttl
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/baunit/B-102> a <file:///github/workspace/LA_BAUnit>,
-        <https://defs.ladm.example/codelist/LA_BAUnitType/basicAdministrativeUnit>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/baunit/B-102> a geojson:Feature,
+        part1:LA_BAUnit ;
+    part1:LA_BAUnit.name "3 Mill Lane" ;
+    part1:LA_BAUnit.su <https://id.cadastre.tellaria.example/spatialunit/A-102/v/1> ;
+    part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;
+    part1:LA_BAUnit.uID [ part1:Oid.localId "B-102" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/baunit/" ] ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2018-0233> ;
+    part1:VersionedObject.beginLifespanVersion "2018-06-12T09:00:00+00:00"^^xsd:dateTime .
 
 
 ```
@@ -109,8 +124,10 @@ allOf:
         properties:
           uID:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.uID
           name:
             type: string
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.name
           type:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
             description: 'LA_BAUnitType: basicAdministrativeUnit or leasedUnit.'
@@ -120,17 +137,37 @@ allOf:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: 'Association suBaunit: the spatial units of this BAUnit,
               usually held by another steward.'
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.su
+            x-jsonld-type: '@id'
           rrr:
             type: array
             items:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: Association unitRrr. Optional here because each RRR names
               its BAUnit in 'unit'.
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.rrr
+            x-jsonld-type: '@id'
           source:
             type: array
             items:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: 'Association unitSource: administrative sources of this BAUnit.'
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.source
+            x-jsonld-type: '@id'
+x-jsonld-extra-terms:
+  LA_BAUnit: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit
+  namespace: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace
+  localId: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId
+  ladmType:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.type
+    x-jsonld-type: '@id'
+x-jsonld-prefixes:
+  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
+  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  schema: https://schema.org/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.baunit
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
@@ -235,12 +272,69 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "VersionedObject": "part1:VersionedObject",
+    "beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "quality": "part1:VersionedObject.quality",
+    "responsibleParty": "part1:VersionedObject.source",
+    "beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "uID": "part1:LA_BAUnit.uID",
+    "name": "part1:LA_BAUnit.name",
+    "su": {
+      "@id": "part1:LA_BAUnit.su",
+      "@type": "@id"
+    },
+    "rrr": {
+      "@id": "part1:LA_BAUnit.rrr",
+      "@type": "@id"
+    },
+    "source": {
+      "@id": "part1:LA_BAUnit.source",
+      "@type": "@id"
+    },
+    "LA_BAUnit": "part1:LA_BAUnit",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "ladmType": {
+      "@id": "part1:LA_BAUnit.type",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
     "@version": 1.1
   }
 }

@@ -1,0 +1,14 @@
+{
+  "title": "Validation report for ogc.ladm.swg.profiles.tellaria.codelists - Tellaria code list extensions",
+  "bblockName": "Tellaria code list extensions",
+  "bblockId": "ogc.ladm.swg.profiles.tellaria.codelists",
+  "result": true,
+  "items": [],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0
+  }
+}

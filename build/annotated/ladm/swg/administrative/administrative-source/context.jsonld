@@ -85,12 +85,62 @@
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "LA_Source": "part1:LA_Source",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "text": {
+      "@id": "part1:LA_AdministrativeSource.text",
+      "@type": "@id"
+    },
+    "rootOfTitle": "part1:LA_AdministrativeSource.rootOfTitle",
+    "conveyancer": {
+      "@id": "part1:LA_AdministrativeSource.conveyancer",
+      "@type": "@id"
+    },
+    "LA_AdministrativeSource": "part1:LA_AdministrativeSource",
+    "ladmType": {
+      "@id": "part1:LA_AdministrativeSource.type",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "sID": "part1:LA_Source.sID",
+    "availabilityStatus": {
+      "@id": "part1:LA_Source.availabilityStatus",
+      "@type": "@id"
+    },
+    "submission": {
+      "@id": "part1:LA_Source.submission",
+      "@type": "xsd:dateTime"
+    },
+    "acceptance": {
+      "@id": "part1:LA_Source.acceptance",
+      "@type": "xsd:dateTime"
+    },
+    "recordation": {
+      "@id": "part1:LA_Source.recordation",
+      "@type": "xsd:dateTime"
+    },
+    "lifeSpanStamp": {
+      "@id": "part1:LA_Source.lifeSpanStamp",
+      "@type": "xsd:dateTime"
+    },
+    "maintype": "part1:LA_Source.maintype",
+    "extArchiveID": {
+      "@id": "part1:LA_Source.extArchiveID",
+      "@type": "@id"
+    },
+    "quality": "part1:LA_Source.quality",
+    "source": "part1:LA_Source.source",
     "@version": 1.1
   }
 }

@@ -13,6 +13,13 @@ References to other objects are URIs. A reference that serves as legal evidence 
 version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
 Code values are concept URIs; labels are looked up from the code list.
 
+### Semantic uplift
+
+The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
+`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+same step; it is published with the block.
+
 ## Examples
 
 ### Deed of sale for A-102 (D-2018-0233)
@@ -30,8 +37,8 @@ Code values are concept URIs; labels are looked up from the code list.
       "namespace": "https://id.registry.tellaria.example/source/",
       "localId": "D-2018-0233"
     },
-    "type": "https://defs.ladm.example/codelist/LA_AdministrativeSourceType/deed",
-    "availabilityStatus": "https://defs.ladm.example/codelist/LA_AvailabilityStatusType/documentAvailable",
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed",
+    "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
     "submission": "2018-06-01T14:00:00Z",
     "acceptance": "2018-06-12T09:00:00Z",
     "recordation": "2018-06-12T09:00:00Z",
@@ -59,15 +66,15 @@ Code values are concept URIs; labels are looked up from the code list.
       "namespace": "https://id.registry.tellaria.example/source/",
       "localId": "D-2018-0233"
     },
-    "type": "https://defs.ladm.example/codelist/LA_AdministrativeSourceType/deed",
-    "availabilityStatus": "https://defs.ladm.example/codelist/LA_AvailabilityStatusType/documentAvailable",
+    "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
     "submission": "2018-06-01T14:00:00Z",
     "acceptance": "2018-06-12T09:00:00Z",
     "recordation": "2018-06-12T09:00:00Z",
     "maintype": "documentDigital",
     "conveyancer": [
       "https://id.registry.tellaria.example/party/P-12"
-    ]
+    ],
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed"
   }
 }
 ```
@@ -75,10 +82,20 @@ Code values are concept URIs; labels are looked up from the code list.
 #### ttl
 ```ttl
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/source/D-2018-0233> a <file:///github/workspace/LA_AdministrativeSource>,
-        <https://defs.ladm.example/codelist/LA_AdministrativeSourceType/deed>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/source/D-2018-0233> a geojson:Feature,
+        part1:LA_AdministrativeSource ;
+    part1:LA_AdministrativeSource.conveyancer <https://id.registry.tellaria.example/party/P-12> ;
+    part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ;
+    part1:LA_Source.acceptance "2018-06-12T09:00:00+00:00"^^xsd:dateTime ;
+    part1:LA_Source.availabilityStatus <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> ;
+    part1:LA_Source.maintype "documentDigital" ;
+    part1:LA_Source.recordation "2018-06-12T09:00:00+00:00"^^xsd:dateTime ;
+    part1:LA_Source.sID [ part1:Oid.localId "D-2018-0233" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/source/" ] ;
+    part1:LA_Source.submission "2018-06-01T14:00:00+00:00"^^xsd:dateTime .
 
 
 ```
@@ -107,14 +124,31 @@ allOf:
           type: string
           format: uri
           description: Link to the content of the document.
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.text
+          x-jsonld-type: '@id'
         rootOfTitle:
           type: boolean
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.rootOfTitle
         conveyancer:
           type: array
           minItems: 1
           items:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
           description: Association conveyancerSource [1..*].
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.conveyancer
+          x-jsonld-type: '@id'
+x-jsonld-extra-terms:
+  LA_AdministrativeSource: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource
+  ladmType:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type
+    x-jsonld-type: '@id'
+x-jsonld-prefixes:
+  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
+  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  schema: https://schema.org/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.administrative-source
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
@@ -219,12 +253,62 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "LA_Source": "part1:LA_Source",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "text": {
+      "@id": "part1:LA_AdministrativeSource.text",
+      "@type": "@id"
+    },
+    "rootOfTitle": "part1:LA_AdministrativeSource.rootOfTitle",
+    "conveyancer": {
+      "@id": "part1:LA_AdministrativeSource.conveyancer",
+      "@type": "@id"
+    },
+    "LA_AdministrativeSource": "part1:LA_AdministrativeSource",
+    "ladmType": {
+      "@id": "part1:LA_AdministrativeSource.type",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "sID": "part1:LA_Source.sID",
+    "availabilityStatus": {
+      "@id": "part1:LA_Source.availabilityStatus",
+      "@type": "@id"
+    },
+    "submission": {
+      "@id": "part1:LA_Source.submission",
+      "@type": "xsd:dateTime"
+    },
+    "acceptance": {
+      "@id": "part1:LA_Source.acceptance",
+      "@type": "xsd:dateTime"
+    },
+    "recordation": {
+      "@id": "part1:LA_Source.recordation",
+      "@type": "xsd:dateTime"
+    },
+    "lifeSpanStamp": {
+      "@id": "part1:LA_Source.lifeSpanStamp",
+      "@type": "xsd:dateTime"
+    },
+    "maintype": "part1:LA_Source.maintype",
+    "extArchiveID": {
+      "@id": "part1:LA_Source.extArchiveID",
+      "@type": "@id"
+    },
+    "quality": "part1:LA_Source.quality",
+    "source": "part1:LA_Source.source",
     "@version": 1.1
   }
 }

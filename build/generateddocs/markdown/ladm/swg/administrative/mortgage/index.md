@@ -17,6 +17,13 @@ References to other objects are URIs. A reference that serves as legal evidence 
 version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
 Code values are concept URIs; labels are looked up from the code list.
 
+### Semantic uplift
+
+The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
+`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+same step; it is published with the block.
+
 ## Examples
 
 ### Mortgage on B-102 for Northbank (R-0003)
@@ -34,14 +41,14 @@ Code values are concept URIs; labels are looked up from the code list.
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0003"
     },
-    "type": "https://defs.ladm.example/codelist/LA_RestrictionType/mortgage",
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage",
     "amount": {
       "value": 240000,
       "currency": "EUR"
     },
     "interestRate": 2.9,
     "ranking": 1,
-    "mortgageType": "https://defs.ladm.example/codelist/LA_MortgageType/levelPayment",
+    "mortgageType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment",
     "party": "https://id.registry.tellaria.example/party/P-04",
     "unit": "https://id.registry.tellaria.example/baunit/B-102",
     "right": [
@@ -72,14 +79,13 @@ Code values are concept URIs; labels are looked up from the code list.
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0003"
     },
-    "type": "https://defs.ladm.example/codelist/LA_RestrictionType/mortgage",
     "amount": {
       "value": 240000,
       "currency": "EUR"
     },
     "interestRate": 2.9,
     "ranking": 1,
-    "mortgageType": "https://defs.ladm.example/codelist/LA_MortgageType/levelPayment",
+    "mortgageType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment",
     "party": "https://id.registry.tellaria.example/party/P-04",
     "unit": "https://id.registry.tellaria.example/baunit/B-102",
     "right": [
@@ -89,7 +95,8 @@ Code values are concept URIs; labels are looked up from the code list.
       "https://id.registry.tellaria.example/source/M-2018-0234"
     ],
     "beginLifespanVersion": "2018-06-12T09:30:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234"
+    "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage"
   }
 }
 ```
@@ -97,10 +104,25 @@ Code values are concept URIs; labels are looked up from the code list.
 #### ttl
 ```ttl
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix part2: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/rrr/R-0003> a <file:///github/workspace/LA_Mortgage>,
-        <https://defs.ladm.example/codelist/LA_RestrictionType/mortgage>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/rrr/R-0003> a geojson:Feature,
+        part2:LA_Mortgage ;
+    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-04> ;
+    part1:LA_RRR.rID [ part1:Oid.localId "R-0003" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
+    part1:LA_RRR.source <https://id.registry.tellaria.example/source/M-2018-0234> ;
+    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-102> ;
+    part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/M-2018-0234> ;
+    part1:VersionedObject.beginLifespanVersion "2018-06-12T09:30:00+00:00"^^xsd:dateTime ;
+    part2:LA_Mortgage.amount [ ] ;
+    part2:LA_Mortgage.interestRate 2.9e+00 ;
+    part2:LA_Mortgage.ranking 1 ;
+    part2:LA_Mortgage.right <https://id.registry.tellaria.example/rrr/R-0002> ;
+    part2:LA_Mortgage.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment> .
 
 
 ```
@@ -121,22 +143,38 @@ allOf:
       properties:
         amount:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Currency
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.amount
         interestRate:
           type: number
           minimum: 0
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.interestRate
         ranking:
           type: integer
           minimum: 1
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.ranking
         mortgageType:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
           description: 'LA_MortgageType: linear, levelPayment or microcredit. Named
             ''type'' in ISO 19152-2; renamed because ''type'' already holds the LA_RestrictionType
             value.'
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.type
+          x-jsonld-type: '@id'
         right:
           type: array
           items:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
           description: 'Association mortgageRight: the rights the mortgage encumbers.'
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.right
+          x-jsonld-type: '@id'
+x-jsonld-extra-terms:
+  LA_Mortgage: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage
+x-jsonld-prefixes:
+  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  schema: https://schema.org/
+  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  prov: http://www.w3.org/ns/prov#
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.mortgage
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
@@ -241,12 +279,88 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "LA_RRR": "part1:LA_RRR",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "numerator": "part1:Fraction.numerator",
+    "denominator": "part1:Fraction.denominator",
+    "LA_Restriction": "part1:LA_Restriction",
+    "ladmType": {
+      "@id": "part1:LA_Restriction.type",
+      "@type": "@id"
+    },
+    "amount": "part2:LA_Mortgage.amount",
+    "interestRate": "part2:LA_Mortgage.interestRate",
+    "ranking": "part2:LA_Mortgage.ranking",
+    "mortgageType": {
+      "@id": "part2:LA_Mortgage.type",
+      "@type": "@id"
+    },
+    "right": {
+      "@id": "part2:LA_Mortgage.right",
+      "@type": "@id"
+    },
+    "LA_Mortgage": "part2:LA_Mortgage",
+    "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "quality": "part1:VersionedObject.quality",
+    "responsibleParty": "part1:VersionedObject.source",
+    "beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "rID": "part1:LA_RRR.rID",
+    "description": "part1:LA_RRR.description",
+    "share": "part1:LA_RRR.share",
+    "shareCheck": "part1:LA_RRR.shareCheck",
+    "timeSpec": "part1:LA_RRR.timeSpec",
+    "party": {
+      "@id": "part1:LA_RRR.party",
+      "@type": "@id"
+    },
+    "unit": {
+      "@id": "part1:LA_RRR.unit",
+      "@type": "@id"
+    },
+    "source": {
+      "@id": "part1:LA_RRR.source",
+      "@type": "@id"
+    },
+    "partyRequired": "part1:LA_Restriction.partyRequired",
     "@version": 1.1
   }
 }

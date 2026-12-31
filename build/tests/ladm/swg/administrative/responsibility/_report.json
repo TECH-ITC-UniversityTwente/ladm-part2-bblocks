@@ -40,7 +40,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_1_1.ttl",
-              "size": 3,
+              "size": 11,
               "isError": false,
               "message": "Output Turtle example_1_1.ttl created"
             }
@@ -62,6 +62,14 @@
           "name": "SHACL",
           "title": "SHACL",
           "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl"
+            },
+            {
+              "isError": false,
+              "message": "Using snippet SHACL closures:\n - ../../profiles/tellaria/codelists/data.ttl"
+            },
             {
               "op": "shacl-report",
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
@@ -92,6 +100,80 @@
               },
               "isError": false,
               "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0011>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "focusNodes": {
+                "part1:LA_AdministrativeSource.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_AreaValue.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_BAUnit.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_GroupParty-sharesShape": {
+                  "nodes": []
+                },
+                "part1:LA_GroupParty.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.civilStatus-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.humanSex-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.role-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Responsibility.type-codeShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0011>"
+                  ]
+                },
+                "part1:LA_Restriction.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Right.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Source.availabilityStatus-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_SpatialUnit.dimension-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_SpatialUnit.surfaceRelation-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_VolumeValue.type-codeShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0011>\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from inline code"
             }
           ]
         }

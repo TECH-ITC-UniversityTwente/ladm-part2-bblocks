@@ -1,6 +1,14 @@
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 
-<https://id.registry.tellaria.example/party/G-99> a <file:///github/workspace/LA_GroupParty>,
-        <https://defs.ladm.example/codelist/LA_PartyType/group>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/party/G-99> a geojson:Feature,
+        part1:LA_GroupParty ;
+    part1:LA_GroupParty.groupID [ part1:Oid.localId "G-99" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/group/" ] ;
+    part1:LA_GroupParty.parties [ part1:LA_PartyMember.party <https://id.registry.tellaria.example/party/P-02> ] ;
+    part1:LA_GroupParty.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#family> ;
+    part1:LA_Party.pID [ part1:Oid.localId "G-99" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/party/" ] ;
+    part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2018-0233> .
 

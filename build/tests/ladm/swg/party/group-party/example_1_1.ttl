@@ -1,6 +1,22 @@
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/party/G-01> a <file:///github/workspace/LA_GroupParty>,
-        <https://defs.ladm.example/codelist/LA_PartyType/group>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/party/G-01> a geojson:Feature,
+        part1:LA_GroupParty ;
+    part1:LA_GroupParty.groupID [ part1:Oid.localId "G-01" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/group/" ] ;
+    part1:LA_GroupParty.parties [ part1:LA_PartyMember.party <https://id.registry.tellaria.example/party/P-02> ;
+            part1:LA_PartyMember.share [ part1:Fraction.denominator 2 ;
+                    part1:Fraction.numerator 1 ] ],
+        [ part1:LA_PartyMember.party <https://id.registry.tellaria.example/party/P-03> ;
+            part1:LA_PartyMember.share [ part1:Fraction.denominator 2 ;
+                    part1:Fraction.numerator 1 ] ] ;
+    part1:LA_GroupParty.type <https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity> ;
+    part1:LA_Party.name "Okafor couple" ;
+    part1:LA_Party.pID [ part1:Oid.localId "G-01" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/party/" ] ;
+    part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2018-0233> ;
+    part1:VersionedObject.beginLifespanVersion "2018-06-12T09:00:00+00:00"^^xsd:dateTime .
 

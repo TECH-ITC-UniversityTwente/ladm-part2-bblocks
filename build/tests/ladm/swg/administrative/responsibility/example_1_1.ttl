@@ -1,6 +1,15 @@
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/rrr/R-0011> a <file:///github/workspace/LA_Responsibility>,
-        <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/rrr/R-0011> a geojson:Feature,
+        part1:LA_Responsibility ;
+    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-08> ;
+    part1:LA_RRR.rID [ part1:Oid.localId "R-0011" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
+    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0560> ;
+    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106> ;
+    part1:LA_Responsibility.type <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2010-0560> ;
+    part1:VersionedObject.beginLifespanVersion "2010-09-20T09:00:00+00:00"^^xsd:dateTime .
 

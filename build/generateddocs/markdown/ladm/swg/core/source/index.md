@@ -7,6 +7,17 @@ Base for administrative and spatial sources (ISO 19152-1 LA_Source). Not a Versi
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
+## Description
+
+
+
+### Semantic uplift
+
+The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
+`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+same step; it is published with the block.
+
 ## Schema
 
 ```yaml
@@ -36,31 +47,58 @@ allOf:
       properties:
         sID:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.sID
         availabilityStatus:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
           description: LA_AvailabilityStatusType.
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.availabilityStatus
+          x-jsonld-type: '@id'
         submission:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.submission
+          x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
         acceptance:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.acceptance
+          x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
         recordation:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.recordation
+          x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
         lifeSpanStamp:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.lifeSpanStamp
+          x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
         maintype:
           type: string
           description: ISO 19115 CI_PresentationFormCode.
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.maintype
         extArchiveID:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.extArchiveID
+          x-jsonld-type: '@id'
         quality:
           type: array
           items:
             type: object
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.quality
         source:
           type: array
           items:
             type: object
           description: ISO 19115 CI_Responsibility.
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.source
+x-jsonld-extra-terms:
+  LA_Source: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source
+  namespace: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace
+  localId: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId
+x-jsonld-prefixes:
+  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  schema: https://schema.org/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.core.source
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
@@ -165,12 +203,48 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "sID": "part1:LA_Source.sID",
+    "availabilityStatus": {
+      "@id": "part1:LA_Source.availabilityStatus",
+      "@type": "@id"
+    },
+    "submission": {
+      "@id": "part1:LA_Source.submission",
+      "@type": "xsd:dateTime"
+    },
+    "acceptance": {
+      "@id": "part1:LA_Source.acceptance",
+      "@type": "xsd:dateTime"
+    },
+    "recordation": {
+      "@id": "part1:LA_Source.recordation",
+      "@type": "xsd:dateTime"
+    },
+    "lifeSpanStamp": {
+      "@id": "part1:LA_Source.lifeSpanStamp",
+      "@type": "xsd:dateTime"
+    },
+    "maintype": "part1:LA_Source.maintype",
+    "extArchiveID": {
+      "@id": "part1:LA_Source.extArchiveID",
+      "@type": "@id"
+    },
+    "quality": "part1:LA_Source.quality",
+    "source": "part1:LA_Source.source",
+    "LA_Source": "part1:LA_Source",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
     "@version": 1.1
   }
 }

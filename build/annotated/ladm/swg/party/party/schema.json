@@ -37,56 +37,73 @@
               ],
               "properties": {
                 "pID": {
-                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid"
+                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.pID"
                 },
                 "type": {
                   "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
                   "description": "LA_PartyType: naturalPerson, nonNaturalPerson, baunit or group."
                 },
                 "name": {
-                  "type": "string"
+                  "type": "string",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.name"
                 },
                 "extPID": {
                   "type": "array",
                   "items": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid"
                   },
-                  "description": "Identifiers of the party in external registers. Profiles may require pseudonymous identifiers."
+                  "description": "Identifiers of the party in external registers. Profiles may require pseudonymous identifiers.",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.extPID"
                 },
                 "role": {
                   "type": "array",
                   "items": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue"
                   },
-                  "description": "LA_PartyRoleType values."
+                  "description": "LA_PartyRoleType values.",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.role",
+                  "x-jsonld-type": "@id"
                 },
                 "humanSex": {
-                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue"
+                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.humanSex",
+                  "x-jsonld-type": "@id"
                 },
                 "civilStatus": {
-                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue"
+                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.civilStatus",
+                  "x-jsonld-type": "@id"
                 },
                 "photo": {
                   "type": "array",
                   "items": {
                     "type": "string",
                     "format": "uri"
-                  }
+                  },
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.photo",
+                  "x-jsonld-type": "@id"
                 },
                 "fingerPrint": {
                   "type": "string",
-                  "format": "uri"
+                  "format": "uri",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.fingerPrint",
+                  "x-jsonld-type": "@id"
                 },
                 "signature": {
                   "type": "string",
-                  "format": "uri"
+                  "format": "uri",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.signature",
+                  "x-jsonld-type": "@id"
                 },
                 "unit": {
                   "type": "array",
                   "items": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
                   },
-                  "description": "Association baunitAsParty: the BAUnits this party stands for, when the party type is baunit."
+                  "description": "Association baunitAsParty: the BAUnits this party stands for, when the party type is baunit.",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.unit",
+                  "x-jsonld-type": "@id"
                 }
               }
             }
@@ -95,6 +112,23 @@
       }
     }
   ],
+  "x-jsonld-extra-terms": {
+    "LA_Party": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party",
+    "namespace": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace",
+    "localId": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId",
+    "ladmType": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.type",
+      "x-jsonld-type": "@id"
+    }
+  },
+  "x-jsonld-prefixes": {
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/"
+  },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.ladm.swg.party.party",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",

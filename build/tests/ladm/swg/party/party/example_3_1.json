@@ -10,7 +10,7 @@
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-15"
     },
-    "type": "https://defs.ladm.example/codelist/LA_PartyType/baunit",
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit",
     "name": "Owner of B-105",
     "unit": [
       "https://id.registry.tellaria.example/baunit/B-105"

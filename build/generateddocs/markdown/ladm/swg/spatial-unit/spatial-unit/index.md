@@ -16,6 +16,13 @@ References to other objects are URIs. A reference that serves as legal evidence 
 version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
 Code values are concept URIs; labels are looked up from the code list.
 
+### Semantic uplift
+
+The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
+`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+same step; it is published with the block.
+
 ## Schema
 
 ```yaml
@@ -49,30 +56,53 @@ allOf:
         properties:
           suID:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.suID
           label:
             type: string
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.label
           area:
             type: array
             items:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/AreaValue
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.area
           volume:
             type: array
             items:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/VolumeValue
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.volume
           dimension:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
             description: LA_DimensionType.
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.dimension
+            x-jsonld-type: '@id'
           surfaceRelation:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
             description: LA_SurfaceRelationType.
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.surfaceRelation
+            x-jsonld-type: '@id'
           extAddressID:
             type: array
             items:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: Addresses, usually held by another steward.
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.extAddressID
+            x-jsonld-type: '@id'
           level:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: Association suLevel [0..1].
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.level
+            x-jsonld-type: '@id'
+x-jsonld-extra-terms:
+  LA_SpatialUnit: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit
+  namespace: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace
+  localId: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId
+x-jsonld-prefixes:
+  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
+  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  schema: https://schema.org/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.spatial-unit.spatial-unit
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
@@ -177,12 +207,71 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "VersionedObject": "part1:VersionedObject",
+    "beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "quality": "part1:VersionedObject.quality",
+    "responsibleParty": "part1:VersionedObject.source",
+    "beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "suID": "part1:LA_SpatialUnit.suID",
+    "label": "part1:LA_SpatialUnit.label",
+    "area": "part1:LA_SpatialUnit.area",
+    "volume": "part1:LA_SpatialUnit.volume",
+    "dimension": {
+      "@id": "part1:LA_SpatialUnit.dimension",
+      "@type": "@id"
+    },
+    "surfaceRelation": {
+      "@id": "part1:LA_SpatialUnit.surfaceRelation",
+      "@type": "@id"
+    },
+    "extAddressID": {
+      "@id": "part1:LA_SpatialUnit.extAddressID",
+      "@type": "@id"
+    },
+    "level": {
+      "@id": "part1:LA_SpatialUnit.level",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit": "part1:LA_SpatialUnit",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
     "@version": 1.1
   }
 }

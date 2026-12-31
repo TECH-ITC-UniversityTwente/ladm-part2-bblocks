@@ -13,6 +13,13 @@ References to other objects are URIs. A reference that serves as legal evidence 
 version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
 Code values are concept URIs; labels are looked up from the code list.
 
+### Semantic uplift
+
+The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
+`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+same step; it is published with the block.
+
 ## Examples
 
 ### Right of way across B-104 for the owner of B-105 (R-0006)
@@ -31,7 +38,7 @@ The party is P-15, a party of type baunit that stands for B-105.
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0006"
     },
-    "type": "https://defs.ladm.example/codelist/LA_RestrictionType/servitude",
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude",
     "partyRequired": true,
     "description": "Right of way along the footpath to A-105",
     "party": "https://id.registry.tellaria.example/party/P-15",
@@ -61,7 +68,6 @@ The party is P-15, a party of type baunit that stands for B-105.
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0006"
     },
-    "type": "https://defs.ladm.example/codelist/LA_RestrictionType/servitude",
     "partyRequired": true,
     "description": "Right of way along the footpath to A-105",
     "party": "https://id.registry.tellaria.example/party/P-15",
@@ -70,7 +76,8 @@ The party is P-15, a party of type baunit that stands for B-105.
       "https://id.registry.tellaria.example/source/D-2004-0118"
     ],
     "beginLifespanVersion": "2004-03-08T11:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118"
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude"
   }
 }
 ```
@@ -78,10 +85,21 @@ The party is P-15, a party of type baunit that stands for B-105.
 #### ttl
 ```ttl
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/rrr/R-0006> a <file:///github/workspace/LA_Restriction>,
-        <https://defs.ladm.example/codelist/LA_RestrictionType/servitude>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/rrr/R-0006> a geojson:Feature,
+        part1:LA_Restriction ;
+    part1:LA_RRR.description "Right of way along the footpath to A-105" ;
+    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-15> ;
+    part1:LA_RRR.rID [ part1:Oid.localId "R-0006" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
+    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2004-0118> ;
+    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-104> ;
+    part1:LA_Restriction.partyRequired true ;
+    part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2004-0118> ;
+    part1:VersionedObject.beginLifespanVersion "2004-03-08T11:00:00+00:00"^^xsd:dateTime .
 
 
 ```
@@ -104,8 +122,21 @@ allOf:
       properties:
         partyRequired:
           type: boolean
+          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.partyRequired
         type:
           description: LA_RestrictionType.
+x-jsonld-extra-terms:
+  LA_Restriction: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction
+  ladmType:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.type
+    x-jsonld-type: '@id'
+x-jsonld-prefixes:
+  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
+  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  schema: https://schema.org/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.restriction
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
@@ -210,12 +241,76 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "LA_RRR": "part1:LA_RRR",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "numerator": "part1:Fraction.numerator",
+    "denominator": "part1:Fraction.denominator",
+    "partyRequired": "part1:LA_Restriction.partyRequired",
+    "LA_Restriction": "part1:LA_Restriction",
+    "ladmType": {
+      "@id": "part1:LA_Restriction.type",
+      "@type": "@id"
+    },
+    "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "quality": "part1:VersionedObject.quality",
+    "responsibleParty": "part1:VersionedObject.source",
+    "beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "rID": "part1:LA_RRR.rID",
+    "description": "part1:LA_RRR.description",
+    "share": "part1:LA_RRR.share",
+    "shareCheck": "part1:LA_RRR.shareCheck",
+    "timeSpec": "part1:LA_RRR.timeSpec",
+    "party": {
+      "@id": "part1:LA_RRR.party",
+      "@type": "@id"
+    },
+    "unit": {
+      "@id": "part1:LA_RRR.unit",
+      "@type": "@id"
+    },
+    "source": {
+      "@id": "part1:LA_RRR.source",
+      "@type": "@id"
+    },
     "@version": 1.1
   }
 }

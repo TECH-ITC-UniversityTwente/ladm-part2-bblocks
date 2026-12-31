@@ -8,6 +8,205 @@
       "source": {
         "type": "TEST_RESOURCE",
         "requireFail": true,
+        "filename": "_sources/party/group-party/tests/shares-not-one-fail.json",
+        "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/group-party/tests/shares-not-one-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using shares-not-one-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "shares-not-one-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD shares-not-one-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "shares-not-one-fail.ttl",
+              "size": 21,
+              "isError": false,
+              "message": "Output Turtle shares-not-one-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "focusNodes": {
+                "geojson:FeatureShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-98>"
+                  ]
+                },
+                "geojson:GeometryShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape": {
+                  "nodes": []
+                },
+                "geojson:LinkShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/party/G-98>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "graph": "@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://id.registry.tellaria.example/party/G-98> ;\n            sh:resultMessage \"The shares of the members of a group party must add up to 1.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint [ a sh:SPARQLConstraint ;\n                    sh:message \"The shares of the members of a group party must add up to 1.\" ;\n                    sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;\n                    sh:select \"\"\"\n            SELECT $this (SUM(?n / ?d) AS ?total) WHERE {\n                $this part1:LA_GroupParty.parties ?m .\n                ?m part1:LA_PartyMember.share ?f .\n                ?f part1:Fraction.numerator ?n ; part1:Fraction.denominator ?d .\n            }\n            GROUP BY $this\n            HAVING (SUM(?n / ?d) != 1)\"\"\" ] ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_GroupParty-sharesShape ;\n            sh:value <https://id.registry.tellaria.example/party/G-98> ] .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "https://id.registry.tellaria.example/party/G-98",
+              "resultPath": null,
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty-sharesShape",
+              "sourceShapeDescription": "part1:LA_GroupParty-sharesShape",
+              "value": "<https://id.registry.tellaria.example/party/G-98>",
+              "resultMessage": "The shares of the members of a group party must add up to 1.",
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_GroupParty-sharesShape\n  Focus node: <https://id.registry.tellaria.example/party/G-98>\n  Value: <https://id.registry.tellaria.example/party/G-98>\n  Message: The shares of the members of a group party must add up to 1."
+            },
+            {
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "focusNodes": {
+                "part1:LA_AdministrativeSource.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_AreaValue.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_BAUnit.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_GroupParty-sharesShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-98>"
+                  ]
+                },
+                "part1:LA_GroupParty.type-codeShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-98>"
+                  ]
+                },
+                "part1:LA_Party.civilStatus-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.humanSex-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.role-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.type-codeShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-98>"
+                  ]
+                },
+                "part1:LA_Responsibility.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Restriction.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Right.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Source.availabilityStatus-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_SpatialUnit.dimension-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_SpatialUnit.surfaceRelation-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_VolumeValue.type-codeShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: <https://id.registry.tellaria.example/party/G-98>\n - Shape part1:LA_GroupParty.type-codeShape: <https://id.registry.tellaria.example/party/G-98>\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: <https://id.registry.tellaria.example/party/G-98>\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from inline code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
         "filename": "_sources/party/group-party/tests/single-member-fail.json",
         "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/group-party/tests/single-member-fail.json",
         "language": "json"
@@ -49,7 +248,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "single-member-fail.ttl",
-              "size": 3,
+              "size": 13,
               "isError": false,
               "message": "Output Turtle single-member-fail.ttl created"
             }
@@ -65,7 +264,7 @@
               "exception": "ValidationError",
               "errorMessage": "[{'party': 'https://id.registry.tellaria.example/party/P-02'}] is too short",
               "isError": true,
-              "message": "ValidationError: [{'party': 'https://id.registry.tellaria.example/party/P-02'}] is too short\n\nFailed validating 'minItems' in schema['allOf'][1]['properties']['properties']['properties']['parties']:\n    {'type': 'array',\n     'minItems': 2,\n     'description': 'Association class LA_PartyMember: the member parties '\n                    'and their shares.',\n     'items': {'type': 'object',\n               'required': ['party'],\n               'properties': {'party': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref'},\n                              'share': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction'},\n                              'beginLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'},\n                              'endLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'}}}}\n\nOn instance['properties']['parties']:\n    [{'party': 'https://id.registry.tellaria.example/party/P-02'}]"
+              "message": "ValidationError: [{'party': 'https://id.registry.tellaria.example/party/P-02'}] is too short\n\nFailed validating 'minItems' in schema['allOf'][1]['properties']['properties']['properties']['parties']:\n    {'type': 'array',\n     'minItems': 2,\n     'description': 'Association class LA_PartyMember: the member parties '\n                    'and their shares.',\n     'items': {'type': 'object',\n               'required': ['party'],\n               'properties': {'party': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',\n                                        'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.party',\n                                        'x-jsonld-type': '@id'},\n                              'share': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction',\n                                        'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.share'},\n                              'beginLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'},\n                              'endLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'}}},\n     'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.parties'}\n\nOn instance['properties']['parties']:\n    [{'party': 'https://id.registry.tellaria.example/party/P-02'}]"
             }
           ]
         },
@@ -73,6 +272,10 @@
           "name": "SHACL",
           "title": "SHACL",
           "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl"
+            },
             {
               "op": "shacl-report",
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
@@ -103,6 +306,84 @@
               },
               "isError": false,
               "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/party/G-99>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "focusNodes": {
+                "part1:LA_AdministrativeSource.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_AreaValue.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_BAUnit.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_GroupParty-sharesShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-99>"
+                  ]
+                },
+                "part1:LA_GroupParty.type-codeShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-99>"
+                  ]
+                },
+                "part1:LA_Party.civilStatus-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.humanSex-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.role-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.type-codeShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-99>"
+                  ]
+                },
+                "part1:LA_Responsibility.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Restriction.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Right.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Source.availabilityStatus-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_SpatialUnit.dimension-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_SpatialUnit.surfaceRelation-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_VolumeValue.type-codeShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: <https://id.registry.tellaria.example/party/G-99>\n - Shape part1:LA_GroupParty.type-codeShape: <https://id.registry.tellaria.example/party/G-99>\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: <https://id.registry.tellaria.example/party/G-99>\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from inline code"
             }
           ]
         }
@@ -144,7 +425,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_1_1.ttl",
-              "size": 3,
+              "size": 23,
               "isError": false,
               "message": "Output Turtle example_1_1.ttl created"
             }
@@ -166,6 +447,14 @@
           "name": "SHACL",
           "title": "SHACL",
           "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl"
+            },
+            {
+              "isError": false,
+              "message": "Using snippet SHACL closures:\n - ../../profiles/tellaria/codelists/data.ttl"
+            },
             {
               "op": "shacl-report",
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
@@ -196,6 +485,84 @@
               },
               "isError": false,
               "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/party/G-01>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "focusNodes": {
+                "part1:LA_AdministrativeSource.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_AreaValue.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_BAUnit.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_GroupParty-sharesShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-01>"
+                  ]
+                },
+                "part1:LA_GroupParty.type-codeShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-01>"
+                  ]
+                },
+                "part1:LA_Party.civilStatus-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.humanSex-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.role-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.type-codeShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-01>"
+                  ]
+                },
+                "part1:LA_Responsibility.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Restriction.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Right.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Source.availabilityStatus-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_SpatialUnit.dimension-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_SpatialUnit.surfaceRelation-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_VolumeValue.type-codeShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: <https://id.registry.tellaria.example/party/G-01>\n - Shape part1:LA_GroupParty.type-codeShape: <https://id.registry.tellaria.example/party/G-01>\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: <https://id.registry.tellaria.example/party/G-01>\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from inline code"
             }
           ]
         }
@@ -205,8 +572,8 @@
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 2,
-    "passed": 2,
+    "total": 3,
+    "passed": 3,
     "failed": 0
   }
 }

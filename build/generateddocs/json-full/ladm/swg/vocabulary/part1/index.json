@@ -1,0 +1,56 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.vocabulary.part1",
+  "name": "LADM Part 1 terms (provisional)",
+  "abstract": "OWL classes and properties for the ISO 19152-1:2024 terms used by the land registration blocks, with SHACL shapes that check code values and the shares of group party members. Provisional terms of the OGC LADM SWG, published in this register until the DWG and SWG decide on a permanent namespace. Definitions come from the UML model of ISO 19152-1 and ISO 19152-2.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "model",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 19152-1:2024",
+      "link": "https://www.iso.org/standard/81263.html"
+    },
+    {
+      "title": "ISO/TC 211 harmonised UML model (EA export of the LADM classes)",
+      "link": "https://github.com/ISO-TC211/HMMG"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "ontology"
+  ],
+  "group": "Vocabulary",
+  "dependsOn": [
+    "ogc.ladm.swg.vocabulary.codelists"
+  ],
+  "shaclShapes": {
+    "ogc.ladm.swg.vocabulary.part1": [
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+    ]
+  },
+  "dateOfLastChange": "2026-12-31",
+  "ontology": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/vocabulary/part1/ontology.ttl",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/vocabulary/part1/",
+  "examples": [
+    {
+      "title": "Ownership of B-102 (R-0002) in RDF",
+      "content": "The right R-0002 of the Tellaria scenario, using the provisional Part 1 terms.",
+      "snippets": [
+        {
+          "language": "turtle",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/vocabulary/part1/example_1_1.ttl",
+          "sizeBytes": 759,
+          "code": "@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://id.registry.tellaria.example/rrr/R-0002> a part1:LA_Right ;\n    part1:LA_Right.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> ;\n    part1:LA_RRR.party <https://id.registry.tellaria.example/party/G-01> ;\n    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-102> ;\n    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2018-0233> ;\n    part1:VersionedObject.beginLifespanVersion \"2018-06-12T09:00:00Z\"^^xsd:dateTime ;\n    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2018-0233> .\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": null,
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/vocabulary/part1"
+}

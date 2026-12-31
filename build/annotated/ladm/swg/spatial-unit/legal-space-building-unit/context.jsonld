@@ -85,12 +85,80 @@
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "LA_SpatialUnit": "part1:LA_SpatialUnit",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "extPhysicalBuildingUnitID": {
+      "@id": "part2:LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID",
+      "@type": "@id"
+    },
+    "LA_LegalSpaceBuildingUnit": "part2:LA_LegalSpaceBuildingUnit",
+    "ladmType": {
+      "@id": "part2:LA_LegalSpaceBuildingUnit.type",
+      "@type": "@id"
+    },
+    "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "quality": "part1:VersionedObject.quality",
+    "responsibleParty": "part1:VersionedObject.source",
+    "beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "suID": "part1:LA_SpatialUnit.suID",
+    "label": "part1:LA_SpatialUnit.label",
+    "area": "part1:LA_SpatialUnit.area",
+    "volume": "part1:LA_SpatialUnit.volume",
+    "dimension": {
+      "@id": "part1:LA_SpatialUnit.dimension",
+      "@type": "@id"
+    },
+    "surfaceRelation": {
+      "@id": "part1:LA_SpatialUnit.surfaceRelation",
+      "@type": "@id"
+    },
+    "extAddressID": {
+      "@id": "part1:LA_SpatialUnit.extAddressID",
+      "@type": "@id"
+    },
+    "level": {
+      "@id": "part1:LA_SpatialUnit.level",
+      "@type": "@id"
+    },
     "@version": 1.1
   }
 }

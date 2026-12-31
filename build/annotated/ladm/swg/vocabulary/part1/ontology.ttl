@@ -1,0 +1,743 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+part1:Fraction.denominator a owl:DatatypeProperty ;
+    rdfs:label "Fraction.denominator"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:Fraction ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the bottom number in the notation of the fraction"@en .
+
+part1:Fraction.numerator a owl:DatatypeProperty ;
+    rdfs:label "Fraction.numerator"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:Fraction ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:integer ;
+    skos:definition "the top number in the notation of the fraction"@en .
+
+part1:LA_AdministrativeSource.conveyancer a owl:ObjectProperty ;
+    rdfs:label "LA_AdministrativeSource.conveyancer"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_AdministrativeSource ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_Party ;
+    skos:definition "a party that conveyed the administrative source"@en ;
+    skos:editorialNote "Minted from the association conveyancerSource (role 'conveyancer', multiplicity 1..*) in ISO 19152-1."@en .
+
+part1:LA_AdministrativeSource.rootOfTitle a owl:DatatypeProperty ;
+    rdfs:label "LA_AdministrativeSource.rootOfTitle"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_AdministrativeSource ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:boolean ;
+    skos:definition "Indication if source document concerns a root of title"@en .
+
+part1:LA_AdministrativeSource.text a owl:ObjectProperty ;
+    rdfs:label "LA_AdministrativeSource.text"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_AdministrativeSource ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "the content of the document."@en .
+
+part1:LA_AdministrativeSource.type a owl:ObjectProperty ;
+    rdfs:label "LA_AdministrativeSource.type"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_AdministrativeSource ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of document"@en .
+
+part1:LA_AreaValue.areaSize a owl:DatatypeProperty ;
+    rdfs:label "LA_AreaValue.areaSize"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_AreaValue ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:decimal ;
+    skos:definition "the area size of the spatial unit"@en .
+
+part1:LA_AreaValue.type a owl:ObjectProperty ;
+    rdfs:label "LA_AreaValue.type"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_AreaValue ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of area"@en .
+
+part1:LA_BAUnit.name a owl:DatatypeProperty ;
+    rdfs:label "LA_BAUnit.name"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_BAUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the basic administrative unit"@en .
+
+part1:LA_BAUnit.rrr a owl:ObjectProperty ;
+    rdfs:label "LA_BAUnit.rrr"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_BAUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_RRR ;
+    skos:definition "a right, restriction or responsibility of the basic administrative unit"@en ;
+    skos:editorialNote "Minted from the association unitRrr (role 'rrr', multiplicity 1..*) in ISO 19152-1."@en .
+
+part1:LA_BAUnit.source a owl:ObjectProperty ;
+    rdfs:label "LA_BAUnit.source"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_BAUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_AdministrativeSource ;
+    skos:definition "an administrative source of the basic administrative unit"@en ;
+    skos:editorialNote "Minted from the association unitSource (role 'source') in ISO 19152-1."@en .
+
+part1:LA_BAUnit.su a owl:ObjectProperty ;
+    rdfs:label "LA_BAUnit.su"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_BAUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_SpatialUnit ;
+    skos:definition "a spatial unit of the basic administrative unit"@en ;
+    skos:editorialNote "Minted from the association suBaunit (role 'su') in ISO 19152-1."@en .
+
+part1:LA_BAUnit.type a owl:ObjectProperty ;
+    rdfs:label "LA_BAUnit.type"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_BAUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of the basic administrative unit"@en .
+
+part1:LA_BAUnit.uID a owl:ObjectProperty ;
+    rdfs:label "LA_BAUnit.uID"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_BAUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:Oid ;
+    skos:definition "the identifier of the basic administrative unit"@en .
+
+part1:LA_GroupParty.groupID a owl:ObjectProperty ;
+    rdfs:label "LA_GroupParty.groupID"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_GroupParty ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:Oid ;
+    skos:definition "the identifier of a group party"@en .
+
+part1:LA_GroupParty.parties a owl:ObjectProperty ;
+    rdfs:label "LA_GroupParty.parties"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_GroupParty ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_PartyMember ;
+    skos:definition "a membership of a party in the group party"@en ;
+    skos:editorialNote "Minted from the association class LA_PartyMember (role 'parties', multiplicity 2..*) in ISO 19152-1."@en .
+
+part1:LA_GroupParty.type a owl:ObjectProperty ;
+    rdfs:label "LA_GroupParty.type"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_GroupParty ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of the group party"@en .
+
+part1:LA_Party.civilStatus a owl:ObjectProperty ;
+    rdfs:label "LA_Party.civilStatus"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Party ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "The civil status type of party"@en .
+
+part1:LA_Party.extPID a owl:ObjectProperty ;
+    rdfs:label "LA_Party.extPID"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Party ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:Oid ;
+    skos:definition "the identifier of the party in an external registration"@en .
+
+part1:LA_Party.fingerPrint a owl:ObjectProperty ;
+    rdfs:label "LA_Party.fingerPrint"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Party ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "the finger print of the party."@en .
+
+part1:LA_Party.humanSex a owl:ObjectProperty ;
+    rdfs:label "LA_Party.humanSex"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Party ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the human sexes type of the party"@en .
+
+part1:LA_Party.name a owl:DatatypeProperty ;
+    rdfs:label "LA_Party.name"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Party ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:string ;
+    skos:definition "the name of the party"@en .
+
+part1:LA_Party.pID a owl:ObjectProperty ;
+    rdfs:label "LA_Party.pID"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Party ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:Oid ;
+    skos:definition "the identifier of the party"@en .
+
+part1:LA_Party.photo a owl:ObjectProperty ;
+    rdfs:label "LA_Party.photo"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Party ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "the photo of the party."@en .
+
+part1:LA_Party.role a owl:ObjectProperty ;
+    rdfs:label "LA_Party.role"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Party ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the role of a party in the data update and maintenance process"@en .
+
+part1:LA_Party.signature a owl:ObjectProperty ;
+    rdfs:label "LA_Party.signature"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Party ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "the signature of the party."@en .
+
+part1:LA_Party.type a owl:ObjectProperty ;
+    rdfs:label "LA_Party.type"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Party ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of the party"@en .
+
+part1:LA_Party.unit a owl:ObjectProperty ;
+    rdfs:label "LA_Party.unit"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Party ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_BAUnit ;
+    skos:definition "a basic administrative unit for which the party stands, when the party is of type baunit"@en ;
+    skos:editorialNote "Minted from the association baunitAsParty (role 'unit') in ISO 19152-1."@en .
+
+part1:LA_PartyMember.party a owl:ObjectProperty ;
+    rdfs:label "LA_PartyMember.party"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_PartyMember ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_Party ;
+    skos:definition "the party that is a member of the group party"@en ;
+    skos:editorialNote "Minted from the association class LA_PartyMember in ISO 19152-1."@en .
+
+part1:LA_PartyMember.share a owl:ObjectProperty ;
+    rdfs:label "LA_PartyMember.share"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_PartyMember ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:Fraction ;
+    skos:definition "the fraction of the whole"@en .
+
+part1:LA_RRR.description a owl:DatatypeProperty ;
+    rdfs:label "LA_RRR.description"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_RRR ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:string ;
+    skos:definition "description regarding the right, restriction or responsibility"@en .
+
+part1:LA_RRR.party a owl:ObjectProperty ;
+    rdfs:label "LA_RRR.party"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_RRR ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_Party ;
+    skos:definition "the party holding the right, restriction or responsibility"@en ;
+    skos:editorialNote "Minted from the association rrrParty (role 'party', multiplicity 0..1) in ISO 19152-1."@en .
+
+part1:LA_RRR.rID a owl:ObjectProperty ;
+    rdfs:label "LA_RRR.rID"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_RRR ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:Oid ;
+    skos:definition "The RRR identifier"@en .
+
+part1:LA_RRR.share a owl:ObjectProperty ;
+    rdfs:label "LA_RRR.share"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_RRR ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:Fraction ;
+    skos:definition "a share in an instance of a subclass of LA_RRR"@en .
+
+part1:LA_RRR.shareCheck a owl:DatatypeProperty ;
+    rdfs:label "LA_RRR.shareCheck"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_RRR ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:boolean ;
+    skos:definition "boolean indicating whether the constraint is applicable"@en .
+
+part1:LA_RRR.source a owl:ObjectProperty ;
+    rdfs:label "LA_RRR.source"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_RRR ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_AdministrativeSource ;
+    skos:definition "an administrative source of the right, restriction or responsibility"@en ;
+    skos:editorialNote "Minted from the association rrrSource (role 'source', multiplicity 1..*) in ISO 19152-1."@en .
+
+part1:LA_RRR.timeSpec a owl:DatatypeProperty ;
+    rdfs:label "LA_RRR.timeSpec"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_RRR ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:string ;
+    skos:definition """operational use of a right in time sharing.
+
+NOTE: Attribute timeSpec is capable of handling other temporal descriptions, such as recurring patterns (every weekend, every summer, etc.). This means, for example, that a party can hold a right to use an apartment each year in March, or that a group of pastoralists has the right to cross a field each summer (for fuzzy time range specifications see Annex D of ISO 14825:2011 and ISO 8601:2004."""@en .
+
+part1:LA_RRR.unit a owl:ObjectProperty ;
+    rdfs:label "LA_RRR.unit"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_RRR ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_BAUnit ;
+    skos:definition "the basic administrative unit to which the right, restriction or responsibility applies"@en ;
+    skos:editorialNote "Minted from the association unitRrr (role 'unit', multiplicity 1) in ISO 19152-1."@en .
+
+part1:LA_Responsibility.type a owl:ObjectProperty ;
+    rdfs:label "LA_Responsibility.type"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Responsibility ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of the responsibility"@en .
+
+part1:LA_Restriction.partyRequired a owl:DatatypeProperty ;
+    rdfs:label "LA_Restriction.partyRequired"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Restriction ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:boolean ;
+    skos:definition "indicates whether a party is required for the registration of the restriction in the association to LA_Party"@en .
+
+part1:LA_Restriction.type a owl:ObjectProperty ;
+    rdfs:label "LA_Restriction.type"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Restriction ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of the restriction"@en .
+
+part1:LA_Right.type a owl:ObjectProperty ;
+    rdfs:label "LA_Right.type"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Right ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of the right"@en .
+
+part1:LA_Source.acceptance a owl:DatatypeProperty ;
+    rdfs:label "LA_Source.acceptance"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Source ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "the date of force of law of the source by an authority"@en .
+
+part1:LA_Source.availabilityStatus a owl:ObjectProperty ;
+    rdfs:label "LA_Source.availabilityStatus"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Source ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of availability status"@en .
+
+part1:LA_Source.extArchiveID a owl:ObjectProperty ;
+    rdfs:label "LA_Source.extArchiveID"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Source ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "the identifier of a source in an external registration"@en .
+
+part1:LA_Source.lifeSpanStamp a owl:DatatypeProperty ;
+    rdfs:label "LA_Source.lifeSpanStamp"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Source ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "the moment that the event represented by the instance of LA_Source is further processed in the LA system"@en .
+
+part1:LA_Source.maintype a owl:DatatypeProperty ;
+    rdfs:label "LA_Source.maintype"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Source ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:string ;
+    skos:definition "the type of document"@en .
+
+part1:LA_Source.quality a owl:ObjectProperty ;
+    rdfs:label "LA_Source.quality"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Source ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "quality of a specific instance version (ISO 19157-1:2023)"@en .
+
+part1:LA_Source.recordation a owl:DatatypeProperty ;
+    rdfs:label "LA_Source.recordation"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Source ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "the date of registration (recordation) of the source by registering authority"@en .
+
+part1:LA_Source.sID a owl:ObjectProperty ;
+    rdfs:label "LA_Source.sID"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Source ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:Oid ;
+    skos:definition "the identifier of the source"@en .
+
+part1:LA_Source.source a owl:ObjectProperty ;
+    rdfs:label "LA_Source.source"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Source ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "the responsible party of the source"@en .
+
+part1:LA_Source.submission a owl:DatatypeProperty ;
+    rdfs:label "LA_Source.submission"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_Source ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "the date of submission of the source by a party"@en .
+
+part1:LA_SpatialUnit.area a owl:ObjectProperty ;
+    rdfs:label "LA_SpatialUnit.area"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_SpatialUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_AreaValue ;
+    skos:definition "the area value"@en .
+
+part1:LA_SpatialUnit.dimension a owl:ObjectProperty ;
+    rdfs:label "LA_SpatialUnit.dimension"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_SpatialUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the dimension of the spatial unit"@en .
+
+part1:LA_SpatialUnit.extAddressID a owl:ObjectProperty ;
+    rdfs:label "LA_SpatialUnit.extAddressID"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_SpatialUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "the link to external address(es) of the spatial unit"@en .
+
+part1:LA_SpatialUnit.label a owl:DatatypeProperty ;
+    rdfs:label "LA_SpatialUnit.label"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_SpatialUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:string ;
+    skos:definition "short textual description of the spatial unit"@en .
+
+part1:LA_SpatialUnit.level a owl:ObjectProperty ;
+    rdfs:label "LA_SpatialUnit.level"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_SpatialUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_Level ;
+    skos:definition "the level to which the spatial unit belongs"@en ;
+    skos:editorialNote "Minted from the association suLevel (role 'level', multiplicity 0..1) in ISO 19152-1."@en .
+
+part1:LA_SpatialUnit.suID a owl:ObjectProperty ;
+    rdfs:label "LA_SpatialUnit.suID"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_SpatialUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:Oid ;
+    skos:definition "the spatial unit identifier"@en .
+
+part1:LA_SpatialUnit.surfaceRelation a owl:ObjectProperty ;
+    rdfs:label "LA_SpatialUnit.surfaceRelation"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_SpatialUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the surface relation of the spatial unit"@en .
+
+part1:LA_SpatialUnit.volume a owl:ObjectProperty ;
+    rdfs:label "LA_SpatialUnit.volume"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_SpatialUnit ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_VolumeValue ;
+    skos:definition "the volume value (in case of bounded 3D description)"@en .
+
+part1:LA_VolumeValue.type a owl:ObjectProperty ;
+    rdfs:label "LA_VolumeValue.type"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_VolumeValue ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the type of volume"@en .
+
+part1:LA_VolumeValue.volumeSize a owl:DatatypeProperty ;
+    rdfs:label "LA_VolumeValue.volumeSize"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:LA_VolumeValue ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:decimal ;
+    skos:definition "the volume size of the spatial unit"@en .
+
+part1:Oid.localId a owl:DatatypeProperty ;
+    rdfs:label "Oid.localId"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:Oid ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:string ;
+    skos:definition """Local identifier, assigned by the data provider. The local identifier should be unique
+within the namespace, i.e. no other spatial object should carry the same identifier."""@en .
+
+part1:Oid.namespace a owl:DatatypeProperty ;
+    rdfs:label "Oid.namespace"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:Oid ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:string ;
+    skos:definition "identifier for the data source of the spatial object"@en .
+
+part1:VersionedObject.beginEvent a owl:ObjectProperty ;
+    rdfs:label "VersionedObject.beginEvent"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:VersionedObject ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_Source ;
+    skos:definition "the source that started this version of the object"@en ;
+    skos:editorialNote "Minted from the association 'begin' (role 'event', multiplicity 1) between VersionedObject and LA_Source in ISO 19152-1."@en .
+
+part1:VersionedObject.beginLifespanVersion a owl:DatatypeProperty ;
+    rdfs:label "VersionedObject.beginLifespanVersion"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:VersionedObject ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "start time of a specific instance version"@en .
+
+part1:VersionedObject.beginRealWorldLifespanVersion a owl:DatatypeProperty ;
+    rdfs:label "VersionedObject.beginRealWorldLifespanVersion"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:VersionedObject ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "start real world time of a specific instance version"@en .
+
+part1:VersionedObject.endEvent a owl:ObjectProperty ;
+    rdfs:label "VersionedObject.endEvent"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:VersionedObject ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range part1:LA_Source ;
+    skos:definition "the source that ended this version of the object"@en ;
+    skos:editorialNote "Minted from the association 'end' (role 'event', multiplicity 0..1) between VersionedObject and LA_Source in ISO 19152-1."@en .
+
+part1:VersionedObject.endLifespanVersion a owl:DatatypeProperty ;
+    rdfs:label "VersionedObject.endLifespanVersion"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:VersionedObject ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "end time of a specific instance version"@en .
+
+part1:VersionedObject.endRealWorldLifespanVersion a owl:DatatypeProperty ;
+    rdfs:label "VersionedObject.endRealWorldLifespanVersion"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:VersionedObject ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:range xsd:dateTime ;
+    skos:definition "end real world time of a specific instance version"@en .
+
+part1:VersionedObject.quality a owl:ObjectProperty ;
+    rdfs:label "VersionedObject.quality"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:VersionedObject ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "quality of a specific instance version (ISO/CD 19157-1)"@en .
+
+part1:VersionedObject.source a owl:ObjectProperty ;
+    rdfs:label "VersionedObject.source"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:domain part1:VersionedObject ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "responsible organization of a specific instance version"@en .
+
+part1:LA_Level a owl:Class ;
+    rdfs:label "LA_Level"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:subClassOf part1:VersionedObject ;
+    skos:definition "collection of spatial units with a geometric and/or thematic coherence"@en .
+
+part1:LA_Responsibility a owl:Class ;
+    rdfs:label "LA_Responsibility"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:subClassOf part1:LA_RRR ;
+    skos:definition """formal or informal obligation on the land owner to allow or perform an action
+EXAMPLE The responsibility to clean a ditch, to keep a snow-free pavement or to remove icicles from the roof during winter, or to maintain a monument.
+Note 1 to entry: Owner implies leaseholder, usufruct holder, etc"""@en .
+
+part1:LA_Right a owl:Class ;
+    rdfs:label "LA_Right"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:subClassOf part1:LA_RRR ;
+    skos:definition """formal or informal entitlement to own or perform an action
+EXAMPLE Ownership right, apartment right, tenancy right, possessions, customary right, Islamic right (e.g. miri or milk), Indigenous right, informal right, sovereign rights, rights of innocent passage or rights of transit passage.
+Note 1 to entry: A right may provide a formal or informal entitlement to own or do something.
+Note 2 to entry: Rights may be overlapping, or may be in disagreement."""@en .
+
+part1:LA_Restriction a owl:Class ;
+    rdfs:label "LA_Restriction"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:subClassOf part1:LA_RRR ;
+    skos:definition """formal or informal obligation on the land owner to refrain from performing an action
+EXAMPLE 1 It is not allowed to build within 200 metres of a fuel station; or, a servitude or mortgage as a restriction to the ownership right.
+EXAMPLE 2 Sequestration can be registered for BAUnit as a restriction"""@en .
+
+part1:LA_AreaValue a owl:Class ;
+    rdfs:label "LA_AreaValue"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "the area value of the spatial unit"@en .
+
+part1:LA_GroupParty a owl:Class ;
+    rdfs:label "LA_GroupParty"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:subClassOf part1:LA_Party ;
+    skos:definition """any number of parties, together forming a distinct entity, with each party registered
+EXAMPLE A partnership (with each partner registered as a party), or two tribes (with each tribe registered as a party).
+Note 1 to entry: A group party may be a party member of another group party."""@en .
+
+part1:LA_PartyMember a owl:Class ;
+    rdfs:label "LA_PartyMember"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:subClassOf part1:VersionedObject ;
+    skos:definition "party registered and identified as a constituent of a group party"@en .
+
+part1:LA_VolumeValue a owl:Class ;
+    rdfs:label "LA_VolumeValue"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "the volume value of the spatial unit"@en .
+
+part1:Fraction a owl:Class ;
+    rdfs:label "Fraction"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition """pair of numbers, the top number called the numerator, the bottom number called the denominator, and a line usually separates the numerator and denominator
+EXAMPLE ½ and ¾ are examples of exact fractions.
+Note 1 to entry: The value type of the denominator is a positive integer value > 0. The value type of the numerator is a non-negative integer value ? 0, and is less than or equal to the denominator value."""@en .
+
+part1:LA_AdministrativeSource a owl:Class ;
+    rdfs:label "LA_AdministrativeSource"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:subClassOf part1:LA_Source ;
+    skos:definition "source with the administrative description (where applicable) of the parties involved, the rights, restrictions and responsibilities created and the basic administrative units affected"@en .
+
+part1:LA_BAUnit a owl:Class ;
+    rdfs:label "LA_BAUnit"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:subClassOf part1:VersionedObject ;
+    skos:definition """BAUnit
+administrative entity, which can be subject to registration (by law), or recordation [by informal right, or customary right, or another social tenure relationship], consisting of zero or more spatial units against which, one or more, unique and homogeneous rights, responsibilities or restrictions are associated to the whole entity, as included in a land administration system
+EXAMPLE 1 Ownership right or land use right are examples of homogeneous rights.
+EXAMPLE 2 A condominium unit comprising two spatial units (e.g., an apartment and a garage), a farm lot comprising one spatial unit (e.g., parcel of land), a servitude comprising one spatial unit (e.g., the road representing the right- of-way), a land consolidation area, or a right-of- use unit with several right holders and restricted objects.
+EXAMPLE 3 Windmill farm on the sea as one spatial unit combined with cable to the land as another spatial unit together form one BAUnit.
+Note 1 to entry: Unique means that a right, restriction, or responsibility is held by one or more parties (e.g., owners or users) for the whole basic administrative unit. Homogeneous means that a right, restriction or responsibility ownership, use, social tenure, lease, or easement) affects the whole basic administrative unit. For a restriction zero parties are a possibility.
+Note 2 to entry: A BAUnit may be a proxy party where it is used to hold a right on behalf of its associated party. This is a legal pattern which can be used to register a right (e.g. easement) which is held as an appurtenance to another BAUnit.
+Note 3 to entry: A BAUnit should be assigned a unique identifier when registered or recorded.
+Note 4 to entry: A BAUnit can consist of zero spatial units, when a registry exists, and not a cadastral (spatial unit) map.
+Note 5 to entry: There are countries with a registry without a cadastral map. Access to the registry is based on party identifier or on BAUnit identifier (optional). Spatial units are not explicitly represented in the land administration because there is no cadastral map.
+Note 6 to entry: Rights, responsibilities, and restrictions are collectively referred to as RRRs.
+Note 7 to entry: Restrictions and responsibilities can be associated with their own BAUnits, each with their own type of spatial unit."""@en .
+
+part1:LA_SpatialUnit a owl:Class ;
+    rdfs:label "LA_SpatialUnit"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:subClassOf part1:VersionedObject ;
+    skos:definition """feature type related to land administration/georegulation with associated spatial and thematic attributes
+Note 1 to entry: Spatial units are structured in a way to support the creation and management of basic administrative units.
+Note 2 to entry: This standard supports either 2-dimensional (2D), 3-dimensional (3D), or mixed (2D and 3D) representations of spatial attributes associated to spatial units. In addition, the spatial geometry associated with a spatial unit may be described in text (“from this tree to that river”).
+Note 3 to entry: In addition to spatial units represented by a single point, text, or a set of unstructured lines, a spatial unit may have an area equal to zero for administrative reasons.
+Note 4 to entry: When areas of spatial unit are concerned rounding to an integer value to an integer value is an issue. For example, the case where a spatial unit with 1 square meter that has to be spitted two equal parts requires rules that have to be implemented in the system."""@en .
+
+part1:Oid a owl:Class ;
+    rdfs:label "Oid"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition """generic object identifier providing support in object identification
+
+Note 1 to entry: Adapted from ISO/IEC 8824-1:2021."""@en .
+
+part1:LA_RRR a owl:Class ;
+    rdfs:label "LA_RRR"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:subClassOf part1:VersionedObject ;
+    skos:definition "An instance of a subclass of LA_RRR is a right (or social tenure relationship), a restriction, or a responsibility"@en .
+
+part1:LA_Source a owl:Class ;
+    rdfs:label "LA_Source"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition """document providing legal and/or administrative facts on which the land administration object is based on
+Note 1 to entry: Any kind of document may be added as a source according to ISO 19115-1:2014.
+Note 2 to entry: Land administration object types are all the subclasses of a versioned object, e.g., right, restriction, responsibility, basic administrative unit, party, or spatial unit."""@en .
+
+part1:VersionedObject a owl:Class ;
+    rdfs:label "VersionedObject"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    skos:definition "the abstract class VersionedObject is introduced in the LADM to manage and maintain historical data in the database"@en .
+
+part1:LA_Party a owl:Class ;
+    rdfs:label "LA_Party"@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> ;
+    rdfs:subClassOf part1:VersionedObject ;
+    skos:definition """person or organization that plays a role in any land administration process
+EXAMPLE 1 An organization may be a company, a municipality, the state, a tribe, a farmer cooperation, or a church community (with each organization represented by a delegate: a director, chief, CEO, etc.).
+EXAMPLE 2 Person or organization that plays a role in a transaction of rights, responsibilities or restrictions in the context of a land registry system.
+Note 1 to entry: In order to be registered as a party not all members need to be identified and registered individually.
+Note 2 to entry: A basic administrative unit may be a party because it may hold a right of e.g., easement."""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1> a owl:Ontology ;
+    dct:description "Provisional OWL terms for the classes and attributes of ISO 19152-1:2024 used by the LADM Part 2 building blocks. Pending a decision by the OGC LADM DWG and SWG on a permanent namespace; the ISO/TC 211 namespace is not available."@en ;
+    dct:source <https://www.iso.org/standard/81263.html> ;
+    dct:title "LADM Part 1 terms (provisional)"@en ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:editorialNote "Definitions are taken from the UML model of ISO 19152-1:2024 (ISO/TC 211 harmonised model). Terms minted from association roles carry their own definition and an editorial note."@en .
+

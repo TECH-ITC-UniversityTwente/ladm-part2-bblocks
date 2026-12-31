@@ -11,6 +11,18 @@ allOf:
       properties:
         type:
           description: LA_RightType.
+x-jsonld-extra-terms:
+  LA_Right: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right
+  ladmType:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type
+    x-jsonld-type: '@id'
+x-jsonld-prefixes:
+  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
+  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  schema: https://schema.org/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.right
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json

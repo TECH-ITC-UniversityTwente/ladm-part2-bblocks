@@ -39,20 +39,20 @@
       "localId": "U-106-1"
     },
     "label": "9A",
-    "type": "https://defs.ladm.example/codelist/LA_BuildingUnitType/individual",
     "area": [
       {
         "areaSize": 85,
-        "type": "https://defs.ladm.example/codelist/LA_AreaType/surveyedArea"
+        "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea"
       }
     ],
-    "dimension": "https://defs.ladm.example/codelist/LA_DimensionType/3D",
+    "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D",
     "level": "https://id.cadastre.tellaria.example/level/L-106-0",
     "extAddressID": [
       "https://id.ashford.tellaria.example/address/ML-9A"
     ],
     "extPhysicalBuildingUnitID": "https://id.ashford.tellaria.example/building/MC-9A",
     "beginLifespanVersion": "2010-09-20T09:00:00Z",
-    "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2010-0012"
+    "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2010-0012",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual"
   }
 }

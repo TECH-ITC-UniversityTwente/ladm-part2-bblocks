@@ -25,10 +25,13 @@
             "text": {
               "type": "string",
               "format": "uri",
-              "description": "Link to the content of the document."
+              "description": "Link to the content of the document.",
+              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.text",
+              "x-jsonld-type": "@id"
             },
             "rootOfTitle": {
-              "type": "boolean"
+              "type": "boolean",
+              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.rootOfTitle"
             },
             "conveyancer": {
               "type": "array",
@@ -36,13 +39,30 @@
               "items": {
                 "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
               },
-              "description": "Association conveyancerSource [1..*]."
+              "description": "Association conveyancerSource [1..*].",
+              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.conveyancer",
+              "x-jsonld-type": "@id"
             }
           }
         }
       }
     }
   ],
+  "x-jsonld-extra-terms": {
+    "LA_AdministrativeSource": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource",
+    "ladmType": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type",
+      "x-jsonld-type": "@id"
+    }
+  },
+  "x-jsonld-prefixes": {
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/"
+  },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.ladm.swg.administrative.administrative-source",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",

@@ -18,33 +18,43 @@ ValidationError: 'source' is a required property
 Failed validating 'required' in schema['allOf'][0]['allOf'][1]['properties']['properties']['allOf'][1]:
     {'type': 'object',
      'required': ['rID', 'type', 'unit', 'source'],
-     'properties': {'rID': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid'},
-                    'description': {'type': 'string'},
+     'properties': {'rID': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid',
+                            'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.rID'},
+                    'description': {'type': 'string',
+                                    'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.description'},
                     'type': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue',
                              'description': 'LA_RightType, '
                                             'LA_RestrictionType or '
                                             'LA_ResponsibilityType, '
                                             'depending on the class.'},
-                    'share': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction'},
-                    'shareCheck': {'type': 'boolean'},
-                    'timeSpec': {'type': 'string'},
+                    'share': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction',
+                              'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.share'},
+                    'shareCheck': {'type': 'boolean',
+                                   'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.shareCheck'},
+                    'timeSpec': {'type': 'string',
+                                 'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.timeSpec'},
                     'party': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',
-                              'description': 'Association rrrParty '
-                                             '[0..1].'},
+                              'description': 'Association rrrParty [0..1].',
+                              'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.party',
+                              'x-jsonld-type': '@id'},
                     'unit': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',
                              'description': 'Association unitRrr [1]: the '
-                                            'BAUnit.'},
+                                            'BAUnit.',
+                             'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.unit',
+                             'x-jsonld-type': '@id'},
                     'source': {'type': 'array',
                                'minItems': 1,
                                'items': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref'},
                                'description': 'Association rrrSource '
                                               '[1..*]: the administrative '
-                                              'sources.'}}}
+                                              'sources.',
+                               'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.source',
+                               'x-jsonld-type': '@id'}}}
 
 On instance['properties']:
     {'rID': {'namespace': 'https://id.registry.tellaria.example/rrr/',
              'localId': 'R-0002'},
-     'type': 'https://defs.ladm.example/codelist/LA_RightType/ownership',
+     'type': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership',
      'party': 'https://id.registry.tellaria.example/party/G-01',
      'unit': 'https://id.registry.tellaria.example/baunit/B-102',
      'beginLifespanVersion': '2018-06-12T09:00:00Z',
@@ -52,6 +62,9 @@ On instance['properties']:
 === End JSON Schema ===
 
 === SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
+ - /github/workspace/_sources/vocabulary/part1/ontology.ttl
 Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
  - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0002>
@@ -60,5 +73,28 @@ Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/fea
  - Shape geojson:GeometryShape: *none*
  - Shape geojson:LinkShape: *none*
 
+Validation result for _sources/vocabulary/part1/shapes.shacl: no results
+Focus nodes for _sources/vocabulary/part1/shapes.shacl:
+ - Shape part1:LA_AdministrativeSource.type-codeShape: *none*
+ - Shape part1:LA_AreaValue.type-codeShape: *none*
+ - Shape part1:LA_BAUnit.type-codeShape: *none*
+ - Shape part1:LA_GroupParty-sharesShape: *none*
+ - Shape part1:LA_GroupParty.type-codeShape: *none*
+ - Shape part1:LA_Party.civilStatus-codeShape: *none*
+ - Shape part1:LA_Party.humanSex-codeShape: *none*
+ - Shape part1:LA_Party.role-codeShape: *none*
+ - Shape part1:LA_Party.type-codeShape: *none*
+ - Shape part1:LA_Responsibility.type-codeShape: *none*
+ - Shape part1:LA_Restriction.type-codeShape: *none*
+ - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0002>
+ - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
+ - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
+ - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
+ - Shape part1:LA_VolumeValue.type-codeShape: *none*
+
 === End SHACL ===
+
+=== Semantic Uplift ===
+Running pre-uplift jq transform step from inline code
+=== End Semantic Uplift ===
 

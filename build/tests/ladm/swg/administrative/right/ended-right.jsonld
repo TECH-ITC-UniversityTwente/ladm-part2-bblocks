@@ -11,7 +11,6 @@
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0001"
     },
-    "type": "https://defs.ladm.example/codelist/LA_RightType/ownership",
     "party": "https://id.registry.tellaria.example/party/P-01",
     "unit": "https://id.registry.tellaria.example/baunit/B-101",
     "source": [
@@ -20,6 +19,7 @@
     "beginLifespanVersion": "2015-04-02T10:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
     "endLifespanVersion": "2027-03-15T10:00:00Z",
-    "endEvent": "https://id.registry.tellaria.example/source/D-2027-0101"
+    "endEvent": "https://id.registry.tellaria.example/source/D-2027-0101",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership"
   }
 }

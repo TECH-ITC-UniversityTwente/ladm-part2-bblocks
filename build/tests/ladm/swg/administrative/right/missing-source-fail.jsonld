@@ -11,10 +11,10 @@
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0002"
     },
-    "type": "https://defs.ladm.example/codelist/LA_RightType/ownership",
     "party": "https://id.registry.tellaria.example/party/G-01",
     "unit": "https://id.registry.tellaria.example/baunit/B-102",
     "beginLifespanVersion": "2018-06-12T09:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233"
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership"
   }
 }

@@ -85,12 +85,75 @@
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "LA_RRR": "part1:LA_RRR",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "numerator": "part1:Fraction.numerator",
+    "denominator": "part1:Fraction.denominator",
+    "LA_Right": "part1:LA_Right",
+    "ladmType": {
+      "@id": "part1:LA_Right.type",
+      "@type": "@id"
+    },
+    "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
+    "beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "quality": "part1:VersionedObject.quality",
+    "responsibleParty": "part1:VersionedObject.source",
+    "beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "rID": "part1:LA_RRR.rID",
+    "description": "part1:LA_RRR.description",
+    "share": "part1:LA_RRR.share",
+    "shareCheck": "part1:LA_RRR.shareCheck",
+    "timeSpec": "part1:LA_RRR.timeSpec",
+    "party": {
+      "@id": "part1:LA_RRR.party",
+      "@type": "@id"
+    },
+    "unit": {
+      "@id": "part1:LA_RRR.unit",
+      "@type": "@id"
+    },
+    "source": {
+      "@id": "part1:LA_RRR.source",
+      "@type": "@id"
+    },
     "@version": 1.1
   }
 }

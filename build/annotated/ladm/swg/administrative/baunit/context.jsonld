@@ -85,12 +85,69 @@
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "VersionedObject": "part1:VersionedObject",
+    "beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "quality": "part1:VersionedObject.quality",
+    "responsibleParty": "part1:VersionedObject.source",
+    "beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "uID": "part1:LA_BAUnit.uID",
+    "name": "part1:LA_BAUnit.name",
+    "su": {
+      "@id": "part1:LA_BAUnit.su",
+      "@type": "@id"
+    },
+    "rrr": {
+      "@id": "part1:LA_BAUnit.rrr",
+      "@type": "@id"
+    },
+    "source": {
+      "@id": "part1:LA_BAUnit.source",
+      "@type": "@id"
+    },
+    "LA_BAUnit": "part1:LA_BAUnit",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "ladmType": {
+      "@id": "part1:LA_BAUnit.type",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
     "@version": 1.1
   }
 }

@@ -23,28 +23,45 @@
     "baunit"
   ],
   "group": "Administrative",
+  "isDescribedBy": [
+    "ogc.ladm.swg.vocabulary.part1"
+  ],
   "shaclShapes": {
     "ogc.geo.features.feature": [
       "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ],
+    "ogc.ladm.swg.vocabulary.part1": [
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
     ]
   },
   "dependsOn": [
     "ogc.geo.json-fg.feature",
     "ogc.ladm.swg.core.datatypes",
-    "ogc.ladm.swg.core.versioned-object"
+    "ogc.ladm.swg.core.versioned-object",
+    "ogc.ladm.swg.vocabulary.part1"
   ],
   "dateOfLastChange": "2026-12-31",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/context.jsonld",
   "schema": {
     "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/schema.yaml",
     "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/schema.json"
   },
   "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/baunit/schema.yaml",
-  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/context.jsonld",
+  "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/baunit/context.jsonld",
   "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/resolvedProperties.json",
   "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/baunit/",
   "validationPassed": true,
   "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/baunit/",
-  "description": "References to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n",
+  "semanticUplift": {
+    "additionalSteps": [
+      {
+        "type": "jq",
+        "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+        "stage": "pre"
+      }
+    ]
+  },
+  "description": "References to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n\n### Semantic uplift\n\nThe JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute\ncalled `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside\n`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the\nsame step; it is published with the block.\n",
   "examples": [
     {
       "title": "BAUnit B-102",
@@ -53,25 +70,25 @@
         {
           "language": "json",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/baunit/example_1_1.json",
-          "sizeBytes": 632,
-          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_BAUnit\",\n  \"id\": \"https://id.registry.tellaria.example/baunit/B-102\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"uID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/baunit/\",\n      \"localId\": \"B-102\"\n    },\n    \"name\": \"3 Mill Lane\",\n    \"type\": \"https://defs.ladm.example/codelist/LA_BAUnitType/basicAdministrativeUnit\",\n    \"su\": [\n      \"https://id.cadastre.tellaria.example/spatialunit/A-102/v/1\"\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2018-0233\"\n  }\n}\n"
+          "sizeBytes": 673,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_BAUnit\",\n  \"id\": \"https://id.registry.tellaria.example/baunit/B-102\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"uID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/baunit/\",\n      \"localId\": \"B-102\"\n    },\n    \"name\": \"3 Mill Lane\",\n    \"type\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit\",\n    \"su\": [\n      \"https://id.cadastre.tellaria.example/spatialunit/A-102/v/1\"\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2018-0233\"\n  }\n}\n"
         },
         {
           "language": "jsonld",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/baunit/example_1_1.jsonld",
-          "sizeBytes": 773,
-          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_BAUnit\",\n  \"id\": \"https://id.registry.tellaria.example/baunit/B-102\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"uID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/baunit/\",\n      \"localId\": \"B-102\"\n    },\n    \"name\": \"3 Mill Lane\",\n    \"type\": \"https://defs.ladm.example/codelist/LA_BAUnitType/basicAdministrativeUnit\",\n    \"su\": [\n      \"https://id.cadastre.tellaria.example/spatialunit/A-102/v/1\"\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2018-0233\"\n  }\n}"
+          "sizeBytes": 818,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_BAUnit\",\n  \"id\": \"https://id.registry.tellaria.example/baunit/B-102\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"uID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/baunit/\",\n      \"localId\": \"B-102\"\n    },\n    \"name\": \"3 Mill Lane\",\n    \"su\": [\n      \"https://id.cadastre.tellaria.example/spatialunit/A-102/v/1\"\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2018-0233\",\n    \"ladmType\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit\"\n  }\n}"
         },
         {
           "language": "ttl",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/baunit/example_1_1.ttl",
-          "sizeBytes": 257,
-          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n\n<https://id.registry.tellaria.example/baunit/B-102> a <file:///github/workspace/LA_BAUnit>,\n        <https://defs.ladm.example/codelist/LA_BAUnitType/basicAdministrativeUnit>,\n        geojson:Feature .\n\n"
+          "sizeBytes": 891,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://id.registry.tellaria.example/baunit/B-102> a geojson:Feature,\n        part1:LA_BAUnit ;\n    part1:LA_BAUnit.name \"3 Mill Lane\" ;\n    part1:LA_BAUnit.su <https://id.cadastre.tellaria.example/spatialunit/A-102/v/1> ;\n    part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;\n    part1:LA_BAUnit.uID [ part1:Oid.localId \"B-102\" ;\n            part1:Oid.namespace \"https://id.registry.tellaria.example/baunit/\" ] ;\n    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2018-0233> ;\n    part1:VersionedObject.beginLifespanVersion \"2018-06-12T09:00:00+00:00\"^^xsd:dateTime .\n\n"
         }
       ]
     }
   ],
-  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_BAUnit\nallOf:\n- $ref: https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature/schema.yaml\n- type: object\n  required:\n  - id\n  - featureType\n  - properties\n  properties:\n    id:\n      type: string\n      format: uri\n      description: URI of this object, minted by its steward.\n    featureType:\n      const: LA_BAUnit\n    properties:\n      allOf:\n      - $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml\n      - type: object\n        required:\n        - uID\n        - type\n        properties:\n          uID:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid\n          name:\n            type: string\n          type:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n            description: 'LA_BAUnitType: basicAdministrativeUnit or leasedUnit.'\n          su:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: 'Association suBaunit: the spatial units of this BAUnit,\n              usually held by another steward.'\n          rrr:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: Association unitRrr. Optional here because each RRR names\n              its BAUnit in 'unit'.\n          source:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: 'Association unitSource: administrative sources of this BAUnit.'\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.administrative.baunit\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_BAUnit\nallOf:\n- $ref: https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature/schema.yaml\n- type: object\n  required:\n  - id\n  - featureType\n  - properties\n  properties:\n    id:\n      type: string\n      format: uri\n      description: URI of this object, minted by its steward.\n    featureType:\n      const: LA_BAUnit\n    properties:\n      allOf:\n      - $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml\n      - type: object\n        required:\n        - uID\n        - type\n        properties:\n          uID:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid\n            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.uID\n          name:\n            type: string\n            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.name\n          type:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n            description: 'LA_BAUnitType: basicAdministrativeUnit or leasedUnit.'\n          su:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: 'Association suBaunit: the spatial units of this BAUnit,\n              usually held by another steward.'\n            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.su\n            x-jsonld-type: '@id'\n          rrr:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: Association unitRrr. Optional here because each RRR names\n              its BAUnit in 'unit'.\n            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.rrr\n            x-jsonld-type: '@id'\n          source:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: 'Association unitSource: administrative sources of this BAUnit.'\n            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.source\n            x-jsonld-type: '@id'\nx-jsonld-extra-terms:\n  LA_BAUnit: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit\n  namespace: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace\n  localId: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId\n  ladmType:\n    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.type\n    x-jsonld-type: '@id'\nx-jsonld-prefixes:\n  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#\n  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#\n  xsd: http://www.w3.org/2001/XMLSchema#\n  prov: http://www.w3.org/ns/prov#\n  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\n  schema: https://schema.org/\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.administrative.baunit\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
   "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
   "gitPath": "_sources/administrative/baunit"
 }

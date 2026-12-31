@@ -39,41 +39,53 @@
               ],
               "properties": {
                 "suID": {
-                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid"
+                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.suID"
                 },
                 "label": {
-                  "type": "string"
+                  "type": "string",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.label"
                 },
                 "area": {
                   "type": "array",
                   "items": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/AreaValue"
-                  }
+                  },
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.area"
                 },
                 "volume": {
                   "type": "array",
                   "items": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/VolumeValue"
-                  }
+                  },
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.volume"
                 },
                 "dimension": {
                   "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
-                  "description": "LA_DimensionType."
+                  "description": "LA_DimensionType.",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.dimension",
+                  "x-jsonld-type": "@id"
                 },
                 "surfaceRelation": {
                   "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
-                  "description": "LA_SurfaceRelationType."
+                  "description": "LA_SurfaceRelationType.",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.surfaceRelation",
+                  "x-jsonld-type": "@id"
                 },
                 "extAddressID": {
                   "type": "array",
                   "items": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
                   },
-                  "description": "Addresses, usually held by another steward."
+                  "description": "Addresses, usually held by another steward.",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.extAddressID",
+                  "x-jsonld-type": "@id"
                 },
                 "level": {
                   "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref",
-                  "description": "Association suLevel [0..1]."
+                  "description": "Association suLevel [0..1].",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit.level",
+                  "x-jsonld-type": "@id"
                 }
               }
             }
@@ -82,6 +94,19 @@
       }
     }
   ],
+  "x-jsonld-extra-terms": {
+    "LA_SpatialUnit": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_SpatialUnit",
+    "namespace": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace",
+    "localId": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId"
+  },
+  "x-jsonld-prefixes": {
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/"
+  },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.ladm.swg.spatial-unit.spatial-unit",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",

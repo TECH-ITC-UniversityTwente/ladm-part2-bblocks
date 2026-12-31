@@ -11,7 +11,6 @@
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0006"
     },
-    "type": "https://defs.ladm.example/codelist/LA_RestrictionType/servitude",
     "partyRequired": true,
     "description": "Right of way along the footpath to A-105",
     "party": "https://id.registry.tellaria.example/party/P-15",
@@ -20,6 +19,7 @@
       "https://id.registry.tellaria.example/source/D-2004-0118"
     ],
     "beginLifespanVersion": "2004-03-08T11:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118"
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude"
   }
 }

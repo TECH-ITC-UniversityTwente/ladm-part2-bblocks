@@ -1,6 +1,14 @@
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/party/P-04> a <file:///github/workspace/LA_Party>,
-        <https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/party/P-04> a geojson:Feature,
+        part1:LA_Party ;
+    part1:LA_Party.name "Northbank Ltd" ;
+    part1:LA_Party.pID [ part1:Oid.localId "P-04" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/party/" ] ;
+    part1:LA_Party.role <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#bank> ;
+    part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/M-2018-0234> ;
+    part1:VersionedObject.beginLifespanVersion "2018-06-12T09:00:00+00:00"^^xsd:dateTime .
 

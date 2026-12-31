@@ -1,0 +1,22 @@
+{
+  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/context.jsonld",
+  "type": "Feature",
+  "featureType": "LA_Right",
+  "id": "https://id.registry.tellaria.example/rrr/R-0099",
+  "geometry": null,
+  "place": null,
+  "time": null,
+  "properties": {
+    "rID": {
+      "namespace": "https://id.registry.tellaria.example/rrr/",
+      "localId": "R-0099"
+    },
+    "party": "https://id.registry.tellaria.example/party/P-01",
+    "unit": "https://id.registry.tellaria.example/baunit/B-101",
+    "source": [
+      "https://id.registry.tellaria.example/source/D-2015-0101"
+    ],
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude"
+  }
+}

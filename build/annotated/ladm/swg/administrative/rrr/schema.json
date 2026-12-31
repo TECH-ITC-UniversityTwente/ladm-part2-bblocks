@@ -41,31 +41,40 @@
               ],
               "properties": {
                 "rID": {
-                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid"
+                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.rID"
                 },
                 "description": {
-                  "type": "string"
+                  "type": "string",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.description"
                 },
                 "type": {
                   "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
                   "description": "LA_RightType, LA_RestrictionType or LA_ResponsibilityType, depending on the class."
                 },
                 "share": {
-                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Fraction"
+                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Fraction",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.share"
                 },
                 "shareCheck": {
-                  "type": "boolean"
+                  "type": "boolean",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.shareCheck"
                 },
                 "timeSpec": {
-                  "type": "string"
+                  "type": "string",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.timeSpec"
                 },
                 "party": {
                   "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref",
-                  "description": "Association rrrParty [0..1]."
+                  "description": "Association rrrParty [0..1].",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.party",
+                  "x-jsonld-type": "@id"
                 },
                 "unit": {
                   "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref",
-                  "description": "Association unitRrr [1]: the BAUnit."
+                  "description": "Association unitRrr [1]: the BAUnit.",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.unit",
+                  "x-jsonld-type": "@id"
                 },
                 "source": {
                   "type": "array",
@@ -73,7 +82,9 @@
                   "items": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
                   },
-                  "description": "Association rrrSource [1..*]: the administrative sources."
+                  "description": "Association rrrSource [1..*]: the administrative sources.",
+                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.source",
+                  "x-jsonld-type": "@id"
                 }
               }
             }
@@ -82,6 +93,21 @@
       }
     }
   ],
+  "x-jsonld-extra-terms": {
+    "LA_RRR": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR",
+    "namespace": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace",
+    "localId": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId",
+    "numerator": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.numerator",
+    "denominator": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.denominator"
+  },
+  "x-jsonld-prefixes": {
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/"
+  },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.ladm.swg.administrative.rrr",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",

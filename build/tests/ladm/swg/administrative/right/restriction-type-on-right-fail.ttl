@@ -1,0 +1,13 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+
+<https://id.registry.tellaria.example/rrr/R-0099> a geojson:Feature,
+        part1:LA_Right ;
+    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-01> ;
+    part1:LA_RRR.rID [ part1:Oid.localId "R-0099" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
+    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2015-0101> ;
+    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-101> ;
+    part1:LA_Right.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2015-0101> .
+

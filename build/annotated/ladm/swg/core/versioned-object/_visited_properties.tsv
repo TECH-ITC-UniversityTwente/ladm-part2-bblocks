@@ -1,0 +1,10 @@
+path	@id	schema
+/beginLifespanVersion	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginLifespanVersion	/github/workspace/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+/endLifespanVersion	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endLifespanVersion	/github/workspace/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+/beginRealWorldLifespanVersion	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginRealWorldLifespanVersion	/github/workspace/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+/endRealWorldLifespanVersion	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endRealWorldLifespanVersion	/github/workspace/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+/quality	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality	/github/workspace/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+/responsibleParty	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.source	/github/workspace/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+/beginEvent	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginEvent	/github/workspace/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+/endEvent	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endEvent	/github/workspace/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+/derivedFrom	http://www.w3.org/ns/prov#wasDerivedFrom	/github/workspace/build/annotated/ladm/swg/core/versioned-object/schema.yaml

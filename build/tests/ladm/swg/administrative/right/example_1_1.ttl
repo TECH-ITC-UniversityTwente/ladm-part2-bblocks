@@ -1,6 +1,18 @@
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/rrr/R-0002> a <file:///github/workspace/LA_Right>,
-        <https://defs.ladm.example/codelist/LA_RightType/ownership>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/rrr/R-0002> a geojson:Feature,
+        part1:LA_Right ;
+    part1:LA_RRR.party <https://id.registry.tellaria.example/party/G-01> ;
+    part1:LA_RRR.rID [ part1:Oid.localId "R-0002" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
+    part1:LA_RRR.share [ part1:Fraction.denominator 1 ;
+            part1:Fraction.numerator 1 ] ;
+    part1:LA_RRR.shareCheck true ;
+    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2018-0233> ;
+    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-102> ;
+    part1:LA_Right.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2018-0233> ;
+    part1:VersionedObject.beginLifespanVersion "2018-06-12T09:00:00+00:00"^^xsd:dateTime .
 

@@ -13,6 +13,13 @@ References to other objects are URIs. A reference that serves as legal evidence 
 version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
 Code values are concept URIs; labels are looked up from the code list.
 
+### Semantic uplift
+
+The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
+called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` to `ladmType` inside
+`properties` before the JSON-LD context is applied. Clients that turn this JSON into RDF must run the
+same step; it is published with the block.
+
 ## Examples
 
 ### Natural person (P-01, Anna Berg)
@@ -31,7 +38,7 @@ A natural person in the Registry. Her identity is held by the Base registers and
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-01"
     },
-    "type": "https://defs.ladm.example/codelist/LA_PartyType/naturalPerson",
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson",
     "name": "Anna Berg",
     "extPID": [
       {
@@ -61,7 +68,6 @@ A natural person in the Registry. Her identity is held by the Base registers and
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-01"
     },
-    "type": "https://defs.ladm.example/codelist/LA_PartyType/naturalPerson",
     "name": "Anna Berg",
     "extPID": [
       {
@@ -70,7 +76,8 @@ A natural person in the Registry. Her identity is held by the Base registers and
       }
     ],
     "beginLifespanVersion": "2015-04-02T10:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101"
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson"
   }
 }
 ```
@@ -78,10 +85,19 @@ A natural person in the Registry. Her identity is held by the Base registers and
 #### ttl
 ```ttl
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/party/P-01> a <file:///github/workspace/LA_Party>,
-        <https://defs.ladm.example/codelist/LA_PartyType/naturalPerson>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/party/P-01> a geojson:Feature,
+        part1:LA_Party ;
+    part1:LA_Party.extPID [ part1:Oid.localId "7f3k9q" ;
+            part1:Oid.namespace "https://id.persons.tellaria.example/" ] ;
+    part1:LA_Party.name "Anna Berg" ;
+    part1:LA_Party.pID [ part1:Oid.localId "P-01" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/party/" ] ;
+    part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2015-0101> ;
+    part1:VersionedObject.beginLifespanVersion "2015-04-02T10:00:00+00:00"^^xsd:dateTime .
 
 
 ```
@@ -102,10 +118,10 @@ A natural person in the Registry. Her identity is held by the Base registers and
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-04"
     },
-    "type": "https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson",
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson",
     "name": "Northbank Ltd",
     "role": [
-      "https://defs.ladm.example/codelist/LA_PartyRoleType/bank"
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#bank"
     ],
     "beginLifespanVersion": "2018-06-12T09:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234"
@@ -129,13 +145,13 @@ A natural person in the Registry. Her identity is held by the Base registers and
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-04"
     },
-    "type": "https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson",
     "name": "Northbank Ltd",
     "role": [
-      "https://defs.ladm.example/codelist/LA_PartyRoleType/bank"
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#bank"
     ],
     "beginLifespanVersion": "2018-06-12T09:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234"
+    "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson"
   }
 }
 ```
@@ -143,10 +159,18 @@ A natural person in the Registry. Her identity is held by the Base registers and
 #### ttl
 ```ttl
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/party/P-04> a <file:///github/workspace/LA_Party>,
-        <https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/party/P-04> a geojson:Feature,
+        part1:LA_Party ;
+    part1:LA_Party.name "Northbank Ltd" ;
+    part1:LA_Party.pID [ part1:Oid.localId "P-04" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/party/" ] ;
+    part1:LA_Party.role <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#bank> ;
+    part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/M-2018-0234> ;
+    part1:VersionedObject.beginLifespanVersion "2018-06-12T09:00:00+00:00"^^xsd:dateTime .
 
 
 ```
@@ -168,7 +192,7 @@ The right of way R-0006 benefits whoever owns B-105. The party has type baunit a
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-15"
     },
-    "type": "https://defs.ladm.example/codelist/LA_PartyType/baunit",
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit",
     "name": "Owner of B-105",
     "unit": [
       "https://id.registry.tellaria.example/baunit/B-105"
@@ -195,13 +219,13 @@ The right of way R-0006 benefits whoever owns B-105. The party has type baunit a
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-15"
     },
-    "type": "https://defs.ladm.example/codelist/LA_PartyType/baunit",
     "name": "Owner of B-105",
     "unit": [
       "https://id.registry.tellaria.example/baunit/B-105"
     ],
     "beginLifespanVersion": "2004-03-08T11:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118"
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118",
+    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit"
   }
 }
 ```
@@ -209,10 +233,18 @@ The right of way R-0006 benefits whoever owns B-105. The party has type baunit a
 #### ttl
 ```ttl
 @prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/party/P-15> a <file:///github/workspace/LA_Party>,
-        <https://defs.ladm.example/codelist/LA_PartyType/baunit>,
-        geojson:Feature .
+<https://id.registry.tellaria.example/party/P-15> a geojson:Feature,
+        part1:LA_Party ;
+    part1:LA_Party.name "Owner of B-105" ;
+    part1:LA_Party.pID [ part1:Oid.localId "P-15" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/party/" ] ;
+    part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit> ;
+    part1:LA_Party.unit <https://id.registry.tellaria.example/baunit/B-105> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2004-0118> ;
+    part1:VersionedObject.beginLifespanVersion "2004-03-08T11:00:00+00:00"^^xsd:dateTime .
 
 
 ```
@@ -248,44 +280,75 @@ allOf:
         properties:
           pID:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.pID
           type:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
             description: 'LA_PartyType: naturalPerson, nonNaturalPerson, baunit or
               group.'
           name:
             type: string
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.name
           extPID:
             type: array
             items:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
             description: Identifiers of the party in external registers. Profiles
               may require pseudonymous identifiers.
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.extPID
           role:
             type: array
             items:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
             description: LA_PartyRoleType values.
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.role
+            x-jsonld-type: '@id'
           humanSex:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.humanSex
+            x-jsonld-type: '@id'
           civilStatus:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.civilStatus
+            x-jsonld-type: '@id'
           photo:
             type: array
             items:
               type: string
               format: uri
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.photo
+            x-jsonld-type: '@id'
           fingerPrint:
             type: string
             format: uri
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.fingerPrint
+            x-jsonld-type: '@id'
           signature:
             type: string
             format: uri
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.signature
+            x-jsonld-type: '@id'
           unit:
             type: array
             items:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: 'Association baunitAsParty: the BAUnits this party stands
               for, when the party type is baunit.'
+            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.unit
+            x-jsonld-type: '@id'
+x-jsonld-extra-terms:
+  LA_Party: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party
+  namespace: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace
+  localId: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId
+  ladmType:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.type
+    x-jsonld-type: '@id'
+x-jsonld-prefixes:
+  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
+  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  schema: https://schema.org/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.party.party
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
@@ -390,12 +453,86 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "VersionedObject": "part1:VersionedObject",
+    "beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "quality": "part1:VersionedObject.quality",
+    "responsibleParty": "part1:VersionedObject.source",
+    "beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
+    "pID": "part1:LA_Party.pID",
+    "name": "part1:LA_Party.name",
+    "extPID": "part1:LA_Party.extPID",
+    "role": {
+      "@id": "part1:LA_Party.role",
+      "@type": "@id"
+    },
+    "humanSex": {
+      "@id": "part1:LA_Party.humanSex",
+      "@type": "@id"
+    },
+    "civilStatus": {
+      "@id": "part1:LA_Party.civilStatus",
+      "@type": "@id"
+    },
+    "photo": {
+      "@id": "part1:LA_Party.photo",
+      "@type": "@id"
+    },
+    "fingerPrint": {
+      "@id": "part1:LA_Party.fingerPrint",
+      "@type": "@id"
+    },
+    "signature": {
+      "@id": "part1:LA_Party.signature",
+      "@type": "@id"
+    },
+    "unit": {
+      "@id": "part1:LA_Party.unit",
+      "@type": "@id"
+    },
+    "LA_Party": "part1:LA_Party",
+    "namespace": "part1:Oid.namespace",
+    "localId": "part1:Oid.localId",
+    "ladmType": {
+      "@id": "part1:LA_Party.type",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
     "owlTime": "http://www.w3.org/2006/time#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
+    "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "schema": "https://schema.org/",
     "@version": 1.1
   }
 }

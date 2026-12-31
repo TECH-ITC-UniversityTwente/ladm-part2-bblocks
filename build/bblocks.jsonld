@@ -219,7 +219,7 @@
   "name": "Building Blocks - LADM Part 2 (ISO 19152-2) Building Blocks",
   "abstract": "Implementation building blocks for ISO 19152-2:2025 Land Administration Domain Model (LADM), Part 2: Land registration,\ndeveloped as input to LADM Part 6 (Implementation aspects) in the OGC LADM Standards Working Group.\n",
   "description": "JSON encodings with JSON-LD contexts, SHACL rules and examples for the land registration classes of LADM Part 2,\nplus a profile for a fictional multi-agency jurisdiction (Tellaria) used as a shared worked example.\nThe examples are informative, not normative. Work in progress.\n",
-  "modified": "2026-12-31T14:33:26.159321",
+  "modified": "2026-12-31T15:58:47.109936",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "c485443d20bfa21ee56af00d6f336a0d2a745902",
@@ -339,6 +339,218 @@
       }
     },
     {
+      "itemIdentifier": "ogc.ladm.swg.vocabulary.codelists",
+      "name": "LADM code lists (provisional)",
+      "abstract": "The ISO 19152-1 and ISO 19152-2 code lists used by the land registration blocks, as SKOS concept schemes. Provisional terms of the OGC LADM SWG, published in this register until the DWG and SWG decide on a permanent namespace. Definitions come from the UML model of ISO 19152-1 and ISO 19152-2.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+          "link": "https://www.iso.org/standard/81263.html"
+        },
+        {
+          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+          "link": "https://www.iso.org/standard/81264.html"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "codelist",
+        "skos"
+      ],
+      "group": "Vocabulary",
+      "resources": [
+        {
+          "role": "vocabulary",
+          "ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/codelists/codelists.ttl",
+          "format": "text/turtle",
+          "conformsTo": "https://www.w3.org/TR/skos-reference/"
+        },
+        {
+          "role": "data",
+          "ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/codelists/codelists.ttl",
+          "format": "text/turtle"
+        }
+      ],
+      "shaclShapes": null,
+      "dateOfLastChange": "2026-12-31",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/codelists/",
+      "validationPassed": true,
+      "documentation": {
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/vocabulary/codelists/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/vocabulary/codelists/index.md"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.vocabulary.codelists"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.vocabulary.codelists",
+      "@type": [
+        "bblocks:Model",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "LADM code lists (provisional)",
+      "ldContext": null,
+      "schema": null,
+      "openAPIDocument": null,
+      "ontology": null,
+      "dependsOn": null,
+      "isProfileOf": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.codelists",
+      "name": "Tellaria code list extensions",
+      "abstract": "National extensions of the LADM code lists for Tellaria, the fictional jurisdiction of the worked example, in English and French. Each national scheme is derived from a generic LADM scheme; each concept is narrower than, matches, or extends a generic value.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "tags": [
+        "ladm",
+        "codelist",
+        "tellaria"
+      ],
+      "group": "Tellaria profile",
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.vocabulary.codelists"
+      ],
+      "shaclShapes": null,
+      "resources": [
+        {
+          "role": "data",
+          "ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/codelists/data.ttl",
+          "format": "text/turtle"
+        }
+      ],
+      "dateOfLastChange": "2026-12-31",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/codelists/",
+      "validationPassed": true,
+      "documentation": {
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/codelists/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/codelists/index.md"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.codelists"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.codelists",
+      "@type": [
+        "bblocks:Model",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria code list extensions",
+      "ldContext": null,
+      "schema": null,
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.vocabulary.part1",
+      "name": "LADM Part 1 terms (provisional)",
+      "abstract": "OWL classes and properties for the ISO 19152-1:2024 terms used by the land registration blocks, with SHACL shapes that check code values and the shares of group party members. Provisional terms of the OGC LADM SWG, published in this register until the DWG and SWG decide on a permanent namespace. Definitions come from the UML model of ISO 19152-1 and ISO 19152-2.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "ISO 19152-1:2024",
+          "link": "https://www.iso.org/standard/81263.html"
+        },
+        {
+          "title": "ISO/TC 211 harmonised UML model (EA export of the LADM classes)",
+          "link": "https://github.com/ISO-TC211/HMMG"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "ontology"
+      ],
+      "group": "Vocabulary",
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.vocabulary.codelists"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2026-12-31",
+      "ontology": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/vocabulary/part1/ontology.ttl",
+        "prof:hasRole": "role:specification",
+        "dct:format": "text/turtle",
+        "dct:conformsTo": "http://www.w3.org/2002/07/owl#Ontology"
+      },
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/vocabulary/part1/",
+      "documentation": {
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/vocabulary/part1/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/vocabulary/part1/index.md"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.vocabulary.part1"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.vocabulary.part1",
+      "@type": [
+        "bblocks:Model",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "LADM Part 1 terms (provisional)",
+      "ldContext": null,
+      "schema": null,
+      "openAPIDocument": null,
+      "isProfileOf": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
       "itemIdentifier": "ogc.ladm.swg.core.versioned-object",
       "name": "LADM VersionedObject",
       "abstract": "Version history of every LADM object: system and real-world lifespans, the sources that start and end each version, and lineage.",
@@ -361,11 +573,31 @@
         "versioning"
       ],
       "group": "Core",
-      "shaclShapes": null,
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
       "dependsOn": [
-        "bblocks://ogc.ladm.swg.core.datatypes"
+        "bblocks://ogc.ladm.swg.core.datatypes",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
       "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
       "schema": [
         {
           "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml",
@@ -381,6 +613,7 @@
         }
       ],
       "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/core/versioned-object/schema.yaml",
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/core/versioned-object/context.jsonld",
       "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/resolvedProperties.json",
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/core/versioned-object/",
       "validationPassed": true,
@@ -406,198 +639,95 @@
         "bblocks:BBlock"
       ],
       "skos:prefLabel": "LADM VersionedObject",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.vocabulary.part2",
+      "name": "LADM Part 2 terms (provisional)",
+      "abstract": "OWL classes and properties for the ISO 19152-2:2025 terms used by the land registration blocks, with SHACL shapes that check code values. Provisional terms of the OGC LADM SWG, published in this register until the DWG and SWG decide on a permanent namespace. Definitions come from the UML model of ISO 19152-1 and ISO 19152-2.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "model",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "ISO 19152-2:2025",
+          "link": "https://www.iso.org/standard/81264.html"
+        },
+        {
+          "title": "ISO/TC 211 harmonised UML model (EA export of the LADM classes)",
+          "link": "https://github.com/ISO-TC211/HMMG"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "ontology"
+      ],
+      "group": "Vocabulary",
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.vocabulary.codelists",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part2",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2026-12-31",
+      "ontology": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/vocabulary/part2/ontology.ttl",
+        "prof:hasRole": "role:specification",
+        "dct:format": "text/turtle",
+        "dct:conformsTo": "http://www.w3.org/2002/07/owl#Ontology"
+      },
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/vocabulary/part2/",
+      "documentation": {
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/vocabulary/part2/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/vocabulary/part2/index.md"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.vocabulary.part2"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.vocabulary.part2",
+      "@type": [
+        "bblocks:Model",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "LADM Part 2 terms (provisional)",
       "ldContext": null,
+      "schema": null,
       "openAPIDocument": null,
-      "ontology": null,
-      "isProfileOf": null,
-      "isDescribedBy": null,
-      "skos:topConceptOf": {
-        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
-      }
-    },
-    {
-      "itemIdentifier": "ogc.ladm.swg.administrative.baunit",
-      "name": "LADM LA_BAUnit",
-      "abstract": "Basic administrative unit (ISO 19152-1 LA_BAUnit): the unit to which rights, restrictions and responsibilities apply, linked to its spatial units.",
-      "status": "under-development",
-      "dateTimeAddition": "2026-12-31T00:00:00Z",
-      "itemClass": "schema",
-      "version": "0.1",
-      "sources": [
-        {
-          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
-          "link": "https://www.iso.org/standard/81263.html"
-        },
-        {
-          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
-          "link": "https://www.iso.org/standard/81264.html"
-        }
-      ],
-      "tags": [
-        "ladm",
-        "baunit"
-      ],
-      "group": "Administrative",
-      "shaclShapes": [
-        {
-          "prof:hasArtifact": [
-            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
-          ],
-          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
-          "prof:hasRole": "role:validation",
-          "dct:format": "text/turtle",
-          "dct:conformsTo": "shacl:"
-        }
-      ],
-      "dependsOn": [
-        "bblocks://ogc.geo.json-fg.feature",
-        "bblocks://ogc.ladm.swg.core.datatypes",
-        "bblocks://ogc.ladm.swg.core.versioned-object"
-      ],
-      "dateOfLastChange": "2026-12-31",
-      "schema": [
-        {
-          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/schema.yaml",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/yaml",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        },
-        {
-          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/schema.json",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/json",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        }
-      ],
-      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/baunit/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
-      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/resolvedProperties.json",
-      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/baunit/",
-      "validationPassed": true,
-      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/baunit/",
-      "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/baunit/index.json"
-        },
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/baunit/index.md"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.baunit"
-        }
-      },
-      "@id": "bblocks://ogc.ladm.swg.administrative.baunit",
-      "@type": [
-        "bblocks:Schema",
-        "skos:Concept",
-        "dcat:Dataset",
-        "bblocks:BBlock"
-      ],
-      "skos:prefLabel": "LADM LA_BAUnit",
-      "openAPIDocument": null,
-      "ontology": null,
-      "isProfileOf": null,
-      "isDescribedBy": null,
-      "skos:topConceptOf": {
-        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
-      }
-    },
-    {
-      "itemIdentifier": "ogc.ladm.swg.administrative.rrr",
-      "name": "LADM LA_RRR",
-      "abstract": "Abstract base for rights, restrictions and responsibilities (ISO 19152-1 LA_RRR): links a party to a BAUnit through one or more administrative sources.",
-      "status": "under-development",
-      "dateTimeAddition": "2026-12-31T00:00:00Z",
-      "itemClass": "schema",
-      "version": "0.1",
-      "sources": [
-        {
-          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
-          "link": "https://www.iso.org/standard/81263.html"
-        },
-        {
-          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
-          "link": "https://www.iso.org/standard/81264.html"
-        }
-      ],
-      "tags": [
-        "ladm",
-        "rrr"
-      ],
-      "group": "Administrative",
-      "shaclShapes": [
-        {
-          "prof:hasArtifact": [
-            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
-          ],
-          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
-          "prof:hasRole": "role:validation",
-          "dct:format": "text/turtle",
-          "dct:conformsTo": "shacl:"
-        }
-      ],
-      "dependsOn": [
-        "bblocks://ogc.geo.json-fg.feature",
-        "bblocks://ogc.ladm.swg.core.datatypes",
-        "bblocks://ogc.ladm.swg.core.versioned-object"
-      ],
-      "dateOfLastChange": "2026-12-31",
-      "schema": [
-        {
-          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.yaml",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/yaml",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        },
-        {
-          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.json",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/json",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        }
-      ],
-      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/rrr/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
-      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/resolvedProperties.json",
-      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/rrr/",
-      "validationPassed": true,
-      "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/rrr/index.json"
-        },
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/rrr/index.md"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.rrr"
-        }
-      },
-      "@id": "bblocks://ogc.ladm.swg.administrative.rrr",
-      "@type": [
-        "bblocks:Schema",
-        "skos:Concept",
-        "dcat:Dataset",
-        "bblocks:BBlock"
-      ],
-      "skos:prefLabel": "LADM LA_RRR",
-      "openAPIDocument": null,
-      "ontology": null,
       "isProfileOf": null,
       "isDescribedBy": null,
       "skos:topConceptOf": {
@@ -627,6 +757,9 @@
         "source"
       ],
       "group": "Core",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -636,13 +769,29 @@
           "prof:hasRole": "role:validation",
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
         }
       ],
       "dependsOn": [
         "bblocks://ogc.geo.json-fg.feature",
-        "bblocks://ogc.ladm.swg.core.datatypes"
+        "bblocks://ogc.ladm.swg.core.datatypes",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
       "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
       "schema": [
         {
           "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/schema.yaml",
@@ -658,15 +807,19 @@
         }
       ],
       "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/core/source/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/core/source/context.jsonld",
       "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/resolvedProperties.json",
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/core/source/",
       "validationPassed": true,
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
       "documentation": {
         "json-full": {
           "mediatype": "application/json",
@@ -692,7 +845,239 @@
       "openAPIDocument": null,
       "ontology": null,
       "isProfileOf": null,
-      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.administrative.baunit",
+      "name": "LADM LA_BAUnit",
+      "abstract": "Basic administrative unit (ISO 19152-1 LA_BAUnit): the unit to which rights, restrictions and responsibilities apply, linked to its spatial units.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+          "link": "https://www.iso.org/standard/81263.html"
+        },
+        {
+          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+          "link": "https://www.iso.org/standard/81264.html"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "baunit"
+      ],
+      "group": "Administrative",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.geo.json-fg.feature",
+        "bblocks://ogc.ladm.swg.core.datatypes",
+        "bblocks://ogc.ladm.swg.core.versioned-object",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/baunit/schema.yaml",
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/baunit/context.jsonld",
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/baunit/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/baunit/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/baunit/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/baunit/index.md"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.baunit"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.administrative.baunit",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "LADM LA_BAUnit",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.administrative.rrr",
+      "name": "LADM LA_RRR",
+      "abstract": "Abstract base for rights, restrictions and responsibilities (ISO 19152-1 LA_RRR): links a party to a BAUnit through one or more administrative sources.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+          "link": "https://www.iso.org/standard/81263.html"
+        },
+        {
+          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+          "link": "https://www.iso.org/standard/81264.html"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "rrr"
+      ],
+      "group": "Administrative",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.geo.json-fg.feature",
+        "bblocks://ogc.ladm.swg.core.datatypes",
+        "bblocks://ogc.ladm.swg.core.versioned-object",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/rrr/schema.yaml",
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/rrr/context.jsonld",
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/rrr/",
+      "validationPassed": true,
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/rrr/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/rrr/index.md"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.rrr"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.administrative.rrr",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "LADM LA_RRR",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
@@ -720,6 +1105,9 @@
         "party"
       ],
       "group": "Party",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -729,14 +1117,30 @@
           "prof:hasRole": "role:validation",
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
         }
       ],
       "dependsOn": [
         "bblocks://ogc.geo.json-fg.feature",
         "bblocks://ogc.ladm.swg.core.datatypes",
-        "bblocks://ogc.ladm.swg.core.versioned-object"
+        "bblocks://ogc.ladm.swg.core.versioned-object",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
       "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
       "schema": [
         {
           "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/schema.yaml",
@@ -752,16 +1156,20 @@
         }
       ],
       "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/party/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/party/context.jsonld",
       "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/resolvedProperties.json",
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/party/",
       "validationPassed": true,
       "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/party/party/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
       "documentation": {
         "json-full": {
           "mediatype": "application/json",
@@ -787,7 +1195,6 @@
       "openAPIDocument": null,
       "ontology": null,
       "isProfileOf": null,
-      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
@@ -815,6 +1222,9 @@
         "spatial-unit"
       ],
       "group": "Spatial unit",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -824,14 +1234,30 @@
           "prof:hasRole": "role:validation",
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
         }
       ],
       "dependsOn": [
         "bblocks://ogc.geo.json-fg.feature",
         "bblocks://ogc.ladm.swg.core.datatypes",
-        "bblocks://ogc.ladm.swg.core.versioned-object"
+        "bblocks://ogc.ladm.swg.core.versioned-object",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
       "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
       "schema": [
         {
           "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/schema.yaml",
@@ -847,15 +1273,19 @@
         }
       ],
       "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/spatial-unit/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/spatial-unit/context.jsonld",
       "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/resolvedProperties.json",
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/spatial-unit/",
       "validationPassed": true,
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
       "documentation": {
         "json-full": {
           "mediatype": "application/json",
@@ -881,286 +1311,6 @@
       "openAPIDocument": null,
       "ontology": null,
       "isProfileOf": null,
-      "isDescribedBy": null,
-      "skos:topConceptOf": {
-        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
-      }
-    },
-    {
-      "itemIdentifier": "ogc.ladm.swg.administrative.responsibility",
-      "name": "LADM LA_Responsibility",
-      "abstract": "A responsibility (ISO 19152-1 LA_Responsibility), such as a maintenance duty, with its LA_ResponsibilityType.",
-      "status": "under-development",
-      "dateTimeAddition": "2026-12-31T00:00:00Z",
-      "itemClass": "schema",
-      "version": "0.1",
-      "sources": [
-        {
-          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
-          "link": "https://www.iso.org/standard/81263.html"
-        },
-        {
-          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
-          "link": "https://www.iso.org/standard/81264.html"
-        }
-      ],
-      "tags": [
-        "ladm",
-        "rrr"
-      ],
-      "group": "Administrative",
-      "shaclShapes": [
-        {
-          "prof:hasArtifact": [
-            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
-          ],
-          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
-          "prof:hasRole": "role:validation",
-          "dct:format": "text/turtle",
-          "dct:conformsTo": "shacl:"
-        }
-      ],
-      "dependsOn": [
-        "bblocks://ogc.ladm.swg.administrative.rrr"
-      ],
-      "dateOfLastChange": "2026-12-31",
-      "schema": [
-        {
-          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/schema.yaml",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/yaml",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        },
-        {
-          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/schema.json",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/json",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        }
-      ],
-      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/responsibility/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
-      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/resolvedProperties.json",
-      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/responsibility/",
-      "validationPassed": true,
-      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/responsibility/",
-      "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/responsibility/index.json"
-        },
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/responsibility/index.md"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.responsibility"
-        }
-      },
-      "@id": "bblocks://ogc.ladm.swg.administrative.responsibility",
-      "@type": [
-        "bblocks:Schema",
-        "skos:Concept",
-        "dcat:Dataset",
-        "bblocks:BBlock"
-      ],
-      "skos:prefLabel": "LADM LA_Responsibility",
-      "openAPIDocument": null,
-      "ontology": null,
-      "isProfileOf": null,
-      "isDescribedBy": null,
-      "skos:topConceptOf": {
-        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
-      }
-    },
-    {
-      "itemIdentifier": "ogc.ladm.swg.administrative.restriction",
-      "name": "LADM LA_Restriction",
-      "abstract": "A restriction (ISO 19152-1 LA_Restriction), such as a servitude, with its LA_RestrictionType.",
-      "status": "under-development",
-      "dateTimeAddition": "2026-12-31T00:00:00Z",
-      "itemClass": "schema",
-      "version": "0.1",
-      "sources": [
-        {
-          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
-          "link": "https://www.iso.org/standard/81263.html"
-        },
-        {
-          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
-          "link": "https://www.iso.org/standard/81264.html"
-        }
-      ],
-      "tags": [
-        "ladm",
-        "rrr"
-      ],
-      "group": "Administrative",
-      "shaclShapes": [
-        {
-          "prof:hasArtifact": [
-            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
-          ],
-          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
-          "prof:hasRole": "role:validation",
-          "dct:format": "text/turtle",
-          "dct:conformsTo": "shacl:"
-        }
-      ],
-      "dependsOn": [
-        "bblocks://ogc.ladm.swg.administrative.rrr"
-      ],
-      "dateOfLastChange": "2026-12-31",
-      "schema": [
-        {
-          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/schema.yaml",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/yaml",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        },
-        {
-          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/schema.json",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/json",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        }
-      ],
-      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/restriction/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
-      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/resolvedProperties.json",
-      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/restriction/",
-      "validationPassed": true,
-      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/restriction/",
-      "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/restriction/index.json"
-        },
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/restriction/index.md"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.restriction"
-        }
-      },
-      "@id": "bblocks://ogc.ladm.swg.administrative.restriction",
-      "@type": [
-        "bblocks:Schema",
-        "skos:Concept",
-        "dcat:Dataset",
-        "bblocks:BBlock"
-      ],
-      "skos:prefLabel": "LADM LA_Restriction",
-      "openAPIDocument": null,
-      "ontology": null,
-      "isProfileOf": null,
-      "isDescribedBy": null,
-      "skos:topConceptOf": {
-        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
-      }
-    },
-    {
-      "itemIdentifier": "ogc.ladm.swg.administrative.right",
-      "name": "LADM LA_Right",
-      "abstract": "A right (ISO 19152-1 LA_Right), such as ownership, with its LA_RightType.",
-      "status": "under-development",
-      "dateTimeAddition": "2026-12-31T00:00:00Z",
-      "itemClass": "schema",
-      "version": "0.1",
-      "sources": [
-        {
-          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
-          "link": "https://www.iso.org/standard/81263.html"
-        },
-        {
-          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
-          "link": "https://www.iso.org/standard/81264.html"
-        }
-      ],
-      "tags": [
-        "ladm",
-        "rrr"
-      ],
-      "group": "Administrative",
-      "shaclShapes": [
-        {
-          "prof:hasArtifact": [
-            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
-          ],
-          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
-          "prof:hasRole": "role:validation",
-          "dct:format": "text/turtle",
-          "dct:conformsTo": "shacl:"
-        }
-      ],
-      "dependsOn": [
-        "bblocks://ogc.ladm.swg.administrative.rrr"
-      ],
-      "dateOfLastChange": "2026-12-31",
-      "schema": [
-        {
-          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/schema.yaml",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/yaml",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        },
-        {
-          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/schema.json",
-          "prof:hasRole": "role:schema",
-          "dct:format": "application/json",
-          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
-        }
-      ],
-      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/right/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
-      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/resolvedProperties.json",
-      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/right/",
-      "validationPassed": true,
-      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/right/",
-      "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/right/index.json"
-        },
-        "markdown": {
-          "mediatype": "text/markdown",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/right/index.md"
-        },
-        "bblocks-viewer": {
-          "mediatype": "text/html",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.right"
-        }
-      },
-      "@id": "bblocks://ogc.ladm.swg.administrative.right",
-      "@type": [
-        "bblocks:Schema",
-        "skos:Concept",
-        "dcat:Dataset",
-        "bblocks:BBlock"
-      ],
-      "skos:prefLabel": "LADM LA_Right",
-      "openAPIDocument": null,
-      "ontology": null,
-      "isProfileOf": null,
-      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
@@ -1188,6 +1338,9 @@
         "source"
       ],
       "group": "Administrative",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -1197,13 +1350,29 @@
           "prof:hasRole": "role:validation",
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
         }
       ],
       "dependsOn": [
         "bblocks://ogc.ladm.swg.core.datatypes",
-        "bblocks://ogc.ladm.swg.core.source"
+        "bblocks://ogc.ladm.swg.core.source",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
       "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
       "schema": [
         {
           "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/schema.yaml",
@@ -1219,16 +1388,20 @@
         }
       ],
       "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/administrative-source/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/administrative-source/context.jsonld",
       "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/resolvedProperties.json",
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/administrative-source/",
       "validationPassed": true,
       "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/administrative-source/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
       "documentation": {
         "json-full": {
           "mediatype": "application/json",
@@ -1254,7 +1427,351 @@
       "openAPIDocument": null,
       "ontology": null,
       "isProfileOf": null,
-      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.administrative.responsibility",
+      "name": "LADM LA_Responsibility",
+      "abstract": "A responsibility (ISO 19152-1 LA_Responsibility), such as a maintenance duty, with its LA_ResponsibilityType.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+          "link": "https://www.iso.org/standard/81263.html"
+        },
+        {
+          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+          "link": "https://www.iso.org/standard/81264.html"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "rrr"
+      ],
+      "group": "Administrative",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.administrative.rrr",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/responsibility/schema.yaml",
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/responsibility/context.jsonld",
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/responsibility/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/responsibility/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/responsibility/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/responsibility/index.md"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.responsibility"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.administrative.responsibility",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "LADM LA_Responsibility",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.administrative.restriction",
+      "name": "LADM LA_Restriction",
+      "abstract": "A restriction (ISO 19152-1 LA_Restriction), such as a servitude, with its LA_RestrictionType.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+          "link": "https://www.iso.org/standard/81263.html"
+        },
+        {
+          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+          "link": "https://www.iso.org/standard/81264.html"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "rrr"
+      ],
+      "group": "Administrative",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.administrative.rrr",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/restriction/schema.yaml",
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/restriction/context.jsonld",
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/restriction/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/restriction/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/restriction/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/restriction/index.md"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.restriction"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.administrative.restriction",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "LADM LA_Restriction",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.administrative.right",
+      "name": "LADM LA_Right",
+      "abstract": "A right (ISO 19152-1 LA_Right), such as ownership, with its LA_RightType.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+          "link": "https://www.iso.org/standard/81263.html"
+        },
+        {
+          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+          "link": "https://www.iso.org/standard/81264.html"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "rrr"
+      ],
+      "group": "Administrative",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.administrative.rrr",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
+      "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/right/schema.yaml",
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/right/context.jsonld",
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/right/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/right/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/right/index.json"
+        },
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/right/index.md"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.right"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.administrative.right",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "LADM LA_Right",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
@@ -1282,6 +1799,9 @@
         "party"
       ],
       "group": "Party",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
+      ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -1291,13 +1811,29 @@
           "prof:hasRole": "role:validation",
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
         }
       ],
       "dependsOn": [
         "bblocks://ogc.ladm.swg.core.datatypes",
-        "bblocks://ogc.ladm.swg.party.party"
+        "bblocks://ogc.ladm.swg.party.party",
+        "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
       "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
       "schema": [
         {
           "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/schema.yaml",
@@ -1313,16 +1849,20 @@
         }
       ],
       "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/group-party/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/group-party/context.jsonld",
       "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/resolvedProperties.json",
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/group-party/",
       "validationPassed": true,
       "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/party/group-party/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
       "documentation": {
         "json-full": {
           "mediatype": "application/json",
@@ -1348,7 +1888,6 @@
       "openAPIDocument": null,
       "ontology": null,
       "isProfileOf": null,
-      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
@@ -1377,6 +1916,10 @@
         "building"
       ],
       "group": "Spatial unit",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1",
+        "bblocks://ogc.ladm.swg.vocabulary.part2"
+      ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -1386,13 +1929,39 @@
           "prof:hasRole": "role:validation",
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part2",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
         }
       ],
       "dependsOn": [
         "bblocks://ogc.ladm.swg.core.datatypes",
-        "bblocks://ogc.ladm.swg.spatial-unit.spatial-unit"
+        "bblocks://ogc.ladm.swg.spatial-unit.spatial-unit",
+        "bblocks://ogc.ladm.swg.vocabulary.part1",
+        "bblocks://ogc.ladm.swg.vocabulary.part2"
       ],
       "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-building-unit/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
       "schema": [
         {
           "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-building-unit/schema.yaml",
@@ -1408,16 +1977,20 @@
         }
       ],
       "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/legal-space-building-unit/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-building-unit/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/legal-space-building-unit/context.jsonld",
       "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-building-unit/resolvedProperties.json",
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/legal-space-building-unit/",
-      "validationPassed": true,
+      "validationPassed": false,
       "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/spatial-unit/legal-space-building-unit/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
       "documentation": {
         "json-full": {
           "mediatype": "application/json",
@@ -1443,7 +2016,6 @@
       "openAPIDocument": null,
       "ontology": null,
       "isProfileOf": null,
-      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
@@ -1472,6 +2044,10 @@
         "parcel"
       ],
       "group": "Spatial unit",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1",
+        "bblocks://ogc.ladm.swg.vocabulary.part2"
+      ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -1481,13 +2057,39 @@
           "prof:hasRole": "role:validation",
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part2",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
         }
       ],
       "dependsOn": [
         "bblocks://ogc.ladm.swg.core.datatypes",
-        "bblocks://ogc.ladm.swg.spatial-unit.spatial-unit"
+        "bblocks://ogc.ladm.swg.spatial-unit.spatial-unit",
+        "bblocks://ogc.ladm.swg.vocabulary.part1",
+        "bblocks://ogc.ladm.swg.vocabulary.part2"
       ],
       "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
       "schema": [
         {
           "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/schema.yaml",
@@ -1503,16 +2105,20 @@
         }
       ],
       "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/legal-space-parcel/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/legal-space-parcel/context.jsonld",
       "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/resolvedProperties.json",
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/legal-space-parcel/",
-      "validationPassed": true,
+      "validationPassed": false,
       "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/spatial-unit/legal-space-parcel/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
       "documentation": {
         "json-full": {
           "mediatype": "application/json",
@@ -1538,7 +2144,6 @@
       "openAPIDocument": null,
       "ontology": null,
       "isProfileOf": null,
-      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
@@ -1566,6 +2171,10 @@
         "rrr"
       ],
       "group": "Administrative",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1",
+        "bblocks://ogc.ladm.swg.vocabulary.part2"
+      ],
       "shaclShapes": [
         {
           "prof:hasArtifact": [
@@ -1575,13 +2184,39 @@
           "prof:hasRole": "role:validation",
           "dct:format": "text/turtle",
           "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part2",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
         }
       ],
       "dependsOn": [
         "bblocks://ogc.ladm.swg.administrative.restriction",
-        "bblocks://ogc.ladm.swg.core.datatypes"
+        "bblocks://ogc.ladm.swg.core.datatypes",
+        "bblocks://ogc.ladm.swg.vocabulary.part1",
+        "bblocks://ogc.ladm.swg.vocabulary.part2"
       ],
       "dateOfLastChange": "2026-12-31",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
       "schema": [
         {
           "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/schema.yaml",
@@ -1597,16 +2232,20 @@
         }
       ],
       "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/mortgage/schema.yaml",
-      "ldContext": {
-        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/context.jsonld",
-        "prof:hasRole": "role:mapping",
-        "dct:format": "application/ld+json",
-        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
-      },
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/mortgage/context.jsonld",
       "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/resolvedProperties.json",
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/mortgage/",
       "validationPassed": true,
       "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/mortgage/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "if (.properties | type) == \"object\" then .properties |= walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end) else . end",
+            "stage": "pre"
+          }
+        ]
+      },
       "documentation": {
         "json-full": {
           "mediatype": "application/json",
@@ -1632,7 +2271,6 @@
       "openAPIDocument": null,
       "ontology": null,
       "isProfileOf": null,
-      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
@@ -1643,7 +2281,22 @@
       "@id": "bblocks://ogc.ladm.swg.core.datatypes"
     },
     {
+      "@id": "bblocks://ogc.ladm.swg.vocabulary.codelists"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.vocabulary.part1"
+    },
+    {
       "@id": "bblocks://ogc.ladm.swg.core.versioned-object"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.vocabulary.part2"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.core.source"
     },
     {
       "@id": "bblocks://ogc.ladm.swg.administrative.baunit"
@@ -1652,13 +2305,13 @@
       "@id": "bblocks://ogc.ladm.swg.administrative.rrr"
     },
     {
-      "@id": "bblocks://ogc.ladm.swg.core.source"
-    },
-    {
       "@id": "bblocks://ogc.ladm.swg.party.party"
     },
     {
       "@id": "bblocks://ogc.ladm.swg.spatial-unit.spatial-unit"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.administrative.administrative-source"
     },
     {
       "@id": "bblocks://ogc.ladm.swg.administrative.responsibility"
@@ -1668,9 +2321,6 @@
     },
     {
       "@id": "bblocks://ogc.ladm.swg.administrative.right"
-    },
-    {
-      "@id": "bblocks://ogc.ladm.swg.administrative.administrative-source"
     },
     {
       "@id": "bblocks://ogc.ladm.swg.party.group-party"

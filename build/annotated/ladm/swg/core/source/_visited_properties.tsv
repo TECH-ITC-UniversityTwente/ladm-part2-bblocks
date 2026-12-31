@@ -150,15 +150,15 @@ path	@id	schema
 /place/_oneOf/16/geometries/_oneOf/2/type		https://beta.schemas.opengis.net/json-fg/geometry-object.json
 /place/_oneOf/16/bbox		https://beta.schemas.opengis.net/json-fg/geometry-object.json
 /place/_oneOf/17/type		https://beta.schemas.opengis.net/json-fg/geometry-object.json
-/properties/sID		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/sID	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.sID	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
 /properties/sID/namespace		https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml
 /properties/sID/localId		https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml
-/properties/availabilityStatus		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
-/properties/submission		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
-/properties/acceptance		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
-/properties/recordation		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
-/properties/lifeSpanStamp		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
-/properties/maintype		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
-/properties/extArchiveID		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
-/properties/quality		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
-/properties/source		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/availabilityStatus	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.availabilityStatus	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/submission	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.submission	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/acceptance	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.acceptance	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/recordation	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.recordation	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/lifeSpanStamp	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.lifeSpanStamp	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/maintype	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.maintype	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/extArchiveID	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.extArchiveID	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/quality	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.quality	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/source	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.source	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml

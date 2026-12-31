@@ -1,0 +1,10 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+
+<https://id.registry.tellaria.example/party/P-97> a geojson:Feature,
+        part1:LA_Party ;
+    part1:LA_Party.pID [ part1:Oid.localId "P-97" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/party/" ] ;
+    part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#alien> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2015-0101> .
+
