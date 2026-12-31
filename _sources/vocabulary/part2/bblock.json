@@ -20,10 +20,6 @@
     "ontology"
   ],
   "group": "Vocabulary",
-  "ontology": "ontology.ttl",
-  "shaclShapes": [
-    "shapes.shacl"
-  ],
   "dependsOn": [
     "bblocks://ogc.ladm.swg.vocabulary.part1",
     "bblocks://ogc.ladm.swg.vocabulary.codelists"
