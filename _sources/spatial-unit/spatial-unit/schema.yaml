@@ -1,0 +1,54 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_SpatialUnit
+allOf:
+- $ref: bblocks://ogc.geo.json-fg.feature
+- type: object
+  required:
+  - id
+  - featureType
+  - properties
+  properties:
+    id:
+      type: string
+      format: uri
+      description: URI of this object, minted by its steward.
+    featureType:
+      enum:
+      - LA_SpatialUnit
+      - LA_LegalSpaceParcel
+      - LA_LegalSpaceBuildingUnit
+      - LA_LegalSpaceUtilityNetworkElement
+      - LA_LegalSpaceCivilEngineeringElement
+    properties:
+      allOf:
+      - $ref: ../../core/versioned-object/schema.yaml
+      - type: object
+        required:
+        - suID
+        properties:
+          suID:
+            $ref: ../../core/datatypes/schema.yaml#/$defs/Oid
+          label:
+            type: string
+          area:
+            type: array
+            items:
+              $ref: ../../core/datatypes/schema.yaml#/$defs/AreaValue
+          volume:
+            type: array
+            items:
+              $ref: ../../core/datatypes/schema.yaml#/$defs/VolumeValue
+          dimension:
+            $ref: ../../core/datatypes/schema.yaml#/$defs/CodeValue
+            description: LA_DimensionType.
+          surfaceRelation:
+            $ref: ../../core/datatypes/schema.yaml#/$defs/CodeValue
+            description: LA_SurfaceRelationType.
+          extAddressID:
+            type: array
+            items:
+              $ref: ../../core/datatypes/schema.yaml#/$defs/Ref
+            description: Addresses, usually held by another steward.
+          level:
+            $ref: ../../core/datatypes/schema.yaml#/$defs/Ref
+            description: Association suLevel [0..1].

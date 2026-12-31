@@ -1,0 +1,55 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_RRR
+allOf:
+- $ref: bblocks://ogc.geo.json-fg.feature
+- type: object
+  required:
+  - id
+  - featureType
+  - properties
+  properties:
+    id:
+      type: string
+      format: uri
+      description: URI of this object, minted by its steward.
+    featureType:
+      enum:
+      - LA_Right
+      - LA_Restriction
+      - LA_Responsibility
+      - LA_Mortgage
+    properties:
+      allOf:
+      - $ref: ../../core/versioned-object/schema.yaml
+      - type: object
+        required:
+        - rID
+        - type
+        - unit
+        - source
+        properties:
+          rID:
+            $ref: ../../core/datatypes/schema.yaml#/$defs/Oid
+          description:
+            type: string
+          type:
+            $ref: ../../core/datatypes/schema.yaml#/$defs/CodeValue
+            description: LA_RightType, LA_RestrictionType or LA_ResponsibilityType, depending on the class.
+          share:
+            $ref: ../../core/datatypes/schema.yaml#/$defs/Fraction
+          shareCheck:
+            type: boolean
+          timeSpec:
+            type: string
+          party:
+            $ref: ../../core/datatypes/schema.yaml#/$defs/Ref
+            description: Association rrrParty [0..1].
+          unit:
+            $ref: ../../core/datatypes/schema.yaml#/$defs/Ref
+            description: 'Association unitRrr [1]: the BAUnit.'
+          source:
+            type: array
+            minItems: 1
+            items:
+              $ref: ../../core/datatypes/schema.yaml#/$defs/Ref
+            description: 'Association rrrSource [1..*]: the administrative sources.'

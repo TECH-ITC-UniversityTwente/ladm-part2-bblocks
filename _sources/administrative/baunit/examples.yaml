@@ -1,0 +1,28 @@
+examples:
+- title: BAUnit B-102
+  content: The Registry's BAUnit refers to parcel A-102 in the Cadastre. Because the reference is legal evidence,
+    it points to version 1 of the parcel.
+  snippets:
+  - language: json
+    code: |
+      {
+        "type": "Feature",
+        "featureType": "LA_BAUnit",
+        "id": "https://id.registry.tellaria.example/baunit/B-102",
+        "geometry": null,
+        "place": null,
+        "time": null,
+        "properties": {
+          "uID": {
+            "namespace": "https://id.registry.tellaria.example/baunit/",
+            "localId": "B-102"
+          },
+          "name": "3 Mill Lane",
+          "type": "https://defs.ladm.example/codelist/LA_BAUnitType/basicAdministrativeUnit",
+          "su": [
+            "https://id.cadastre.tellaria.example/spatialunit/A-102/v/1"
+          ],
+          "beginLifespanVersion": "2018-06-12T09:00:00Z",
+          "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233"
+        }
+      }

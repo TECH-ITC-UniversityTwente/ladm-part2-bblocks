@@ -1,0 +1,77 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM data types
+description: Encodings of the ISO 19152-1 data types used by the land registration blocks.
+$defs:
+  Oid:
+    type: object
+    description: 'ISO 19152-1 Oid: object identifier made of a namespace and a local identifier.'
+    required:
+    - namespace
+    - localId
+    properties:
+      namespace:
+        type: string
+      localId:
+        type: string
+  Fraction:
+    type: object
+    description: ISO 19152-1 Fraction, used for shares.
+    required:
+    - numerator
+    - denominator
+    properties:
+      numerator:
+        type: integer
+        minimum: 0
+      denominator:
+        type: integer
+        minimum: 1
+  CodeValue:
+    type: string
+    format: uri
+    description: A code list value, given as the URI of a SKOS concept. Labels are not sent with the data.
+  Ref:
+    type: string
+    format: uri
+    description: Reference to another LADM object by URI. May be a version URI ({URI}/v/{n}) where the reference
+      is legal evidence.
+  DateTime:
+    type: string
+    format: date-time
+  AreaValue:
+    type: object
+    description: ISO 19152-1 LA_AreaValue. areaSize in square metres.
+    required:
+    - areaSize
+    - type
+    properties:
+      areaSize:
+        type: number
+        minimum: 0
+      type:
+        $ref: ../../core/datatypes/schema.yaml#/$defs/CodeValue
+  VolumeValue:
+    type: object
+    description: ISO 19152-1 LA_VolumeValue. volumeSize in cubic metres.
+    required:
+    - volumeSize
+    - type
+    properties:
+      volumeSize:
+        type: number
+        minimum: 0
+      type:
+        $ref: ../../core/datatypes/schema.yaml#/$defs/CodeValue
+  Currency:
+    type: object
+    description: Monetary amount with an ISO 4217 currency code.
+    required:
+    - value
+    - currency
+    properties:
+      value:
+        type: number
+        minimum: 0
+      currency:
+        type: string
+        pattern: ^[A-Z]{3}$

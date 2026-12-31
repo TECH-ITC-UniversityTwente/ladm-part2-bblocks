@@ -1,0 +1,23 @@
+{
+  "name": "LADM data types",
+  "abstract": "Data types shared by the LADM blocks: Oid, Fraction, code values, object references, area, volume and currency values.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "datatype",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+      "link": "https://www.iso.org/standard/81263.html"
+    },
+    {
+      "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+      "link": "https://www.iso.org/standard/81264.html"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "datatype"
+  ],
+  "group": "Core"
+}

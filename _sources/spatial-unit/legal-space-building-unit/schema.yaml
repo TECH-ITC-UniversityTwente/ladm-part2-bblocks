@@ -1,0 +1,17 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_LegalSpaceBuildingUnit
+allOf:
+- $ref: bblocks://ogc.ladm.swg.spatial-unit.spatial-unit
+- type: object
+  properties:
+    featureType:
+      const: LA_LegalSpaceBuildingUnit
+    properties:
+      type: object
+      properties:
+        type:
+          $ref: ../../core/datatypes/schema.yaml#/$defs/CodeValue
+          description: 'LA_BuildingUnitType: individual or shared.'
+        extPhysicalBuildingUnitID:
+          $ref: ../../core/datatypes/schema.yaml#/$defs/Ref
+          description: The physical building unit, usually held by another steward.

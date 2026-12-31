@@ -1,0 +1,29 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_AdministrativeSource
+allOf:
+- $ref: bblocks://ogc.ladm.swg.core.source
+- type: object
+  properties:
+    featureType:
+      const: LA_AdministrativeSource
+    properties:
+      type: object
+      required:
+      - type
+      - conveyancer
+      properties:
+        type:
+          $ref: ../../core/datatypes/schema.yaml#/$defs/CodeValue
+          description: LA_AdministrativeSourceType.
+        text:
+          type: string
+          format: uri
+          description: Link to the content of the document.
+        rootOfTitle:
+          type: boolean
+        conveyancer:
+          type: array
+          minItems: 1
+          items:
+            $ref: ../../core/datatypes/schema.yaml#/$defs/Ref
+          description: Association conveyancerSource [1..*].

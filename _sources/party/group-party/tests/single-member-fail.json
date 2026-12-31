@@ -1,0 +1,26 @@
+{
+  "type": "Feature",
+  "featureType": "LA_GroupParty",
+  "id": "https://id.registry.tellaria.example/party/G-99",
+  "geometry": null,
+  "place": null,
+  "time": null,
+  "properties": {
+    "pID": {
+      "namespace": "https://id.registry.tellaria.example/party/",
+      "localId": "G-99"
+    },
+    "type": "https://defs.ladm.example/codelist/LA_PartyType/group",
+    "groupID": {
+      "namespace": "https://id.registry.tellaria.example/group/",
+      "localId": "G-99"
+    },
+    "groupType": "https://defs.ladm.example/codelist/LA_GroupPartyType/family",
+    "parties": [
+      {
+        "party": "https://id.registry.tellaria.example/party/P-02"
+      }
+    ],
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233"
+  }
+}

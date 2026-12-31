@@ -1,0 +1,30 @@
+examples:
+- title: Right of way across B-104 for the owner of B-105 (R-0006)
+  content: The party is P-15, a party of type baunit that stands for B-105.
+  snippets:
+  - language: json
+    code: |
+      {
+        "type": "Feature",
+        "featureType": "LA_Restriction",
+        "id": "https://id.registry.tellaria.example/rrr/R-0006",
+        "geometry": null,
+        "place": null,
+        "time": null,
+        "properties": {
+          "rID": {
+            "namespace": "https://id.registry.tellaria.example/rrr/",
+            "localId": "R-0006"
+          },
+          "type": "https://defs.ladm.example/codelist/LA_RestrictionType/servitude",
+          "partyRequired": true,
+          "description": "Right of way along the footpath to A-105",
+          "party": "https://id.registry.tellaria.example/party/P-15",
+          "unit": "https://id.registry.tellaria.example/baunit/B-104",
+          "source": [
+            "https://id.registry.tellaria.example/source/D-2004-0118"
+          ],
+          "beginLifespanVersion": "2004-03-08T11:00:00Z",
+          "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118"
+        }
+      }

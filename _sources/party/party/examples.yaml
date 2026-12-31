@@ -1,0 +1,83 @@
+examples:
+- title: Natural person (P-01, Anna Berg)
+  content: A natural person in the Registry. Her identity is held by the Base registers and referred to by a pseudonymous
+    identifier, never by a national identification number.
+  snippets:
+  - language: json
+    code: |
+      {
+        "type": "Feature",
+        "featureType": "LA_Party",
+        "id": "https://id.registry.tellaria.example/party/P-01",
+        "geometry": null,
+        "place": null,
+        "time": null,
+        "properties": {
+          "pID": {
+            "namespace": "https://id.registry.tellaria.example/party/",
+            "localId": "P-01"
+          },
+          "type": "https://defs.ladm.example/codelist/LA_PartyType/naturalPerson",
+          "name": "Anna Berg",
+          "extPID": [
+            {
+              "namespace": "https://id.persons.tellaria.example/",
+              "localId": "7f3k9q"
+            }
+          ],
+          "beginLifespanVersion": "2015-04-02T10:00:00Z",
+          "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101"
+        }
+      }
+- title: Bank with a party role (P-04, Northbank Ltd)
+  snippets:
+  - language: json
+    code: |
+      {
+        "type": "Feature",
+        "featureType": "LA_Party",
+        "id": "https://id.registry.tellaria.example/party/P-04",
+        "geometry": null,
+        "place": null,
+        "time": null,
+        "properties": {
+          "pID": {
+            "namespace": "https://id.registry.tellaria.example/party/",
+            "localId": "P-04"
+          },
+          "type": "https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson",
+          "name": "Northbank Ltd",
+          "role": [
+            "https://defs.ladm.example/codelist/LA_PartyRoleType/bank"
+          ],
+          "beginLifespanVersion": "2018-06-12T09:00:00Z",
+          "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234"
+        }
+      }
+- title: BAUnit as party (P-15, owner of B-105)
+  content: The right of way R-0006 benefits whoever owns B-105. The party has type baunit and refers to the BAUnit
+    it stands for.
+  snippets:
+  - language: json
+    code: |
+      {
+        "type": "Feature",
+        "featureType": "LA_Party",
+        "id": "https://id.registry.tellaria.example/party/P-15",
+        "geometry": null,
+        "place": null,
+        "time": null,
+        "properties": {
+          "pID": {
+            "namespace": "https://id.registry.tellaria.example/party/",
+            "localId": "P-15"
+          },
+          "type": "https://defs.ladm.example/codelist/LA_PartyType/baunit",
+          "name": "Owner of B-105",
+          "unit": [
+            "https://id.registry.tellaria.example/baunit/B-105"
+          ],
+          "beginLifespanVersion": "2004-03-08T11:00:00Z",
+          "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118"
+        }
+      }

@@ -1,0 +1,28 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_Mortgage
+allOf:
+- $ref: bblocks://ogc.ladm.swg.administrative.restriction
+- type: object
+  properties:
+    featureType:
+      const: LA_Mortgage
+    properties:
+      type: object
+      properties:
+        amount:
+          $ref: ../../core/datatypes/schema.yaml#/$defs/Currency
+        interestRate:
+          type: number
+          minimum: 0
+        ranking:
+          type: integer
+          minimum: 1
+        mortgageType:
+          $ref: ../../core/datatypes/schema.yaml#/$defs/CodeValue
+          description: 'LA_MortgageType: linear, levelPayment or microcredit. Named ''type'' in ISO 19152-2; renamed
+            because ''type'' already holds the LA_RestrictionType value.'
+        right:
+          type: array
+          items:
+            $ref: ../../core/datatypes/schema.yaml#/$defs/Ref
+          description: 'Association mortgageRight: the rights the mortgage encumbers.'

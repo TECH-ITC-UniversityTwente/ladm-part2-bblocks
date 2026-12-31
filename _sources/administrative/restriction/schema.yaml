@@ -1,0 +1,17 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_Restriction
+allOf:
+- $ref: bblocks://ogc.ladm.swg.administrative.rrr
+- type: object
+  properties:
+    featureType:
+      enum:
+      - LA_Restriction
+      - LA_Mortgage
+    properties:
+      type: object
+      properties:
+        partyRequired:
+          type: boolean
+        type:
+          description: LA_RestrictionType.

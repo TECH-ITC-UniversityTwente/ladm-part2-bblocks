@@ -1,0 +1,13 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_Responsibility
+allOf:
+- $ref: bblocks://ogc.ladm.swg.administrative.rrr
+- type: object
+  properties:
+    featureType:
+      const: LA_Responsibility
+    properties:
+      type: object
+      properties:
+        type:
+          description: LA_ResponsibilityType.
