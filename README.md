@@ -1,17 +1,25 @@
-# OGC Building Block template
+# LADM Part 2 Building Blocks
 
-This template provides a working example of an [OGC Building Block](https://opengeospatial.github.io/bblocks/register/). For more info see [the Documentation](https://ogcincubator.github.io/bblocks-docs/).
+OGC Building Blocks for **ISO 19152-2:2025, Land Administration Domain Model (LADM), Part 2: Land registration**.
+This register is input to **LADM Part 6, Implementation aspects**, developed in the OGC LADM Standards Working Group.
 
-This template is a working automation recipe to define, test and document a set of Building Blocks.
+Status: work in progress. The blocks and examples are informative, not normative.
 
-The automation-generated documentation for this example is here: [https://opengeospatial.github.io/bblock-template/](https://opengeospatial.github.io/bblock-template/)
+## Contents
 
-[Examples of using this with typical applications of OGC standards](https://github.com/ogcincubator/bblocks-examples)
+- Element blocks for the Part 2 land registration classes: parties, basic administrative units, rights, restrictions and responsibilities, spatial units and sources.
+- Code list blocks, with code values exchanged as concept URIs.
+- A profile for **Tellaria**, a fictional jurisdiction where land administration is split over several agencies. Its parties, parcels and events are the shared worked example for encodings, code lists and workflows.
 
-Please replace the contents of this README with information about your Building Block(s).
+Block identifiers start with `ogc.ladm.swg.`.
 
-# How to use this template
+## Related work
 
-[More information on design and usage](https://github.com/opengeospatial/bblock-template/blob/master/USAGE.md)
+- [ladm-schemas](https://github.com/svranic/ladm-schemas) - JSON Schemas for LADM on JSON-FG, used as the starting point for these blocks.
+- [OGC Land parcels register](https://defs-dev.opengis.net/bblocks-meta-register/orgs/ogc/registers/land-parcels) (`ogc.ladm.land-parcels`).
+- [ICSM 3D CSDM](https://github.com/icsm-au/3d-csdm-common).
 
+## Building
 
+Every push to `master` runs the OGC Building Blocks postprocessor in GitHub Actions and publishes the register to GitHub Pages.
+See [USAGE.md](USAGE.md) and the [OGC Building Blocks documentation](https://ogcincubator.github.io/bblocks-docs/).
