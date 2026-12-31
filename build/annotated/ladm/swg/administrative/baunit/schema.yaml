@@ -1,0 +1,53 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_BAUnit
+allOf:
+- $ref: https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature/schema.yaml
+- type: object
+  required:
+  - id
+  - featureType
+  - properties
+  properties:
+    id:
+      type: string
+      format: uri
+      description: URI of this object, minted by its steward.
+    featureType:
+      const: LA_BAUnit
+    properties:
+      allOf:
+      - $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+      - type: object
+        required:
+        - uID
+        - type
+        properties:
+          uID:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
+          name:
+            type: string
+          type:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
+            description: 'LA_BAUnitType: basicAdministrativeUnit or leasedUnit.'
+          su:
+            type: array
+            items:
+              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
+            description: 'Association suBaunit: the spatial units of this BAUnit,
+              usually held by another steward.'
+          rrr:
+            type: array
+            items:
+              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
+            description: Association unitRrr. Optional here because each RRR names
+              its BAUnit in 'unit'.
+          source:
+            type: array
+            items:
+              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
+            description: 'Association unitSource: administrative sources of this BAUnit.'
+x-bblocks-metadata:
+  itemIdentifier: ogc.ladm.swg.administrative.baunit
+  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2026-12-31'

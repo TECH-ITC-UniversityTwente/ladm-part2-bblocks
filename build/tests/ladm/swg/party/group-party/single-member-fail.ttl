@@ -1,0 +1,6 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+
+<https://id.registry.tellaria.example/party/G-99> a <file:///github/workspace/LA_GroupParty>,
+        <https://defs.ladm.example/codelist/LA_PartyType/group>,
+        geojson:Feature .
+

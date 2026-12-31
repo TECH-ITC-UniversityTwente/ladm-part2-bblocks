@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LADM LA_Mortgage",
+  "allOf": [
+    {
+      "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "featureType": {
+          "const": "LA_Mortgage"
+        },
+        "properties": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Currency"
+            },
+            "interestRate": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ranking": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mortgageType": {
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
+              "description": "LA_MortgageType: linear, levelPayment or microcredit. Named 'type' in ISO 19152-2; renamed because 'type' already holds the LA_RestrictionType value."
+            },
+            "right": {
+              "type": "array",
+              "items": {
+                "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
+              },
+              "description": "Association mortgageRight: the rights the mortgage encumbers."
+            }
+          }
+        }
+      }
+    }
+  ],
+  "x-bblocks-metadata": {
+    "itemIdentifier": "ogc.ladm.swg.administrative.mortgage",
+    "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2026-12-31"
+  }
+}

@@ -1,0 +1,98 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.administrative.right",
+  "name": "LADM LA_Right",
+  "abstract": "A right (ISO 19152-1 LA_Right), such as ownership, with its LA_RightType.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+      "link": "https://www.iso.org/standard/81263.html"
+    },
+    {
+      "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+      "link": "https://www.iso.org/standard/81264.html"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "rrr"
+  ],
+  "group": "Administrative",
+  "shaclShapes": {
+    "ogc.geo.features.feature": [
+      "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.ladm.swg.administrative.rrr"
+  ],
+  "dateOfLastChange": "2026-12-31",
+  "schema": {
+    "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/schema.yaml",
+    "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/schema.json"
+  },
+  "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/right/schema.yaml",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/context.jsonld",
+  "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/resolvedProperties.json",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/right/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/right/",
+  "description": "References to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n",
+  "examples": [
+    {
+      "title": "Ownership of B-102 by the Okafor couple (R-0002)",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/right/example_1_1.json",
+          "sizeBytes": 806,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Right\",\n  \"id\": \"https://id.registry.tellaria.example/rrr/R-0002\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"rID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/rrr/\",\n      \"localId\": \"R-0002\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_RightType/ownership\",\n    \"share\": {\n      \"numerator\": 1,\n      \"denominator\": 1\n    },\n    \"shareCheck\": true,\n    \"party\": \"https://id.registry.tellaria.example/party/G-01\",\n    \"unit\": \"https://id.registry.tellaria.example/baunit/B-102\",\n    \"source\": [\n      \"https://id.registry.tellaria.example/source/D-2018-0233\"\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2018-0233\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/right/example_1_1.jsonld",
+          "sizeBytes": 946,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Right\",\n  \"id\": \"https://id.registry.tellaria.example/rrr/R-0002\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"rID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/rrr/\",\n      \"localId\": \"R-0002\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_RightType/ownership\",\n    \"share\": {\n      \"numerator\": 1,\n      \"denominator\": 1\n    },\n    \"shareCheck\": true,\n    \"party\": \"https://id.registry.tellaria.example/party/G-01\",\n    \"unit\": \"https://id.registry.tellaria.example/baunit/B-102\",\n    \"source\": [\n      \"https://id.registry.tellaria.example/source/D-2018-0233\"\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2018-0233\"\n  }\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/right/example_1_1.ttl",
+          "sizeBytes": 239,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n\n<https://id.registry.tellaria.example/rrr/R-0002> a <file:///github/workspace/LA_Right>,\n        <https://defs.ladm.example/codelist/LA_RightType/ownership>,\n        geojson:Feature .\n\n"
+        }
+      ]
+    },
+    {
+      "title": "Apartment right on B-106-1 (R-0008)",
+      "content": "A Tellaria right type, narrower than the generic value ownership.",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/right/example_2_1.json",
+          "sizeBytes": 817,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Right\",\n  \"id\": \"https://id.registry.tellaria.example/rrr/R-0008\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"rID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/rrr/\",\n      \"localId\": \"R-0008\"\n    },\n    \"type\": \"https://defs.tellaria.example/codelist/LA_RightType/apartmentRight\",\n    \"share\": {\n      \"numerator\": 1,\n      \"denominator\": 1\n    },\n    \"shareCheck\": true,\n    \"party\": \"https://id.registry.tellaria.example/party/P-09\",\n    \"unit\": \"https://id.registry.tellaria.example/baunit/B-106-1\",\n    \"source\": [\n      \"https://id.registry.tellaria.example/source/D-2010-0561\"\n    ],\n    \"beginLifespanVersion\": \"2010-09-20T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2010-0561\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/right/example_2_1.jsonld",
+          "sizeBytes": 957,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Right\",\n  \"id\": \"https://id.registry.tellaria.example/rrr/R-0008\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"rID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/rrr/\",\n      \"localId\": \"R-0008\"\n    },\n    \"type\": \"https://defs.tellaria.example/codelist/LA_RightType/apartmentRight\",\n    \"share\": {\n      \"numerator\": 1,\n      \"denominator\": 1\n    },\n    \"shareCheck\": true,\n    \"party\": \"https://id.registry.tellaria.example/party/P-09\",\n    \"unit\": \"https://id.registry.tellaria.example/baunit/B-106-1\",\n    \"source\": [\n      \"https://id.registry.tellaria.example/source/D-2010-0561\"\n    ],\n    \"beginLifespanVersion\": \"2010-09-20T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2010-0561\"\n  }\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/right/example_2_1.ttl",
+          "sizeBytes": 248,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n\n<https://id.registry.tellaria.example/rrr/R-0008> a <file:///github/workspace/LA_Right>,\n        <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>,\n        geojson:Feature .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_Right\nallOf:\n- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.yaml\n- type: object\n  properties:\n    featureType:\n      const: LA_Right\n    properties:\n      type: object\n      properties:\n        type:\n          description: LA_RightType.\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.administrative.right\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/administrative/right"
+}

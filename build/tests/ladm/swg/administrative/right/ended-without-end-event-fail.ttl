@@ -1,0 +1,6 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+
+<https://id.registry.tellaria.example/rrr/R-0002> a <file:///github/workspace/LA_Right>,
+        <https://defs.ladm.example/codelist/LA_RightType/ownership>,
+        geojson:Feature .
+

@@ -1,0 +1,50 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.administrative.rrr",
+  "name": "LADM LA_RRR",
+  "abstract": "Abstract base for rights, restrictions and responsibilities (ISO 19152-1 LA_RRR): links a party to a BAUnit through one or more administrative sources.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+      "link": "https://www.iso.org/standard/81263.html"
+    },
+    {
+      "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+      "link": "https://www.iso.org/standard/81264.html"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "rrr"
+  ],
+  "group": "Administrative",
+  "shaclShapes": {
+    "ogc.geo.features.feature": [
+      "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.geo.json-fg.feature",
+    "ogc.ladm.swg.core.datatypes",
+    "ogc.ladm.swg.core.versioned-object"
+  ],
+  "dateOfLastChange": "2026-12-31",
+  "schema": {
+    "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.yaml",
+    "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.json"
+  },
+  "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/rrr/schema.yaml",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/context.jsonld",
+  "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/resolvedProperties.json",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/rrr/",
+  "validationPassed": true,
+  "description": "References to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_RRR\nallOf:\n- $ref: https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature/schema.yaml\n- type: object\n  required:\n  - id\n  - featureType\n  - properties\n  properties:\n    id:\n      type: string\n      format: uri\n      description: URI of this object, minted by its steward.\n    featureType:\n      enum:\n      - LA_Right\n      - LA_Restriction\n      - LA_Responsibility\n      - LA_Mortgage\n    properties:\n      allOf:\n      - $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml\n      - type: object\n        required:\n        - rID\n        - type\n        - unit\n        - source\n        properties:\n          rID:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid\n          description:\n            type: string\n          type:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n            description: LA_RightType, LA_RestrictionType or LA_ResponsibilityType,\n              depending on the class.\n          share:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction\n          shareCheck:\n            type: boolean\n          timeSpec:\n            type: string\n          party:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: Association rrrParty [0..1].\n          unit:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: 'Association unitRrr [1]: the BAUnit.'\n          source:\n            type: array\n            minItems: 1\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: 'Association rrrSource [1..*]: the administrative sources.'\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.administrative.rrr\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/administrative/rrr"
+}

@@ -1,0 +1,9 @@
+path
+/properties/type
+/properties/groupID
+/properties/groupType
+/properties/parties
+/properties/parties/party
+/properties/parties/share
+/properties/parties/beginLifespanVersion
+/properties/parties/endLifespanVersion

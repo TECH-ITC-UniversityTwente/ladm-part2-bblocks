@@ -1,0 +1,103 @@
+Validation report for ogc.ladm.swg.administrative.right - LADM LA_Right
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using missing-begin-event-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD missing-begin-event-fail.jsonld created
+Output Turtle missing-begin-event-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: 'beginEvent' is a required property
+
+Failed validating 'required' in schema['allOf'][0]['allOf'][1]['properties']['properties']['allOf'][0]:
+    {'$schema': 'https://json-schema.org/draft/2020-12/schema',
+     'title': 'LADM VersionedObject properties',
+     'description': 'Properties of ISO 19152-1 VersionedObject, used '
+                    "inside the 'properties' member of every versioned "
+                    'LADM feature.',
+     'type': 'object',
+     'required': ['beginEvent'],
+     'properties': {'beginLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime',
+                                             'description': 'Start of this '
+                                                            'version in '
+                                                            'the system.'},
+                    'endLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime',
+                                           'description': 'End of this '
+                                                          'version in the '
+                                                          'system; absent '
+                                                          'for the current '
+                                                          'version.'},
+                    'beginRealWorldLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'},
+                    'endRealWorldLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'},
+                    'quality': {'type': 'array',
+                                'items': {'type': 'object'},
+                                'description': 'ISO 19157 quality '
+                                               'elements.'},
+                    'responsibleParty': {'type': 'array',
+                                         'items': {'type': 'object'},
+                                         'description': 'VersionedObject.source '
+                                                        'in ISO 19152-1 '
+                                                        '(ISO 19115 '
+                                                        'CI_Responsibility). '
+                                                        'Renamed because '
+                                                        "'source' is also "
+                                                        'the role name of '
+                                                        'the associations '
+                                                        'to LA_Source '
+                                                        '(rrrSource, '
+                                                        'unitSource).'},
+                    'beginEvent': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',
+                                   'description': 'The LA_Source that '
+                                                  'started this version '
+                                                  "(association 'begin', "
+                                                  "role 'event', [1])."},
+                    'endEvent': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',
+                                 'description': 'The LA_Source that ended '
+                                                'this version (association '
+                                                "'end', role 'event', "
+                                                '[0..1]).'},
+                    'derivedFrom': {'type': 'array',
+                                    'items': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref'},
+                                    'description': 'Implementation '
+                                                   'extension, not in ISO '
+                                                   '19152-1: the '
+                                                   'predecessor objects '
+                                                   'this object was '
+                                                   'derived from, for '
+                                                   'example the parent '
+                                                   'parcel of a '
+                                                   'subdivision (W3C PROV '
+                                                   'wasDerivedFrom).'}},
+     'dependentRequired': {'endLifespanVersion': ['endEvent']},
+     'x-bblocks-metadata': {'itemIdentifier': 'ogc.ladm.swg.core.versioned-object',
+                            'register': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json',
+                            'version': '0.1',
+                            'dateOfLastChange': '2026-12-31'}}
+
+On instance['properties']:
+    {'rID': {'namespace': 'https://id.registry.tellaria.example/rrr/',
+             'localId': 'R-0002'},
+     'type': 'https://defs.ladm.example/codelist/LA_RightType/ownership',
+     'party': 'https://id.registry.tellaria.example/party/G-01',
+     'unit': 'https://id.registry.tellaria.example/baunit/B-102',
+     'source': ['https://id.registry.tellaria.example/source/D-2018-0233'],
+     'beginLifespanVersion': '2018-06-12T09:00:00Z'}
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
+Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
+ - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0002>
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:LinkShape: *none*
+
+=== End SHACL ===
+

@@ -1,0 +1,75 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.administrative.mortgage",
+  "name": "LADM LA_Mortgage",
+  "abstract": "A mortgage (ISO 19152-2 LA_Mortgage): a restriction with amount, interest rate, ranking and mortgage type, linked to the rights it encumbers.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+      "link": "https://www.iso.org/standard/81263.html"
+    },
+    {
+      "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+      "link": "https://www.iso.org/standard/81264.html"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "rrr"
+  ],
+  "group": "Administrative",
+  "shaclShapes": {
+    "ogc.geo.features.feature": [
+      "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.ladm.swg.administrative.restriction",
+    "ogc.ladm.swg.core.datatypes"
+  ],
+  "dateOfLastChange": "2026-12-31",
+  "schema": {
+    "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/schema.yaml",
+    "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/schema.json"
+  },
+  "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/mortgage/schema.yaml",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/context.jsonld",
+  "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/resolvedProperties.json",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/mortgage/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/administrative/mortgage/",
+  "description": "LA_Mortgage is defined in ISO 19152-2 as a specialisation of LA_Restriction. Its attribute `type`\n(LA_MortgageType) is encoded as `mortgageType`, because `type` already holds the LA_RestrictionType value\ninherited from LA_Restriction.\n\nReferences to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n",
+  "examples": [
+    {
+      "title": "Mortgage on B-102 for Northbank (R-0003)",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/mortgage/example_1_1.json",
+          "sizeBytes": 1001,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Mortgage\",\n  \"id\": \"https://id.registry.tellaria.example/rrr/R-0003\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"rID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/rrr/\",\n      \"localId\": \"R-0003\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_RestrictionType/mortgage\",\n    \"amount\": {\n      \"value\": 240000,\n      \"currency\": \"EUR\"\n    },\n    \"interestRate\": 2.9,\n    \"ranking\": 1,\n    \"mortgageType\": \"https://defs.ladm.example/codelist/LA_MortgageType/levelPayment\",\n    \"party\": \"https://id.registry.tellaria.example/party/P-04\",\n    \"unit\": \"https://id.registry.tellaria.example/baunit/B-102\",\n    \"right\": [\n      \"https://id.registry.tellaria.example/rrr/R-0002\"\n    ],\n    \"source\": [\n      \"https://id.registry.tellaria.example/source/M-2018-0234\"\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:30:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/M-2018-0234\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/mortgage/example_1_1.jsonld",
+          "sizeBytes": 1144,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Mortgage\",\n  \"id\": \"https://id.registry.tellaria.example/rrr/R-0003\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"rID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/rrr/\",\n      \"localId\": \"R-0003\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_RestrictionType/mortgage\",\n    \"amount\": {\n      \"value\": 240000,\n      \"currency\": \"EUR\"\n    },\n    \"interestRate\": 2.9,\n    \"ranking\": 1,\n    \"mortgageType\": \"https://defs.ladm.example/codelist/LA_MortgageType/levelPayment\",\n    \"party\": \"https://id.registry.tellaria.example/party/P-04\",\n    \"unit\": \"https://id.registry.tellaria.example/baunit/B-102\",\n    \"right\": [\n      \"https://id.registry.tellaria.example/rrr/R-0002\"\n    ],\n    \"source\": [\n      \"https://id.registry.tellaria.example/source/M-2018-0234\"\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:30:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/M-2018-0234\"\n  }\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/mortgage/example_1_1.ttl",
+          "sizeBytes": 247,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n\n<https://id.registry.tellaria.example/rrr/R-0003> a <file:///github/workspace/LA_Mortgage>,\n        <https://defs.ladm.example/codelist/LA_RestrictionType/mortgage>,\n        geojson:Feature .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_Mortgage\nallOf:\n- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/schema.yaml\n- type: object\n  properties:\n    featureType:\n      const: LA_Mortgage\n    properties:\n      type: object\n      properties:\n        amount:\n          $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Currency\n        interestRate:\n          type: number\n          minimum: 0\n        ranking:\n          type: integer\n          minimum: 1\n        mortgageType:\n          $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n          description: 'LA_MortgageType: linear, levelPayment or microcredit. Named\n            ''type'' in ISO 19152-2; renamed because ''type'' already holds the LA_RestrictionType\n            value.'\n        right:\n          type: array\n          items:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n          description: 'Association mortgageRight: the rights the mortgage encumbers.'\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.administrative.mortgage\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/administrative/mortgage"
+}

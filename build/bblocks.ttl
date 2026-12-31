@@ -1,0 +1,773 @@
+@prefix bblocks: <https://www.opengis.net/def/bblocks/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix iana: <http://www.iana.org/assignments/> .
+@prefix linkrel: <http://www.iana.org/assignments/relation/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prof: <http://www.w3.org/ns/dx/prof/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix role: <http://www.w3.org/ns/dx/prof/role/> .
+@prefix schema: <https://schema.org/> .
+@prefix shacl: <https://www.w3.org/TR/shacl/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<bblocks://ogc.ladm.swg.administrative.administrative-source> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_AdministrativeSource" ;
+    dct:abstract "A document with administrative content, such as a deed (ISO 19152-1 LA_AdministrativeSource), with its type and conveyancers."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.administrative-source> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/administrative-source/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/administrative-source/index.json> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_AdministrativeSource" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "source" ;
+    prof:hasResource [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ] ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.core.datatypes>,
+        <bblocks://ogc.ladm.swg.core.source> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.administrative.baunit> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_BAUnit" ;
+    dct:abstract "Basic administrative unit (ISO 19152-1 LA_BAUnit): the unit to which rights, restrictions and responsibilities apply, linked to its spatial units."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/baunit/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.baunit> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/baunit/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_BAUnit" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "baunit",
+        "ladm" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    bblocks:dependsOn <bblocks://ogc.geo.json-fg.feature>,
+        <bblocks://ogc.ladm.swg.core.datatypes>,
+        <bblocks://ogc.ladm.swg.core.versioned-object> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.administrative.mortgage> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_Mortgage" ;
+    dct:abstract "A mortgage (ISO 19152-2 LA_Mortgage): a restriction with amount, interest rate, ranking and mortgage type, linked to the rights it encumbers."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/mortgage/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.mortgage> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/mortgage/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_Mortgage" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "rrr" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.restriction>,
+        <bblocks://ogc.ladm.swg.core.datatypes> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.administrative.responsibility> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_Responsibility" ;
+    dct:abstract "A responsibility (ISO 19152-1 LA_Responsibility), such as a maintenance duty, with its LA_ResponsibilityType."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.responsibility> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/responsibility/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/responsibility/index.json> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_Responsibility" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "rrr" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.rrr> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.administrative.right> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_Right" ;
+    dct:abstract "A right (ISO 19152-1 LA_Right), such as ownership, with its LA_RightType."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.right> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/right/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/right/index.json> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_Right" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "rrr" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.rrr> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.party.group-party> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_GroupParty" ;
+    dct:abstract "A group of parties with a shared interest, such as a couple or an association (ISO 19152-1 LA_GroupParty), with the members and their shares (LA_PartyMember)."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.party.group-party> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/party/group-party/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/party/group-party/index.json> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_GroupParty" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "party" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/schema.json> ;
+            prof:hasRole role:schema ] ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.core.datatypes>,
+        <bblocks://ogc.ladm.swg.party.party> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_LegalSpaceBuildingUnit" ;
+    dct:abstract "The legal space of a building unit, such as an apartment (ISO 19152-2 LA_LegalSpaceBuildingUnit), linked to the physical building unit held elsewhere."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/spatial-unit/legal-space-building-unit/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.spatial-unit.legal-space-building-unit> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/spatial-unit/legal-space-building-unit/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_LegalSpaceBuildingUnit" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "building",
+        "ladm",
+        "spatial-unit" ;
+    prof:hasResource [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-building-unit/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-building-unit/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-building-unit/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ] ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.core.datatypes>,
+        <bblocks://ogc.ladm.swg.spatial-unit.spatial-unit> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_LegalSpaceParcel" ;
+    dct:abstract "A parcel (ISO 19152-2 LA_LegalSpaceParcel): a spatial unit with its parcel use types."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/spatial-unit/legal-space-parcel/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/spatial-unit/legal-space-parcel/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.spatial-unit.legal-space-parcel> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_LegalSpaceParcel" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "parcel",
+        "spatial-unit" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.core.datatypes>,
+        <bblocks://ogc.ladm.swg.spatial-unit.spatial-unit> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/bblocks.ttl> a prov:Entity ;
+    dct:format "text/turtle" ;
+    prov:wasAttributedTo _:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 ;
+    prov:wasGeneratedBy [ a prov:Activity ;
+            prov:endedAtTime "2026-12-31T14:33:36.102504"^^xsd:dateTime ;
+            prov:startedAtTime "2026-12-31T14:33:35.866781"^^xsd:dateTime ;
+            prov:used [ a prov:Entity ;
+                    dct:format "application/json" ;
+                    dct:hasVersion "git:df3ab6eb036814e77b4da914b8a3384398896c65" ;
+                    rdfs:seeAlso <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json> ],
+                [ a prov:Entity ;
+                    dct:format "application/yaml" ;
+                    rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ] ;
+            prov:wasAssociatedWith _:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 ] .
+
+<bblocks://ogc.ladm.swg.administrative.restriction> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_Restriction" ;
+    dct:abstract "A restriction (ISO 19152-1 LA_Restriction), such as a servitude, with its LA_RestrictionType."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/restriction/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.restriction> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/restriction/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_Restriction" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "rrr" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.rrr> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.core.source> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_Source" ;
+    dct:abstract "Base for administrative and spatial sources (ISO 19152-1 LA_Source). Not a VersionedObject: a source documents changes and is not versioned itself."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/core/source/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.core.source> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/core/source/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_Source" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "source" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    bblocks:dependsOn <bblocks://ogc.geo.json-fg.feature>,
+        <bblocks://ogc.ladm.swg.core.datatypes> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.party.party> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_Party" ;
+    dct:abstract "A person, organisation or BAUnit that plays a role in land administration (ISO 19152-1 LA_Party), encoded as a JSON-FG feature without geometry."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/party/party/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/party/party/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.party.party> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_Party" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "party" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/schema.yaml> ;
+            prof:hasRole role:schema ] ;
+    bblocks:dependsOn <bblocks://ogc.geo.json-fg.feature>,
+        <bblocks://ogc.ladm.swg.core.datatypes>,
+        <bblocks://ogc.ladm.swg.core.versioned-object> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.spatial-unit.spatial-unit> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_SpatialUnit" ;
+    dct:abstract "A spatial unit (ISO 19152-1 LA_SpatialUnit) as a JSON-FG feature: the geometry goes in 'place' (any CRS) and optionally in 'geometry' (WGS 84)."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/spatial-unit/spatial-unit/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.spatial-unit.spatial-unit> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/spatial-unit/spatial-unit/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_SpatialUnit" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "spatial-unit" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    bblocks:dependsOn <bblocks://ogc.geo.json-fg.feature>,
+        <bblocks://ogc.ladm.swg.core.datatypes>,
+        <bblocks://ogc.ladm.swg.core.versioned-object> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.administrative.rrr> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM LA_RRR" ;
+    dct:abstract "Abstract base for rights, restrictions and responsibilities (ISO 19152-1 LA_RRR): links a party to a BAUnit through one or more administrative sources."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.rrr> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/rrr/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/rrr/index.json> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM LA_RRR" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "rrr" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.yaml> ;
+            prof:hasRole role:schema ] ;
+    bblocks:dependsOn <bblocks://ogc.geo.json-fg.feature>,
+        <bblocks://ogc.ladm.swg.core.datatypes>,
+        <bblocks://ogc.ladm.swg.core.versioned-object> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.core.versioned-object> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "LADM VersionedObject" ;
+    dct:abstract "Version history of every LADM object: system and real-world lifespans, the sources that start and end each version, and lineage."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.core.versioned-object> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/core/versioned-object/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/core/versioned-object/index.json> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM VersionedObject" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "versioning" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml> ;
+            prof:hasRole role:schema ] ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.core.datatypes> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.core.datatypes> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Datatype ;
+    rdfs:label "LADM data types" ;
+    dct:abstract "Data types shared by the LADM blocks: Oid, Fraction, code values, object references, area, volume and currency values."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.core.datatypes> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/core/datatypes/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/core/datatypes/index.json> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2026-12-31"^^xsd:date ;
+    dct:source <https://www.iso.org/standard/81263.html>,
+        <https://www.iso.org/standard/81264.html> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "LADM data types" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "datatype",
+        "ladm" ;
+    prof:hasResource [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml> ;
+            prof:hasRole role:schema ] ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<https://www.iso.org/standard/81263.html> rdfs:label "ISO 19152-1:2024, LADM Part 1: Generic conceptual model" .
+
+<https://www.iso.org/standard/81264.html> rdfs:label "ISO 19152-2:2025, LADM Part 2: Land registration" .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> a skos:ConceptScheme,
+        dcat:Catalog,
+        bblocks:BBlocksRegister ;
+    rdfs:label "Building Blocks - LADM Part 2 (ISO 19152-2) Building Blocks" ;
+    dct:abstract """Implementation building blocks for ISO 19152-2:2025 Land Administration Domain Model (LADM), Part 2: Land registration,
+developed as input to LADM Part 6 (Implementation aspects) in the OGC LADM Standards Working Group.
+"""^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:description """JSON encodings with JSON-LD contexts, SHACL rules and examples for the land registration classes of LADM Part 2,
+plus a profile for a fictional multi-agency jurisdiction (Tellaria) used as a shared worked example.
+The examples are informative, not normative. Work in progress.
+"""^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:modified "2026-12-31T14:33:26.159321"^^xsd:dateTime ;
+    owl:imports <https://opengeospatial.github.io/bblocks/register.json> ;
+    skos:hasTopConcept <bblocks://ogc.ladm.swg.administrative.administrative-source>,
+        <bblocks://ogc.ladm.swg.administrative.baunit>,
+        <bblocks://ogc.ladm.swg.administrative.mortgage>,
+        <bblocks://ogc.ladm.swg.administrative.responsibility>,
+        <bblocks://ogc.ladm.swg.administrative.restriction>,
+        <bblocks://ogc.ladm.swg.administrative.right>,
+        <bblocks://ogc.ladm.swg.administrative.rrr>,
+        <bblocks://ogc.ladm.swg.core.datatypes>,
+        <bblocks://ogc.ladm.swg.core.source>,
+        <bblocks://ogc.ladm.swg.core.versioned-object>,
+        <bblocks://ogc.ladm.swg.party.group-party>,
+        <bblocks://ogc.ladm.swg.party.party>,
+        <bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit>,
+        <bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel>,
+        <bblocks://ogc.ladm.swg.spatial-unit.spatial-unit> ;
+    skos:prefLabel "Building Blocks - LADM Part 2 (ISO 19152-2) Building Blocks" ;
+    prof:hasResource [ rdfs:label "This Building Blocks Register in JSON format" ;
+            dct:type "application/json" ;
+            iana:relation linkrel:self ;
+            oa:hasTarget <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json> ],
+        [ rdfs:label "This Building Blocks Register in RDF Turtle format" ;
+            dct:type "text/turtle" ;
+            iana:relation linkrel:self ;
+            oa:hasTarget <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/bblocks.ttl> ],
+        [ rdfs:label "This Building Blocks Register in JSON-LD format" ;
+            dct:type "application/ld+json" ;
+            iana:relation linkrel:self ;
+            oa:hasTarget <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/bblocks.jsonld> ] ;
+    foaf:homepage <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    bblocks:hasValidationReport <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/report.html> .
+
+_:cb115e36eca8706f0f921250bc7ebfc5ebafdccfcb35f5dee03792b4cc957b6f3e4 a prov:Agent,
+        schema:SoftwareApplication ;
+    rdfs:label "OGC-NA tools" ;
+    dct:hasVersion "0.6.3" ;
+    rdfs:seeAlso <https://github.com/opengeospatial/ogc-na-tools> .
+

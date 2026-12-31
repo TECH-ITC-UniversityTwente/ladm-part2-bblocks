@@ -1,0 +1,61 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_RRR
+allOf:
+- $ref: https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature/schema.yaml
+- type: object
+  required:
+  - id
+  - featureType
+  - properties
+  properties:
+    id:
+      type: string
+      format: uri
+      description: URI of this object, minted by its steward.
+    featureType:
+      enum:
+      - LA_Right
+      - LA_Restriction
+      - LA_Responsibility
+      - LA_Mortgage
+    properties:
+      allOf:
+      - $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+      - type: object
+        required:
+        - rID
+        - type
+        - unit
+        - source
+        properties:
+          rID:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
+          description:
+            type: string
+          type:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
+            description: LA_RightType, LA_RestrictionType or LA_ResponsibilityType,
+              depending on the class.
+          share:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction
+          shareCheck:
+            type: boolean
+          timeSpec:
+            type: string
+          party:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
+            description: Association rrrParty [0..1].
+          unit:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
+            description: 'Association unitRrr [1]: the BAUnit.'
+          source:
+            type: array
+            minItems: 1
+            items:
+              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
+            description: 'Association rrrSource [1..*]: the administrative sources.'
+x-bblocks-metadata:
+  itemIdentifier: ogc.ladm.swg.administrative.rrr
+  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2026-12-31'

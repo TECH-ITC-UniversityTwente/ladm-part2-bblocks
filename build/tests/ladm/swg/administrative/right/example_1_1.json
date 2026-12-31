@@ -1,0 +1,27 @@
+{
+  "type": "Feature",
+  "featureType": "LA_Right",
+  "id": "https://id.registry.tellaria.example/rrr/R-0002",
+  "geometry": null,
+  "place": null,
+  "time": null,
+  "properties": {
+    "rID": {
+      "namespace": "https://id.registry.tellaria.example/rrr/",
+      "localId": "R-0002"
+    },
+    "type": "https://defs.ladm.example/codelist/LA_RightType/ownership",
+    "share": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "shareCheck": true,
+    "party": "https://id.registry.tellaria.example/party/G-01",
+    "unit": "https://id.registry.tellaria.example/baunit/B-102",
+    "source": [
+      "https://id.registry.tellaria.example/source/D-2018-0233"
+    ],
+    "beginLifespanVersion": "2018-06-12T09:00:00Z",
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233"
+  }
+}

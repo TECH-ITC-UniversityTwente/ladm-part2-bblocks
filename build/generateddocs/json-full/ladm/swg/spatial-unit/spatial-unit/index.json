@@ -1,0 +1,50 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.spatial-unit.spatial-unit",
+  "name": "LADM LA_SpatialUnit",
+  "abstract": "A spatial unit (ISO 19152-1 LA_SpatialUnit) as a JSON-FG feature: the geometry goes in 'place' (any CRS) and optionally in 'geometry' (WGS 84).",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+      "link": "https://www.iso.org/standard/81263.html"
+    },
+    {
+      "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+      "link": "https://www.iso.org/standard/81264.html"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "spatial-unit"
+  ],
+  "group": "Spatial unit",
+  "shaclShapes": {
+    "ogc.geo.features.feature": [
+      "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.geo.json-fg.feature",
+    "ogc.ladm.swg.core.datatypes",
+    "ogc.ladm.swg.core.versioned-object"
+  ],
+  "dateOfLastChange": "2026-12-31",
+  "schema": {
+    "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/schema.yaml",
+    "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/schema.json"
+  },
+  "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/spatial-unit/schema.yaml",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/context.jsonld",
+  "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/resolvedProperties.json",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/spatial-unit/",
+  "validationPassed": true,
+  "description": "The UML attribute `geometry` of LA_SpatialUnit is encoded with JSON-FG: `place` carries the geometry in the\nCRS named by `coordRefSys`, and `geometry` may carry a WGS 84 copy for GeoJSON clients.\n\nReferences to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_SpatialUnit\nallOf:\n- $ref: https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature/schema.yaml\n- type: object\n  required:\n  - id\n  - featureType\n  - properties\n  properties:\n    id:\n      type: string\n      format: uri\n      description: URI of this object, minted by its steward.\n    featureType:\n      enum:\n      - LA_SpatialUnit\n      - LA_LegalSpaceParcel\n      - LA_LegalSpaceBuildingUnit\n      - LA_LegalSpaceUtilityNetworkElement\n      - LA_LegalSpaceCivilEngineeringElement\n    properties:\n      allOf:\n      - $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml\n      - type: object\n        required:\n        - suID\n        properties:\n          suID:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid\n          label:\n            type: string\n          area:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/AreaValue\n          volume:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/VolumeValue\n          dimension:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n            description: LA_DimensionType.\n          surfaceRelation:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n            description: LA_SurfaceRelationType.\n          extAddressID:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: Addresses, usually held by another steward.\n          level:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: Association suLevel [0..1].\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.spatial-unit.spatial-unit\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/spatial-unit/spatial-unit"
+}

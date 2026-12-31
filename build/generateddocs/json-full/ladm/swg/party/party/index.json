@@ -1,0 +1,124 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.party.party",
+  "name": "LADM LA_Party",
+  "abstract": "A person, organisation or BAUnit that plays a role in land administration (ISO 19152-1 LA_Party), encoded as a JSON-FG feature without geometry.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+      "link": "https://www.iso.org/standard/81263.html"
+    },
+    {
+      "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+      "link": "https://www.iso.org/standard/81264.html"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "party"
+  ],
+  "group": "Party",
+  "shaclShapes": {
+    "ogc.geo.features.feature": [
+      "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.geo.json-fg.feature",
+    "ogc.ladm.swg.core.datatypes",
+    "ogc.ladm.swg.core.versioned-object"
+  ],
+  "dateOfLastChange": "2026-12-31",
+  "schema": {
+    "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/schema.yaml",
+    "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/schema.json"
+  },
+  "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/party/schema.yaml",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld",
+  "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/resolvedProperties.json",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/party/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/party/party/",
+  "description": "References to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n",
+  "examples": [
+    {
+      "title": "Natural person (P-01, Anna Berg)",
+      "content": "A natural person in the Registry. Her identity is held by the Base registers and referred to by a pseudonymous identifier, never by a national identification number.",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/party/example_1_1.json",
+          "sizeBytes": 656,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Party\",\n  \"id\": \"https://id.registry.tellaria.example/party/P-01\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"pID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/party/\",\n      \"localId\": \"P-01\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_PartyType/naturalPerson\",\n    \"name\": \"Anna Berg\",\n    \"extPID\": [\n      {\n        \"namespace\": \"https://id.persons.tellaria.example/\",\n        \"localId\": \"7f3k9q\"\n      }\n    ],\n    \"beginLifespanVersion\": \"2015-04-02T10:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2015-0101\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/party/example_1_1.jsonld",
+          "sizeBytes": 787,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Party\",\n  \"id\": \"https://id.registry.tellaria.example/party/P-01\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"pID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/party/\",\n      \"localId\": \"P-01\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_PartyType/naturalPerson\",\n    \"name\": \"Anna Berg\",\n    \"extPID\": [\n      {\n        \"namespace\": \"https://id.persons.tellaria.example/\",\n        \"localId\": \"7f3k9q\"\n      }\n    ],\n    \"beginLifespanVersion\": \"2015-04-02T10:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2015-0101\"\n  }\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/party/example_1_1.ttl",
+          "sizeBytes": 243,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n\n<https://id.registry.tellaria.example/party/P-01> a <file:///github/workspace/LA_Party>,\n        <https://defs.ladm.example/codelist/LA_PartyType/naturalPerson>,\n        geojson:Feature .\n\n"
+        }
+      ]
+    },
+    {
+      "title": "Bank with a party role (P-04, Northbank Ltd)",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/party/example_2_1.json",
+          "sizeBytes": 621,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Party\",\n  \"id\": \"https://id.registry.tellaria.example/party/P-04\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"pID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/party/\",\n      \"localId\": \"P-04\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson\",\n    \"name\": \"Northbank Ltd\",\n    \"role\": [\n      \"https://defs.ladm.example/codelist/LA_PartyRoleType/bank\"\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/M-2018-0234\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/party/example_2_1.jsonld",
+          "sizeBytes": 752,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Party\",\n  \"id\": \"https://id.registry.tellaria.example/party/P-04\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"pID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/party/\",\n      \"localId\": \"P-04\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson\",\n    \"name\": \"Northbank Ltd\",\n    \"role\": [\n      \"https://defs.ladm.example/codelist/LA_PartyRoleType/bank\"\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/M-2018-0234\"\n  }\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/party/example_2_1.ttl",
+          "sizeBytes": 246,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n\n<https://id.registry.tellaria.example/party/P-04> a <file:///github/workspace/LA_Party>,\n        <https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson>,\n        geojson:Feature .\n\n"
+        }
+      ]
+    },
+    {
+      "title": "BAUnit as party (P-15, owner of B-105)",
+      "content": "The right of way R-0006 benefits whoever owns B-105. The party has type baunit and refers to the BAUnit it stands for.",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/party/example_3_1.json",
+          "sizeBytes": 605,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Party\",\n  \"id\": \"https://id.registry.tellaria.example/party/P-15\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"pID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/party/\",\n      \"localId\": \"P-15\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_PartyType/baunit\",\n    \"name\": \"Owner of B-105\",\n    \"unit\": [\n      \"https://id.registry.tellaria.example/baunit/B-105\"\n    ],\n    \"beginLifespanVersion\": \"2004-03-08T11:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2004-0118\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/party/example_3_1.jsonld",
+          "sizeBytes": 736,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_Party\",\n  \"id\": \"https://id.registry.tellaria.example/party/P-15\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"pID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/party/\",\n      \"localId\": \"P-15\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_PartyType/baunit\",\n    \"name\": \"Owner of B-105\",\n    \"unit\": [\n      \"https://id.registry.tellaria.example/baunit/B-105\"\n    ],\n    \"beginLifespanVersion\": \"2004-03-08T11:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2004-0118\"\n  }\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/party/example_3_1.ttl",
+          "sizeBytes": 236,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n\n<https://id.registry.tellaria.example/party/P-15> a <file:///github/workspace/LA_Party>,\n        <https://defs.ladm.example/codelist/LA_PartyType/baunit>,\n        geojson:Feature .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_Party\nallOf:\n- $ref: https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature/schema.yaml\n- type: object\n  required:\n  - id\n  - featureType\n  - properties\n  properties:\n    id:\n      type: string\n      format: uri\n      description: URI of this object, minted by its steward.\n    featureType:\n      enum:\n      - LA_Party\n      - LA_GroupParty\n    properties:\n      allOf:\n      - $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml\n      - type: object\n        required:\n        - pID\n        - type\n        properties:\n          pID:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid\n          type:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n            description: 'LA_PartyType: naturalPerson, nonNaturalPerson, baunit or\n              group.'\n          name:\n            type: string\n          extPID:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid\n            description: Identifiers of the party in external registers. Profiles\n              may require pseudonymous identifiers.\n          role:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n            description: LA_PartyRoleType values.\n          humanSex:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n          civilStatus:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n          photo:\n            type: array\n            items:\n              type: string\n              format: uri\n          fingerPrint:\n            type: string\n            format: uri\n          signature:\n            type: string\n            format: uri\n          unit:\n            type: array\n            items:\n              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n            description: 'Association baunitAsParty: the BAUnits this party stands\n              for, when the party type is baunit.'\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.party.party\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/party/party"
+}

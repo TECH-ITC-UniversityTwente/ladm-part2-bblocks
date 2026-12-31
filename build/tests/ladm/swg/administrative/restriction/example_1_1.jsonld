@@ -1,0 +1,25 @@
+{
+  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/context.jsonld",
+  "type": "Feature",
+  "featureType": "LA_Restriction",
+  "id": "https://id.registry.tellaria.example/rrr/R-0006",
+  "geometry": null,
+  "place": null,
+  "time": null,
+  "properties": {
+    "rID": {
+      "namespace": "https://id.registry.tellaria.example/rrr/",
+      "localId": "R-0006"
+    },
+    "type": "https://defs.ladm.example/codelist/LA_RestrictionType/servitude",
+    "partyRequired": true,
+    "description": "Right of way along the footpath to A-105",
+    "party": "https://id.registry.tellaria.example/party/P-15",
+    "unit": "https://id.registry.tellaria.example/baunit/B-104",
+    "source": [
+      "https://id.registry.tellaria.example/source/D-2004-0118"
+    ],
+    "beginLifespanVersion": "2004-03-08T11:00:00Z",
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118"
+  }
+}

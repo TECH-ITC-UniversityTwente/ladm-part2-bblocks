@@ -1,0 +1,38 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.core.datatypes",
+  "name": "LADM data types",
+  "abstract": "Data types shared by the LADM blocks: Oid, Fraction, code values, object references, area, volume and currency values.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "datatype",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+      "link": "https://www.iso.org/standard/81263.html"
+    },
+    {
+      "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+      "link": "https://www.iso.org/standard/81264.html"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "datatype"
+  ],
+  "group": "Core",
+  "shaclShapes": {},
+  "dateOfLastChange": "2026-12-31",
+  "schema": {
+    "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml",
+    "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json"
+  },
+  "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/core/datatypes/schema.yaml",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/core/datatypes/",
+  "validationPassed": true,
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM data types\ndescription: Encodings of the ISO 19152-1 data types used by the land registration\n  blocks.\n$defs:\n  Oid:\n    type: object\n    description: 'ISO 19152-1 Oid: object identifier made of a namespace and a local\n      identifier.'\n    required:\n    - namespace\n    - localId\n    properties:\n      namespace:\n        type: string\n      localId:\n        type: string\n  Fraction:\n    type: object\n    description: ISO 19152-1 Fraction, used for shares.\n    required:\n    - numerator\n    - denominator\n    properties:\n      numerator:\n        type: integer\n        minimum: 0\n      denominator:\n        type: integer\n        minimum: 1\n  CodeValue:\n    type: string\n    format: uri\n    description: A code list value, given as the URI of a SKOS concept. Labels are\n      not sent with the data.\n  Ref:\n    type: string\n    format: uri\n    description: Reference to another LADM object by URI. May be a version URI ({URI}/v/{n})\n      where the reference is legal evidence.\n  DateTime:\n    type: string\n    format: date-time\n  AreaValue:\n    type: object\n    description: ISO 19152-1 LA_AreaValue. areaSize in square metres.\n    required:\n    - areaSize\n    - type\n    properties:\n      areaSize:\n        type: number\n        minimum: 0\n      type:\n        $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n  VolumeValue:\n    type: object\n    description: ISO 19152-1 LA_VolumeValue. volumeSize in cubic metres.\n    required:\n    - volumeSize\n    - type\n    properties:\n      volumeSize:\n        type: number\n        minimum: 0\n      type:\n        $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n  Currency:\n    type: object\n    description: Monetary amount with an ISO 4217 currency code.\n    required:\n    - value\n    - currency\n    properties:\n      value:\n        type: number\n        minimum: 0\n      currency:\n        type: string\n        pattern: ^[A-Z]{3}$\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.core.datatypes\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/core/datatypes"
+}

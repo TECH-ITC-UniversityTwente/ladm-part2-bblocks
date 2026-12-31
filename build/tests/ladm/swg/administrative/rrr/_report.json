@@ -1,0 +1,14 @@
+{
+  "title": "Validation report for ogc.ladm.swg.administrative.rrr - LADM LA_RRR",
+  "bblockName": "LADM LA_RRR",
+  "bblockId": "ogc.ladm.swg.administrative.rrr",
+  "result": true,
+  "items": [],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0
+  }
+}

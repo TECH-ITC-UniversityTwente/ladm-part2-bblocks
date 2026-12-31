@@ -1,0 +1,22 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_Restriction
+allOf:
+- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/schema.yaml
+- type: object
+  properties:
+    featureType:
+      enum:
+      - LA_Restriction
+      - LA_Mortgage
+    properties:
+      type: object
+      properties:
+        partyRequired:
+          type: boolean
+        type:
+          description: LA_RestrictionType.
+x-bblocks-metadata:
+  itemIdentifier: ogc.ladm.swg.administrative.restriction
+  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2026-12-31'

@@ -1,0 +1,59 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_SpatialUnit
+allOf:
+- $ref: https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature/schema.yaml
+- type: object
+  required:
+  - id
+  - featureType
+  - properties
+  properties:
+    id:
+      type: string
+      format: uri
+      description: URI of this object, minted by its steward.
+    featureType:
+      enum:
+      - LA_SpatialUnit
+      - LA_LegalSpaceParcel
+      - LA_LegalSpaceBuildingUnit
+      - LA_LegalSpaceUtilityNetworkElement
+      - LA_LegalSpaceCivilEngineeringElement
+    properties:
+      allOf:
+      - $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+      - type: object
+        required:
+        - suID
+        properties:
+          suID:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
+          label:
+            type: string
+          area:
+            type: array
+            items:
+              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/AreaValue
+          volume:
+            type: array
+            items:
+              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/VolumeValue
+          dimension:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
+            description: LA_DimensionType.
+          surfaceRelation:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
+            description: LA_SurfaceRelationType.
+          extAddressID:
+            type: array
+            items:
+              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
+            description: Addresses, usually held by another steward.
+          level:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
+            description: Association suLevel [0..1].
+x-bblocks-metadata:
+  itemIdentifier: ogc.ladm.swg.spatial-unit.spatial-unit
+  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2026-12-31'

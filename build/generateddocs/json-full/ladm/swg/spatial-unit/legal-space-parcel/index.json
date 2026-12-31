@@ -1,0 +1,77 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.spatial-unit.legal-space-parcel",
+  "name": "LADM LA_LegalSpaceParcel",
+  "abstract": "A parcel (ISO 19152-2 LA_LegalSpaceParcel): a spatial unit with its parcel use types.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+      "link": "https://www.iso.org/standard/81263.html"
+    },
+    {
+      "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+      "link": "https://www.iso.org/standard/81264.html"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "spatial-unit",
+    "parcel"
+  ],
+  "group": "Spatial unit",
+  "shaclShapes": {
+    "ogc.geo.features.feature": [
+      "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.ladm.swg.core.datatypes",
+    "ogc.ladm.swg.spatial-unit.spatial-unit"
+  ],
+  "dateOfLastChange": "2026-12-31",
+  "schema": {
+    "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/schema.yaml",
+    "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/schema.json"
+  },
+  "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/legal-space-parcel/schema.yaml",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/context.jsonld",
+  "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/resolvedProperties.json",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/spatial-unit/legal-space-parcel/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/spatial-unit/legal-space-parcel/",
+  "description": "References to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n",
+  "examples": [
+    {
+      "title": "Parcel A-102",
+      "content": "Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the scenario's CRS is settled.",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/spatial-unit/legal-space-parcel/example_1_1.json",
+          "sizeBytes": 1290,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_LegalSpaceParcel\",\n  \"id\": \"https://id.cadastre.tellaria.example/spatialunit/A-102\",\n  \"coordRefSys\": \"http://www.opengis.net/def/crs/EPSG/0/25832\",\n  \"place\": {\n    \"type\": \"Polygon\",\n    \"coordinates\": [\n      [\n        [\n          500120,\n          5800000\n        ],\n        [\n          500140,\n          5800000\n        ],\n        [\n          500140,\n          5800024\n        ],\n        [\n          500120,\n          5800024\n        ],\n        [\n          500120,\n          5800000\n        ]\n      ]\n    ]\n  },\n  \"geometry\": null,\n  \"time\": null,\n  \"properties\": {\n    \"suID\": {\n      \"namespace\": \"https://id.cadastre.tellaria.example/spatialunit/\",\n      \"localId\": \"A-102\"\n    },\n    \"label\": \"A-102\",\n    \"type\": [\n      \"https://defs.ladm.example/codelist/LA_ParcelUseType/residential\"\n    ],\n    \"area\": [\n      {\n        \"areaSize\": 480,\n        \"type\": \"https://defs.ladm.example/codelist/LA_AreaType/officialArea\"\n      }\n    ],\n    \"dimension\": \"https://defs.ladm.example/codelist/LA_DimensionType/2D\",\n    \"extAddressID\": [\n      \"https://id.ashford.tellaria.example/address/ML-3\"\n    ],\n    \"beginLifespanVersion\": \"1998-05-14T08:00:00Z\",\n    \"beginEvent\": \"https://id.cadastre.tellaria.example/spatialsource/S-1998-0031\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/spatial-unit/legal-space-parcel/example_1_1.jsonld",
+          "sizeBytes": 1441,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_LegalSpaceParcel\",\n  \"id\": \"https://id.cadastre.tellaria.example/spatialunit/A-102\",\n  \"coordRefSys\": \"http://www.opengis.net/def/crs/EPSG/0/25832\",\n  \"place\": {\n    \"type\": \"Polygon\",\n    \"coordinates\": [\n      [\n        [\n          500120,\n          5800000\n        ],\n        [\n          500140,\n          5800000\n        ],\n        [\n          500140,\n          5800024\n        ],\n        [\n          500120,\n          5800024\n        ],\n        [\n          500120,\n          5800000\n        ]\n      ]\n    ]\n  },\n  \"geometry\": null,\n  \"time\": null,\n  \"properties\": {\n    \"suID\": {\n      \"namespace\": \"https://id.cadastre.tellaria.example/spatialunit/\",\n      \"localId\": \"A-102\"\n    },\n    \"label\": \"A-102\",\n    \"type\": [\n      \"https://defs.ladm.example/codelist/LA_ParcelUseType/residential\"\n    ],\n    \"area\": [\n      {\n        \"areaSize\": 480,\n        \"type\": \"https://defs.ladm.example/codelist/LA_AreaType/officialArea\"\n      }\n    ],\n    \"dimension\": \"https://defs.ladm.example/codelist/LA_DimensionType/2D\",\n    \"extAddressID\": [\n      \"https://id.ashford.tellaria.example/address/ML-3\"\n    ],\n    \"beginLifespanVersion\": \"1998-05-14T08:00:00Z\",\n    \"beginEvent\": \"https://id.cadastre.tellaria.example/spatialsource/S-1998-0031\"\n  }\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/spatial-unit/legal-space-parcel/example_1_1.ttl",
+          "sizeBytes": 739,
+          "code": "@prefix dct: <http://purl.org/dc/terms/> .\n@prefix geojson: <https://purl.org/geojson/vocab#> .\n@prefix ns1: <http://www.opengis.net/def/glossary/term/> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://id.cadastre.tellaria.example/spatialunit/A-102> a <file:///github/workspace/LA_LegalSpaceParcel>,\n        <https://defs.ladm.example/codelist/LA_ParcelUseType/residential>,\n        geojson:Feature ;\n    dct:spatial [ a geojson:Polygon ;\n            geojson:coordinates ( ( ( 500120 5800000 ) ( 500140 5800000 ) ( 500140 5800024 ) ( 500120 5800024 ) ( 500120 5800000 ) ) ) ] ;\n    ns1:CoordinateReferenceSystemCRS \"http://www.opengis.net/def/crs/EPSG/0/25832\" .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_LegalSpaceParcel\nallOf:\n- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/schema.yaml\n- type: object\n  properties:\n    featureType:\n      const: LA_LegalSpaceParcel\n    properties:\n      type: object\n      properties:\n        type:\n          type: array\n          items:\n            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n          description: LA_ParcelUseType values.\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.spatial-unit.legal-space-parcel\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/spatial-unit/legal-space-parcel"
+}

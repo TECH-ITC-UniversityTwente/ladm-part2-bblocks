@@ -1,0 +1,39 @@
+{
+  "type": "Feature",
+  "featureType": "LA_GroupParty",
+  "id": "https://id.registry.tellaria.example/party/G-01",
+  "geometry": null,
+  "place": null,
+  "time": null,
+  "properties": {
+    "pID": {
+      "namespace": "https://id.registry.tellaria.example/party/",
+      "localId": "G-01"
+    },
+    "type": "https://defs.ladm.example/codelist/LA_PartyType/group",
+    "name": "Okafor couple",
+    "groupID": {
+      "namespace": "https://id.registry.tellaria.example/group/",
+      "localId": "G-01"
+    },
+    "groupType": "https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity",
+    "parties": [
+      {
+        "party": "https://id.registry.tellaria.example/party/P-02",
+        "share": {
+          "numerator": 1,
+          "denominator": 2
+        }
+      },
+      {
+        "party": "https://id.registry.tellaria.example/party/P-03",
+        "share": {
+          "numerator": 1,
+          "denominator": 2
+        }
+      }
+    ],
+    "beginLifespanVersion": "2018-06-12T09:00:00Z",
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233"
+  }
+}

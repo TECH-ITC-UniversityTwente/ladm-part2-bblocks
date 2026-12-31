@@ -1,0 +1,44 @@
+Validation report for ogc.ladm.swg.party.group-party - LADM LA_GroupParty
+=== General ===
+Test was expected to fail and it did.
+=== End General ===
+
+=== Files ===
+Using single-member-fail.json from test resources
+JSON-LD context is present - uplifting
+Output JSON-LD single-member-fail.jsonld created
+Output Turtle single-member-fail.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+
+** Validation error **
+ValidationError: [{'party': 'https://id.registry.tellaria.example/party/P-02'}] is too short
+
+Failed validating 'minItems' in schema['allOf'][1]['properties']['properties']['properties']['parties']:
+    {'type': 'array',
+     'minItems': 2,
+     'description': 'Association class LA_PartyMember: the member parties '
+                    'and their shares.',
+     'items': {'type': 'object',
+               'required': ['party'],
+               'properties': {'party': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref'},
+                              'share': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction'},
+                              'beginLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'},
+                              'endLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'}}}}
+
+On instance['properties']['parties']:
+    [{'party': 'https://id.registry.tellaria.example/party/P-02'}]
+=== End JSON Schema ===
+
+=== SHACL ===
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
+Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
+ - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/party/G-99>
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:LinkShape: *none*
+
+=== End SHACL ===
+

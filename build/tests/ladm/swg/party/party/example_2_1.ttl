@@ -1,0 +1,6 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+
+<https://id.registry.tellaria.example/party/P-04> a <file:///github/workspace/LA_Party>,
+        <https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson>,
+        geojson:Feature .
+

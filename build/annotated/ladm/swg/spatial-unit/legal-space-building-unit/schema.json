@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LADM LA_LegalSpaceBuildingUnit",
+  "allOf": [
+    {
+      "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "featureType": {
+          "const": "LA_LegalSpaceBuildingUnit"
+        },
+        "properties": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
+              "description": "LA_BuildingUnitType: individual or shared."
+            },
+            "extPhysicalBuildingUnitID": {
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref",
+              "description": "The physical building unit, usually held by another steward."
+            }
+          }
+        }
+      }
+    }
+  ],
+  "x-bblocks-metadata": {
+    "itemIdentifier": "ogc.ladm.swg.spatial-unit.legal-space-building-unit",
+    "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2026-12-31"
+  }
+}

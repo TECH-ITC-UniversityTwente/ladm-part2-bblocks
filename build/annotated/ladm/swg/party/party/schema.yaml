@@ -1,0 +1,71 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_Party
+allOf:
+- $ref: https://opengeospatial.github.io/bblocks/annotated-schemas/geo/json-fg/feature/schema.yaml
+- type: object
+  required:
+  - id
+  - featureType
+  - properties
+  properties:
+    id:
+      type: string
+      format: uri
+      description: URI of this object, minted by its steward.
+    featureType:
+      enum:
+      - LA_Party
+      - LA_GroupParty
+    properties:
+      allOf:
+      - $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+      - type: object
+        required:
+        - pID
+        - type
+        properties:
+          pID:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
+          type:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
+            description: 'LA_PartyType: naturalPerson, nonNaturalPerson, baunit or
+              group.'
+          name:
+            type: string
+          extPID:
+            type: array
+            items:
+              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
+            description: Identifiers of the party in external registers. Profiles
+              may require pseudonymous identifiers.
+          role:
+            type: array
+            items:
+              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
+            description: LA_PartyRoleType values.
+          humanSex:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
+          civilStatus:
+            $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
+          photo:
+            type: array
+            items:
+              type: string
+              format: uri
+          fingerPrint:
+            type: string
+            format: uri
+          signature:
+            type: string
+            format: uri
+          unit:
+            type: array
+            items:
+              $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
+            description: 'Association baunitAsParty: the BAUnits this party stands
+              for, when the party type is baunit.'
+x-bblocks-metadata:
+  itemIdentifier: ogc.ladm.swg.party.party
+  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2026-12-31'

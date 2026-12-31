@@ -1,0 +1,6 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+
+<https://id.registry.tellaria.example/rrr/R-0006> a <file:///github/workspace/LA_Restriction>,
+        <https://defs.ladm.example/codelist/LA_RestrictionType/servitude>,
+        geojson:Feature .
+

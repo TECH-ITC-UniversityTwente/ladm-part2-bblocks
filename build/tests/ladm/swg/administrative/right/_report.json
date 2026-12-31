@@ -1,0 +1,604 @@
+{
+  "title": "Validation report for ogc.ladm.swg.administrative.right - LADM LA_Right",
+  "bblockName": "LADM LA_Right",
+  "bblockId": "ogc.ladm.swg.administrative.right",
+  "result": true,
+  "items": [
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": false,
+        "filename": "_sources/administrative/right/tests/ended-right.json",
+        "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/right/tests/ended-right.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using ended-right.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "ended-right.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD ended-right.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "ended-right.ttl",
+              "size": 3,
+              "isError": false,
+              "message": "Output Turtle ended-right.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "focusNodes": {
+                "geojson:FeatureShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0001>"
+                  ]
+                },
+                "geojson:GeometryShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape": {
+                  "nodes": []
+                },
+                "geojson:LinkShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0001>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/administrative/right/tests/ended-without-end-event-fail.json",
+        "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/right/tests/ended-without-end-event-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using ended-without-end-event-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "ended-without-end-event-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD ended-without-end-event-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "ended-without-end-event-fail.ttl",
+              "size": 3,
+              "isError": false,
+              "message": "Output Turtle ended-without-end-event-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'endEvent' is a dependency of 'endLifespanVersion'",
+              "isError": true,
+              "message": "ValidationError: 'endEvent' is a dependency of 'endLifespanVersion'\n\nFailed validating 'dependentRequired' in schema['allOf'][0]['allOf'][1]['properties']['properties']['allOf'][0]:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'LADM VersionedObject properties',\n     'description': 'Properties of ISO 19152-1 VersionedObject, used '\n                    \"inside the 'properties' member of every versioned \"\n                    'LADM feature.',\n     'type': 'object',\n     'required': ['beginEvent'],\n     'properties': {'beginLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime',\n                                             'description': 'Start of this '\n                                                            'version in '\n                                                            'the system.'},\n                    'endLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime',\n                                           'description': 'End of this '\n                                                          'version in the '\n                                                          'system; absent '\n                                                          'for the current '\n                                                          'version.'},\n                    'beginRealWorldLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'},\n                    'endRealWorldLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'},\n                    'quality': {'type': 'array',\n                                'items': {'type': 'object'},\n                                'description': 'ISO 19157 quality '\n                                               'elements.'},\n                    'responsibleParty': {'type': 'array',\n                                         'items': {'type': 'object'},\n                                         'description': 'VersionedObject.source '\n                                                        'in ISO 19152-1 '\n                                                        '(ISO 19115 '\n                                                        'CI_Responsibility). '\n                                                        'Renamed because '\n                                                        \"'source' is also \"\n                                                        'the role name of '\n                                                        'the associations '\n                                                        'to LA_Source '\n                                                        '(rrrSource, '\n                                                        'unitSource).'},\n                    'beginEvent': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',\n                                   'description': 'The LA_Source that '\n                                                  'started this version '\n                                                  \"(association 'begin', \"\n                                                  \"role 'event', [1]).\"},\n                    'endEvent': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',\n                                 'description': 'The LA_Source that ended '\n                                                'this version (association '\n                                                \"'end', role 'event', \"\n                                                '[0..1]).'},\n                    'derivedFrom': {'type': 'array',\n                                    'items': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref'},\n                                    'description': 'Implementation '\n                                                   'extension, not in ISO '\n                                                   '19152-1: the '\n                                                   'predecessor objects '\n                                                   'this object was '\n                                                   'derived from, for '\n                                                   'example the parent '\n                                                   'parcel of a '\n                                                   'subdivision (W3C PROV '\n                                                   'wasDerivedFrom).'}},\n     'dependentRequired': {'endLifespanVersion': ['endEvent']},\n     'x-bblocks-metadata': {'itemIdentifier': 'ogc.ladm.swg.core.versioned-object',\n                            'register': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-31'}}\n\nOn instance['properties']:\n    {'rID': {'namespace': 'https://id.registry.tellaria.example/rrr/',\n             'localId': 'R-0002'},\n     'type': 'https://defs.ladm.example/codelist/LA_RightType/ownership',\n     'party': 'https://id.registry.tellaria.example/party/G-01',\n     'unit': 'https://id.registry.tellaria.example/baunit/B-102',\n     'source': ['https://id.registry.tellaria.example/source/D-2018-0233'],\n     'beginLifespanVersion': '2018-06-12T09:00:00Z',\n     'beginEvent': 'https://id.registry.tellaria.example/source/D-2018-0233',\n     'endLifespanVersion': '2027-03-15T10:00:00Z'}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "focusNodes": {
+                "geojson:FeatureShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0002>"
+                  ]
+                },
+                "geojson:GeometryShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape": {
+                  "nodes": []
+                },
+                "geojson:LinkShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0002>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/administrative/right/tests/missing-begin-event-fail.json",
+        "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/right/tests/missing-begin-event-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using missing-begin-event-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "missing-begin-event-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD missing-begin-event-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "missing-begin-event-fail.ttl",
+              "size": 3,
+              "isError": false,
+              "message": "Output Turtle missing-begin-event-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'beginEvent' is a required property",
+              "isError": true,
+              "message": "ValidationError: 'beginEvent' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['allOf'][1]['properties']['properties']['allOf'][0]:\n    {'$schema': 'https://json-schema.org/draft/2020-12/schema',\n     'title': 'LADM VersionedObject properties',\n     'description': 'Properties of ISO 19152-1 VersionedObject, used '\n                    \"inside the 'properties' member of every versioned \"\n                    'LADM feature.',\n     'type': 'object',\n     'required': ['beginEvent'],\n     'properties': {'beginLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime',\n                                             'description': 'Start of this '\n                                                            'version in '\n                                                            'the system.'},\n                    'endLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime',\n                                           'description': 'End of this '\n                                                          'version in the '\n                                                          'system; absent '\n                                                          'for the current '\n                                                          'version.'},\n                    'beginRealWorldLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'},\n                    'endRealWorldLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'},\n                    'quality': {'type': 'array',\n                                'items': {'type': 'object'},\n                                'description': 'ISO 19157 quality '\n                                               'elements.'},\n                    'responsibleParty': {'type': 'array',\n                                         'items': {'type': 'object'},\n                                         'description': 'VersionedObject.source '\n                                                        'in ISO 19152-1 '\n                                                        '(ISO 19115 '\n                                                        'CI_Responsibility). '\n                                                        'Renamed because '\n                                                        \"'source' is also \"\n                                                        'the role name of '\n                                                        'the associations '\n                                                        'to LA_Source '\n                                                        '(rrrSource, '\n                                                        'unitSource).'},\n                    'beginEvent': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',\n                                   'description': 'The LA_Source that '\n                                                  'started this version '\n                                                  \"(association 'begin', \"\n                                                  \"role 'event', [1]).\"},\n                    'endEvent': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',\n                                 'description': 'The LA_Source that ended '\n                                                'this version (association '\n                                                \"'end', role 'event', \"\n                                                '[0..1]).'},\n                    'derivedFrom': {'type': 'array',\n                                    'items': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref'},\n                                    'description': 'Implementation '\n                                                   'extension, not in ISO '\n                                                   '19152-1: the '\n                                                   'predecessor objects '\n                                                   'this object was '\n                                                   'derived from, for '\n                                                   'example the parent '\n                                                   'parcel of a '\n                                                   'subdivision (W3C PROV '\n                                                   'wasDerivedFrom).'}},\n     'dependentRequired': {'endLifespanVersion': ['endEvent']},\n     'x-bblocks-metadata': {'itemIdentifier': 'ogc.ladm.swg.core.versioned-object',\n                            'register': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2026-12-31'}}\n\nOn instance['properties']:\n    {'rID': {'namespace': 'https://id.registry.tellaria.example/rrr/',\n             'localId': 'R-0002'},\n     'type': 'https://defs.ladm.example/codelist/LA_RightType/ownership',\n     'party': 'https://id.registry.tellaria.example/party/G-01',\n     'unit': 'https://id.registry.tellaria.example/baunit/B-102',\n     'source': ['https://id.registry.tellaria.example/source/D-2018-0233'],\n     'beginLifespanVersion': '2018-06-12T09:00:00Z'}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "focusNodes": {
+                "geojson:FeatureShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0002>"
+                  ]
+                },
+                "geojson:GeometryShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape": {
+                  "nodes": []
+                },
+                "geojson:LinkShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0002>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/administrative/right/tests/missing-source-fail.json",
+        "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/administrative/right/tests/missing-source-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using missing-source-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "missing-source-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD missing-source-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "missing-source-fail.ttl",
+              "size": 3,
+              "isError": false,
+              "message": "Output Turtle missing-source-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'source' is a required property",
+              "isError": true,
+              "message": "ValidationError: 'source' is a required property\n\nFailed validating 'required' in schema['allOf'][0]['allOf'][1]['properties']['properties']['allOf'][1]:\n    {'type': 'object',\n     'required': ['rID', 'type', 'unit', 'source'],\n     'properties': {'rID': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid'},\n                    'description': {'type': 'string'},\n                    'type': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue',\n                             'description': 'LA_RightType, '\n                                            'LA_RestrictionType or '\n                                            'LA_ResponsibilityType, '\n                                            'depending on the class.'},\n                    'share': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction'},\n                    'shareCheck': {'type': 'boolean'},\n                    'timeSpec': {'type': 'string'},\n                    'party': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',\n                              'description': 'Association rrrParty '\n                                             '[0..1].'},\n                    'unit': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',\n                             'description': 'Association unitRrr [1]: the '\n                                            'BAUnit.'},\n                    'source': {'type': 'array',\n                               'minItems': 1,\n                               'items': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref'},\n                               'description': 'Association rrrSource '\n                                              '[1..*]: the administrative '\n                                              'sources.'}}}\n\nOn instance['properties']:\n    {'rID': {'namespace': 'https://id.registry.tellaria.example/rrr/',\n             'localId': 'R-0002'},\n     'type': 'https://defs.ladm.example/codelist/LA_RightType/ownership',\n     'party': 'https://id.registry.tellaria.example/party/G-01',\n     'unit': 'https://id.registry.tellaria.example/baunit/B-102',\n     'beginLifespanVersion': '2018-06-12T09:00:00Z',\n     'beginEvent': 'https://id.registry.tellaria.example/source/D-2018-0233'}"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "focusNodes": {
+                "geojson:FeatureShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0002>"
+                  ]
+                },
+                "geojson:GeometryShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape": {
+                  "nodes": []
+                },
+                "geojson:LinkShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0002>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/ladm/swg/administrative/right/example_1_1.json",
+        "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/right/example_1_1.json",
+        "exampleIndex": 1,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using example_1_1.json from examples"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "example_1_1.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD example_1_1.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "example_1_1.ttl",
+              "size": 3,
+              "isError": false,
+              "message": "Output Turtle example_1_1.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "focusNodes": {
+                "geojson:FeatureShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0002>"
+                  ]
+                },
+                "geojson:GeometryShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape": {
+                  "nodes": []
+                },
+                "geojson:LinkShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0002>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/ladm/swg/administrative/right/example_2_1.json",
+        "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/administrative/right/example_2_1.json",
+        "exampleIndex": 2,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using example_2_1.json from examples"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "example_2_1.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD example_2_1.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "example_2_1.ttl",
+              "size": 3,
+              "isError": false,
+              "message": "Output Turtle example_2_1.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "focusNodes": {
+                "geojson:FeatureShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0008>"
+                  ]
+                },
+                "geojson:GeometryShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape": {
+                  "nodes": []
+                },
+                "geojson:LinkShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0008>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0
+  }
+}

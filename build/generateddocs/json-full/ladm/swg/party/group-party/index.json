@@ -1,0 +1,76 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.party.group-party",
+  "name": "LADM LA_GroupParty",
+  "abstract": "A group of parties with a shared interest, such as a couple or an association (ISO 19152-1 LA_GroupParty), with the members and their shares (LA_PartyMember).",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+      "link": "https://www.iso.org/standard/81263.html"
+    },
+    {
+      "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+      "link": "https://www.iso.org/standard/81264.html"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "party"
+  ],
+  "group": "Party",
+  "shaclShapes": {
+    "ogc.geo.features.feature": [
+      "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.ladm.swg.core.datatypes",
+    "ogc.ladm.swg.party.party"
+  ],
+  "dateOfLastChange": "2026-12-31",
+  "schema": {
+    "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/schema.yaml",
+    "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/schema.json"
+  },
+  "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/group-party/schema.yaml",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/context.jsonld",
+  "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/resolvedProperties.json",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/party/group-party/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/party/group-party/",
+  "description": "`groupType` carries the LA_GroupPartyType value. In ISO 19152-1 this attribute is called `type` and\nredefines `LA_Party.type`; this encoding keeps `type` for the LA_PartyType value (always *group*) and\nuses `groupType` for the kind of group.\n",
+  "examples": [
+    {
+      "title": "Couple owning A-102 (G-01)",
+      "content": "Ben and Clara Okafor, each with a share of 1/2. The group type is a Tellaria value that is narrower than the generic value family.",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/group-party/example_1_1.json",
+          "sizeBytes": 1094,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_GroupParty\",\n  \"id\": \"https://id.registry.tellaria.example/party/G-01\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"pID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/party/\",\n      \"localId\": \"G-01\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_PartyType/group\",\n    \"name\": \"Okafor couple\",\n    \"groupID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/group/\",\n      \"localId\": \"G-01\"\n    },\n    \"groupType\": \"https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity\",\n    \"parties\": [\n      {\n        \"party\": \"https://id.registry.tellaria.example/party/P-02\",\n        \"share\": {\n          \"numerator\": 1,\n          \"denominator\": 2\n        }\n      },\n      {\n        \"party\": \"https://id.registry.tellaria.example/party/P-03\",\n        \"share\": {\n          \"numerator\": 1,\n          \"denominator\": 2\n        }\n      }\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2018-0233\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/group-party/example_1_1.jsonld",
+          "sizeBytes": 1231,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_GroupParty\",\n  \"id\": \"https://id.registry.tellaria.example/party/G-01\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"pID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/party/\",\n      \"localId\": \"G-01\"\n    },\n    \"type\": \"https://defs.ladm.example/codelist/LA_PartyType/group\",\n    \"name\": \"Okafor couple\",\n    \"groupID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/group/\",\n      \"localId\": \"G-01\"\n    },\n    \"groupType\": \"https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity\",\n    \"parties\": [\n      {\n        \"party\": \"https://id.registry.tellaria.example/party/P-02\",\n        \"share\": {\n          \"numerator\": 1,\n          \"denominator\": 2\n        }\n      },\n      {\n        \"party\": \"https://id.registry.tellaria.example/party/P-03\",\n        \"share\": {\n          \"numerator\": 1,\n          \"denominator\": 2\n        }\n      }\n    ],\n    \"beginLifespanVersion\": \"2018-06-12T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-2018-0233\"\n  }\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/party/group-party/example_1_1.ttl",
+          "sizeBytes": 240,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n\n<https://id.registry.tellaria.example/party/G-01> a <file:///github/workspace/LA_GroupParty>,\n        <https://defs.ladm.example/codelist/LA_PartyType/group>,\n        geojson:Feature .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_GroupParty\nallOf:\n- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/schema.yaml\n- type: object\n  properties:\n    featureType:\n      const: LA_GroupParty\n    properties:\n      type: object\n      required:\n      - groupID\n      - groupType\n      - parties\n      properties:\n        type:\n          const: https://defs.ladm.example/codelist/LA_PartyType/group\n        groupID:\n          $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid\n        groupType:\n          $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n          description: LA_GroupPartyType. Named 'type' in ISO 19152-1, where it redefines\n            LA_Party.type; renamed here so that both values can be given.\n        parties:\n          type: array\n          minItems: 2\n          description: 'Association class LA_PartyMember: the member parties and their\n            shares.'\n          items:\n            type: object\n            required:\n            - party\n            properties:\n              party:\n                $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref\n              share:\n                $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction\n              beginLifespanVersion:\n                $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime\n              endLifespanVersion:\n                $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.party.group-party\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2026-12-31'\n",
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/party/group-party"
+}

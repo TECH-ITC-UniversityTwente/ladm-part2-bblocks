@@ -1,0 +1,57 @@
+{
+  "type": "Feature",
+  "featureType": "LA_LegalSpaceParcel",
+  "id": "https://id.cadastre.tellaria.example/spatialunit/A-102",
+  "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
+  "place": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          500120,
+          5800000
+        ],
+        [
+          500140,
+          5800000
+        ],
+        [
+          500140,
+          5800024
+        ],
+        [
+          500120,
+          5800024
+        ],
+        [
+          500120,
+          5800000
+        ]
+      ]
+    ]
+  },
+  "geometry": null,
+  "time": null,
+  "properties": {
+    "suID": {
+      "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
+      "localId": "A-102"
+    },
+    "label": "A-102",
+    "type": [
+      "https://defs.ladm.example/codelist/LA_ParcelUseType/residential"
+    ],
+    "area": [
+      {
+        "areaSize": 480,
+        "type": "https://defs.ladm.example/codelist/LA_AreaType/officialArea"
+      }
+    ],
+    "dimension": "https://defs.ladm.example/codelist/LA_DimensionType/2D",
+    "extAddressID": [
+      "https://id.ashford.tellaria.example/address/ML-3"
+    ],
+    "beginLifespanVersion": "1998-05-14T08:00:00Z",
+    "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031"
+  }
+}

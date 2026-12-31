@@ -1,0 +1,6 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+
+<https://id.registry.tellaria.example/baunit/B-102> a <file:///github/workspace/LA_BAUnit>,
+        <https://defs.ladm.example/codelist/LA_BAUnitType/basicAdministrativeUnit>,
+        geojson:Feature .
+

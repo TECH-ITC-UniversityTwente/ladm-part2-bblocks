@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LADM LA_GroupParty",
+  "allOf": [
+    {
+      "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "featureType": {
+          "const": "LA_GroupParty"
+        },
+        "properties": {
+          "type": "object",
+          "required": [
+            "groupID",
+            "groupType",
+            "parties"
+          ],
+          "properties": {
+            "type": {
+              "const": "https://defs.ladm.example/codelist/LA_PartyType/group"
+            },
+            "groupID": {
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid"
+            },
+            "groupType": {
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
+              "description": "LA_GroupPartyType. Named 'type' in ISO 19152-1, where it redefines LA_Party.type; renamed here so that both values can be given."
+            },
+            "parties": {
+              "type": "array",
+              "minItems": 2,
+              "description": "Association class LA_PartyMember: the member parties and their shares.",
+              "items": {
+                "type": "object",
+                "required": [
+                  "party"
+                ],
+                "properties": {
+                  "party": {
+                    "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
+                  },
+                  "share": {
+                    "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Fraction"
+                  },
+                  "beginLifespanVersion": {
+                    "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/DateTime"
+                  },
+                  "endLifespanVersion": {
+                    "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/DateTime"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "x-bblocks-metadata": {
+    "itemIdentifier": "ogc.ladm.swg.party.group-party",
+    "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2026-12-31"
+  }
+}

@@ -1,0 +1,6 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+
+<https://id.registry.tellaria.example/rrr/R-0008> a <file:///github/workspace/LA_Right>,
+        <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>,
+        geojson:Feature .
+

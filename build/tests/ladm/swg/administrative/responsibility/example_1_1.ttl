@@ -1,0 +1,6 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+
+<https://id.registry.tellaria.example/rrr/R-0011> a <file:///github/workspace/LA_Responsibility>,
+        <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance>,
+        geojson:Feature .
+

@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "featureType": "LA_Party",
+  "id": "https://id.registry.tellaria.example/party/P-15",
+  "geometry": null,
+  "place": null,
+  "time": null,
+  "properties": {
+    "pID": {
+      "namespace": "https://id.registry.tellaria.example/party/",
+      "localId": "P-15"
+    },
+    "type": "https://defs.ladm.example/codelist/LA_PartyType/baunit",
+    "name": "Owner of B-105",
+    "unit": [
+      "https://id.registry.tellaria.example/baunit/B-105"
+    ],
+    "beginLifespanVersion": "2004-03-08T11:00:00Z",
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "Feature",
+  "featureType": "LA_Party",
+  "id": "https://id.registry.tellaria.example/party/P-04",
+  "geometry": null,
+  "place": null,
+  "time": null,
+  "properties": {
+    "pID": {
+      "namespace": "https://id.registry.tellaria.example/party/",
+      "localId": "P-04"
+    },
+    "type": "https://defs.ladm.example/codelist/LA_PartyType/nonNaturalPerson",
+    "name": "Northbank Ltd",
+    "role": [
+      "https://defs.ladm.example/codelist/LA_PartyRoleType/bank"
+    ],
+    "beginLifespanVersion": "2018-06-12T09:00:00Z",
+    "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234"
+  }
+}

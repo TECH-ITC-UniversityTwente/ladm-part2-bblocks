@@ -1,0 +1,6 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+
+<https://id.registry.tellaria.example/rrr/R-0003> a <file:///github/workspace/LA_Mortgage>,
+        <https://defs.ladm.example/codelist/LA_RestrictionType/mortgage>,
+        geojson:Feature .
+
