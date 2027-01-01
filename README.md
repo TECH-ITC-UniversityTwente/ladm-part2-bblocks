@@ -5,6 +5,37 @@ This register is input to **LADM Part 6, Implementation aspects**, developed in 
 
 Status: work in progress. The blocks and examples are informative, not normative.
 
+## Purpose
+
+These blocks define how land registration data, as modelled in ISO 19152-2, is **exchanged**: its structure
+(JSON Schema), its meaning (JSON-LD contexts and the LADM vocabulary) and the rules it must follow (SHACL).
+Every example in this register is validated on every change, so the blocks are testable, not only descriptive.
+
+### What "implementation" means here
+
+Part 6 of LADM is called *Implementation aspects*, but neither Part 6 nor these blocks prescribe how an
+organisation builds or stores its land administration system. An agency keeps its own database and software,
+whatever they are. It conforms **at the interface**: the data its services publish, send or receive validates
+against these blocks. Where land administration is split over several agencies, each agency conforms for the
+objects it is responsible for, and refers to the objects of the others by URI.
+
+### Exchange is not only for others
+
+A service that publishes data according to these blocks is as useful inside the organisation as outside it.
+An agency can put such a service in front of its existing system (wrap it) and build its own applications,
+portals and interfaces on top of the same service that other agencies, notaries, banks or the public use.
+One interface then serves internal and external use, and the organisation's own applications no longer depend
+on how the database behind it is structured.
+
+### Ways to use the blocks
+
+From light to deep:
+
+1. **Validate** incoming data against the blocks before accepting it.
+2. **Publish** existing data through a service, for example OGC API - Features, by mapping the internal data to the blocks.
+3. **Profile** the blocks for a country or agency: its own code lists, identifier rules and required fields, in a register that imports this one. The Tellaria profile is the worked example.
+4. **Build** a new system whose data model follows the blocks.
+
 ## Contents
 
 - Element blocks for the Part 2 land registration classes: parties, basic administrative units, rights, restrictions and responsibilities, spatial units and sources.
