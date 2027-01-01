@@ -14,7 +14,8 @@ same pattern: map its tables to the block properties, and publish the result.
 | `sql/02-registry.sql`, `03-cadastre.sql`, `04-municipality.sql` | One schema per agency, each with the same tables and views |
 | `sql/05-baseline.sql` | The registers on 1 January 2027 |
 | `sql/events/E1.sql` to `E5.sql` | The five events of 2027, one transaction per agency |
-| `test/run.sh`, `test/compare.py` | The round-trip test (see Testing) |
+| `test/run.py`, `test/compare.py` | The round-trip test (see Testing); `test/run.sh` calls it from bash |
+| `demo/queries.sql` | Queries for a demo in pgAdmin (see Demo in pgAdmin) |
 | `test/postgis-shim.sql` | Stand-in for PostGIS, for running the test on plain PostgreSQL |
 
 Run the files in that order with `psql`, then the events in order.
@@ -61,18 +62,41 @@ or a custom provider to produce block-conformant output.
 
 ## Testing
 
-`test/run.sh` loads everything, applies the five events, exports `collection()` of every agency after each step
-and compares the exports with the scenario datasets in `scenario/tellaria/snapshots`, feature by feature
-(`test/compare.py`). It also checks that no own reference dangles and that the exclusion constraint refuses an
-overlapping version, and it fails if any check fails.
+`test/run.py` loads everything into a new database, applies the five events, exports `collection()` of every
+agency after each step and compares the exports with the scenario datasets in `scenario/tellaria/snapshots`,
+feature by feature. It also checks that no own reference dangles and that the exclusion constraint refuses an
+overlapping version, and it fails if any check fails. It needs Python 3 and `psql`, nothing else.
 
 The workflow `.github/workflows/postgis-example.yml` runs the test on PostGIS, using the `postgis/postgis`
 Docker image, whenever this folder or the scenario changes. The result is in the summary of the run under
-Actions. To run it against your own PostgreSQL database with PostGIS:
+Actions.
+
+To run it on your own PostgreSQL server with PostGIS, from the repository root:
 
 ```shell
-PGHOST=localhost PGUSER=postgres PGPASSWORD=... bash implementation/postgis/test/run.sh
+python implementation/postgis/test/run.py --user postgres
 ```
 
-On plain PostgreSQL without PostGIS, add `--shim`. `test/postgis-shim.sql` then keeps geometry as GeoJSON,
-so the PostGIS functions themselves are not tested.
+- The script asks for the password, unless `PGPASSWORD` or a pgpass file provides it. `--host` and `--port`
+  default to the local server; the user needs the right to create databases.
+- On Windows, `psql` is found in the PostgreSQL installation folder if it is not on `PATH`.
+- The test creates the database `ladm_part2_bblocks` (`--db` for another name) and drops it at the end. Add
+  `--keep` to keep it for a look at the tables, the `feature` views or the demo queries below. It only ever drops
+  a database it created itself: if a database of that name exists without its mark, the test stops.
+- On plain PostgreSQL without PostGIS, add `--shim`: `test/postgis-shim.sql` then keeps geometry as GeoJSON,
+  so the PostGIS functions themselves are not tested.
+
+## Demo in pgAdmin
+
+[`demo/queries.sql`](demo/queries.sql) has queries for the database that `run.py --keep` leaves behind. Each
+returns one JSON value, with code list labels in English or French and an optional moment in time:
+
+1. **The RRRs of a spatial unit or BAUnit**: the BAUnits that refer to the spatial unit (Registry to Cadastre, by
+   URI), their rights, restrictions and responsibilities with parties, and the public-law restrictions of the
+   Municipality whose zone overlaps the spatial unit (by geometry, with `ST_Intersects`).
+2. **The parties of an RRR**: the party with its type, roles and pseudonymous identifiers, the members and
+   shares of a group party, and the sources of the RRR with their conveyancers.
+3. **Look-ups**: the spatial units and RRRs to pick keys from, and the geometries for pgAdmin's Geometry Viewer.
+
+Try A-104 with `at` set to `'2027-03-01'` and then to `'2027-08-01'`: the subdivision of the scenario ends
+the parcel, its BAUnit and its rights, and A-107 and A-108 begin.
