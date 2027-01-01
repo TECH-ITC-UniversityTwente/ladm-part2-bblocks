@@ -39,9 +39,95 @@ are **built**. The Tellaria profile and the PostGIS example in this register sho
 | `scenario/tellaria` | The Tellaria datasets: each agency's data at baseline and after each of the five events of 2027, and the change sets and change events of each event |
 | `implementation/postgis` | An informative example of the *publish* path: one PostGIS schema per agency, the scenario loaded, and views that emit block-conformant JSON |
 | `workflows` | Informative process models of the five events: BPMN 2.0 files (one pool per organisation, with message flows between agencies) and a README with Mermaid views and the life cycles of sources, rights and spatial units |
+| `tools` | Small scripts: checking a JSON file against a block, and redrawing the dependency diagrams (run automatically after every build) |
 | `def` | Resolvable pages and Turtle for the provisional namespace |
 
 Block identifiers start with `ogc.ladm.swg.`.
+
+## How the blocks fit together
+
+An arrow means "uses". The vocabulary blocks hold the LADM terms and code lists. The core blocks hold what all
+classes share: data types, versioning and sources. The class blocks build on them, and the feature collection brings
+the classes together for exchange. Country and agency profiles, such as the Tellaria profile, sit on top of the
+generic blocks: see [USAGE.md](USAGE.md#write-a-country-or-agency-profile).
+
+<!-- deps:generic:start -->
+```mermaid
+flowchart BT
+  subgraph vocabulary["Vocabulary"]
+    vocabulary_codelists["code lists"]
+    vocabulary_part1["Part 1 terms"]
+    vocabulary_part2["Part 2 terms"]
+  end
+  subgraph core["Core"]
+    core_datatypes["data types"]
+    core_source["LA_Source"]
+    core_versioned_object["VersionedObject"]
+  end
+  subgraph party["Party"]
+    party_group_party["LA_GroupParty"]
+    party_party["LA_Party"]
+  end
+  subgraph administrative["Administrative"]
+    administrative_administrative_source["LA_AdministrativeSource"]
+    administrative_baunit["LA_BAUnit"]
+    administrative_mortgage["LA_Mortgage"]
+    administrative_responsibility["LA_Responsibility"]
+    administrative_restriction["LA_Restriction"]
+    administrative_right["LA_Right"]
+    administrative_rrr["LA_RRR"]
+  end
+  subgraph spatial_unit["Spatial unit"]
+    spatial_unit_legal_space_building_unit["LA_LegalSpaceBuildingUnit"]
+    spatial_unit_legal_space_parcel["LA_LegalSpaceParcel"]
+    spatial_unit_spatial_unit["LA_SpatialUnit"]
+  end
+  subgraph survey["Surveying"]
+    survey_spatial_source["LA_SpatialSource"]
+  end
+  subgraph exchange["Exchange"]
+    exchange_change_event["change event"]
+    exchange_feature_collection["feature collection"]
+  end
+  administrative_administrative_source --> core_source
+  administrative_baunit --> core_versioned_object
+  administrative_mortgage --> administrative_restriction
+  administrative_mortgage --> vocabulary_part2
+  administrative_responsibility --> administrative_rrr
+  administrative_restriction --> administrative_rrr
+  administrative_right --> administrative_rrr
+  administrative_rrr --> core_versioned_object
+  core_source --> core_datatypes
+  core_source --> vocabulary_part1
+  core_versioned_object --> core_datatypes
+  core_versioned_object --> vocabulary_part1
+  exchange_feature_collection --> administrative_administrative_source
+  exchange_feature_collection --> administrative_baunit
+  exchange_feature_collection --> administrative_mortgage
+  exchange_feature_collection --> administrative_responsibility
+  exchange_feature_collection --> administrative_right
+  exchange_feature_collection --> party_group_party
+  exchange_feature_collection --> spatial_unit_legal_space_building_unit
+  exchange_feature_collection --> spatial_unit_legal_space_parcel
+  exchange_feature_collection --> survey_spatial_source
+  party_group_party --> party_party
+  party_party --> core_versioned_object
+  spatial_unit_legal_space_building_unit --> spatial_unit_spatial_unit
+  spatial_unit_legal_space_building_unit --> vocabulary_part2
+  spatial_unit_legal_space_parcel --> spatial_unit_spatial_unit
+  spatial_unit_legal_space_parcel --> vocabulary_part2
+  spatial_unit_spatial_unit --> core_versioned_object
+  survey_spatial_source --> core_source
+  survey_spatial_source --> vocabulary_part2
+  vocabulary_part1 --> vocabulary_codelists
+  vocabulary_part2 --> vocabulary_part1
+```
+
+LA_BAUnit, LA_RRR, LA_Source, LA_Party, LA_SpatialUnit also build on `ogc.geo.json-fg.feature` from the OGC register; the blocks that use them inherit it.
+<!-- deps:generic:end -->
+
+The [viewer](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/) shows the dependencies of each block on
+its own page.
 
 ## Provisional namespace
 
@@ -60,4 +146,4 @@ equivalence mapping from the old terms will be published. Definitions are taken 
 ## Building
 
 Every push to `master` runs the OGC Building Blocks postprocessor in GitHub Actions and publishes the register to GitHub Pages.
-See [USAGE.md](USAGE.md) and the [OGC Building Blocks documentation](https://ogcincubator.github.io/bblocks-docs/).
+See [USAGE.md](USAGE.md) for how to use and contribute to the blocks, and the [OGC Building Blocks documentation](https://ogcincubator.github.io/bblocks-docs/).

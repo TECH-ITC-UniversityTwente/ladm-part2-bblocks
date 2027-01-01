@@ -23,3 +23,31 @@ jobs:
     secrets:
       sparql_username: ${{ secrets.sparql_username }}
       sparql_password: ${{ secrets.sparql_password }}
+
+  # Redraw the block dependency diagrams in README.md and USAGE.md from the register the
+  # postprocessor has just committed (build/register.json). A push made with the workflow's own
+  # token does not start another run, so this cannot loop.
+  dependency-diagrams:
+    name: Redraw dependency diagrams
+    needs: validate-and-process
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Redraw the diagrams
+        run: python3 tools/dependency_graph.py
+      - name: Commit if they changed
+        run: |
+          if git diff --quiet -- README.md USAGE.md; then
+            echo "Dependency diagrams unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md USAGE.md
+          git commit -m "Redraw block dependency diagrams"
+          git pull --rebase origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"

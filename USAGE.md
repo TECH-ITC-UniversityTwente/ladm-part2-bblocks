@@ -1,341 +1,191 @@
-# OGC Building Block template
+# Using the LADM Part 2 building blocks
 
-This repository can be used as a template to create new collections of
-[OGC Building Blocks](https://ogcincubator.github.io/bblocks-docs/).
+This guide is for the LADM community: land agencies, the software suppliers that work for them, and people who
+write a country or agency profile. It explains what the register publishes, how to check data against it, how to
+exchange data with it, and how to write a profile. Everything here is informative input to LADM Part 6; nothing
+in it is part of ISO 19152.
 
-Building Blocks can be reused by either:
+For what the blocks are for, see the [README](README.md). For the general mechanics of OGC Building Blocks,
+see the [OGC Building Blocks documentation](https://ogcincubator.github.io/bblocks-docs/).
 
-- cut and paste "ready to use" forms from the "build/" directory
-- directly reference the artefacts in the "build" directory using the URL pattern specified in the building block
-  description
+## What a block gives you
 
-## How-to
+A building block is one piece of the LADM exchange format, usually one class (LA_Right, LA_BAUnit,
+LA_SpatialUnit, and so on). Each block is published with everything needed to produce or check data for it:
 
-1. Click on "Use this template" on GitHub (do not fork this repository, or you will have to manually enable the
-   workflows).
-2. Set the `identifier-prefix` provided by OGC in `bblocks-config.yaml`:
-   * The first component of the prefix should represent the entity defining or maintaining this building block
-     collection. If this is an OGC-related project, you may use `ogc.` here.
-   * The rest of the prefix components should be chosen according to the nature of the collection. For example, if
-     this repository only contained schemas for *OGC API X*, a possible prefix could be `ogc.apis.api-x.schemas.`.
-   * Bear in mind that the path of the building blocks inside `_sources` will be used in their identifiers (see below).
-   * **Identifiers should be as stable as possible**, even when under development. This makes it easier to promote
-     building blocks to production (i.e., being adopted by the OGC as official), and avoids having to manually/update
-     references (in dependency declarations, schemas, etc.).
-3. Set a `name` for the repository inside `bblocks-config.yaml`.
-4. Configure any necessary [imports](#setting-up-imports) inside `bblocks-config.yaml`.
-5. Set the [additional register metadata properties](#additional-register-metadata-properties) in `bblocks-config.yaml`.
-6. For each new building block, replace or create a copy of the `mySchema` or `myFeature` inside `_sources`.
-   Note: **the path to and name of the new directory will be part of the building block identifier**.
-7. Update the [building block's files](#building-block-structure).
-   1. See [Using a published schema](https://ogcincubator.github.io/bblocks-docs/create/schema) for information how test an existing schema.
-   2. See [Semantic Annotation](https://ogcincubator.github.io/bblocks-docs/create/semantic-uplift) for information how to "uplift" a schema - linking to a model using JSON-LD.
-   3. See [Semantic Models in RDF](https://ogcincubator.github.io/bblocks-docs/create/rdf-only) for information how to create a building block to profile and test semantic models.
-   4. See [JSON Schema Profiling](https://ogcincubator.github.io/bblocks-docs/create/schema#profiling-json-schemas) for information how to specialise an existing schema.
-   5. See [SHACL Rules](https://ogcincubator.github.io/bblocks-docs/create/validation) for information how to define powerful constraints for semantic models.
-   6. See [Transforms](https://ogcincubator.github.io/bblocks-docs/create/transforms) for information how to define and test transformations.
-8. Replace the README.md file with documentation about the new building block(s).
-9. Enable GitHub pages in the repository settings, setting "Source" (under "Build and deployment")
-   to "GitHub Actions".
+| Part | What it is for | Where to find it |
+| --- | --- | --- |
+| JSON Schema | The structure of a feature: property names, types, required fields | `build/annotated/ladm/swg/{path}/schema.json` |
+| JSON-LD context | What each property means, as a term of the LADM vocabulary | `build/annotated/ladm/swg/{path}/context.jsonld` |
+| Semantic uplift step | A small `jq` step that qualifies property names by their LADM class before the context is applied | `semanticUplift` of the block in `build/register.json` |
+| SHACL shapes | Rules the JSON Schema cannot express, such as code values from the right code list or shares that add up | `shaclShapes` of the block in `build/register.json` |
+| Examples and tests | Valid data, and data that must fail, checked on every change | The block's page in the [viewer](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/) and the [validation report](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/report.html) |
 
-   Alternatively, the site can be published to a branch (`gh-pages`) instead, which keeps build output out
-   of your source branch: set `deploy: {mode: branch}` in `bblocks-config.yaml` (see the
-   [documentation](https://ogcincubator.github.io/bblocks-docs/build/github#publishing-to-a-branch)) and, once the first workflow run
-   has created the `gh-pages` branch, set "Source" to "Deploy from a branch", with branch `gh-pages` and
-   folder `/ (root)`. The `build/` directory is then not committed to your source branch.
+All paths are relative to `https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/`. `{path}` is the
+block's identifier without `ogc.ladm.swg.`, with the dots written as slashes: the block
+`ogc.ladm.swg.administrative.right` has its schema at `build/annotated/ladm/swg/administrative/right/schema.json`.
+`build/register.json` lists every block with all of these links.
 
-Note: building blocks subdirectories can be grouped inside other directories, like so:
+The terms and code lists are in a **provisional namespace** (see the README). Their URIs will change once the
+OGC LADM DWG and SWG decide on a permanent one.
 
-```
-type1/
-  bb1-1/
-    bblock.json
-  bb1-2/
-    bblock.json
-type2/
-  subtype2-1/
-    bb2-1-1/
-        bblock.json
-[...]
-```
+### Which block to use
 
-In that case, `type1`, `type2` and `subtype2-1` will also be part of the building block identifiers.
+| You have | Use the block |
+| --- | --- |
+| One object: a right, a parcel, a deed | The class block, such as `administrative.right` or `spatial-unit.legal-space-parcel` |
+| A dataset, or the changes one agency sends after an event | `exchange.feature-collection` |
+| A notice that changes were recorded | `exchange.change-event` |
+| Data from Tellaria, the worked example | The matching block under `profiles.tellaria` |
 
-## Registering your building block
+The [README](README.md#how-the-blocks-fit-together) shows how the blocks depend on each other. The viewer shows
+the same dependencies for each block on its own page.
 
-Building blocks can be aggregated into registers, such as OGC's official and incubator registries.
+## Check data against the blocks
 
-### Making your own Building Block Register
+A check has two levels. Most systems start with the first.
 
-TBD 
-
-## Building block structure
-
-The following image summarizes the general usage of a building block:
-
-![Usage](usage.png)
-
-### Sources
-
-The `_sources` directory will contain the sources for the building blocks inside this repository.
-
-- `bblock.json`: Contains the metadata for the building block. Please refer to this
-  [JSON schema](https://raw.githubusercontent.com/opengeospatial/bblocks-postprocess/master/ogc/bblocks/schemas/metadata.schema.yaml)
-  for more information.
-- `description.md`: Human-readable, Markdown document with the description of this building block.
-  Relative links and images can be included in this file, and they will be resolved to full
-  URLs when the building block is processed. 
-- `examples.yaml`: A list of examples for this building block. See [Examples](#examples) below.
-- `schema.json`: JSON schema for this building block, if any. See [JSON schema](#json-schema) below.
-    - `schema.yaml`, in YAML format, is also accepted (and even preferred).
-- `assets/`: Documentation assets (e.g. images) directory. See [Assets](#assets) below.
-- `tests/`: Test resources. See [Validation](#validation-and-tests).
-
-This repository includes sample building blocks such as the `myFeature` and `mySchema` directories, showing how these are combined through JSON schema imports.
-
-Building Block identifiers are automatically generated in the form:
-
-```
-<identifier-prefix><bb-path>
-```
-
-where:
-
-- `identifier-prefix` is read from `bblocks-config.yaml`. This will initially be a placeholder value,
-  but should have an official value eventually (see [How-to](#how-to)).
-- `bb-path` is the dot-separated path to the building block inside the repository.
-
-For example, given a `r1.branch1.` identifier prefix and a `cat1/cat2/my-bb/bblock.json` metadata file,
-the generated identifier would be `r1.branch1.cat1.cat2.my-bb`. This applies to the documentation
-subdirectories as well, after removing the first element (e.g., Markdown documentation will be written to
-`generateddocs/markdown/branch1/cat1/cat2/my-bb/index.md`).
-
-### Setting up imports
-
-Any building blocks repository can import any other repository, so that references by id to building blocks
-(e.g. inside schemas, in `bblock.json`, etc.) belonging to the imported repositories can be automatically resolved.
-
-Repository imports can be defined as an array of URLs to the output `register.json` of other repositories inside
-`bblocks-config.yaml`:
-
-* If `imports` is missing from `bblocks-config.yaml`, the
-  [main OGC Building Blocks repository](https://opengeospatial.github.io/bblocks/register.json) will be imported by default.
-* `default` can be used instead of a URL to refer to the
-  [main OGC Building Blocks repository](https://opengeospatial.github.io/bblocks/register.json). 
-* If `imports` is an empty array, no repositories will be imported.
-
-For example, the following will import two repositories, one of them being the main OGC Building Blocks repository:
-
-```yaml
-name: Repository with imports
-imports:
-  - default
-  - https://example.com/myBBrepository/build/register.json
-```
-
-### Additional register metadata properties
-
-The following additional properties can be set inside `bblocks-config.yml`:
-
-* `name`: A (short) string with the name of the register.
-* `abstract`: A short text to serve as an introduction to the register or building blocks collection. 
-  Markdown can be used here.
-* `description`: A longer text with a description of the register or collection. Markdown can be used here.
-
-### Ready to use components
-
-The `build/` directory will contain the **_reusable assets_** for implementing this building block.
-
-*Sources* minimise redundant information and preserve original forms of inputs, such as externally published
-schemas, etc. This allows these to be updated safely, and also allows for alternative forms of original source
-material to be used whilst preserving uniformity of the reusable assets.
-
-**The `build` directory should never be edited**. Moreover, applications should only use (copy or reference) resources
-from this directory.
-
-### Examples
-
-Each example consists of Markdown `content` and/or a list of `snippets`. `snippets`, in turn,
-have a `language` (for highlighting, language tabs in Slate, etc.) and the `code` itself.
-
-`content` accepts text in Markdown format. Any relative links or images will be resolved to full
-URLs when the building block is published (see [Assets](#assets)).
-
-Instead of the `code`, a `ref` with a filename relative to `examples.yaml` can be provided:
-
-```yaml
-- title: My inline example
-  content: Example with its code in the examples.yaml file
-  snippets:
-    - language: json
-      code: '{ "a": 1 }'
-- title: My referenced example
-  content: Example with its code pulled from a file
-  snippets:
-    - language: json
-      ref: example1.json # in the same directory as examples.yaml  
-```
-
-Please refer to
-[the updated JSON schema for `examples.yaml`](https://raw.githubusercontent.com/opengeospatial/bblocks-postprocess/master/ogc/bblocks/schemas/examples.schema.yaml)
-for more information.
-
-The `examples.yaml` file in `my-building-block` can be used as a template.
-
-### JSON schema
-
-If a `schema.json` (or `schema.yaml`) file is found, it is not necessary to add the `schema` property
-to `bblock.json`; it will be done automatically on the OGC Building Blocks Register. The same thing
-applies to the `context.jsonld` file and the `ldContext` property.
-
-References to the schemas of other building blocks can be added using `$ref`. The special `$_ROOT_/` directory
-can be used to refer to the root of the central OGC Building Blocks tree.
-
-### "Semantic Annotation"
-
-The Building block design allows for "semantic annotation" through the use of a **_context_** document that
-cross-references each schema element to a URI, using the JSON-LD syntax. The end result is still a valid JSON schema,
-but may also be parsed as flexible RDF graphs if desired.
-
-This provides multiple significant improvements over non-annotated schemas:
-
-1. differentiates between the same and different meanings for common element names used in different places
-2. can be used to link to a semantic model further describing each element
-3. allows use of advanced, standardised validation of instance data
-4. allows automated annotation of schemas themselves for tools able ot exploit additional information
-
-The JSON schema for a building block is optionally linked to a conceptual model by using a root-level `x-jsonld-context`
-property pointing to a JSON-LD context document (relative paths are ok). The Building Blocks Register can
-then annotate every property inside the JSON schemas with their corresponding RDF predicate automatically.
-
-### Validation and tests
-
-The `tests` directory contains test resources that can be used for performing validation tasks. There are two
-types of validations:
-
-- JSON schema
-- RDF / [SHACL](https://www.w3.org/TR/shacl/), if a top-level (i.e., same directory as `bblock.json`).
-
-Inside the `tests` directory, 3 types of files will be processed:
-
-- `*.ttl`: [Turtle](https://www.w3.org/TR/turtle/) RDF files that will be validated against the SHACL shapes.
-    - SHACL shapes are loaded from the `shaclShapes` property inside `bblock.json`. If a `shapes.shacl` file is found
-      in the Building Block directory it will be used by default. **SHACL files must be serialized as Turtle**.
-- `*.jsonld`: JSON-LD files that will be first validated against the Building Block JSON Schema
-  and then against the SHACL shapes.
-- `*.json`: JSON files that will be first validated against the JSON Schema, then "semantically uplifted"
-  by embedding the Building Block's `context.jsonld`, and finally validated against the SHACL shapes.
-
-If the filename for a test resource ends in `-fail` (e.g., `missing-id-fail.json`), validation will only pass
-if the test fails (JSON SCHEMA, SHACL shapes, etc.); this allows writing negative test cases.
-
-[Examples](#examples) in JSON and JSON-LD format will also be uplifted and validated. 
-
-### Assets
-
-Any relative URL included in the description of the building block and in the markdown content of the
-examples will be converted into a full URL relative to the source location (i.e., that of `bblock.json`).-
-
-Assets (e.g., images) can be placed in the `assets/` directory for later use in documentation pages,
-by using references to `assets/filename.ext`.
-
-For example, a `sample.png` image in that directory can be included in the description
-Markdown code of a building block like this:
-
-```markdown
-![This is a sample image](assets/sample.png)
-```
-
-### "Super Building Blocks"
-
-A super building block is a building block whose `schema.yaml` is automatically generated as the `oneOf`
-union of all the schemas recursively found in all its subdirectories. This needs to be enabled
-in `bblock.json` by setting the `superBBlock` property to `true`.
-
-When super building block mode is enabled, the `schema.yaml` inside the source directory for the building
-block **will be overwritten**.
-
-## Postprocessing overview
-
-This repository comes with a GitHub workflow that detects, validates and processes its building blocks,
-so that their outputs can be tested before inclusion in the main OGC Register:
-
-![OGC Building Blocks processing](https://raw.githubusercontent.com/opengeospatial/bblocks-postprocess/master/process.png)
-
-### Output testing
-
-The outputs can be generated locally by running the following:
-
-`build.sh`
-
-or 
+**1. Structure, with JSON Schema.** Any JSON Schema validator that supports draft 2020-12 and can fetch referenced
+schemas will do. [`tools/check_json.py`](tools/check_json.py) is a small Python example:
 
 ```shell
-# Process building blocks
-docker run -it --pull=always --rm --workdir /workspace -v "$(pwd):/workspace" \
-  ghcr.io/opengeospatial/bblocks-postprocess  --clean true --base-url http://localhost:9090/register/
+pip install jsonschema referencing requests pyyaml
+python tools/check_json.py profiles.tellaria.feature-collection scenario/tellaria/events/E1/registry.json
 ```
 
-**Notes**:
+It prints each error with the place in the data where it occurs, for example
+`features/2/properties/share - 'half' is not of type 'object'`, and the number of errors.
 
-* Docker must be installed locally for the above commands to run
-* The syntax for `-v "$(pwd):/workspace"` may vary depending on your operating system
-* Output files will be created under `build-local` (not tracked by git by default)
-* The value for `--base-url` will be used to generate the public URLs (schemas, documentation, etc.). In this case,
-  we use the local `http://localhost:9090/register/` URL to make the output **compatible with the
-  viewer** when running locally (see below). If omitted, the value will be autodetected from the repository
-  metadata.
-* `build.sh` only passes `-it` to Docker when run from a terminal, so permission prompts (for transforms and
-  plugins) can be answered. From scripts, CI or coding agents, add `--skip-permissions true` instead.
-* Any extra arguments are passed on to the postprocessor, e.g. `./build.sh --filter my.bblock.id`.
-  `build-devel.sh` runs the same build with the rolling `develop` image of the postprocessor.
+**2. Meaning and rules, with RDF and SHACL.** Apply the block's semantic uplift step to the JSON, read the result
+as JSON-LD with the block's context, and validate the RDF with the block's SHACL shapes (for example with
+[pySHACL](https://github.com/RDFLib/pySHACL)). This catches what JSON Schema cannot: a code value that is not in
+the code list, or current ownership shares of a BAUnit that do not add up to 1. Rules that span several objects
+can only be checked on a feature collection, not on a single feature.
 
-#### Developing against a local version of an imported register
+The register does both levels itself for every example and test. The simplest way to check your own data at both
+levels is therefore to add it as a test to a profile block (see below) and read the validation report.
 
-To test changes to a register that this one imports (directly or through other registers) before they are
-published:
+## Publish and exchange data
 
-1. In the **upstream** checkout, run `./build.sh` as usual. Its `build-local/` output stays viewable in the
-   upstream's own viewer.
-2. In **this** repository, create `bblocks-config-local.yml` mapping the upstream's public URL to a local
-   path, and a `.volumes` file mounting the upstream checkout at that path (both are ignored by git):
+The blocks describe what crosses the boundary of a system. How an agency stores its data stays its own choice.
+
+- **Codes are URIs.** A code value is the URI of a concept in a code list, for example
+  `https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership`.
+  Labels in each language come from the code list, not from the data.
+- **Each agency mints its own identifiers** and refers to the objects of other agencies by their URIs. Where a
+  reference is legal evidence, it points to a specific version: `{URI}/v/{n}`.
+- **Changes travel as change sets.** After an event, each agency publishes one feature collection with the
+  versions it started and ended, and announces it with a change event (CloudEvents 1.0). Receivers read the data
+  from the agency that holds it; the event carries no copy. See `scenario/tellaria/events/` for the five events.
+- **Existing databases can publish block data.** [`implementation/postgis`](implementation/postgis) shows one
+  way: views over an ordinary relational design that emit exactly the block JSON.
+- **The processes behind the data** are modelled in [`workflows`](workflows): who records what, in which order,
+  and which messages pass between agencies.
+
+## Write a country or agency profile
+
+A profile makes the generic blocks stricter for one jurisdiction: which agency holds which objects, which
+identifiers are allowed, which national code values exist, and which rules apply across objects. Data that
+conforms to a profile still conforms to the generic blocks.
+
+Tellaria, the fictional jurisdiction of the worked example, is the template. Each Tellaria block is a profile of
+one generic block and uses the Tellaria code list extensions, which in turn extend the LADM code lists:
+
+<!-- deps:profile:start -->
+```mermaid
+flowchart LR
+  g["LA_Right<br/><small>ogc.ladm.swg.administrative.right</small>"]
+  t["Tellaria LA_Right<br/><small>ogc.ladm.swg.profiles.tellaria.right</small>"]
+  c["Tellaria code list extensions"]
+  v["LADM code lists"]
+  gfc["feature collection"]
+  tfc["Tellaria feature collection"]
+  t -. profile of .-> g
+  t --> c
+  c -. extends .-> v
+  tfc -. profile of .-> gfc
+  tfc -- "uses every Tellaria block" --> t
+```
+
+| Tellaria block | Profile of | What the profile adds |
+| --- | --- | --- |
+| [`profiles.tellaria.administrative-source`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.administrative-source) | [`administrative.administrative-source`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.administrative-source) | Deeds are held by the Registry; permits and decisions by the Municipality. |
+| [`profiles.tellaria.baunit`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.baunit) | [`administrative.baunit`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.baunit) | BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence. Every version records when it began. |
+| [`profiles.tellaria.feature-collection`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.feature-collection) | [`exchange.feature-collection`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.exchange.feature-collection) | A collection of Tellaria objects: what one agency publishes, or the change set it sends after an event. Includes the rule that current ownership shares of a BAUnit add up to 1. |
+| [`profiles.tellaria.group-party`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.group-party) | [`party.group-party`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.party.group-party) | Group parties are held by the Registry. Every version records when it began. |
+| [`profiles.tellaria.legal-space-building-unit`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.legal-space-building-unit) | [`spatial-unit.legal-space-building-unit`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.spatial-unit.legal-space-building-unit) | Apartments are held by the Cadastre. Every version records when it began. |
+| [`profiles.tellaria.legal-space-parcel`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.legal-space-parcel) | [`spatial-unit.legal-space-parcel`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.spatial-unit.legal-space-parcel) | Parcels are held by the Cadastre. Every version records when it began. |
+| [`profiles.tellaria.mortgage`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.mortgage) | [`administrative.mortgage`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.mortgage) | Mortgages are held by the Registry; amounts are in euro. Every version records when it began. |
+| [`profiles.tellaria.party`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.party) | [`party.party`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.party.party) | Parties are held by the Registry. External identifiers must be pseudonymous identifiers of the Base registers; national identification numbers are not allowed. Every version records when it began. |
+| [`profiles.tellaria.responsibility`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.responsibility) | [`administrative.responsibility`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.responsibility) | Responsibilities are held by the Registry. Every version records when it began. |
+| [`profiles.tellaria.restriction`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.restriction) | [`administrative.restriction`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.restriction) | Private-law restrictions are held by the Registry, public-law restrictions by the Municipality. Every version records when it began. |
+| [`profiles.tellaria.right`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.right) | [`administrative.right`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.administrative.right) | Rights are held by the Registry. Every version records when it began. |
+| [`profiles.tellaria.spatial-source`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.spatial-source) | [`survey.spatial-source`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.survey.spatial-source) | Spatial sources are held by the Cadastre. |
+| [`profiles.tellaria.spatial-unit`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.spatial-unit) | [`spatial-unit.spatial-unit`](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.spatial-unit.spatial-unit) | Spatial units are held by the Cadastre, zones of public-law restrictions by the Municipality. Every version records when it began. |
+<!-- deps:profile:end -->
+
+To write your own:
+
+1. **Start a repository for the profile** from the
+   [OGC Building Blocks template](https://github.com/opengeospatial/bblock-template), and import this register
+   in its `bblocks-config.yaml`:
 
    ```yaml
-   url-mappings:
-     'https://opengeospatial.github.io/upstream-register/': '/imports/upstream-register'
+   imports:
+     - default
+     - https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
    ```
 
+   The generic blocks can then be referred to by identifier, such as `bblocks://ogc.ladm.swg.administrative.right`.
+2. **Add one block per class you constrain**, with `isProfileOf` set to the generic block in its `bblock.json`.
+   Its `schema.yaml` takes the generic schema and adds your rules. Tellaria's rights must have a Registry
+   identifier and a begin date:
+
+   ```yaml
+   allOf:
+   - $ref: bblocks://ogc.ladm.swg.administrative.right
+   - type: object
+     properties:
+       id:
+         type: string
+         pattern: ^https://id\.registry\.tellaria\.example/rrr/
+       properties:
+         type: object
+         required:
+         - beginLifespanVersion
    ```
-   ../upstream-register:/imports/upstream-register
+
+   Copy the `semantic-uplift.yaml` of the generic block unchanged, so your data becomes the same RDF.
+3. **Add your national code values** as a SKOS vocabulary block. Each national scheme is derived
+   (`prov:wasDerivedFrom`) from the generic scheme, and each national value points to the generic value it
+   refines, so data using national codes can still be read with the generic code lists:
+
+   ```turtle
+   <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> a skos:Concept ;
+       skos:prefLabel "apartment right"@en, "droit d'appartement"@fr ;
+       skos:inScheme <https://defs.tellaria.example/codelist/LA_RightType> ;
+       skos:broader <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> .
    ```
-   Map the URL this repository imports (from its `bblocks-config.yaml`), even when the upstream checkout is a
-   fork.
-3. Run `./build.sh` as usual. The postprocessor picks up `build-local/register.json` from the mapped
-   checkout whenever it is newer than the published register, and rewrites the local build's viewer URLs
-   (`http://localhost:9090/register/...`) to the mapped URL, so the same mapping resolves them.
 
-If the change is in a register imported *through* another one, rebuild each register in between with
-`./build.sh` too, and add a mapping and volume for every one of them: their published outputs were
-generated against the old upstream. Delete `bblocks-config-local.yml` (or the relevant mapping) to go back to
-the published registers.
+4. **Write rules across objects as SHACL** on a profile of the feature collection. Tellaria's
+   `OwnershipSharesShape` checks that current ownership shares add up to 1.
+5. **Add a failing test for every rule**: a file in the block's `tests/` folder whose name ends in `-fail.json`.
+   The build passes only if that file is rejected, which proves the rule works.
 
-#### Building Blocks Viewer
+Every push then validates the profile's examples and tests, publishes its own viewer and report, and lists its
+dependencies on this register.
 
-You can also preview what the output will look like inside the Building Blocks Viewer application:
+## Contribute to this register
 
-```shell
-docker run --rm --pull=always -v "$(pwd):/register" -p 9090:9090 ghcr.io/ogcincubator/bblocks-viewer
-```
+Changes are made by pull request to
+[TECH-ITC-UniversityTwente/ladm-part2-bblocks](https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks).
+Every push to `master` runs the OGC postprocessor in GitHub Actions, which validates all blocks and publishes the
+register to GitHub Pages.
 
-**Notes**:
-
-* Make sure to [compile the register](#output-testing) before running the viewer (or delete `build-local`
-  altogether to view the current build inside `build`).  
-* Docker must be installed locally for the above commands to run
-* The syntax for `-v "$(pwd):/register"` may vary depending on your operating system
-* `-p 9090:9090` will publish the Viewer on port 9090 on your machine
-
-## Tools
-
-The following tools are useful for getting each component working during development:
-
+- Block sources are in `_sources`; the file layout of a block is described in the
+  [OGC documentation](https://ogcincubator.github.io/bblocks-docs/create/).
+- `build/` is written by the postprocessor. Never edit it by hand.
+- A local build (`build.sh`) and the local viewer need Docker. They are optional: the GitHub build does the same.
+- The dependency diagrams in the README and in this guide are redrawn from `build/register.json` after every build,
+  by the `dependency-diagrams` job of the GitHub workflow. Edit the text around them, not the diagrams: the text
+  between the `deps:` markers is replaced on every build. Pull after each push to get the updated files.
