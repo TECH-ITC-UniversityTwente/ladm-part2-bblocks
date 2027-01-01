@@ -512,11 +512,11 @@
     dct:format "text/turtle" ;
     prov:wasAttributedTo _:cb33436c83f8e8686a9c6a6fcee091d3bde37ab072bf9dcd1e6493c45d85b71429c ;
     prov:wasGeneratedBy [ a prov:Activity ;
-            prov:endedAtTime "2027-01-01T08:55:13.835099"^^xsd:dateTime ;
-            prov:startedAtTime "2027-01-01T08:55:13.613160"^^xsd:dateTime ;
+            prov:endedAtTime "2027-01-01T09:02:54.249169"^^xsd:dateTime ;
+            prov:startedAtTime "2027-01-01T09:02:54.131001"^^xsd:dateTime ;
             prov:used [ a prov:Entity ;
                     dct:format "application/json" ;
-                    dct:hasVersion "git:2a8ada21aa0ccd09dc296509165efe153c087aa8" ;
+                    dct:hasVersion "git:aa2716a43a8b4e579f143c6ad393a53447058f87" ;
                     rdfs:seeAlso <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json> ],
                 [ a prov:Entity ;
                     dct:format "application/yaml" ;
@@ -985,7 +985,7 @@ plus a profile for a fictional multi-agency jurisdiction (Tellaria) used as a sh
 The blocks define how land registration data is exchanged between and within organisations, not how systems store it.
 The examples are informative, not normative. Work in progress.
 """^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:modified "2027-01-01T08:55:03.370464"^^xsd:dateTime ;
+    dct:modified "2027-01-01T09:02:44.372706"^^xsd:dateTime ;
     owl:imports <https://opengeospatial.github.io/bblocks/register.json> ;
     skos:hasTopConcept <bblocks://ogc.ladm.swg.administrative.administrative-source>,
         <bblocks://ogc.ladm.swg.administrative.baunit>,
