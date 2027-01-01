@@ -57,6 +57,8 @@ class Agency:
         self.s = store
         self.domains = domains
         self.outside = []                                          # code values not in their domain
+        self.index = collections.defaultdict(lambda: collections.defaultdict(list))   # table -> URI -> versions
+        self.kids = {}                                             # version URI -> {related table: rows}
         self.children = M.child_tables()
         self.relations = 0
         dof = M.domains_of_fields()
@@ -70,7 +72,8 @@ class Agency:
             self.relations += self.s.relate(parent, t)
 
     def versions(self, table, uri):
-        return sorted((r for r, _ in self.s.rows(table) if r["object_uri"] == uri), key=lambda r: r["version"])
+        """The versions recorded so far, from the loader's own index: the geodatabase is not read while writing."""
+        return sorted(self.index[table][uri], key=lambda r: r["version"])
 
     def apply(self, feature):
         """Record one feature of a change set: a new object, a new version, or an existing version ended."""
@@ -87,6 +90,7 @@ class Agency:
                        and row.get(c) != same[-1].get(c)}
             if changes:
                 self.s.update(t, row["version_uri"], changes)
+                same[-1].update(changes)
             return
         if table in M.VERSIONED_TABLES and existing:               # a new version: it may not overlap another
             end = props.get("endLifespanVersion")
@@ -100,9 +104,11 @@ class Agency:
             for r in rows:
                 self._check_codes(ct, r)
         self.s.insert(t, row, geom)
+        self.index[t][row["object_uri"]].append(dict(row))
         for ct, rows in kids.items():
             for r in rows:
                 self.s.insert(ct, r)
+        self.kids[row["version_uri"]] = kids
 
     def _check_codes(self, table, row):
         for col, v in row.items():
@@ -111,12 +117,7 @@ class Agency:
                 self.outside.append(f"{table}.{col} = {v}")
 
     def _children_of(self, vuri):
-        out = {}
-        for ct in self.children:
-            rows = sorted((r for r, _ in self.s.rows(ct) if r["parent"] == vuri), key=lambda r: r["position"])
-            if rows:
-                out[ct] = [{k: v for k, v in r.items()} for r in rows]
-        return out
+        return self.kids.get(vuri, {})
 
     def export(self):
         """The agency's data as a feature collection: the latest version of every object."""
@@ -192,11 +193,13 @@ def main():
     for st, ag in agencies.items():
         for f in load(SCENARIO / "snapshots" / "baseline" / f"{st}.json"):
             ag.apply(f)
+        ag.s.commit()
         (work / f"baseline-{st}.json").write_text(json.dumps(ag.export()), encoding="utf-8")
     for e in EVENTS:
         for st, ag in agencies.items():
             for f in load(SCENARIO / "events" / e / f"{st}.json"):
                 ag.apply(f)
+            ag.s.commit()
             (work / f"after-{e}-{st}.json").write_text(json.dumps(ag.export()), encoding="utf-8")
 
     dangling = 0

@@ -5,6 +5,26 @@ SNAPSHOTS = ["baseline", "after-E1", "after-E2", "after-E3", "after-E4", "after-
 STEWARDS = ["registry", "cadastre", "municipality"]
 
 
+def differences(exp, got, path=""):
+    """The places where two features differ, as 'path: expected X, exported Y' lines (at most 10)."""
+    out = []
+    if isinstance(exp, dict) and isinstance(got, dict):
+        for k in list(exp) + [k for k in got if k not in exp]:
+            if exp.get(k, MISSING) != got.get(k, MISSING):
+                out += differences(exp.get(k, MISSING), got.get(k, MISSING), f"{path}.{k}" if path else k)
+    elif isinstance(exp, list) and isinstance(got, list) and len(exp) == len(got):
+        for i, (a, b) in enumerate(zip(exp, got)):
+            if a != b:
+                out += differences(a, b, f"{path}[{i}]")
+    else:
+        show = lambda v: "(missing)" if v is MISSING else json.dumps(v)[:300]
+        out.append(f"{path or 'feature'}: expected {show(exp)}, exported {show(got)}")
+    return out[:10]
+
+
+MISSING = object()
+
+
 def compare(expected_dir, got_dir):
     expected_dir, got_dir = pathlib.Path(expected_dir), pathlib.Path(got_dir)
     bad = checked = 0
@@ -20,9 +40,8 @@ def compare(expected_dir, got_dir):
                 for k in sorted(set(exp) | set(got)):
                     if exp.get(k) != got.get(k):
                         print(f"DIFF {snap} {steward} {k}")
-                        print("  expected", json.dumps(exp.get(k))[:600])
-                        print("  exported", json.dumps(got.get(k))[:600])
-                        break
+                        for line in differences(exp.get(k), got.get(k)):
+                            print("  " + line)
     print(f"Exports identical to the scenario: {checked - bad} of {checked}")
     return bad == 0
 

@@ -55,6 +55,10 @@ class Store:
     def relate(self, parent, child):
         return False
 
+    def commit(self):
+        """End of a transaction: write everything to disk before anything is read back."""
+        pass
+
     def close(self):
         pass
 
@@ -72,7 +76,8 @@ class GdalStore(Store):
         drv = gdal.GetDriverByName("OpenFileGDB")
         if drv is None or drv.GetMetadataItem("DCAP_CREATE") != "YES":
             raise SystemExit(f"GDAL {gdal.__version__} cannot write file geodatabases (GDAL 3.6 or later needed)")
-        self.ds = drv.Create(str(path), 0, 0, 0, gdal.GDT_Unknown)
+        self.path = str(path)
+        self.ds = drv.Create(self.path, 0, 0, 0, gdal.GDT_Unknown)
         self.names = {}                                  # (table, column) -> field name as written
         self.domain_names = set()
         self.version = gdal.__version__
@@ -146,7 +151,6 @@ class GdalStore(Store):
 
     def rows(self, table):
         lyr = self._layer(table)
-        lyr.SyncToDisk()                                 # read back what was just written
         lyr.ResetReading()
         out = []
         for feat in lyr:
@@ -183,6 +187,12 @@ class GdalStore(Store):
             return bool(self.ds.AddRelationship(rel))
         except Exception:
             return False
+
+    def commit(self):
+        """Close and reopen the geodatabase, as a system commits a transaction."""
+        self.ds.FlushCache()
+        self.ds = None
+        self.ds = self.gdal.OpenEx(self.path, self.gdal.OF_VECTOR | self.gdal.OF_UPDATE)
 
     def close(self):
         self.ds.FlushCache()
@@ -258,3 +268,6 @@ class StandInStore(Store):
             geom = json.loads(rec[-1]) if self.geom[table] and rec[-1] else None
             out.append((row, geom))
         return out
+
+    def commit(self):
+        self.db.commit()
