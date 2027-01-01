@@ -1,0 +1,56 @@
+name: File geodatabase example
+# Round trip of the informative file geodatabase example: one geodatabase per Tellaria agency, written with GDAL's
+# OpenFileGDB driver, the five events recorded, every export compared with the scenario datasets.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - implementation/filegdb/**
+      - scenario/tellaria/**
+      - def/codelist/**
+      - _sources/profiles/tellaria/codelists/**
+      - .github/workflows/filegdb-example.yml
+
+permissions:
+  contents: read
+
+jobs:
+  round-trip:
+    name: Round trip on file geodatabases
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install GDAL
+        run: sudo apt-get update && sudo apt-get install -y gdal-bin python3-gdal
+      - name: Build the geodatabases, record the events, compare with the scenario
+        shell: bash
+        run: python3 implementation/filegdb/run.py --out gdb | tee result.txt
+      - name: Read the geodatabases back with ogrinfo
+        if: always()
+        shell: bash
+        run: |
+          for g in gdb/*.gdb; do echo "== $g"; ogrinfo -ro -q "$g"; done | tee layers.txt
+      - name: Write the result to the run summary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo '### File geodatabase round trip'
+            echo '```'
+            cat result.txt 2>/dev/null || echo 'No result: the test did not run'
+            echo '```'
+            echo '#### Layers and tables'
+            echo '```'
+            cat layers.txt 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the geodatabases as a download of the run
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: tellaria-file-geodatabases
+          path: gdb/
+          if-no-files-found: ignore

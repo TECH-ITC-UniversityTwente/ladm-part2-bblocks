@@ -41,6 +41,7 @@ jobs:
       - name: Make sure psql is installed
         run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
       - name: Load, apply the five events, compare with the scenario
+        shell: bash      # bash -eo pipefail: a failing test fails the step, even through tee
         run: bash implementation/postgis/test/run.sh | tee result.txt
       - name: Write the result to the run summary
         if: always()
