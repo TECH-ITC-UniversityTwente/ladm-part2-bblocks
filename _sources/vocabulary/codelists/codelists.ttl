@@ -1007,3 +1007,140 @@ A shared unit with a common threshold (entrance), and a ground parcel."""@en .
     dct:source <https://www.iso.org/standard/81264.html> ;
     skos:definition "The individual part(s) in building unit, e.g., apartment"@en .
 
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> a skos:ConceptScheme ;
+    skos:prefLabel "LA_SpatialSourceType"@en ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    owl:versionInfo "0.1 (provisional)" ;
+    skos:definition "type of spatial source"@en ;
+    skos:hasTopConcept <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#totalStationSurveyFile>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#RADAR>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#levellingSurveyFile>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#CADFile>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#BIMDesign>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#satelliteImage>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#aerialImage>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#other>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#scannedMap>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#DB>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#lidar>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#pointCloud>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#image>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#analogueMap>, <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#video> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile> a skos:Concept ;
+    skos:prefLabel "GNSSSurveyFile"@en ;
+    skos:notation "GNSSSurveyFile" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition """spatial source structured as GNSS survey file 
+(2) Global Navigation Satellite System (GNSS) refers to a constellation of satellites providing signals from space that transmit positioning and timing data to GNSS receivers
+(3) The GNSS data consist of the receiver’s observation data, the broadcast orbit information of the tracked satellites, and supporting data, such as meteorological parameters, collected from co-located instruments"""@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#totalStationSurveyFile> a skos:Concept ;
+    skos:prefLabel "totalStationSurveyFile"@en ;
+    skos:notation "totalStationSurveyFile" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as file with output from an optical surveying instrument that uses electronics to calculate angles and distances"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#RADAR> a skos:Concept ;
+    skos:prefLabel "RADAR"@en ;
+    skos:notation "RADAR" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as radio detecting and ranging file"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#levellingSurveyFile> a skos:Concept ;
+    skos:prefLabel "levellingSurveyFile"@en ;
+    skos:notation "levellingSurveyFile" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as levelling survey file"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#CADFile> a skos:Concept ;
+    skos:prefLabel "CADFile"@en ;
+    skos:notation "CADFile" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as computer aided design file"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#BIMDesign> a skos:Concept ;
+    skos:prefLabel "BIMDesign"@en ;
+    skos:notation "BIMDesign" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as building information modelling file"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#satelliteImage> a skos:Concept ;
+    skos:prefLabel "satelliteImage"@en ;
+    skos:notation "satelliteImage" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "pictures taken from satellites"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#aerialImage> a skos:Concept ;
+    skos:prefLabel "aerialImage"@en ;
+    skos:notation "aerialImage" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "imagery taken from an airborne craft which can include drones, balloons, helicopter or airplanes"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#other> a skos:Concept ;
+    skos:prefLabel "other"@en ;
+    skos:notation "other" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "other type of spatial source"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#scannedMap> a skos:Concept ;
+    skos:prefLabel "scannedMap"@en ;
+    skos:notation "scannedMap" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as paper map that is scanned to a digital format"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#DB> a skos:Concept ;
+    skos:prefLabel "DB"@en ;
+    skos:notation "DB" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as organized set of data that is stored in a computer and can be looked at and used in various ways"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#lidar> a skos:Concept ;
+    skos:prefLabel "lidar"@en ;
+    skos:notation "lidar" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as light detection and ranging"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#pointCloud> a skos:Concept ;
+    skos:prefLabel "pointCloud"@en ;
+    skos:notation "pointCloud" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as point cloud file, webservice data stream, etc."@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#image> a skos:Concept ;
+    skos:prefLabel "image"@en ;
+    skos:notation "image" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as image"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#analogueMap> a skos:Concept ;
+    skos:prefLabel "analogueMap"@en ;
+    skos:notation "analogueMap" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as analogue map"@en .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#video> a skos:Concept ;
+    skos:prefLabel "video"@en ;
+    skos:notation "video" ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "spatial source structured as video"@en .
+

@@ -1,0 +1,24 @@
+{
+  "name": "Tellaria LA_BAUnit",
+  "abstract": "Tellaria profile of LA_BAUnit. BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence. Every version records when it began.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+      "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "tellaria",
+    "profile"
+  ],
+  "group": "Tellaria profile",
+  "isProfileOf": "bblocks://ogc.ladm.swg.administrative.baunit",
+  "dependsOn": [
+    "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+  ]
+}

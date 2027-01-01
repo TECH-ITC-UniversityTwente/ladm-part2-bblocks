@@ -1,0 +1,20 @@
+{
+  "name": "LADM change event",
+  "abstract": "A notification that a steward has started or ended versions of LADM objects, as a CloudEvents 1.0 event. Receivers read the new versions from the steward; the event carries no copy of the data.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "CloudEvents 1.0 specification",
+      "link": "https://github.com/cloudevents/spec"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "exchange",
+    "event"
+  ],
+  "group": "Exchange"
+}

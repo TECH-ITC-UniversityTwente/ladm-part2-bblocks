@@ -22,6 +22,13 @@ part2:LA_Mortgage a owl:Class ;
     skos:definition "lien on real property used to secure a debt"@en ;
     rdfs:subClassOf part1:LA_Restriction .
 
+part2:LA_SpatialSource a owl:Class ;
+    rdfs:label "LA_SpatialSource"@en ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    skos:definition "source with the spatial representation of one (part of) or more spatial units"@en ;
+    rdfs:subClassOf part1:LA_Source .
+
 part2:LA_LegalSpaceParcel a owl:Class ;
     rdfs:label "LA_LegalSpaceParcel"@en ;
     rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
@@ -83,6 +90,14 @@ part2:LA_LegalSpaceParcel.type a owl:ObjectProperty ;
     dct:source <https://www.iso.org/standard/81264.html> ;
     rdfs:range skos:Concept ;
     skos:definition "the type of parcel usage"@en .
+
+part2:LA_SpatialSource.type a owl:ObjectProperty ;
+    rdfs:label "LA_SpatialSource.type"@en ;
+    rdfs:domain part2:LA_SpatialSource ;
+    rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2> ;
+    dct:source <https://www.iso.org/standard/81264.html> ;
+    rdfs:range skos:Concept ;
+    skos:definition "the technique of the survey used"@en .
 
 part2:LA_LegalSpaceBuildingUnit.type a owl:ObjectProperty ;
     rdfs:label "LA_LegalSpaceBuildingUnit.type"@en ;

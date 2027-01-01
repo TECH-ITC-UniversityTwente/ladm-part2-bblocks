@@ -1,0 +1,27 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Tellaria feature collection
+type: object
+required:
+- type
+- features
+properties:
+  type:
+    const: FeatureCollection
+  coordRefSys:
+    type: string
+  features:
+    type: array
+    items:
+      anyOf:
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.party
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.group-party
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.baunit
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.right
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.restriction
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.mortgage
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.responsibility
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.administrative-source
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.spatial-source
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-parcel
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-building-unit
+      - $ref: bblocks://ogc.ladm.swg.profiles.tellaria.spatial-unit

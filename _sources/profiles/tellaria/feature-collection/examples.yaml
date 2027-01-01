@@ -1,0 +1,61 @@
+examples:
+- title: Registry at baseline
+  content: All objects held by the Registry on 1 January 2027.
+  snippets:
+  - language: json
+    ref: examples/baseline-registry.json
+- title: Cadastre at baseline
+  content: All objects held by the Cadastre on 1 January 2027.
+  snippets:
+  - language: json
+    ref: examples/baseline-cadastre.json
+- title: 'E1 Transfer of A-101: change set of the Registry'
+  content: The versions that event E1 started or ended in the Registry.
+  snippets:
+  - language: json
+    ref: examples/E1-registry.json
+- title: 'E2 Mortgage on A-101: change set of the Registry'
+  content: The versions that event E2 started or ended in the Registry.
+  snippets:
+  - language: json
+    ref: examples/E2-registry.json
+- title: 'E3 Subdivision of A-104: change set of the Municipality'
+  content: The versions that event E3 started or ended in the Municipality.
+  snippets:
+  - language: json
+    ref: examples/E3-municipality.json
+- title: 'E3 Subdivision of A-104: change set of the Cadastre'
+  content: The versions that event E3 started or ended in the Cadastre.
+  snippets:
+  - language: json
+    ref: examples/E3-cadastre.json
+- title: 'E3 Subdivision of A-104: change set of the Registry'
+  content: The versions that event E3 started or ended in the Registry.
+  snippets:
+  - language: json
+    ref: examples/E3-registry.json
+- title: 'E4 Discharge of the Okafor mortgage: change set of the Registry'
+  content: The versions that event E4 started or ended in the Registry.
+  snippets:
+  - language: json
+    ref: examples/E4-registry.json
+- title: 'E5 Heritage zone: change set of the Municipality'
+  content: The versions that event E5 started or ended in the Municipality.
+  snippets:
+  - language: json
+    ref: examples/E5-municipality.json
+- title: Registry after E5
+  content: All objects and versions held by the Registry at the end of 2027.
+  snippets:
+  - language: json
+    ref: examples/after-E5-registry.json
+- title: Cadastre after E5
+  content: All objects and versions held by the Cadastre at the end of 2027.
+  snippets:
+  - language: json
+    ref: examples/after-E5-cadastre.json
+- title: Municipality after E5
+  content: All objects and versions held by the Municipality at the end of 2027.
+  snippets:
+  - language: json
+    ref: examples/after-E5-municipality.json

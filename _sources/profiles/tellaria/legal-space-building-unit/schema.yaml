@@ -1,0 +1,13 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Tellaria LA_LegalSpaceBuildingUnit
+allOf:
+- $ref: bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit
+- type: object
+  properties:
+    id:
+      type: string
+      pattern: ^https://id\.cadastre\.tellaria\.example/spatialunit/
+    properties:
+      type: object
+      required:
+      - beginLifespanVersion

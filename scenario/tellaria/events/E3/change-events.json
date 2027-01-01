@@ -1,0 +1,63 @@
+[
+  {
+    "specversion": "1.0",
+    "id": "municipality-E3",
+    "source": "https://id.ashford.tellaria.example/",
+    "type": "org.ogc.ladm.swg.change",
+    "time": "2027-05-10T09:00:00Z",
+    "subject": "https://id.ashford.tellaria.example/permit/SUB-2027-03",
+    "datacontenttype": "application/geo+json",
+    "data": {
+      "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/municipality.json",
+      "created": [
+        "https://id.ashford.tellaria.example/permit/SUB-2027-03"
+      ],
+      "ended": []
+    }
+  },
+  {
+    "specversion": "1.0",
+    "id": "cadastre-E3",
+    "source": "https://id.cadastre.tellaria.example/",
+    "type": "org.ogc.ladm.swg.change",
+    "time": "2027-06-20T09:00:00Z",
+    "subject": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
+    "datacontenttype": "application/geo+json",
+    "data": {
+      "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/cadastre.json",
+      "created": [
+        "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
+        "https://id.cadastre.tellaria.example/spatialunit/A-107",
+        "https://id.cadastre.tellaria.example/spatialunit/A-108"
+      ],
+      "ended": [
+        "https://id.cadastre.tellaria.example/spatialunit/A-104"
+      ]
+    }
+  },
+  {
+    "specversion": "1.0",
+    "id": "registry-E3",
+    "source": "https://id.registry.tellaria.example/",
+    "type": "org.ogc.ladm.swg.change",
+    "time": "2027-07-01T09:00:00Z",
+    "subject": "https://id.registry.tellaria.example/source/D-2027-0240",
+    "datacontenttype": "application/geo+json",
+    "data": {
+      "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/registry.json",
+      "created": [
+        "https://id.registry.tellaria.example/source/D-2027-0240",
+        "https://id.registry.tellaria.example/baunit/B-107",
+        "https://id.registry.tellaria.example/baunit/B-108",
+        "https://id.registry.tellaria.example/rrr/R-0014",
+        "https://id.registry.tellaria.example/rrr/R-0015",
+        "https://id.registry.tellaria.example/rrr/R-0016"
+      ],
+      "ended": [
+        "https://id.registry.tellaria.example/baunit/B-104",
+        "https://id.registry.tellaria.example/rrr/R-0005",
+        "https://id.registry.tellaria.example/rrr/R-0006"
+      ]
+    }
+  }
+]

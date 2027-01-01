@@ -7,7 +7,7 @@
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
     "LA_LegalSpaceParcel": "part2:LA_LegalSpaceParcel",
-    "ladmType": {
+    "LA_LegalSpaceParcel.type": {
       "@id": "part2:LA_LegalSpaceParcel.type",
       "@type": "@id"
     }

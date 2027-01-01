@@ -55,3 +55,8 @@
     skos:definition "A municipal permit that allows a parcel to be subdivided."@en ;
     skos:inScheme <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType> .
 
+<https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision> a skos:Concept ;
+    skos:prefLabel "municipal decision"@en, "décision municipale"@fr ;
+    skos:definition "A decision of the municipal council, such as the designation of a heritage zone."@en ;
+    skos:inScheme <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType> .
+

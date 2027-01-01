@@ -1,0 +1,27 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM feature collection
+type: object
+required:
+- type
+- features
+properties:
+  type:
+    const: FeatureCollection
+  coordRefSys:
+    type: string
+  features:
+    type: array
+    items:
+      anyOf:
+      - $ref: bblocks://ogc.ladm.swg.party.party
+      - $ref: bblocks://ogc.ladm.swg.party.group-party
+      - $ref: bblocks://ogc.ladm.swg.administrative.baunit
+      - $ref: bblocks://ogc.ladm.swg.administrative.right
+      - $ref: bblocks://ogc.ladm.swg.administrative.restriction
+      - $ref: bblocks://ogc.ladm.swg.administrative.mortgage
+      - $ref: bblocks://ogc.ladm.swg.administrative.responsibility
+      - $ref: bblocks://ogc.ladm.swg.administrative.administrative-source
+      - $ref: bblocks://ogc.ladm.swg.survey.spatial-source
+      - $ref: bblocks://ogc.ladm.swg.spatial-unit.spatial-unit
+      - $ref: bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel
+      - $ref: bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit

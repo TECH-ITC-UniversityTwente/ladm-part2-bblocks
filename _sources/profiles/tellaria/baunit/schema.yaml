@@ -1,0 +1,18 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Tellaria LA_BAUnit
+allOf:
+- $ref: bblocks://ogc.ladm.swg.administrative.baunit
+- type: object
+  properties:
+    id:
+      type: string
+      pattern: ^(https://id\.registry\.tellaria\.example/baunit/|https://id\.ashford\.tellaria\.example/baunit/)
+    properties:
+      type: object
+      required:
+      - beginLifespanVersion
+      properties:
+        su:
+          minItems: 1
+          items:
+            pattern: /v/[0-9]+$

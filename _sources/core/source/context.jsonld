@@ -9,6 +9,8 @@
     "LA_Source": "part1:LA_Source",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_Source.quality": "part1:LA_Source.quality",
+    "LA_Source.source": "part1:LA_Source.source",
     "sID": "part1:LA_Source.sID",
     "availabilityStatus": {
       "@id": "part1:LA_Source.availabilityStatus",
@@ -34,8 +36,6 @@
     "extArchiveID": {
       "@id": "part1:LA_Source.extArchiveID",
       "@type": "@id"
-    },
-    "quality": "part1:LA_Source.quality",
-    "source": "part1:LA_Source.source"
+    }
   }
 }

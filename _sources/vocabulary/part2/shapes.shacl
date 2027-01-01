@@ -61,3 +61,20 @@ part2:LA_LegalSpaceBuildingUnit.type-codeShape a sh:NodeShape ;
             }""" ;
     ] .
 
+part2:LA_SpatialSource.type-codeShape a sh:NodeShape ;
+    sh:targetSubjectsOf part2:LA_SpatialSource.type ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Value of LA_SpatialSource.type is not a concept of LA_SpatialSourceType, nor of a code list derived from it." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2/shapes> ;
+        sh:select """
+            SELECT $this ?value WHERE {
+                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_SpatialSource.type> ?value .
+                FILTER NOT EXISTS {
+                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .
+                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> .
+                }
+                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType> . }
+            }""" ;
+    ] .
+

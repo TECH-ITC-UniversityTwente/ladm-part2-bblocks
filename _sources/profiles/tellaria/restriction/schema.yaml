@@ -1,0 +1,13 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Tellaria LA_Restriction
+allOf:
+- $ref: bblocks://ogc.ladm.swg.administrative.restriction
+- type: object
+  properties:
+    id:
+      type: string
+      pattern: ^(https://id\.registry\.tellaria\.example/rrr/|https://id\.ashford\.tellaria\.example/restriction/)
+    properties:
+      type: object
+      required:
+      - beginLifespanVersion

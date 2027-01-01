@@ -1,0 +1,16 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_SpatialSource
+allOf:
+- $ref: bblocks://ogc.ladm.swg.core.source
+- type: object
+  properties:
+    featureType:
+      const: LA_SpatialSource
+    properties:
+      type: object
+      required:
+      - type
+      properties:
+        type:
+          $ref: ../../core/datatypes/schema.yaml#/$defs/CodeValue
+          description: LA_SpatialSourceType.

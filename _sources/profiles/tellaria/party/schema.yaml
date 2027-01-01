@@ -1,0 +1,19 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Tellaria LA_Party
+allOf:
+- $ref: bblocks://ogc.ladm.swg.party.party
+- type: object
+  properties:
+    id:
+      type: string
+      pattern: ^https://id\.registry\.tellaria\.example/party/
+    properties:
+      type: object
+      required:
+      - beginLifespanVersion
+      properties:
+        extPID:
+          items:
+            properties:
+              namespace:
+                const: https://id.persons.tellaria.example/

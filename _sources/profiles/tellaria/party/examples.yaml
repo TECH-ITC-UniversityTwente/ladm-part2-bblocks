@@ -1,0 +1,29 @@
+examples:
+- title: LA_Party P-01 from the Tellaria scenario
+  snippets:
+  - language: json
+    code: |
+      {
+        "type": "Feature",
+        "featureType": "LA_Party",
+        "id": "https://id.registry.tellaria.example/party/P-01",
+        "geometry": null,
+        "place": null,
+        "time": null,
+        "properties": {
+          "pID": {
+            "namespace": "https://id.registry.tellaria.example/party/",
+            "localId": "P-01"
+          },
+          "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson",
+          "name": "Anna Berg",
+          "extPID": [
+            {
+              "namespace": "https://id.persons.tellaria.example/",
+              "localId": "7f3k9q"
+            }
+          ],
+          "beginLifespanVersion": "2015-04-02T10:00:00Z",
+          "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101"
+        }
+      }

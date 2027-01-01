@@ -7,7 +7,7 @@
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
     "LA_AdministrativeSource": "part1:LA_AdministrativeSource",
-    "ladmType": {
+    "LA_AdministrativeSource.type": {
       "@id": "part1:LA_AdministrativeSource.type",
       "@type": "@id"
     },

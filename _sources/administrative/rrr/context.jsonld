@@ -11,6 +11,14 @@
     "localId": "part1:Oid.localId",
     "numerator": "part1:Fraction.numerator",
     "denominator": "part1:Fraction.denominator",
+    "LA_RRR.unit": {
+      "@id": "part1:LA_RRR.unit",
+      "@type": "@id"
+    },
+    "LA_RRR.source": {
+      "@id": "part1:LA_RRR.source",
+      "@type": "@id"
+    },
     "rID": "part1:LA_RRR.rID",
     "description": "part1:LA_RRR.description",
     "share": "part1:LA_RRR.share",
@@ -18,14 +26,6 @@
     "timeSpec": "part1:LA_RRR.timeSpec",
     "party": {
       "@id": "part1:LA_RRR.party",
-      "@type": "@id"
-    },
-    "unit": {
-      "@id": "part1:LA_RRR.unit",
-      "@type": "@id"
-    },
-    "source": {
-      "@id": "part1:LA_RRR.source",
       "@type": "@id"
     }
   }

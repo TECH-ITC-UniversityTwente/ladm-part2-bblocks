@@ -1,0 +1,13 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Tellaria LA_Right
+allOf:
+- $ref: bblocks://ogc.ladm.swg.administrative.right
+- type: object
+  properties:
+    id:
+      type: string
+      pattern: ^https://id\.registry\.tellaria\.example/rrr/
+    properties:
+      type: object
+      required:
+      - beginLifespanVersion

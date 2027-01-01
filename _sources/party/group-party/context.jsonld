@@ -15,10 +15,10 @@
       "@type": "@id"
     },
     "parties": "part1:LA_GroupParty.parties",
-    "party": {
+    "LA_PartyMember.party": {
       "@id": "part1:LA_PartyMember.party",
       "@type": "@id"
     },
-    "share": "part1:LA_PartyMember.share"
+    "LA_PartyMember.share": "part1:LA_PartyMember.share"
   }
 }

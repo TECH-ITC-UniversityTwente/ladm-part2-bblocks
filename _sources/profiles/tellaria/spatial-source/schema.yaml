@@ -1,0 +1,11 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Tellaria LA_SpatialSource
+allOf:
+- $ref: bblocks://ogc.ladm.swg.survey.spatial-source
+- type: object
+  properties:
+    id:
+      type: string
+      pattern: ^https://id\.cadastre\.tellaria\.example/spatialsource/
+    properties:
+      type: object

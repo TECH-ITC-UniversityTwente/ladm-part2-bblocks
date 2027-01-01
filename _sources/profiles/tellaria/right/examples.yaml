@@ -1,0 +1,32 @@
+examples:
+- title: LA_Right R-0008 from the Tellaria scenario
+  snippets:
+  - language: json
+    code: |
+      {
+        "type": "Feature",
+        "featureType": "LA_Right",
+        "id": "https://id.registry.tellaria.example/rrr/R-0008",
+        "geometry": null,
+        "place": null,
+        "time": null,
+        "properties": {
+          "rID": {
+            "namespace": "https://id.registry.tellaria.example/rrr/",
+            "localId": "R-0008"
+          },
+          "type": "https://defs.tellaria.example/codelist/LA_RightType/apartmentRight",
+          "share": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "shareCheck": true,
+          "party": "https://id.registry.tellaria.example/party/P-09",
+          "unit": "https://id.registry.tellaria.example/baunit/B-106-1",
+          "source": [
+            "https://id.registry.tellaria.example/source/D-2010-0561"
+          ],
+          "beginLifespanVersion": "2010-09-20T09:00:00Z",
+          "beginEvent": "https://id.registry.tellaria.example/source/D-2010-0561"
+        }
+      }

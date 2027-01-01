@@ -9,12 +9,16 @@
     "LA_Party": "part1:LA_Party",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
-    "ladmType": {
+    "LA_Party.type": {
       "@id": "part1:LA_Party.type",
       "@type": "@id"
     },
+    "LA_Party.name": "part1:LA_Party.name",
+    "LA_Party.unit": {
+      "@id": "part1:LA_Party.unit",
+      "@type": "@id"
+    },
     "pID": "part1:LA_Party.pID",
-    "name": "part1:LA_Party.name",
     "extPID": "part1:LA_Party.extPID",
     "role": {
       "@id": "part1:LA_Party.role",
@@ -38,10 +42,6 @@
     },
     "signature": {
       "@id": "part1:LA_Party.signature",
-      "@type": "@id"
-    },
-    "unit": {
-      "@id": "part1:LA_Party.unit",
       "@type": "@id"
     }
   }

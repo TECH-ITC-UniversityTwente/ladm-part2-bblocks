@@ -1,0 +1,13 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Tellaria LA_GroupParty
+allOf:
+- $ref: bblocks://ogc.ladm.swg.party.group-party
+- type: object
+  properties:
+    id:
+      type: string
+      pattern: ^https://id\.registry\.tellaria\.example/party/
+    properties:
+      type: object
+      required:
+      - beginLifespanVersion

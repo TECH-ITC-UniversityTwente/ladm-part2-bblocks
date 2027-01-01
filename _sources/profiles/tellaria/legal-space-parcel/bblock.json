@@ -1,0 +1,24 @@
+{
+  "name": "Tellaria LA_LegalSpaceParcel",
+  "abstract": "Tellaria profile of LA_LegalSpaceParcel. Parcels are held by the Cadastre. Every version records when it began.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+      "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "tellaria",
+    "profile"
+  ],
+  "group": "Tellaria profile",
+  "isProfileOf": "bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel",
+  "dependsOn": [
+    "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+  ]
+}

@@ -1,0 +1,11 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Tellaria LA_AdministrativeSource
+allOf:
+- $ref: bblocks://ogc.ladm.swg.administrative.administrative-source
+- type: object
+  properties:
+    id:
+      type: string
+      pattern: ^(https://id\.registry\.tellaria\.example/source/|https://id\.ashford\.tellaria\.example/(permit|decision)/)
+    properties:
+      type: object

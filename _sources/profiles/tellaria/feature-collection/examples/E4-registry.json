@@ -1,0 +1,61 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "featureType": "LA_AdministrativeSource",
+      "id": "https://id.registry.tellaria.example/source/M-2027-0305",
+      "geometry": null,
+      "place": null,
+      "time": null,
+      "properties": {
+        "sID": {
+          "namespace": "https://id.registry.tellaria.example/source/",
+          "localId": "M-2027-0305"
+        },
+        "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#mortgage",
+        "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+        "acceptance": "2027-09-01T09:00:00Z",
+        "recordation": "2027-09-01T09:00:00Z",
+        "maintype": "documentDigital",
+        "conveyancer": [
+          "https://id.registry.tellaria.example/party/P-12"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "featureType": "LA_Mortgage",
+      "id": "https://id.registry.tellaria.example/rrr/R-0003",
+      "geometry": null,
+      "place": null,
+      "time": null,
+      "properties": {
+        "rID": {
+          "namespace": "https://id.registry.tellaria.example/rrr/",
+          "localId": "R-0003"
+        },
+        "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage",
+        "amount": {
+          "value": 240000,
+          "currency": "EUR"
+        },
+        "interestRate": 2.9,
+        "ranking": 1,
+        "mortgageType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment",
+        "right": [
+          "https://id.registry.tellaria.example/rrr/R-0002"
+        ],
+        "party": "https://id.registry.tellaria.example/party/P-04",
+        "unit": "https://id.registry.tellaria.example/baunit/B-102",
+        "source": [
+          "https://id.registry.tellaria.example/source/M-2018-0234"
+        ],
+        "beginLifespanVersion": "2018-06-12T09:30:00Z",
+        "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234",
+        "endLifespanVersion": "2027-09-01T09:00:00Z",
+        "endEvent": "https://id.registry.tellaria.example/source/M-2027-0305"
+      }
+    }
+  ]
+}

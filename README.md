@@ -32,9 +32,15 @@ From light to deep:
 
 ## Contents
 
-- Element blocks for the Part 2 land registration classes: parties, basic administrative units, rights, restrictions and responsibilities, spatial units and sources.
-- Code list blocks, with code values exchanged as concept URIs.
-- A profile for **Tellaria**, a fictional jurisdiction where land administration is split over several agencies. Its parties, parcels and events are the shared worked example for encodings, code lists and workflows.
+| Folder | Content |
+| --- | --- |
+| `_sources/core`, `party`, `administrative`, `spatial-unit`, `survey` | Element blocks for the land registration classes of ISO 19152-1 and ISO 19152-2 |
+| `_sources/vocabulary` | Provisional LADM terms (OWL) and code lists (SKOS), with SHACL rules for code values and shares |
+| `_sources/exchange` | A feature collection for publishing data and sending change sets, and a change event (CloudEvents 1.0) |
+| `_sources/profiles/tellaria` | The profile for **Tellaria**, a fictional jurisdiction where land administration is split over several agencies: rules per agency, national code lists, and the scenario datasets as examples |
+| `scenario/tellaria` | The Tellaria datasets: each agency's data at baseline and after each of the five events of 2027, and the change sets and change events of each event |
+| `implementation/postgis` | An informative example of the *publish* path: one PostGIS schema per agency, the scenario loaded, and views that emit block-conformant JSON |
+| `def` | Resolvable pages and Turtle for the provisional namespace |
 
 Block identifiers start with `ogc.ladm.swg.`.
 
