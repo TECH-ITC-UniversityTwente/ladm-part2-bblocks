@@ -189,3 +189,30 @@ register to GitHub Pages.
 - The dependency diagrams in the README and in this guide are redrawn from `build/register.json` after every build,
   by the `dependency-diagrams` job of the GitHub workflow. Edit the text around them, not the diagrams: the text
   between the `deps:` markers is replaced on every build. Pull after each push to get the updated files.
+
+### What is where
+
+| Path | What it holds | Who writes it |
+| --- | --- | --- |
+| `_sources/` | The blocks, one folder each, grouped as `core`, `party`, `administrative`, `spatial-unit`, `survey`, `vocabulary` and `exchange`; `profiles/tellaria` is the Tellaria profile. A class block has `bblock.json`, `schema.yaml`, `semantic-uplift.yaml`, `description.md`, `examples.yaml` and, where needed, `shapes.shacl` and `tests/` | by hand |
+| `bblocks-config.yaml` | Name, description and identifier prefix of the register, and the registers it imports | by hand |
+| `def/` | The provisional namespace: a page and a Turtle file for the Part 1 terms, the Part 2 terms and each code list, served as they are by GitHub Pages | by hand |
+| `scenario/tellaria/` | The worked example: each agency's data at baseline and after each event (`snapshots/`), and the change sets and change events of each event (`events/E1` to `E5`) | by hand |
+| `implementation/postgis/` | The PostGIS example: SQL per agency, the baseline and the events (`sql/`), the round-trip test (`test/`) and the queries for a demo (`demo/`) | by hand; tested by the `postgis-example` workflow |
+| `workflows/` | The five events as BPMN 2.0 files (`bpmn/`), and a README with Mermaid views and life cycles | by hand |
+| `tools/` | `check_json.py` (check a file against a block) and `dependency_graph.py` (draw the dependency diagrams) | by hand |
+| `README.md`, `USAGE.md` | What the register is for, and this guide | by hand, except the diagrams between the `deps:` markers |
+| `build/` | Annotated schemas and contexts, test results, the register in JSON and RDF | the OGC postprocessor, on every push; never edit |
+| `.github/workflows/` | `process-bblocks.yml` (the OGC build, then the diagrams), `pr-check.yml` (checks pull requests), `postgis-example.yml` (the PostGIS test) | by hand |
+| `build.sh`, `build-devel.sh`, `view.sh`, `create-clean-pr.sh`, `SECURITY.md` | Local build and viewer with Docker, and helpers | from the OGC template |
+
+The scenario appears in several places, which must agree. A change to the Tellaria data is made in each of them:
+
+- `scenario/tellaria/` (the datasets);
+- the examples of the Tellaria blocks: `_sources/profiles/tellaria/*/examples.yaml`, and the copies of the datasets in
+  `_sources/profiles/tellaria/feature-collection/examples/`;
+- `implementation/postgis/sql/05-baseline.sql` and `sql/events/`, which the PostGIS test compares with the datasets;
+- `workflows/`, where the recording steps name the objects each event creates and ends.
+
+The GitHub build catches examples that no longer validate, and the PostGIS test catches SQL that no longer matches
+the datasets. Neither notices a change made consistently in the wrong way, so a second reader helps.
