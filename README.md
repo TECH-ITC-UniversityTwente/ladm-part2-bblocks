@@ -5,6 +5,11 @@ This register is input to **LADM Part 6, Implementation aspects**, developed in 
 
 Status: work in progress. The blocks and examples are informative, not normative.
 
+**Browse the register:** [viewer](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/) (every block with
+its description, examples, schema, semantic uplift, validation results and dependency graph) ·
+[validation report](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/report.html) ·
+[register.json](https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json)
+
 ## Purpose
 
 These blocks define how land registration data, as modelled in ISO 19152-2, is **exchanged**: its structure
