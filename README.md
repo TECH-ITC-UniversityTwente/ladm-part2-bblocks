@@ -19,13 +19,7 @@ whatever they are. It conforms **at the interface**: the data its services publi
 against these blocks. Where land administration is split over several agencies, each agency conforms for the
 objects it is responsible for, and refers to the objects of the others by URI.
 
-### Exchange is not only for others
-
-A service that publishes data according to these blocks is as useful inside the organisation as outside it.
-An agency can put such a service in front of its existing system (wrap it) and build its own applications,
-portals and interfaces on top of the same service that other agencies, notaries, banks or the public use.
-One interface then serves internal and external use, and the organisation's own applications no longer depend
-on how the database behind it is structured.
+The consequence of this approach is that all the data that an agency needs for the interfaces of its business processes is available as compliant LADM data services. The same is true for other agencies, notaries, banks or the public use. One interface then serves internal and external use, and the organisation's own applications no longer depend on how the database behind it is structured.
 
 ### Ways to use the blocks
 
