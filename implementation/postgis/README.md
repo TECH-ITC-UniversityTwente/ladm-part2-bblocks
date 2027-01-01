@@ -14,7 +14,8 @@ same pattern: map its tables to the block properties, and publish the result.
 | `sql/02-registry.sql`, `03-cadastre.sql`, `04-municipality.sql` | One schema per agency, each with the same tables and views |
 | `sql/05-baseline.sql` | The registers on 1 January 2027 |
 | `sql/events/E1.sql` to `E5.sql` | The five events of 2027, one transaction per agency |
-| `test/postgis-shim.sql` | Stand-in for PostGIS used by our test (see Testing) |
+| `test/run.sh`, `test/compare.py` | The round-trip test (see Testing) |
+| `test/postgis-shim.sql` | Stand-in for PostGIS, for running the test on plain PostgreSQL |
 
 Run the files in that order with `psql`, then the events in order.
 
@@ -60,11 +61,18 @@ or a custom provider to produce block-conformant output.
 
 ## Testing
 
-Our test loads everything into PostgreSQL 16, applies the five events, exports `collection()` of every
-agency after each step and compares it with the scenario datasets in `scenario/tellaria/snapshots`. All 18
-exports are identical to the datasets, which themselves validate against the Tellaria blocks. The test also
-checks that no own reference dangles and that the exclusion constraint refuses an overlapping version.
+`test/run.sh` loads everything, applies the five events, exports `collection()` of every agency after each step
+and compares the exports with the scenario datasets in `scenario/tellaria/snapshots`, feature by feature
+(`test/compare.py`). It also checks that no own reference dangles and that the exclusion constraint refuses an
+overlapping version, and it fails if any check fails.
 
-PostGIS was not available in our test environment, so the test replaces it by `test/postgis-shim.sql`,
-which keeps geometry as GeoJSON. The SQL files themselves use PostGIS; running them on a PostGIS database
-is the next check.
+The workflow `.github/workflows/postgis-example.yml` runs the test on PostGIS, using the `postgis/postgis`
+Docker image, whenever this folder or the scenario changes. The result is in the summary of the run under
+Actions. To run it against your own PostgreSQL database with PostGIS:
+
+```shell
+PGHOST=localhost PGUSER=postgres PGPASSWORD=... bash implementation/postgis/test/run.sh
+```
+
+On plain PostgreSQL without PostGIS, add `--shim`. `test/postgis-shim.sql` then keeps geometry as GeoJSON,
+so the PostGIS functions themselves are not tested.

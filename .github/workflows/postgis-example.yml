@@ -1,0 +1,53 @@
+name: PostGIS example
+# Round trip of the informative PostGIS example on PostGIS: load the agency schemas and the baseline,
+# apply the five Tellaria events, and compare every export with the scenario datasets.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - implementation/postgis/**
+      - scenario/tellaria/**
+      - .github/workflows/postgis-example.yml
+
+permissions:
+  contents: read
+
+jobs:
+  round-trip:
+    name: Round trip on PostGIS
+    runs-on: ubuntu-latest
+    services:
+      postgis:
+        image: postgis/postgis:16-3.4
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v5
+      - name: Make sure psql is installed
+        run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+      - name: Load, apply the five events, compare with the scenario
+        run: bash implementation/postgis/test/run.sh | tee result.txt
+      - name: Write the result to the run summary
+        if: always()
+        run: |
+          {
+            echo '### PostGIS round trip'
+            echo '```'
+            cat result.txt 2>/dev/null || echo 'No result: the test did not run'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
