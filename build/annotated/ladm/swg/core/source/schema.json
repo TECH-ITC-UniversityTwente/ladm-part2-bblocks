@@ -75,16 +75,14 @@
               "type": "array",
               "items": {
                 "type": "object"
-              },
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.quality"
+              }
             },
             "source": {
               "type": "array",
               "items": {
                 "type": "object"
               },
-              "description": "ISO 19115 CI_Responsibility.",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.source"
+              "description": "ISO 19115 CI_Responsibility."
             }
           }
         }
@@ -94,7 +92,9 @@
   "x-jsonld-extra-terms": {
     "LA_Source": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source",
     "namespace": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace",
-    "localId": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId"
+    "localId": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId",
+    "LA_Source.quality": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.quality",
+    "LA_Source.source": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.source"
   },
   "x-jsonld-prefixes": {
     "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
@@ -108,6 +108,6 @@
     "itemIdentifier": "ogc.ladm.swg.core.source",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-31"
+    "dateOfLastChange": "2027-01-01"
   }
 }

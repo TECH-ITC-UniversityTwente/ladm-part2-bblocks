@@ -43,13 +43,10 @@
                 ],
                 "properties": {
                   "party": {
-                    "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref",
-                    "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.party",
-                    "x-jsonld-type": "@id"
+                    "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
                   },
                   "share": {
-                    "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Fraction",
-                    "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.share"
+                    "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Fraction"
                   },
                   "beginLifespanVersion": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/DateTime"
@@ -69,7 +66,12 @@
   "x-jsonld-extra-terms": {
     "LA_GroupParty": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty",
     "numerator": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.numerator",
-    "denominator": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.denominator"
+    "denominator": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.denominator",
+    "LA_PartyMember.party": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.party",
+      "x-jsonld-type": "@id"
+    },
+    "LA_PartyMember.share": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.share"
   },
   "x-jsonld-prefixes": {
     "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
@@ -83,6 +85,6 @@
     "itemIdentifier": "ogc.ladm.swg.party.group-party",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-31"
+    "dateOfLastChange": "2027-01-01"
   }
 }

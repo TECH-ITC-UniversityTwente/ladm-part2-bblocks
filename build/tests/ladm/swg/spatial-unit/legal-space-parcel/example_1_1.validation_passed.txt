@@ -47,6 +47,7 @@ Focus nodes for _sources/vocabulary/part2/shapes.shacl:
  - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*
  - Shape part2:LA_LegalSpaceParcel.type-codeShape: <https://id.cadastre.tellaria.example/spatialunit/A-102>
  - Shape part2:LA_Mortgage.type-codeShape: *none*
+ - Shape part2:LA_SpatialSource.type-codeShape: *none*
 
 === End SHACL ===
 

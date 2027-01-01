@@ -1,0 +1,11 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+
+[] geojson:features [ ],
+        [ part1:LA_AdministrativeSource.type <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision> ],
+        [ part1:LA_BAUnit.name "Mill Lane heritage zone" ;
+            part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ],
+        [ part1:LA_RRR.source <https://id.ashford.tellaria.example/decision/DEC-2027-11> ;
+            part1:LA_RRR.unit <https://id.ashford.tellaria.example/baunit/HZ-01> ;
+            part1:LA_Restriction.type <https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone> ] .
+

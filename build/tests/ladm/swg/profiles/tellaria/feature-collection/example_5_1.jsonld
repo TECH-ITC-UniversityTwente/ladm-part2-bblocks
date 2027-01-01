@@ -1,0 +1,28 @@
+{
+  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/context.jsonld",
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "featureType": "LA_AdministrativeSource",
+      "id": "https://id.ashford.tellaria.example/permit/SUB-2027-03",
+      "geometry": null,
+      "place": null,
+      "time": null,
+      "properties": {
+        "sID": {
+          "namespace": "https://id.ashford.tellaria.example/permit/",
+          "localId": "SUB-2027-03"
+        },
+        "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+        "acceptance": "2027-05-10T09:00:00Z",
+        "recordation": "2027-05-10T09:00:00Z",
+        "maintype": "documentDigital",
+        "conveyancer": [
+          "https://id.registry.tellaria.example/party/P-05"
+        ],
+        "LA_AdministrativeSource.type": "https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit"
+      }
+    }
+  ]
+}

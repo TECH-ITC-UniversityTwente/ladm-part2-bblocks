@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LADM feature collection",
+  "type": "object",
+  "required": [
+    "type",
+    "features"
+  ],
+  "properties": {
+    "type": {
+      "const": "FeatureCollection"
+    },
+    "coordRefSys": {
+      "type": "string"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/survey/spatial-source/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-building-unit/schema.json"
+          }
+        ]
+      }
+    }
+  },
+  "x-bblocks-metadata": {
+    "itemIdentifier": "ogc.ladm.swg.exchange.feature-collection",
+    "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2027-01-01"
+  }
+}

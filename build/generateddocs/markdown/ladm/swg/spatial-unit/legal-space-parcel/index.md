@@ -16,9 +16,12 @@ Code values are concept URIs; labels are looked up from the code list.
 ### Semantic uplift
 
 The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` inside `properties`
-before the JSON-LD context is applied: to `areaType` and `volumeType` in area and volume values, and to
-`ladmType` everywhere else. Clients that turn this JSON into RDF must run the
+called `type`, and some names (`type`, `source`, `name`, `unit`, `quality`, and `party` and `share` of
+group members) mean different things in different classes. A `jq` step in `semantic-uplift.yaml`
+therefore qualifies these names by their UML owner class inside `properties` (for example `type` of an
+LA_Right becomes `LA_Right.type`) before the JSON-LD context is applied. This lets one context serve
+collections that mix parties, BAUnits, RRRs and sources. Area and volume values use `areaType` and
+`volumeType`. Clients that turn this JSON into RDF must run the
 same step; it is published with the block.
 
 ## Examples
@@ -37,23 +40,23 @@ Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the
     "coordinates": [
       [
         [
-          500120,
+          500018,
           5800000
         ],
         [
-          500140,
+          500038,
           5800000
         ],
         [
-          500140,
+          500038,
           5800024
         ],
         [
-          500120,
+          500018,
           5800024
         ],
         [
-          500120,
+          500018,
           5800000
         ]
       ]
@@ -100,23 +103,23 @@ Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the
     "coordinates": [
       [
         [
-          500120,
+          500018,
           5800000
         ],
         [
-          500140,
+          500038,
           5800000
         ],
         [
-          500140,
+          500038,
           5800024
         ],
         [
-          500120,
+          500018,
           5800024
         ],
         [
-          500120,
+          500018,
           5800000
         ]
       ]
@@ -142,7 +145,7 @@ Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the
     ],
     "beginLifespanVersion": "1998-05-14T08:00:00Z",
     "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
-    "ladmType": [
+    "LA_LegalSpaceParcel.type": [
       "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
     ]
   }
@@ -162,7 +165,7 @@ Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the
 <https://id.cadastre.tellaria.example/spatialunit/A-102> a geojson:Feature,
         part2:LA_LegalSpaceParcel ;
     dct:spatial [ a geojson:Polygon ;
-            geojson:coordinates ( ( ( 500120 5800000 ) ( 500140 5800000 ) ( 500140 5800024 ) ( 500120 5800024 ) ( 500120 5800000 ) ) ) ] ;
+            geojson:coordinates ( ( ( 500018 5800000 ) ( 500038 5800000 ) ( 500038 5800024 ) ( 500018 5800024 ) ( 500018 5800000 ) ) ) ] ;
     ns1:CoordinateReferenceSystemCRS "http://www.opengis.net/def/crs/EPSG/0/25832" ;
     part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 480 ;
             part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea> ] ;
@@ -199,7 +202,7 @@ allOf:
           description: LA_ParcelUseType values.
 x-jsonld-extra-terms:
   LA_LegalSpaceParcel: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_LegalSpaceParcel
-  ladmType:
+  LA_LegalSpaceParcel.type:
     x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_LegalSpaceParcel.type
     x-jsonld-type: '@id'
 x-jsonld-prefixes:
@@ -213,7 +216,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.spatial-unit.legal-space-parcel
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-31'
+  dateOfLastChange: '2027-01-01'
 
 ```
 
@@ -327,10 +330,11 @@ Links to the schema:
       "@type": "@id"
     },
     "LA_LegalSpaceParcel": "part2:LA_LegalSpaceParcel",
-    "ladmType": {
+    "LA_LegalSpaceParcel.type": {
       "@id": "part2:LA_LegalSpaceParcel.type",
       "@type": "@id"
     },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
@@ -359,7 +363,6 @@ Links to the schema:
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "quality": "part1:VersionedObject.quality",
     "responsibleParty": "part1:VersionedObject.source",
     "beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",

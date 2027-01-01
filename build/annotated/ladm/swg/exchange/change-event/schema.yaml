@@ -1,0 +1,57 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM change event
+type: object
+required:
+- specversion
+- id
+- source
+- type
+- time
+- subject
+- data
+properties:
+  specversion:
+    const: '1.0'
+  id:
+    type: string
+  source:
+    type: string
+    format: uri
+    description: The steward that publishes the change.
+  type:
+    const: org.ogc.ladm.swg.change
+  time:
+    type: string
+    format: date-time
+  subject:
+    type: string
+    format: uri
+    description: The LA_Source that records the change.
+  datacontenttype:
+    type: string
+  data:
+    type: object
+    required:
+    - changeSet
+    - created
+    - ended
+    properties:
+      changeSet:
+        type: string
+        format: uri
+        description: Where the change set (a feature collection) can be read.
+      created:
+        type: array
+        items:
+          type: string
+          format: uri
+      ended:
+        type: array
+        items:
+          type: string
+          format: uri
+x-bblocks-metadata:
+  itemIdentifier: ogc.ladm.swg.exchange.change-event
+  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2027-01-01'

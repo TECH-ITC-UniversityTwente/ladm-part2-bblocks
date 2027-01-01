@@ -14,9 +14,12 @@ Base for administrative and spatial sources (ISO 19152-1 LA_Source). Not a Versi
 ### Semantic uplift
 
 The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` inside `properties`
-before the JSON-LD context is applied: to `areaType` and `volumeType` in area and volume values, and to
-`ladmType` everywhere else. Clients that turn this JSON into RDF must run the
+called `type`, and some names (`type`, `source`, `name`, `unit`, `quality`, and `party` and `share` of
+group members) mean different things in different classes. A `jq` step in `semantic-uplift.yaml`
+therefore qualifies these names by their UML owner class inside `properties` (for example `type` of an
+LA_Right becomes `LA_Right.type`) before the JSON-LD context is applied. This lets one context serve
+collections that mix parties, BAUnits, RRRs and sources. Area and volume values use `areaType` and
+`volumeType`. Clients that turn this JSON into RDF must run the
 same step; it is published with the block.
 
 ## Schema
@@ -82,17 +85,17 @@ allOf:
           type: array
           items:
             type: object
-          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.quality
         source:
           type: array
           items:
             type: object
           description: ISO 19115 CI_Responsibility.
-          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.source
 x-jsonld-extra-terms:
   LA_Source: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source
   namespace: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace
   localId: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId
+  LA_Source.quality: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.quality
+  LA_Source.source: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.source
 x-jsonld-prefixes:
   part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
   xsd: http://www.w3.org/2001/XMLSchema#
@@ -104,7 +107,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.core.source
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-31'
+  dateOfLastChange: '2027-01-01'
 
 ```
 
@@ -230,11 +233,11 @@ Links to the schema:
       "@id": "part1:LA_Source.extArchiveID",
       "@type": "@id"
     },
-    "quality": "part1:LA_Source.quality",
-    "source": "part1:LA_Source.source",
     "LA_Source": "part1:LA_Source",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_Source.quality": "part1:LA_Source.quality",
+    "LA_Source.source": "part1:LA_Source.source",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",

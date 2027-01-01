@@ -90,12 +90,21 @@
     "localId": "part1:Oid.localId",
     "numerator": "part1:Fraction.numerator",
     "denominator": "part1:Fraction.denominator",
+    "LA_RRR.unit": {
+      "@id": "part1:LA_RRR.unit",
+      "@type": "@id"
+    },
+    "LA_RRR.source": {
+      "@id": "part1:LA_RRR.source",
+      "@type": "@id"
+    },
     "partyRequired": "part1:LA_Restriction.partyRequired",
     "LA_Restriction": "part1:LA_Restriction",
-    "ladmType": {
+    "LA_Restriction.type": {
       "@id": "part1:LA_Restriction.type",
       "@type": "@id"
     },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
@@ -124,7 +133,6 @@
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "quality": "part1:VersionedObject.quality",
     "responsibleParty": "part1:VersionedObject.source",
     "beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",
@@ -145,14 +153,6 @@
     "timeSpec": "part1:LA_RRR.timeSpec",
     "party": {
       "@id": "part1:LA_RRR.party",
-      "@type": "@id"
-    },
-    "unit": {
-      "@id": "part1:LA_RRR.unit",
-      "@type": "@id"
-    },
-    "source": {
-      "@id": "part1:LA_RRR.source",
       "@type": "@id"
     },
     "@version": 1.1

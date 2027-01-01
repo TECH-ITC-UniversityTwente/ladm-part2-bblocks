@@ -154,7 +154,7 @@ path	@id	schema
 /properties/endLifespanVersion	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endLifespanVersion	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
 /properties/beginRealWorldLifespanVersion	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginRealWorldLifespanVersion	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
 /properties/endRealWorldLifespanVersion	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endRealWorldLifespanVersion	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
-/properties/quality	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
+/properties/quality		https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
 /properties/responsibleParty	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.source	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
 /properties/beginEvent	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginEvent	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
 /properties/endEvent	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endEvent	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
@@ -162,8 +162,8 @@ path	@id	schema
 /properties/uID	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.uID	/github/workspace/build/annotated/ladm/swg/administrative/baunit/schema.yaml
 /properties/uID/namespace		https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml
 /properties/uID/localId		https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml
-/properties/name	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.name	/github/workspace/build/annotated/ladm/swg/administrative/baunit/schema.yaml
+/properties/name		/github/workspace/build/annotated/ladm/swg/administrative/baunit/schema.yaml
 /properties/type		/github/workspace/build/annotated/ladm/swg/administrative/baunit/schema.yaml
 /properties/su	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.su	/github/workspace/build/annotated/ladm/swg/administrative/baunit/schema.yaml
 /properties/rrr	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.rrr	/github/workspace/build/annotated/ladm/swg/administrative/baunit/schema.yaml
-/properties/source	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.source	/github/workspace/build/annotated/ladm/swg/administrative/baunit/schema.yaml
+/properties/source		/github/workspace/build/annotated/ladm/swg/administrative/baunit/schema.yaml

@@ -1,5 +1,6 @@
 {
   "@context": {
+    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
     "beginLifespanVersion": {
       "@id": "part1:VersionedObject.beginLifespanVersion",
@@ -17,7 +18,6 @@
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "quality": "part1:VersionedObject.quality",
     "responsibleParty": "part1:VersionedObject.source",
     "beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",

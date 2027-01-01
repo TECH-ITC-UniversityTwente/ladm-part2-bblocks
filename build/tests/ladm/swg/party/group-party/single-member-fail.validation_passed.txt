@@ -22,11 +22,8 @@ Failed validating 'minItems' in schema['allOf'][1]['properties']['properties']['
                     'and their shares.',
      'items': {'type': 'object',
                'required': ['party'],
-               'properties': {'party': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',
-                                        'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.party',
-                                        'x-jsonld-type': '@id'},
-                              'share': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction',
-                                        'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.share'},
+               'properties': {'party': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref'},
+                              'share': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction'},
                               'beginLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'},
                               'endLifespanVersion': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime'}}},
      'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.parties'}

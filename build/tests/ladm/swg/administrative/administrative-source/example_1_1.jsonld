@@ -19,6 +19,6 @@
     "conveyancer": [
       "https://id.registry.tellaria.example/party/P-12"
     ],
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed"
+    "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed"
   }
 }

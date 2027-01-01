@@ -1,0 +1,214 @@
+{
+  "title": "Validation report for ogc.ladm.swg.survey.spatial-source - LADM LA_SpatialSource",
+  "bblockName": "LADM LA_SpatialSource",
+  "bblockId": "ogc.ladm.swg.survey.spatial-source",
+  "result": true,
+  "items": [
+    {
+      "source": {
+        "type": "EXAMPLE",
+        "requireFail": false,
+        "filename": "build/tests/ladm/swg/survey/spatial-source/example_1_1.json",
+        "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/survey/spatial-source/example_1_1.json",
+        "exampleIndex": 1,
+        "snippetIndex": 1,
+        "language": "application/json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using example_1_1.json from examples"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "example_1_1.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD example_1_1.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "example_1_1.ttl",
+              "size": 10,
+              "isError": false,
+              "message": "Output Turtle example_1_1.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": true,
+              "isError": false,
+              "message": "Validation passed"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "focusNodes": {
+                "geojson:FeatureShape": {
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>"
+                  ]
+                },
+                "geojson:GeometryShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape": {
+                  "nodes": []
+                },
+                "geojson:LinkShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "focusNodes": {
+                "part1:LA_AdministrativeSource.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_AreaValue.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_BAUnit.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_GroupParty-sharesShape": {
+                  "nodes": []
+                },
+                "part1:LA_GroupParty.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.civilStatus-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.humanSex-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.role-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Responsibility.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Restriction.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Right.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Source.availabilityStatus-codeShape": {
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>"
+                  ]
+                },
+                "part1:LA_SpatialUnit.dimension-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_SpatialUnit.surfaceRelation-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_VolumeValue.type-codeShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/vocabulary/part2/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/vocabulary/part2/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/vocabulary/part2/shapes.shacl",
+              "focusNodes": {
+                "part2:LA_LegalSpaceBuildingUnit.type-codeShape": {
+                  "nodes": []
+                },
+                "part2:LA_LegalSpaceParcel.type-codeShape": {
+                  "nodes": []
+                },
+                "part2:LA_Mortgage.type-codeShape": {
+                  "nodes": []
+                },
+                "part2:LA_SpatialSource.type-codeShape": {
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>"
+                  ]
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*\n - Shape part2:LA_Mortgage.type-codeShape: *none*\n - Shape part2:LA_SpatialSource.type-codeShape: <https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from inline code"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 1,
+    "passed": 1,
+    "failed": 0
+  }
+}

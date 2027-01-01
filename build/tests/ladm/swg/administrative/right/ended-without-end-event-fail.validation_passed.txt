@@ -46,8 +46,7 @@ Failed validating 'dependentRequired' in schema['allOf'][0]['allOf'][1]['propert
                     'quality': {'type': 'array',
                                 'items': {'type': 'object'},
                                 'description': 'ISO 19157 quality '
-                                               'elements.',
-                                'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality'},
+                                               'elements.'},
                     'responsibleParty': {'type': 'array',
                                          'items': {'type': 'object'},
                                          'description': 'VersionedObject.source '
@@ -91,7 +90,8 @@ Failed validating 'dependentRequired' in schema['allOf'][0]['allOf'][1]['propert
                                     'x-jsonld-id': 'http://www.w3.org/ns/prov#wasDerivedFrom',
                                     'x-jsonld-type': '@id'}},
      'dependentRequired': {'endLifespanVersion': ['endEvent']},
-     'x-jsonld-extra-terms': {'VersionedObject': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject'},
+     'x-jsonld-extra-terms': {'VersionedObject.quality': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality',
+                              'VersionedObject': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject'},
      'x-jsonld-prefixes': {'part1': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#',
                            'xsd': 'http://www.w3.org/2001/XMLSchema#',
                            'prov': 'http://www.w3.org/ns/prov#',
@@ -101,7 +101,7 @@ Failed validating 'dependentRequired' in schema['allOf'][0]['allOf'][1]['propert
      'x-bblocks-metadata': {'itemIdentifier': 'ogc.ladm.swg.core.versioned-object',
                             'register': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json',
                             'version': '0.1',
-                            'dateOfLastChange': '2026-12-31'}}
+                            'dateOfLastChange': '2027-01-01'}}
 
 On instance['properties']:
     {'rID': {'namespace': 'https://id.registry.tellaria.example/rrr/',

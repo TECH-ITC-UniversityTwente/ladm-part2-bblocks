@@ -19,15 +19,15 @@
     "ranking": 1,
     "mortgageType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment",
     "party": "https://id.registry.tellaria.example/party/P-04",
-    "unit": "https://id.registry.tellaria.example/baunit/B-102",
     "right": [
       "https://id.registry.tellaria.example/rrr/R-0002"
     ],
-    "source": [
-      "https://id.registry.tellaria.example/source/M-2018-0234"
-    ],
     "beginLifespanVersion": "2018-06-12T09:30:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage"
+    "LA_RRR.source": [
+      "https://id.registry.tellaria.example/source/M-2018-0234"
+    ],
+    "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage",
+    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-102"
   }
 }

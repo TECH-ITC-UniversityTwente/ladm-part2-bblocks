@@ -1,0 +1,16 @@
+{
+  "specversion": "1.0",
+  "id": "municipality-E3",
+  "source": "https://id.ashford.tellaria.example/",
+  "type": "org.ogc.ladm.swg.change",
+  "time": "2027-05-10T09:00:00Z",
+  "subject": "https://id.ashford.tellaria.example/permit/SUB-2027-03",
+  "datacontenttype": "application/geo+json",
+  "data": {
+    "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/municipality.json",
+    "created": [
+      "https://id.ashford.tellaria.example/permit/SUB-2027-03"
+    ],
+    "ended": []
+  }
+}

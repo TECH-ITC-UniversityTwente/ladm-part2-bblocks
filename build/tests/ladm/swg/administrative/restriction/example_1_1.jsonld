@@ -14,12 +14,12 @@
     "partyRequired": true,
     "description": "Right of way along the footpath to A-105",
     "party": "https://id.registry.tellaria.example/party/P-15",
-    "unit": "https://id.registry.tellaria.example/baunit/B-104",
-    "source": [
-      "https://id.registry.tellaria.example/source/D-2004-0118"
-    ],
     "beginLifespanVersion": "2004-03-08T11:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude"
+    "LA_RRR.source": [
+      "https://id.registry.tellaria.example/source/D-2004-0118"
+    ],
+    "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude",
+    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-104"
   }
 }

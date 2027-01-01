@@ -1,0 +1,25 @@
+{
+  "specversion": "1.0",
+  "id": "registry-E3",
+  "source": "https://id.registry.tellaria.example/",
+  "type": "org.ogc.ladm.swg.change",
+  "time": "2027-07-01T09:00:00Z",
+  "subject": "https://id.registry.tellaria.example/source/D-2027-0240",
+  "datacontenttype": "application/geo+json",
+  "data": {
+    "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/registry.json",
+    "created": [
+      "https://id.registry.tellaria.example/source/D-2027-0240",
+      "https://id.registry.tellaria.example/baunit/B-107",
+      "https://id.registry.tellaria.example/baunit/B-108",
+      "https://id.registry.tellaria.example/rrr/R-0014",
+      "https://id.registry.tellaria.example/rrr/R-0015",
+      "https://id.registry.tellaria.example/rrr/R-0016"
+    ],
+    "ended": [
+      "https://id.registry.tellaria.example/baunit/B-104",
+      "https://id.registry.tellaria.example/rrr/R-0005",
+      "https://id.registry.tellaria.example/rrr/R-0006"
+    ]
+  }
+}

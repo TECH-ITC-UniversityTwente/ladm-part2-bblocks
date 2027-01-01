@@ -12,14 +12,14 @@
       "localId": "R-0001"
     },
     "party": "https://id.registry.tellaria.example/party/P-01",
-    "unit": "https://id.registry.tellaria.example/baunit/B-101",
-    "source": [
-      "https://id.registry.tellaria.example/source/D-2015-0101"
-    ],
     "beginLifespanVersion": "2015-04-02T10:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
     "endLifespanVersion": "2027-03-15T10:00:00Z",
     "endEvent": "https://id.registry.tellaria.example/source/D-2027-0101",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership"
+    "LA_RRR.source": [
+      "https://id.registry.tellaria.example/source/D-2015-0101"
+    ],
+    "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
+    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-101"
   }
 }

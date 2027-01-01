@@ -12,6 +12,6 @@
       "localId": "P-97"
     },
     "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#alien"
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#alien"
   }
 }

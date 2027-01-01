@@ -160,5 +160,5 @@ path	@id	schema
 /properties/lifeSpanStamp	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.lifeSpanStamp	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
 /properties/maintype	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.maintype	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
 /properties/extArchiveID	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.extArchiveID	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
-/properties/quality	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.quality	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
-/properties/source	https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.source	/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/quality		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml
+/properties/source		/github/workspace/build/annotated/ladm/swg/core/source/schema.yaml

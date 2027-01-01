@@ -12,12 +12,12 @@
       "localId": "R-0011"
     },
     "party": "https://id.registry.tellaria.example/party/P-08",
-    "unit": "https://id.registry.tellaria.example/baunit/B-106",
-    "source": [
-      "https://id.registry.tellaria.example/source/D-2010-0560"
-    ],
     "beginLifespanVersion": "2010-09-20T09:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/D-2010-0560",
-    "ladmType": "https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance"
+    "LA_RRR.source": [
+      "https://id.registry.tellaria.example/source/D-2010-0560"
+    ],
+    "LA_Responsibility.type": "https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance",
+    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-106"
   }
 }

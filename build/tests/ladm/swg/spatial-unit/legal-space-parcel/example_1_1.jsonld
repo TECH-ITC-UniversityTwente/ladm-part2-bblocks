@@ -9,23 +9,23 @@
     "coordinates": [
       [
         [
-          500120,
+          500018,
           5800000
         ],
         [
-          500140,
+          500038,
           5800000
         ],
         [
-          500140,
+          500038,
           5800024
         ],
         [
-          500120,
+          500018,
           5800024
         ],
         [
-          500120,
+          500018,
           5800000
         ]
       ]
@@ -51,7 +51,7 @@
     ],
     "beginLifespanVersion": "1998-05-14T08:00:00Z",
     "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
-    "ladmType": [
+    "LA_LegalSpaceParcel.type": [
       "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
     ]
   }

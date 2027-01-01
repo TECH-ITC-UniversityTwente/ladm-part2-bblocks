@@ -1,0 +1,97 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+
+[] geojson:features [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ],
+        [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ],
+        [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#mortgage> ],
+        [ part1:LA_BAUnit.name "1 Mill Lane" ;
+            part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ],
+        [ part1:LA_BAUnit.name "3 Mill Lane" ;
+            part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ],
+        [ part1:LA_BAUnit.name "7 Mill Lane" ;
+            part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ],
+        [ part1:LA_BAUnit.name "Mill Court 9A" ;
+            part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ],
+        [ part1:LA_BAUnit.name "Mill Court 9B" ;
+            part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ],
+        [ part1:LA_BAUnit.name "Mill Court 9C" ;
+            part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ],
+        [ part1:LA_BAUnit.name "Mill Court, parcel and common parts" ;
+            part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ],
+        [ part1:LA_BAUnit.name "Mill Lane park" ;
+            part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ],
+        [ part1:LA_BAUnit.name "Mill Lane, lot A-104" ;
+            part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ],
+        [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ],
+        [ part1:LA_Party.name "Anna Berg" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> ],
+        [ part1:LA_Party.name "Ashford Municipality" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson> ],
+        [ part1:LA_Party.name "Ben Okafor" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> ],
+        [ part1:LA_Party.name "Clara Okafor" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> ],
+        [ part1:LA_Party.name "Daniel Lindqvist" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> ],
+        [ part1:LA_Party.name "Esra Haddad" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> ],
+        [ part1:LA_Party.name "Farah Moreau" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> ],
+        [ part1:LA_Party.name "Gustav Tan" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> ],
+        [ part1:LA_Party.name "Harbor Developments Ltd" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson> ],
+        [ part1:LA_Party.name "Ines Iversen" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> ],
+        [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ],
+        [ part1:LA_Party.name "Lena Novak" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson> ],
+        [ part1:LA_Party.name "Mill Court Owners' Association" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson> ],
+        [ part1:LA_Party.name "Northbank Ltd" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson> ],
+        [ part1:LA_Party.name "Okafor couple" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group> ],
+        [ part1:LA_Party.name "Owner of B-105" ;
+            part1:LA_Party.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit> ;
+            part1:LA_Party.unit <https://id.registry.tellaria.example/baunit/B-105> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-1998-0007> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-103> ;
+            part1:LA_Right.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2004-0118> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-104> ;
+            part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0560> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106> ;
+            part1:LA_Responsibility.type <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0561> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106-1> ;
+            part1:LA_Right.type <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0562> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106-2> ;
+            part1:LA_Right.type <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ],
+        [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0563> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106-3> ;
+            part1:LA_Right.type <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2012-0420> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-105> ;
+            part1:LA_Right.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2015-0101> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-101> ;
+            part1:LA_Right.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2018-0233> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-102> ;
+            part1:LA_Right.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2021-0310> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-104> ;
+            part1:LA_Right.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/M-2018-0234> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-102> ;
+            part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage> ],
+        [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ],
+        [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ],
+        [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ],
+        [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ],
+        [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ] .
+

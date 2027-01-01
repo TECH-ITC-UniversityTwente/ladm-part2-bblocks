@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tellaria LA_LegalSpaceParcel",
+  "allOf": [
+    {
+      "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^https://id\\.cadastre\\.tellaria\\.example/spatialunit/"
+        },
+        "properties": {
+          "type": "object",
+          "required": [
+            "beginLifespanVersion"
+          ]
+        }
+      }
+    }
+  ],
+  "x-bblocks-metadata": {
+    "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.legal-space-parcel",
+    "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2027-01-01"
+  }
+}

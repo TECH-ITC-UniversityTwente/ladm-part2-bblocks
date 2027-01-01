@@ -12,11 +12,11 @@
       "localId": "R-0099"
     },
     "party": "https://id.registry.tellaria.example/party/P-01",
-    "unit": "https://id.registry.tellaria.example/baunit/B-101",
-    "source": [
+    "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
+    "LA_RRR.source": [
       "https://id.registry.tellaria.example/source/D-2015-0101"
     ],
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude"
+    "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude",
+    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-101"
   }
 }

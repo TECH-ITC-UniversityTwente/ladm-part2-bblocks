@@ -16,9 +16,12 @@ uses `groupType` for the kind of group.
 ### Semantic uplift
 
 The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` inside `properties`
-before the JSON-LD context is applied: to `areaType` and `volumeType` in area and volume values, and to
-`ladmType` everywhere else. Clients that turn this JSON into RDF must run the
+called `type`, and some names (`type`, `source`, `name`, `unit`, `quality`, and `party` and `share` of
+group members) mean different things in different classes. A `jq` step in `semantic-uplift.yaml`
+therefore qualifies these names by their UML owner class inside `properties` (for example `type` of an
+LA_Right becomes `LA_Right.type`) before the JSON-LD context is applied. This lets one context serve
+collections that mix parties, BAUnits, RRRs and sources. Area and volume values use `areaType` and
+`volumeType`. Clients that turn this JSON into RDF must run the
 same step; it is published with the block.
 
 ## Examples
@@ -84,7 +87,6 @@ Ben and Clara Okafor, each with a share of 1/2. The group type is a Tellaria val
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "G-01"
     },
-    "name": "Okafor couple",
     "groupID": {
       "namespace": "https://id.registry.tellaria.example/group/",
       "localId": "G-01"
@@ -92,15 +94,15 @@ Ben and Clara Okafor, each with a share of 1/2. The group type is a Tellaria val
     "groupType": "https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity",
     "parties": [
       {
-        "party": "https://id.registry.tellaria.example/party/P-02",
-        "share": {
+        "LA_PartyMember.party": "https://id.registry.tellaria.example/party/P-02",
+        "LA_PartyMember.share": {
           "numerator": 1,
           "denominator": 2
         }
       },
       {
-        "party": "https://id.registry.tellaria.example/party/P-03",
-        "share": {
+        "LA_PartyMember.party": "https://id.registry.tellaria.example/party/P-03",
+        "LA_PartyMember.share": {
           "numerator": 1,
           "denominator": 2
         }
@@ -108,7 +110,8 @@ Ben and Clara Okafor, each with a share of 1/2. The group type is a Tellaria val
     ],
     "beginLifespanVersion": "2018-06-12T09:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group"
+    "LA_Party.name": "Okafor couple",
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group"
   }
 }
 ```
@@ -181,11 +184,8 @@ allOf:
             properties:
               party:
                 $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
-                x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.party
-                x-jsonld-type: '@id'
               share:
                 $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction
-                x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.share
               beginLifespanVersion:
                 $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
               endLifespanVersion:
@@ -195,6 +195,10 @@ x-jsonld-extra-terms:
   LA_GroupParty: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty
   numerator: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.numerator
   denominator: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.denominator
+  LA_PartyMember.party:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.party
+    x-jsonld-type: '@id'
+  LA_PartyMember.share: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.share
 x-jsonld-prefixes:
   part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
   part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
@@ -206,7 +210,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.party.group-party
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-31'
+  dateOfLastChange: '2027-01-01'
 
 ```
 
@@ -309,8 +313,13 @@ Links to the schema:
     "LA_Party": "part1:LA_Party",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
-    "ladmType": {
+    "LA_Party.type": {
       "@id": "part1:LA_Party.type",
+      "@type": "@id"
+    },
+    "LA_Party.name": "part1:LA_Party.name",
+    "LA_Party.unit": {
+      "@id": "part1:LA_Party.unit",
       "@type": "@id"
     },
     "groupID": "part1:LA_GroupParty.groupID",
@@ -318,19 +327,16 @@ Links to the schema:
       "@id": "part1:LA_GroupParty.type",
       "@type": "@id"
     },
-    "parties": {
-      "@context": {
-        "party": {
-          "@id": "part1:LA_PartyMember.party",
-          "@type": "@id"
-        },
-        "share": "part1:LA_PartyMember.share"
-      },
-      "@id": "part1:LA_GroupParty.parties"
-    },
+    "parties": "part1:LA_GroupParty.parties",
     "LA_GroupParty": "part1:LA_GroupParty",
     "numerator": "part1:Fraction.numerator",
     "denominator": "part1:Fraction.denominator",
+    "LA_PartyMember.party": {
+      "@id": "part1:LA_PartyMember.party",
+      "@type": "@id"
+    },
+    "LA_PartyMember.share": "part1:LA_PartyMember.share",
+    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
@@ -359,7 +365,6 @@ Links to the schema:
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "quality": "part1:VersionedObject.quality",
     "responsibleParty": "part1:VersionedObject.source",
     "beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",
@@ -374,7 +379,6 @@ Links to the schema:
       "@type": "@id"
     },
     "pID": "part1:LA_Party.pID",
-    "name": "part1:LA_Party.name",
     "extPID": "part1:LA_Party.extPID",
     "role": {
       "@id": "part1:LA_Party.role",
@@ -398,10 +402,6 @@ Links to the schema:
     },
     "signature": {
       "@id": "part1:LA_Party.signature",
-      "@type": "@id"
-    },
-    "unit": {
-      "@id": "part1:LA_Party.unit",
       "@type": "@id"
     },
     "@version": 1.1

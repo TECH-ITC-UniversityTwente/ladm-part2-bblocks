@@ -1,0 +1,15 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://id.registry.tellaria.example/source/D-2018-0233> a geojson:Feature,
+        part1:LA_AdministrativeSource ;
+    part1:LA_AdministrativeSource.conveyancer <https://id.registry.tellaria.example/party/P-12> ;
+    part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ;
+    part1:LA_Source.acceptance "2018-06-12T09:00:00+00:00"^^xsd:dateTime ;
+    part1:LA_Source.availabilityStatus <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> ;
+    part1:LA_Source.maintype "documentDigital" ;
+    part1:LA_Source.recordation "2018-06-12T09:00:00+00:00"^^xsd:dateTime ;
+    part1:LA_Source.sID [ part1:Oid.localId "D-2018-0233" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/source/" ] .
+

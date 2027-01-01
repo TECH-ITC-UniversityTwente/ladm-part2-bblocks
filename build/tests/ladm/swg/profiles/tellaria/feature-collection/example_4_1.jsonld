@@ -1,0 +1,60 @@
+{
+  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/context.jsonld",
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "featureType": "LA_AdministrativeSource",
+      "id": "https://id.registry.tellaria.example/source/M-2027-0102",
+      "geometry": null,
+      "place": null,
+      "time": null,
+      "properties": {
+        "sID": {
+          "namespace": "https://id.registry.tellaria.example/source/",
+          "localId": "M-2027-0102"
+        },
+        "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+        "acceptance": "2027-03-15T10:30:00Z",
+        "recordation": "2027-03-15T10:30:00Z",
+        "maintype": "documentDigital",
+        "conveyancer": [
+          "https://id.registry.tellaria.example/party/P-12"
+        ],
+        "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#mortgage"
+      }
+    },
+    {
+      "type": "Feature",
+      "featureType": "LA_Mortgage",
+      "id": "https://id.registry.tellaria.example/rrr/R-0013",
+      "geometry": null,
+      "place": null,
+      "time": null,
+      "properties": {
+        "rID": {
+          "namespace": "https://id.registry.tellaria.example/rrr/",
+          "localId": "R-0013"
+        },
+        "amount": {
+          "value": 310000,
+          "currency": "EUR"
+        },
+        "interestRate": 3.4,
+        "ranking": 1,
+        "mortgageType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#linear",
+        "right": [
+          "https://id.registry.tellaria.example/rrr/R-0012"
+        ],
+        "party": "https://id.registry.tellaria.example/party/P-04",
+        "beginLifespanVersion": "2027-03-15T10:30:00Z",
+        "beginEvent": "https://id.registry.tellaria.example/source/M-2027-0102",
+        "LA_RRR.source": [
+          "https://id.registry.tellaria.example/source/M-2027-0102"
+        ],
+        "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage",
+        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-101"
+      }
+    }
+  ]
+}

@@ -35,14 +35,7 @@ Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/fea
  - Shape geojson:GeometryShape: *none*
  - Shape geojson:LinkShape: *none*
 
-Validation result for _sources/vocabulary/part1/shapes.shacl: 1 violation
-
-** Validation error **
-Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Restriction.type-codeShape
-  Focus node: <https://id.registry.tellaria.example/rrr/R-0002>
-  Value: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership>
-  Message: Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it.
+Validation result for _sources/vocabulary/part1/shapes.shacl: no results
 Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_AdministrativeSource.type-codeShape: *none*
  - Shape part1:LA_AreaValue.type-codeShape: *none*
@@ -54,7 +47,7 @@ Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_Party.role-codeShape: *none*
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
- - Shape part1:LA_Restriction.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0002>
+ - Shape part1:LA_Restriction.type-codeShape: *none*
  - Shape part1:LA_Right.type-codeShape: *none*
  - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
@@ -66,6 +59,7 @@ Focus nodes for _sources/vocabulary/part2/shapes.shacl:
  - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*
  - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*
  - Shape part2:LA_Mortgage.type-codeShape: *none*
+ - Shape part2:LA_SpatialSource.type-codeShape: *none*
 
 === End SHACL ===
 

@@ -1,0 +1,90 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.legal-space-building-unit",
+  "name": "Tellaria LA_LegalSpaceBuildingUnit",
+  "abstract": "Tellaria profile of LA_LegalSpaceBuildingUnit. Apartments are held by the Cadastre. Every version records when it began.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+      "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "tellaria",
+    "profile"
+  ],
+  "group": "Tellaria profile",
+  "isProfileOf": [
+    "ogc.ladm.swg.spatial-unit.legal-space-building-unit"
+  ],
+  "dependsOn": [
+    "ogc.ladm.swg.profiles.tellaria.codelists",
+    "ogc.ladm.swg.spatial-unit.legal-space-building-unit"
+  ],
+  "shaclShapes": {
+    "ogc.geo.features.feature": [
+      "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ],
+    "ogc.ladm.swg.vocabulary.part1": [
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+    ],
+    "ogc.ladm.swg.vocabulary.part2": [
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+    ]
+  },
+  "dateOfLastChange": "2027-01-01",
+  "schema": {
+    "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/schema.yaml",
+    "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/schema.json"
+  },
+  "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/legal-space-building-unit/schema.yaml",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/context.jsonld",
+  "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/resolvedProperties.json",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/legal-space-building-unit/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/legal-space-building-unit/",
+  "semanticUplift": {
+    "additionalSteps": [
+      {
+        "type": "jq",
+        "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+        "stage": "pre"
+      }
+    ]
+  },
+  "description": "Profile of `ogc.ladm.swg.spatial-unit.legal-space-building-unit` for Tellaria, the fictional jurisdiction of the worked example.\n\n- Apartments are held by the Cadastre.\n- Every version records `beginLifespanVersion`.\n- Code values may come from the generic LADM code lists or from the Tellaria extensions.\n",
+  "examples": [
+    {
+      "title": "LA_LegalSpaceBuildingUnit U-106-1 from the Tellaria scenario",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/profiles/tellaria/legal-space-building-unit/example_1_1.json",
+          "sizeBytes": 1566,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_LegalSpaceBuildingUnit\",\n  \"id\": \"https://id.cadastre.tellaria.example/spatialunit/U-106-1\",\n  \"coordRefSys\": \"http://www.opengis.net/def/crs/EPSG/0/25832\",\n  \"place\": {\n    \"type\": \"Polygon\",\n    \"coordinates\": [\n      [\n        [\n          500110,\n          5800002\n        ],\n        [\n          500120,\n          5800002\n        ],\n        [\n          500120,\n          5800010.5\n        ],\n        [\n          500110,\n          5800010.5\n        ],\n        [\n          500110,\n          5800002\n        ]\n      ]\n    ]\n  },\n  \"geometry\": null,\n  \"time\": null,\n  \"properties\": {\n    \"suID\": {\n      \"namespace\": \"https://id.cadastre.tellaria.example/spatialunit/\",\n      \"localId\": \"U-106-1\"\n    },\n    \"label\": \"9A\",\n    \"type\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual\",\n    \"area\": [\n      {\n        \"areaSize\": 85,\n        \"type\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea\"\n      }\n    ],\n    \"dimension\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D\",\n    \"level\": \"https://id.cadastre.tellaria.example/level/L-106-0\",\n    \"extAddressID\": [\n      \"https://id.ashford.tellaria.example/address/ML-9A\"\n    ],\n    \"extPhysicalBuildingUnitID\": \"https://id.ashford.tellaria.example/building/MC-9A\",\n    \"beginLifespanVersion\": \"2010-09-20T09:00:00Z\",\n    \"beginEvent\": \"https://id.cadastre.tellaria.example/spatialsource/S-2010-0012\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/profiles/tellaria/legal-space-building-unit/example_1_1.jsonld",
+          "sizeBytes": 1759,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_LegalSpaceBuildingUnit\",\n  \"id\": \"https://id.cadastre.tellaria.example/spatialunit/U-106-1\",\n  \"coordRefSys\": \"http://www.opengis.net/def/crs/EPSG/0/25832\",\n  \"place\": {\n    \"type\": \"Polygon\",\n    \"coordinates\": [\n      [\n        [\n          500110,\n          5800002\n        ],\n        [\n          500120,\n          5800002\n        ],\n        [\n          500120,\n          5800010.5\n        ],\n        [\n          500110,\n          5800010.5\n        ],\n        [\n          500110,\n          5800002\n        ]\n      ]\n    ]\n  },\n  \"geometry\": null,\n  \"time\": null,\n  \"properties\": {\n    \"suID\": {\n      \"namespace\": \"https://id.cadastre.tellaria.example/spatialunit/\",\n      \"localId\": \"U-106-1\"\n    },\n    \"label\": \"9A\",\n    \"area\": [\n      {\n        \"areaSize\": 85,\n        \"areaType\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea\"\n      }\n    ],\n    \"dimension\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D\",\n    \"level\": \"https://id.cadastre.tellaria.example/level/L-106-0\",\n    \"extAddressID\": [\n      \"https://id.ashford.tellaria.example/address/ML-9A\"\n    ],\n    \"extPhysicalBuildingUnitID\": \"https://id.ashford.tellaria.example/building/MC-9A\",\n    \"beginLifespanVersion\": \"2010-09-20T09:00:00Z\",\n    \"beginEvent\": \"https://id.cadastre.tellaria.example/spatialsource/S-2010-0012\",\n    \"LA_LegalSpaceBuildingUnit.type\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual\"\n  }\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/profiles/tellaria/legal-space-building-unit/example_1_1.ttl",
+          "sizeBytes": 2018,
+          "code": "@prefix dct: <http://purl.org/dc/terms/> .\n@prefix geojson: <https://purl.org/geojson/vocab#> .\n@prefix ns1: <http://www.opengis.net/def/glossary/term/> .\n@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix part2: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://id.cadastre.tellaria.example/spatialunit/U-106-1> a geojson:Feature,\n        part2:LA_LegalSpaceBuildingUnit ;\n    dct:spatial [ a geojson:Polygon ;\n            geojson:coordinates ( ( ( 500110 5800002 ) ( 500120 5800002 ) ( 500120 5.80001e+06 ) ( 500110 5.80001e+06 ) ( 500110 5800002 ) ) ) ] ;\n    ns1:CoordinateReferenceSystemCRS \"http://www.opengis.net/def/crs/EPSG/0/25832\" ;\n    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 85 ;\n            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> ] ;\n    part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D> ;\n    part1:LA_SpatialUnit.extAddressID <https://id.ashford.tellaria.example/address/ML-9A> ;\n    part1:LA_SpatialUnit.label \"9A\" ;\n    part1:LA_SpatialUnit.level <https://id.cadastre.tellaria.example/level/L-106-0> ;\n    part1:LA_SpatialUnit.suID [ part1:Oid.localId \"U-106-1\" ;\n            part1:Oid.namespace \"https://id.cadastre.tellaria.example/spatialunit/\" ] ;\n    part1:VersionedObject.beginEvent <https://id.cadastre.tellaria.example/spatialsource/S-2010-0012> ;\n    part1:VersionedObject.beginLifespanVersion \"2010-09-20T09:00:00+00:00\"^^xsd:dateTime ;\n    part2:LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID <https://id.ashford.tellaria.example/building/MC-9A> ;\n    part2:LA_LegalSpaceBuildingUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual> .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Tellaria LA_LegalSpaceBuildingUnit\nallOf:\n- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-building-unit/schema.yaml\n- type: object\n  properties:\n    id:\n      type: string\n      pattern: ^https://id\\.cadastre\\.tellaria\\.example/spatialunit/\n    properties:\n      type: object\n      required:\n      - beginLifespanVersion\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.profiles.tellaria.legal-space-building-unit\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2027-01-01'\n",
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/profiles/tellaria/legal-space-building-unit"
+}

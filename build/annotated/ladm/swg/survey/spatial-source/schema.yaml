@@ -1,0 +1,33 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: LADM LA_SpatialSource
+allOf:
+- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/schema.yaml
+- type: object
+  properties:
+    featureType:
+      const: LA_SpatialSource
+    properties:
+      type: object
+      required:
+      - type
+      properties:
+        type:
+          $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
+          description: LA_SpatialSourceType.
+x-jsonld-extra-terms:
+  LA_SpatialSource: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_SpatialSource
+  LA_SpatialSource.type:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_SpatialSource.type
+    x-jsonld-type: '@id'
+x-jsonld-prefixes:
+  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
+  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
+  xsd: http://www.w3.org/2001/XMLSchema#
+  prov: http://www.w3.org/ns/prov#
+  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  schema: https://schema.org/
+x-bblocks-metadata:
+  itemIdentifier: ogc.ladm.swg.survey.spatial-source
+  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2027-01-01'

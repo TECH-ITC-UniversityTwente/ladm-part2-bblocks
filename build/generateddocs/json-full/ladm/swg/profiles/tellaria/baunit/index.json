@@ -1,0 +1,87 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.baunit",
+  "name": "Tellaria LA_BAUnit",
+  "abstract": "Tellaria profile of LA_BAUnit. BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence. Every version records when it began.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+      "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "tellaria",
+    "profile"
+  ],
+  "group": "Tellaria profile",
+  "isProfileOf": [
+    "ogc.ladm.swg.administrative.baunit"
+  ],
+  "dependsOn": [
+    "ogc.ladm.swg.administrative.baunit",
+    "ogc.ladm.swg.profiles.tellaria.codelists"
+  ],
+  "shaclShapes": {
+    "ogc.geo.features.feature": [
+      "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ],
+    "ogc.ladm.swg.vocabulary.part1": [
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+    ]
+  },
+  "dateOfLastChange": "2027-01-01",
+  "schema": {
+    "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/schema.yaml",
+    "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/schema.json"
+  },
+  "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/baunit/schema.yaml",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/context.jsonld",
+  "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/resolvedProperties.json",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/baunit/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/baunit/",
+  "semanticUplift": {
+    "additionalSteps": [
+      {
+        "type": "jq",
+        "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+        "stage": "pre"
+      }
+    ]
+  },
+  "description": "Profile of `ogc.ladm.swg.administrative.baunit` for Tellaria, the fictional jurisdiction of the worked example.\n\n- BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence.\n- Every version records `beginLifespanVersion`.\n- Code values may come from the generic LADM code lists or from the Tellaria extensions.\n",
+  "examples": [
+    {
+      "title": "LA_BAUnit B-102 from the Tellaria scenario",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/profiles/tellaria/baunit/example_1_1.json",
+          "sizeBytes": 673,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_BAUnit\",\n  \"id\": \"https://id.registry.tellaria.example/baunit/B-102\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"uID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/baunit/\",\n      \"localId\": \"B-102\"\n    },\n    \"name\": \"3 Mill Lane\",\n    \"type\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit\",\n    \"su\": [\n      \"https://id.cadastre.tellaria.example/spatialunit/A-102/v/1\"\n    ],\n    \"beginLifespanVersion\": \"1998-05-14T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-1998-0007\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/profiles/tellaria/baunit/example_1_1.jsonld",
+          "sizeBytes": 837,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_BAUnit\",\n  \"id\": \"https://id.registry.tellaria.example/baunit/B-102\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"uID\": {\n      \"namespace\": \"https://id.registry.tellaria.example/baunit/\",\n      \"localId\": \"B-102\"\n    },\n    \"su\": [\n      \"https://id.cadastre.tellaria.example/spatialunit/A-102/v/1\"\n    ],\n    \"beginLifespanVersion\": \"1998-05-14T09:00:00Z\",\n    \"beginEvent\": \"https://id.registry.tellaria.example/source/D-1998-0007\",\n    \"LA_BAUnit.name\": \"3 Mill Lane\",\n    \"LA_BAUnit.type\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit\"\n  }\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/profiles/tellaria/baunit/example_1_1.ttl",
+          "sizeBytes": 891,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://id.registry.tellaria.example/baunit/B-102> a geojson:Feature,\n        part1:LA_BAUnit ;\n    part1:LA_BAUnit.name \"3 Mill Lane\" ;\n    part1:LA_BAUnit.su <https://id.cadastre.tellaria.example/spatialunit/A-102/v/1> ;\n    part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;\n    part1:LA_BAUnit.uID [ part1:Oid.localId \"B-102\" ;\n            part1:Oid.namespace \"https://id.registry.tellaria.example/baunit/\" ] ;\n    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-1998-0007> ;\n    part1:VersionedObject.beginLifespanVersion \"1998-05-14T09:00:00+00:00\"^^xsd:dateTime .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: Tellaria LA_BAUnit\nallOf:\n- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/schema.yaml\n- type: object\n  properties:\n    id:\n      type: string\n      pattern: ^(https://id\\.registry\\.tellaria\\.example/baunit/|https://id\\.ashford\\.tellaria\\.example/baunit/)\n    properties:\n      type: object\n      required:\n      - beginLifespanVersion\n      properties:\n        su:\n          minItems: 1\n          items:\n            pattern: /v/[0-9]+$\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.profiles.tellaria.baunit\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2027-01-01'\n",
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/profiles/tellaria/baunit"
+}

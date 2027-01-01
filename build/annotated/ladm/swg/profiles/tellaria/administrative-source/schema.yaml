@@ -1,0 +1,16 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Tellaria LA_AdministrativeSource
+allOf:
+- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/schema.yaml
+- type: object
+  properties:
+    id:
+      type: string
+      pattern: ^(https://id\.registry\.tellaria\.example/source/|https://id\.ashford\.tellaria\.example/(permit|decision)/)
+    properties:
+      type: object
+x-bblocks-metadata:
+  itemIdentifier: ogc.ladm.swg.profiles.tellaria.administrative-source
+  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2027-01-01'

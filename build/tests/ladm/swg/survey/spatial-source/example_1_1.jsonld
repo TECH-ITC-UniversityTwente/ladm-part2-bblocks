@@ -1,0 +1,20 @@
+{
+  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/survey/spatial-source/context.jsonld",
+  "type": "Feature",
+  "featureType": "LA_SpatialSource",
+  "id": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
+  "geometry": null,
+  "place": null,
+  "time": null,
+  "properties": {
+    "sID": {
+      "namespace": "https://id.cadastre.tellaria.example/spatialsource/",
+      "localId": "S-2027-0007"
+    },
+    "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+    "submission": "2027-06-02T09:00:00Z",
+    "acceptance": "2027-06-20T09:00:00Z",
+    "recordation": "2027-06-20T09:00:00Z",
+    "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile"
+  }
+}

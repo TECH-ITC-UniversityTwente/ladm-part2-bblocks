@@ -88,8 +88,13 @@
     "LA_Party": "part1:LA_Party",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
-    "ladmType": {
+    "LA_Party.type": {
       "@id": "part1:LA_Party.type",
+      "@type": "@id"
+    },
+    "LA_Party.name": "part1:LA_Party.name",
+    "LA_Party.unit": {
+      "@id": "part1:LA_Party.unit",
       "@type": "@id"
     },
     "groupID": "part1:LA_GroupParty.groupID",
@@ -97,19 +102,16 @@
       "@id": "part1:LA_GroupParty.type",
       "@type": "@id"
     },
-    "parties": {
-      "@context": {
-        "party": {
-          "@id": "part1:LA_PartyMember.party",
-          "@type": "@id"
-        },
-        "share": "part1:LA_PartyMember.share"
-      },
-      "@id": "part1:LA_GroupParty.parties"
-    },
+    "parties": "part1:LA_GroupParty.parties",
     "LA_GroupParty": "part1:LA_GroupParty",
     "numerator": "part1:Fraction.numerator",
     "denominator": "part1:Fraction.denominator",
+    "LA_PartyMember.party": {
+      "@id": "part1:LA_PartyMember.party",
+      "@type": "@id"
+    },
+    "LA_PartyMember.share": "part1:LA_PartyMember.share",
+    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
@@ -138,7 +140,6 @@
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "quality": "part1:VersionedObject.quality",
     "responsibleParty": "part1:VersionedObject.source",
     "beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",
@@ -153,7 +154,6 @@
       "@type": "@id"
     },
     "pID": "part1:LA_Party.pID",
-    "name": "part1:LA_Party.name",
     "extPID": "part1:LA_Party.extPID",
     "role": {
       "@id": "part1:LA_Party.role",
@@ -177,10 +177,6 @@
     },
     "signature": {
       "@id": "part1:LA_Party.signature",
-      "@type": "@id"
-    },
-    "unit": {
-      "@id": "part1:LA_Party.unit",
       "@type": "@id"
     },
     "@version": 1.1

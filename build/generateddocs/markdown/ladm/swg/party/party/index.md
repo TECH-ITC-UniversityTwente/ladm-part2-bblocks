@@ -16,9 +16,12 @@ Code values are concept URIs; labels are looked up from the code list.
 ### Semantic uplift
 
 The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` inside `properties`
-before the JSON-LD context is applied: to `areaType` and `volumeType` in area and volume values, and to
-`ladmType` everywhere else. Clients that turn this JSON into RDF must run the
+called `type`, and some names (`type`, `source`, `name`, `unit`, `quality`, and `party` and `share` of
+group members) mean different things in different classes. A `jq` step in `semantic-uplift.yaml`
+therefore qualifies these names by their UML owner class inside `properties` (for example `type` of an
+LA_Right becomes `LA_Right.type`) before the JSON-LD context is applied. This lets one context serve
+collections that mix parties, BAUnits, RRRs and sources. Area and volume values use `areaType` and
+`volumeType`. Clients that turn this JSON into RDF must run the
 same step; it is published with the block.
 
 ## Examples
@@ -69,7 +72,6 @@ A natural person in the Registry. Her identity is held by the Base registers and
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-01"
     },
-    "name": "Anna Berg",
     "extPID": [
       {
         "namespace": "https://id.persons.tellaria.example/",
@@ -78,7 +80,8 @@ A natural person in the Registry. Her identity is held by the Base registers and
     ],
     "beginLifespanVersion": "2015-04-02T10:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson"
+    "LA_Party.name": "Anna Berg",
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson"
   }
 }
 ```
@@ -146,13 +149,13 @@ A natural person in the Registry. Her identity is held by the Base registers and
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-04"
     },
-    "name": "Northbank Ltd",
     "role": [
       "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyRoleType#bank"
     ],
     "beginLifespanVersion": "2018-06-12T09:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson"
+    "LA_Party.name": "Northbank Ltd",
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#nonNaturalPerson"
   }
 }
 ```
@@ -220,13 +223,13 @@ The right of way R-0006 benefits whoever owns B-105. The party has type baunit a
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-15"
     },
-    "name": "Owner of B-105",
-    "unit": [
-      "https://id.registry.tellaria.example/baunit/B-105"
-    ],
     "beginLifespanVersion": "2004-03-08T11:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit"
+    "LA_Party.name": "Owner of B-105",
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit",
+    "LA_Party.unit": [
+      "https://id.registry.tellaria.example/baunit/B-105"
+    ]
   }
 }
 ```
@@ -288,7 +291,6 @@ allOf:
               group.'
           name:
             type: string
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.name
           extPID:
             type: array
             items:
@@ -334,14 +336,16 @@ allOf:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: 'Association baunitAsParty: the BAUnits this party stands
               for, when the party type is baunit.'
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.unit
-            x-jsonld-type: '@id'
 x-jsonld-extra-terms:
   LA_Party: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party
   namespace: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace
   localId: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId
-  ladmType:
+  LA_Party.type:
     x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.type
+    x-jsonld-type: '@id'
+  LA_Party.name: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.name
+  LA_Party.unit:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.unit
     x-jsonld-type: '@id'
 x-jsonld-prefixes:
   part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
@@ -354,7 +358,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.party.party
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-31'
+  dateOfLastChange: '2027-01-01'
 
 ```
 
@@ -454,6 +458,7 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
     "beginLifespanVersion": {
       "@id": "part1:VersionedObject.beginLifespanVersion",
@@ -471,7 +476,6 @@ Links to the schema:
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "quality": "part1:VersionedObject.quality",
     "responsibleParty": "part1:VersionedObject.source",
     "beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",
@@ -486,7 +490,6 @@ Links to the schema:
       "@type": "@id"
     },
     "pID": "part1:LA_Party.pID",
-    "name": "part1:LA_Party.name",
     "extPID": "part1:LA_Party.extPID",
     "role": {
       "@id": "part1:LA_Party.role",
@@ -512,15 +515,16 @@ Links to the schema:
       "@id": "part1:LA_Party.signature",
       "@type": "@id"
     },
-    "unit": {
-      "@id": "part1:LA_Party.unit",
-      "@type": "@id"
-    },
     "LA_Party": "part1:LA_Party",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
-    "ladmType": {
+    "LA_Party.type": {
       "@id": "part1:LA_Party.type",
+      "@type": "@id"
+    },
+    "LA_Party.name": "part1:LA_Party.name",
+    "LA_Party.unit": {
+      "@id": "part1:LA_Party.unit",
       "@type": "@id"
     },
     "geojson": "https://purl.org/geojson/vocab#",

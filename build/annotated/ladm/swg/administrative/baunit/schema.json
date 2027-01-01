@@ -38,8 +38,7 @@
                   "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.uID"
                 },
                 "name": {
-                  "type": "string",
-                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.name"
+                  "type": "string"
                 },
                 "type": {
                   "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
@@ -68,9 +67,7 @@
                   "items": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
                   },
-                  "description": "Association unitSource: administrative sources of this BAUnit.",
-                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.source",
-                  "x-jsonld-type": "@id"
+                  "description": "Association unitSource: administrative sources of this BAUnit."
                 }
               }
             }
@@ -83,8 +80,13 @@
     "LA_BAUnit": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit",
     "namespace": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace",
     "localId": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId",
-    "ladmType": {
+    "LA_BAUnit.type": {
       "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.type",
+      "x-jsonld-type": "@id"
+    },
+    "LA_BAUnit.name": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.name",
+    "LA_BAUnit.source": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.source",
       "x-jsonld-type": "@id"
     }
   },
@@ -100,6 +102,6 @@
     "itemIdentifier": "ogc.ladm.swg.administrative.baunit",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-31"
+    "dateOfLastChange": "2027-01-01"
   }
 }

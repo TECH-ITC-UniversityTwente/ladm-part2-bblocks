@@ -1,0 +1,98 @@
+
+
+{
+  "itemIdentifier": "ogc.ladm.swg.survey.spatial-source",
+  "name": "LADM LA_SpatialSource",
+  "abstract": "A source with spatial content, such as a survey (ISO 19152-2 LA_SpatialSource), with its LA_SpatialSourceType.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+      "link": "https://www.iso.org/standard/81263.html"
+    },
+    {
+      "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+      "link": "https://www.iso.org/standard/81264.html"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "source",
+    "survey"
+  ],
+  "group": "Survey",
+  "isDescribedBy": [
+    "ogc.ladm.swg.vocabulary.part1",
+    "ogc.ladm.swg.vocabulary.part2"
+  ],
+  "shaclShapes": {
+    "ogc.geo.features.feature": [
+      "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+    ],
+    "ogc.ladm.swg.vocabulary.part1": [
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+    ],
+    "ogc.ladm.swg.vocabulary.part2": [
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+    ]
+  },
+  "dependsOn": [
+    "ogc.ladm.swg.core.datatypes",
+    "ogc.ladm.swg.core.source",
+    "ogc.ladm.swg.vocabulary.part1",
+    "ogc.ladm.swg.vocabulary.part2"
+  ],
+  "dateOfLastChange": "2027-01-01",
+  "ldContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/survey/spatial-source/context.jsonld",
+  "schema": {
+    "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/survey/spatial-source/schema.yaml",
+    "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/survey/spatial-source/schema.json"
+  },
+  "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/survey/spatial-source/schema.yaml",
+  "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/survey/spatial-source/context.jsonld",
+  "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/survey/spatial-source/resolvedProperties.json",
+  "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/survey/spatial-source/",
+  "validationPassed": true,
+  "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/survey/spatial-source/",
+  "semanticUplift": {
+    "additionalSteps": [
+      {
+        "type": "jq",
+        "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+        "stage": "pre"
+      }
+    ]
+  },
+  "description": "References to other objects are URIs. A reference that serves as legal evidence may point to a specific\nversion (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.\nCode values are concept URIs; labels are looked up from the code list.\n\n### Semantic uplift\n\nThe JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute\ncalled `type`, and some names (`type`, `source`, `name`, `unit`, `quality`, and `party` and `share` of\ngroup members) mean different things in different classes. A `jq` step in `semantic-uplift.yaml`\ntherefore qualifies these names by their UML owner class inside `properties` (for example `type` of an\nLA_Right becomes `LA_Right.type`) before the JSON-LD context is applied. This lets one context serve\ncollections that mix parties, BAUnits, RRRs and sources. Area and volume values use `areaType` and\n`volumeType`. Clients that turn this JSON into RDF must run the\nsame step; it is published with the block.\n",
+  "examples": [
+    {
+      "title": "Survey of the subdivision of A-104 (S-2027-0007)",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/survey/spatial-source/example_1_1.json",
+          "sizeBytes": 738,
+          "code": "{\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_SpatialSource\",\n  \"id\": \"https://id.cadastre.tellaria.example/spatialsource/S-2027-0007\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"sID\": {\n      \"namespace\": \"https://id.cadastre.tellaria.example/spatialsource/\",\n      \"localId\": \"S-2027-0007\"\n    },\n    \"type\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile\",\n    \"availabilityStatus\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable\",\n    \"submission\": \"2027-06-02T09:00:00Z\",\n    \"acceptance\": \"2027-06-20T09:00:00Z\",\n    \"recordation\": \"2027-06-20T09:00:00Z\"\n  }\n}\n"
+        },
+        {
+          "language": "jsonld",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/survey/spatial-source/example_1_1.jsonld",
+          "sizeBytes": 896,
+          "code": "{\n  \"@context\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/survey/spatial-source/context.jsonld\",\n  \"type\": \"Feature\",\n  \"featureType\": \"LA_SpatialSource\",\n  \"id\": \"https://id.cadastre.tellaria.example/spatialsource/S-2027-0007\",\n  \"geometry\": null,\n  \"place\": null,\n  \"time\": null,\n  \"properties\": {\n    \"sID\": {\n      \"namespace\": \"https://id.cadastre.tellaria.example/spatialsource/\",\n      \"localId\": \"S-2027-0007\"\n    },\n    \"availabilityStatus\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable\",\n    \"submission\": \"2027-06-02T09:00:00Z\",\n    \"acceptance\": \"2027-06-20T09:00:00Z\",\n    \"recordation\": \"2027-06-20T09:00:00Z\",\n    \"LA_SpatialSource.type\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile\"\n  }\n}"
+        },
+        {
+          "language": "ttl",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/survey/spatial-source/example_1_1.ttl",
+          "sizeBytes": 1096,
+          "code": "@prefix geojson: <https://purl.org/geojson/vocab#> .\n@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix part2: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007> a geojson:Feature,\n        part2:LA_SpatialSource ;\n    part1:LA_Source.acceptance \"2027-06-20T09:00:00+00:00\"^^xsd:dateTime ;\n    part1:LA_Source.availabilityStatus <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> ;\n    part1:LA_Source.recordation \"2027-06-20T09:00:00+00:00\"^^xsd:dateTime ;\n    part1:LA_Source.sID [ part1:Oid.localId \"S-2027-0007\" ;\n            part1:Oid.namespace \"https://id.cadastre.tellaria.example/spatialsource/\" ] ;\n    part1:LA_Source.submission \"2027-06-02T09:00:00+00:00\"^^xsd:dateTime ;\n    part2:LA_SpatialSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile> .\n\n"
+        }
+      ]
+    }
+  ],
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM LA_SpatialSource\nallOf:\n- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/schema.yaml\n- type: object\n  properties:\n    featureType:\n      const: LA_SpatialSource\n    properties:\n      type: object\n      required:\n      - type\n      properties:\n        type:\n          $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue\n          description: LA_SpatialSourceType.\nx-jsonld-extra-terms:\n  LA_SpatialSource: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_SpatialSource\n  LA_SpatialSource.type:\n    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_SpatialSource.type\n    x-jsonld-type: '@id'\nx-jsonld-prefixes:\n  part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#\n  part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#\n  xsd: http://www.w3.org/2001/XMLSchema#\n  prov: http://www.w3.org/ns/prov#\n  rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#\n  schema: https://schema.org/\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.survey.spatial-source\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2027-01-01'\n",
+  "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
+  "gitPath": "_sources/survey/spatial-source"
+}

@@ -34,7 +34,7 @@ allOf:
           x-jsonld-type: '@id'
 x-jsonld-extra-terms:
   LA_AdministrativeSource: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource
-  ladmType:
+  LA_AdministrativeSource.type:
     x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type
     x-jsonld-type: '@id'
 x-jsonld-prefixes:
@@ -48,4 +48,4 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.administrative-source
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-31'
+  dateOfLastChange: '2027-01-01'

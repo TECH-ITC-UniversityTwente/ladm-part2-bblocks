@@ -16,9 +16,12 @@ Code values are concept URIs; labels are looked up from the code list.
 ### Semantic uplift
 
 The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` inside `properties`
-before the JSON-LD context is applied: to `areaType` and `volumeType` in area and volume values, and to
-`ladmType` everywhere else. Clients that turn this JSON into RDF must run the
+called `type`, and some names (`type`, `source`, `name`, `unit`, `quality`, and `party` and `share` of
+group members) mean different things in different classes. A `jq` step in `semantic-uplift.yaml`
+therefore qualifies these names by their UML owner class inside `properties` (for example `type` of an
+LA_Right becomes `LA_Right.type`) before the JSON-LD context is applied. This lets one context serve
+collections that mix parties, BAUnits, RRRs and sources. Area and volume values use `areaType` and
+`volumeType`. Clients that turn this JSON into RDF must run the
 same step; it is published with the block.
 
 ## Examples
@@ -66,13 +69,13 @@ The Registry's BAUnit refers to parcel A-102 in the Cadastre. Because the refere
       "namespace": "https://id.registry.tellaria.example/baunit/",
       "localId": "B-102"
     },
-    "name": "3 Mill Lane",
     "su": [
       "https://id.cadastre.tellaria.example/spatialunit/A-102/v/1"
     ],
     "beginLifespanVersion": "2018-06-12T09:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit"
+    "LA_BAUnit.name": "3 Mill Lane",
+    "LA_BAUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit"
   }
 }
 ```
@@ -128,7 +131,6 @@ allOf:
             x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.uID
           name:
             type: string
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.name
           type:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
             description: 'LA_BAUnitType: basicAdministrativeUnit or leasedUnit.'
@@ -153,14 +155,16 @@ allOf:
             items:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: 'Association unitSource: administrative sources of this BAUnit.'
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.source
-            x-jsonld-type: '@id'
 x-jsonld-extra-terms:
   LA_BAUnit: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit
   namespace: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace
   localId: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId
-  ladmType:
+  LA_BAUnit.type:
     x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.type
+    x-jsonld-type: '@id'
+  LA_BAUnit.name: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.name
+  LA_BAUnit.source:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.source
     x-jsonld-type: '@id'
 x-jsonld-prefixes:
   part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
@@ -173,7 +177,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.baunit
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-31'
+  dateOfLastChange: '2027-01-01'
 
 ```
 
@@ -273,6 +277,7 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
     "beginLifespanVersion": {
       "@id": "part1:VersionedObject.beginLifespanVersion",
@@ -290,7 +295,6 @@ Links to the schema:
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "quality": "part1:VersionedObject.quality",
     "responsibleParty": "part1:VersionedObject.source",
     "beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",
@@ -305,7 +309,6 @@ Links to the schema:
       "@type": "@id"
     },
     "uID": "part1:LA_BAUnit.uID",
-    "name": "part1:LA_BAUnit.name",
     "su": {
       "@id": "part1:LA_BAUnit.su",
       "@type": "@id"
@@ -314,15 +317,16 @@ Links to the schema:
       "@id": "part1:LA_BAUnit.rrr",
       "@type": "@id"
     },
-    "source": {
-      "@id": "part1:LA_BAUnit.source",
-      "@type": "@id"
-    },
     "LA_BAUnit": "part1:LA_BAUnit",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
-    "ladmType": {
+    "LA_BAUnit.type": {
       "@id": "part1:LA_BAUnit.type",
+      "@type": "@id"
+    },
+    "LA_BAUnit.name": "part1:LA_BAUnit.name",
+    "LA_BAUnit.source": {
+      "@id": "part1:LA_BAUnit.source",
       "@type": "@id"
     },
     "geojson": "https://purl.org/geojson/vocab#",

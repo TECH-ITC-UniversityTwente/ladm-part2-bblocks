@@ -18,6 +18,12 @@ The examples are informative, not normative. Work in progress.
 
 Data types shared by the LADM blocks: Oid, Fraction, code values, object references, area, volume and currency values.
 
+### `ogc.ladm.swg.exchange.change-event` — LADM change event
+
+**Type:** schema
+
+A notification that a steward has started or ended versions of LADM objects, as a CloudEvents 1.0 event. Receivers read the new versions from the steward; the event carries no copy of the data.
+
 ### `ogc.ladm.swg.vocabulary.codelists` — LADM code lists (provisional)
 
 **Type:** model
@@ -84,6 +90,18 @@ A spatial unit (ISO 19152-1 LA_SpatialUnit) as a JSON-FG feature: the geometry g
 
 A document with administrative content, such as a deed (ISO 19152-1 LA_AdministrativeSource), with its type and conveyancers.
 
+### `ogc.ladm.swg.survey.spatial-source` — LADM LA_SpatialSource
+
+**Type:** schema
+
+A source with spatial content, such as a survey (ISO 19152-2 LA_SpatialSource), with its LA_SpatialSourceType.
+
+### `ogc.ladm.swg.profiles.tellaria.baunit` — Tellaria LA_BAUnit
+
+**Type:** schema
+
+Tellaria profile of LA_BAUnit. BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence. Every version records when it began.
+
 ### `ogc.ladm.swg.administrative.responsibility` — LADM LA_Responsibility
 
 **Type:** schema
@@ -108,6 +126,18 @@ A right (ISO 19152-1 LA_Right), such as ownership, with its LA_RightType.
 
 A group of parties with a shared interest, such as a couple or an association (ISO 19152-1 LA_GroupParty), with the members and their shares (LA_PartyMember).
 
+### `ogc.ladm.swg.profiles.tellaria.party` — Tellaria LA_Party
+
+**Type:** schema
+
+Tellaria profile of LA_Party. Parties are held by the Registry. External identifiers must be pseudonymous identifiers of the Base registers; national identification numbers are not allowed. Every version records when it began.
+
+### `ogc.ladm.swg.profiles.tellaria.spatial-unit` — Tellaria LA_SpatialUnit
+
+**Type:** schema
+
+Tellaria profile of LA_SpatialUnit. Spatial units are held by the Cadastre, zones of public-law restrictions by the Municipality. Every version records when it began.
+
 ### `ogc.ladm.swg.spatial-unit.legal-space-building-unit` — LADM LA_LegalSpaceBuildingUnit
 
 **Type:** schema
@@ -120,9 +150,75 @@ The legal space of a building unit, such as an apartment (ISO 19152-2 LA_LegalSp
 
 A parcel (ISO 19152-2 LA_LegalSpaceParcel): a spatial unit with its parcel use types.
 
+### `ogc.ladm.swg.profiles.tellaria.administrative-source` — Tellaria LA_AdministrativeSource
+
+**Type:** schema
+
+Tellaria profile of LA_AdministrativeSource. Deeds are held by the Registry; permits and decisions by the Municipality.
+
+### `ogc.ladm.swg.profiles.tellaria.spatial-source` — Tellaria LA_SpatialSource
+
+**Type:** schema
+
+Tellaria profile of LA_SpatialSource. Spatial sources are held by the Cadastre.
+
+### `ogc.ladm.swg.profiles.tellaria.responsibility` — Tellaria LA_Responsibility
+
+**Type:** schema
+
+Tellaria profile of LA_Responsibility. Responsibilities are held by the Registry. Every version records when it began.
+
 ### `ogc.ladm.swg.administrative.mortgage` — LADM LA_Mortgage
 
 **Type:** schema
 
 A mortgage (ISO 19152-2 LA_Mortgage): a restriction with amount, interest rate, ranking and mortgage type, linked to the rights it encumbers.
+
+### `ogc.ladm.swg.profiles.tellaria.restriction` — Tellaria LA_Restriction
+
+**Type:** schema
+
+Tellaria profile of LA_Restriction. Private-law restrictions are held by the Registry, public-law restrictions by the Municipality. Every version records when it began.
+
+### `ogc.ladm.swg.profiles.tellaria.right` — Tellaria LA_Right
+
+**Type:** schema
+
+Tellaria profile of LA_Right. Rights are held by the Registry. Every version records when it began.
+
+### `ogc.ladm.swg.profiles.tellaria.group-party` — Tellaria LA_GroupParty
+
+**Type:** schema
+
+Tellaria profile of LA_GroupParty. Group parties are held by the Registry. Every version records when it began.
+
+### `ogc.ladm.swg.profiles.tellaria.legal-space-building-unit` — Tellaria LA_LegalSpaceBuildingUnit
+
+**Type:** schema
+
+Tellaria profile of LA_LegalSpaceBuildingUnit. Apartments are held by the Cadastre. Every version records when it began.
+
+### `ogc.ladm.swg.profiles.tellaria.legal-space-parcel` — Tellaria LA_LegalSpaceParcel
+
+**Type:** schema
+
+Tellaria profile of LA_LegalSpaceParcel. Parcels are held by the Cadastre. Every version records when it began.
+
+### `ogc.ladm.swg.exchange.feature-collection` — LADM feature collection
+
+**Type:** schema
+
+A collection of LADM features of mixed classes, as published by one steward or exchanged as a change set.
+
+### `ogc.ladm.swg.profiles.tellaria.mortgage` — Tellaria LA_Mortgage
+
+**Type:** schema
+
+Tellaria profile of LA_Mortgage. Mortgages are held by the Registry; amounts are in euro. Every version records when it began.
+
+### `ogc.ladm.swg.profiles.tellaria.feature-collection` — Tellaria feature collection
+
+**Type:** schema
+
+A collection of Tellaria objects: what one agency publishes, or the change set it sends after an event. Includes the rule that current ownership shares of a BAUnit add up to 1.
 

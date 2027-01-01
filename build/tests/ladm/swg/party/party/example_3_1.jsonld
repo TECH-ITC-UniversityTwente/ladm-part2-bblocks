@@ -11,12 +11,12 @@
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-15"
     },
-    "name": "Owner of B-105",
-    "unit": [
-      "https://id.registry.tellaria.example/baunit/B-105"
-    ],
     "beginLifespanVersion": "2004-03-08T11:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit"
+    "LA_Party.name": "Owner of B-105",
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#baunit",
+    "LA_Party.unit": [
+      "https://id.registry.tellaria.example/baunit/B-105"
+    ]
   }
 }

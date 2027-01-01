@@ -9,24 +9,24 @@
     "coordinates": [
       [
         [
-          500506,
-          5800010
+          500110,
+          5800002
         ],
         [
-          500516,
-          5800010
+          500120,
+          5800002
         ],
         [
-          500516,
-          5800018.5
+          500120,
+          5800010.5
         ],
         [
-          500506,
-          5800018.5
+          500110,
+          5800010.5
         ],
         [
-          500506,
-          5800010
+          500110,
+          5800002
         ]
       ]
     ]
@@ -53,6 +53,6 @@
     "extPhysicalBuildingUnitID": "https://id.ashford.tellaria.example/building/MC-9A",
     "beginLifespanVersion": "2010-09-20T09:00:00Z",
     "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2010-0012",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual"
+    "LA_LegalSpaceBuildingUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual"
   }
 }

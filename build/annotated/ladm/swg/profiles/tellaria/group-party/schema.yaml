@@ -1,0 +1,18 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Tellaria LA_GroupParty
+allOf:
+- $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/schema.yaml
+- type: object
+  properties:
+    id:
+      type: string
+      pattern: ^https://id\.registry\.tellaria\.example/party/
+    properties:
+      type: object
+      required:
+      - beginLifespanVersion
+x-bblocks-metadata:
+  itemIdentifier: ogc.ladm.swg.profiles.tellaria.group-party
+  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
+  version: '0.1'
+  dateOfLastChange: '2027-01-01'

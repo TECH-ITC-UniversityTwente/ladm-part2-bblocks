@@ -85,6 +85,7 @@
       "@id": "geojson:geometry",
       "@container": "@list"
     },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
     "beginLifespanVersion": {
       "@id": "part1:VersionedObject.beginLifespanVersion",
@@ -102,7 +103,6 @@
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "quality": "part1:VersionedObject.quality",
     "responsibleParty": "part1:VersionedObject.source",
     "beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",
@@ -117,7 +117,6 @@
       "@type": "@id"
     },
     "uID": "part1:LA_BAUnit.uID",
-    "name": "part1:LA_BAUnit.name",
     "su": {
       "@id": "part1:LA_BAUnit.su",
       "@type": "@id"
@@ -126,15 +125,16 @@
       "@id": "part1:LA_BAUnit.rrr",
       "@type": "@id"
     },
-    "source": {
-      "@id": "part1:LA_BAUnit.source",
-      "@type": "@id"
-    },
     "LA_BAUnit": "part1:LA_BAUnit",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
-    "ladmType": {
+    "LA_BAUnit.type": {
       "@id": "part1:LA_BAUnit.type",
+      "@type": "@id"
+    },
+    "LA_BAUnit.name": "part1:LA_BAUnit.name",
+    "LA_BAUnit.source": {
+      "@id": "part1:LA_BAUnit.source",
       "@type": "@id"
     },
     "geojson": "https://purl.org/geojson/vocab#",

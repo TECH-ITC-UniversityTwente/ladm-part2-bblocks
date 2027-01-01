@@ -31,7 +31,7 @@
   ],
   "x-jsonld-extra-terms": {
     "LA_LegalSpaceBuildingUnit": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_LegalSpaceBuildingUnit",
-    "ladmType": {
+    "LA_LegalSpaceBuildingUnit.type": {
       "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_LegalSpaceBuildingUnit.type",
       "x-jsonld-type": "@id"
     }
@@ -48,6 +48,6 @@
     "itemIdentifier": "ogc.ladm.swg.spatial-unit.legal-space-building-unit",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-31"
+    "dateOfLastChange": "2027-01-01"
   }
 }

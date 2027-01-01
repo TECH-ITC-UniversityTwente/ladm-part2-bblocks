@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tellaria LA_BAUnit",
+  "allOf": [
+    {
+      "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(https://id\\.registry\\.tellaria\\.example/baunit/|https://id\\.ashford\\.tellaria\\.example/baunit/)"
+        },
+        "properties": {
+          "type": "object",
+          "required": [
+            "beginLifespanVersion"
+          ],
+          "properties": {
+            "su": {
+              "minItems": 1,
+              "items": {
+                "pattern": "/v/[0-9]+$"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "x-bblocks-metadata": {
+    "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.baunit",
+    "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2027-01-01"
+  }
+}

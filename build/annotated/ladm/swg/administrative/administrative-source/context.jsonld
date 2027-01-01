@@ -88,6 +88,8 @@
     "LA_Source": "part1:LA_Source",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_Source.quality": "part1:LA_Source.quality",
+    "LA_Source.source": "part1:LA_Source.source",
     "text": {
       "@id": "part1:LA_AdministrativeSource.text",
       "@type": "@id"
@@ -98,7 +100,7 @@
       "@type": "@id"
     },
     "LA_AdministrativeSource": "part1:LA_AdministrativeSource",
-    "ladmType": {
+    "LA_AdministrativeSource.type": {
       "@id": "part1:LA_AdministrativeSource.type",
       "@type": "@id"
     },
@@ -139,8 +141,6 @@
       "@id": "part1:LA_Source.extArchiveID",
       "@type": "@id"
     },
-    "quality": "part1:LA_Source.quality",
-    "source": "part1:LA_Source.source",
     "@version": 1.1
   }
 }

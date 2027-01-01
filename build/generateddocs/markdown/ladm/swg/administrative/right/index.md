@@ -16,9 +16,12 @@ Code values are concept URIs; labels are looked up from the code list.
 ### Semantic uplift
 
 The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type` as well, so a `jq` step in `semantic-uplift.yaml` renames `type` inside `properties`
-before the JSON-LD context is applied: to `areaType` and `volumeType` in area and volume values, and to
-`ladmType` everywhere else. Clients that turn this JSON into RDF must run the
+called `type`, and some names (`type`, `source`, `name`, `unit`, `quality`, and `party` and `share` of
+group members) mean different things in different classes. A `jq` step in `semantic-uplift.yaml`
+therefore qualifies these names by their UML owner class inside `properties` (for example `type` of an
+LA_Right becomes `LA_Right.type`) before the JSON-LD context is applied. This lets one context serve
+collections that mix parties, BAUnits, RRRs and sources. Area and volume values use `areaType` and
+`volumeType`. Clients that turn this JSON into RDF must run the
 same step; it is published with the block.
 
 ## Examples
@@ -77,13 +80,13 @@ same step; it is published with the block.
     },
     "shareCheck": true,
     "party": "https://id.registry.tellaria.example/party/G-01",
-    "unit": "https://id.registry.tellaria.example/baunit/B-102",
-    "source": [
-      "https://id.registry.tellaria.example/source/D-2018-0233"
-    ],
     "beginLifespanVersion": "2018-06-12T09:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership"
+    "LA_RRR.source": [
+      "https://id.registry.tellaria.example/source/D-2018-0233"
+    ],
+    "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
+    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-102"
   }
 }
 ```
@@ -167,13 +170,13 @@ A Tellaria right type, narrower than the generic value ownership.
     },
     "shareCheck": true,
     "party": "https://id.registry.tellaria.example/party/P-09",
-    "unit": "https://id.registry.tellaria.example/baunit/B-106-1",
-    "source": [
-      "https://id.registry.tellaria.example/source/D-2010-0561"
-    ],
     "beginLifespanVersion": "2010-09-20T09:00:00Z",
     "beginEvent": "https://id.registry.tellaria.example/source/D-2010-0561",
-    "ladmType": "https://defs.tellaria.example/codelist/LA_RightType/apartmentRight"
+    "LA_RRR.source": [
+      "https://id.registry.tellaria.example/source/D-2010-0561"
+    ],
+    "LA_Right.type": "https://defs.tellaria.example/codelist/LA_RightType/apartmentRight",
+    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-106-1"
   }
 }
 ```
@@ -219,7 +222,7 @@ allOf:
           description: LA_RightType.
 x-jsonld-extra-terms:
   LA_Right: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right
-  ladmType:
+  LA_Right.type:
     x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type
     x-jsonld-type: '@id'
 x-jsonld-prefixes:
@@ -233,7 +236,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.right
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-31'
+  dateOfLastChange: '2027-01-01'
 
 ```
 
@@ -338,11 +341,20 @@ Links to the schema:
     "localId": "part1:Oid.localId",
     "numerator": "part1:Fraction.numerator",
     "denominator": "part1:Fraction.denominator",
+    "LA_RRR.unit": {
+      "@id": "part1:LA_RRR.unit",
+      "@type": "@id"
+    },
+    "LA_RRR.source": {
+      "@id": "part1:LA_RRR.source",
+      "@type": "@id"
+    },
     "LA_Right": "part1:LA_Right",
-    "ladmType": {
+    "LA_Right.type": {
       "@id": "part1:LA_Right.type",
       "@type": "@id"
     },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
@@ -371,7 +383,6 @@ Links to the schema:
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "quality": "part1:VersionedObject.quality",
     "responsibleParty": "part1:VersionedObject.source",
     "beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",
@@ -392,14 +403,6 @@ Links to the schema:
     "timeSpec": "part1:LA_RRR.timeSpec",
     "party": {
       "@id": "part1:LA_RRR.party",
-      "@type": "@id"
-    },
-    "unit": {
-      "@id": "part1:LA_RRR.unit",
-      "@type": "@id"
-    },
-    "source": {
-      "@id": "part1:LA_RRR.source",
       "@type": "@id"
     },
     "@version": 1.1

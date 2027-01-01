@@ -39,17 +39,13 @@ Failed validating 'required' in schema['allOf'][0]['allOf'][1]['properties']['pr
                               'x-jsonld-type': '@id'},
                     'unit': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',
                              'description': 'Association unitRrr [1]: the '
-                                            'BAUnit.',
-                             'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.unit',
-                             'x-jsonld-type': '@id'},
+                                            'BAUnit.'},
                     'source': {'type': 'array',
                                'minItems': 1,
                                'items': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref'},
                                'description': 'Association rrrSource '
                                               '[1..*]: the administrative '
-                                              'sources.',
-                               'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.source',
-                               'x-jsonld-type': '@id'}}}
+                                              'sources.'}}}
 
 On instance['properties']:
     {'rID': {'namespace': 'https://id.registry.tellaria.example/rrr/',

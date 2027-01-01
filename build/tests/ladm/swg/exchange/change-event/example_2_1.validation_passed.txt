@@ -1,0 +1,9 @@
+Validation report for ogc.ladm.swg.exchange.change-event - LADM change event
+=== Files ===
+Using example_2_1.json from examples
+=== End Files ===
+
+=== JSON Schema ===
+Validation passed
+=== End JSON Schema ===
+

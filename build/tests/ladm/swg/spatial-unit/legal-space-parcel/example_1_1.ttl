@@ -9,7 +9,7 @@
 <https://id.cadastre.tellaria.example/spatialunit/A-102> a geojson:Feature,
         part2:LA_LegalSpaceParcel ;
     dct:spatial [ a geojson:Polygon ;
-            geojson:coordinates ( ( ( 500120 5800000 ) ( 500140 5800000 ) ( 500140 5800024 ) ( 500120 5800024 ) ( 500120 5800000 ) ) ) ] ;
+            geojson:coordinates ( ( ( 500018 5800000 ) ( 500038 5800000 ) ( 500038 5800024 ) ( 500018 5800024 ) ( 500018 5800000 ) ) ) ] ;
     ns1:CoordinateReferenceSystemCRS "http://www.opengis.net/def/crs/EPSG/0/25832" ;
     part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 480 ;
             part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea> ] ;

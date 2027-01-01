@@ -9,7 +9,6 @@
             part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
     part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2018-0233> ;
     part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-102> ;
-    part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> ;
     part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2018-0233> ;
     part1:VersionedObject.beginLifespanVersion "2018-06-12T09:00:00+00:00"^^xsd:dateTime .
 

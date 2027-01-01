@@ -1,0 +1,17 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://id.registry.tellaria.example/rrr/R-0006> a geojson:Feature,
+        part1:LA_Restriction ;
+    part1:LA_RRR.description "Right of way along the footpath to A-105" ;
+    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-15> ;
+    part1:LA_RRR.rID [ part1:Oid.localId "R-0006" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
+    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2004-0118> ;
+    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-104> ;
+    part1:LA_Restriction.partyRequired true ;
+    part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2004-0118> ;
+    part1:VersionedObject.beginLifespanVersion "2004-03-08T11:00:00+00:00"^^xsd:dateTime .
+

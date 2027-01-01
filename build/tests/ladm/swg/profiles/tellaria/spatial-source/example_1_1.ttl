@@ -1,0 +1,15 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix part2: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007> a geojson:Feature,
+        part2:LA_SpatialSource ;
+    part1:LA_Source.acceptance "2027-06-20T09:00:00+00:00"^^xsd:dateTime ;
+    part1:LA_Source.availabilityStatus <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> ;
+    part1:LA_Source.recordation "2027-06-20T09:00:00+00:00"^^xsd:dateTime ;
+    part1:LA_Source.sID [ part1:Oid.localId "S-2027-0007" ;
+            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialsource/" ] ;
+    part1:LA_Source.submission "2027-06-02T09:00:00+00:00"^^xsd:dateTime ;
+    part2:LA_SpatialSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile> .
+

@@ -24,7 +24,7 @@
   ],
   "x-jsonld-extra-terms": {
     "LA_Responsibility": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Responsibility",
-    "ladmType": {
+    "LA_Responsibility.type": {
       "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Responsibility.type",
       "x-jsonld-type": "@id"
     }
@@ -41,6 +41,6 @@
     "itemIdentifier": "ogc.ladm.swg.administrative.responsibility",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-31"
+    "dateOfLastChange": "2027-01-01"
   }
 }

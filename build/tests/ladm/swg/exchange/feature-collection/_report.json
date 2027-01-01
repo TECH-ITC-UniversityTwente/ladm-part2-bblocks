@@ -1,0 +1,14 @@
+{
+  "title": "Validation report for ogc.ladm.swg.exchange.feature-collection - LADM feature collection",
+  "bblockName": "LADM feature collection",
+  "bblockId": "ogc.ladm.swg.exchange.feature-collection",
+  "result": true,
+  "items": [],
+  "globalErrors": {},
+  "hasWarnings": false,
+  "counts": {
+    "total": 0,
+    "passed": 0,
+    "failed": 0
+  }
+}

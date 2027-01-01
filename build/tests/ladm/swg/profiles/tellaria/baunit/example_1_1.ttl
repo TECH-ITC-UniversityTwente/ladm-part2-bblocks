@@ -1,0 +1,14 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://id.registry.tellaria.example/baunit/B-102> a geojson:Feature,
+        part1:LA_BAUnit ;
+    part1:LA_BAUnit.name "3 Mill Lane" ;
+    part1:LA_BAUnit.su <https://id.cadastre.tellaria.example/spatialunit/A-102/v/1> ;
+    part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;
+    part1:LA_BAUnit.uID [ part1:Oid.localId "B-102" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/baunit/" ] ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-1998-0007> ;
+    part1:VersionedObject.beginLifespanVersion "1998-05-14T09:00:00+00:00"^^xsd:dateTime .
+

@@ -1,0 +1,8 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+
+[] geojson:features [ part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#mortgage> ],
+        [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/M-2027-0102> ;
+            part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-101> ;
+            part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage> ] .
+

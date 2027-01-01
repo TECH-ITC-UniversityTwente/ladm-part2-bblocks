@@ -1,0 +1,22 @@
+{
+  "type": "Feature",
+  "featureType": "LA_AdministrativeSource",
+  "id": "https://id.registry.tellaria.example/source/D-2018-0233",
+  "geometry": null,
+  "place": null,
+  "time": null,
+  "properties": {
+    "sID": {
+      "namespace": "https://id.registry.tellaria.example/source/",
+      "localId": "D-2018-0233"
+    },
+    "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed",
+    "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+    "acceptance": "2018-06-12T09:00:00Z",
+    "recordation": "2018-06-12T09:00:00Z",
+    "maintype": "documentDigital",
+    "conveyancer": [
+      "https://id.registry.tellaria.example/party/P-12"
+    ]
+  }
+}

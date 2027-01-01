@@ -33,7 +33,6 @@ allOf:
               group.'
           name:
             type: string
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.name
           extPID:
             type: array
             items:
@@ -79,14 +78,16 @@ allOf:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: 'Association baunitAsParty: the BAUnits this party stands
               for, when the party type is baunit.'
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.unit
-            x-jsonld-type: '@id'
 x-jsonld-extra-terms:
   LA_Party: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party
   namespace: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace
   localId: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId
-  ladmType:
+  LA_Party.type:
     x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.type
+    x-jsonld-type: '@id'
+  LA_Party.name: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.name
+  LA_Party.unit:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Party.unit
     x-jsonld-type: '@id'
 x-jsonld-prefixes:
   part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
@@ -99,4 +100,4 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.party.party
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-31'
+  dateOfLastChange: '2027-01-01'

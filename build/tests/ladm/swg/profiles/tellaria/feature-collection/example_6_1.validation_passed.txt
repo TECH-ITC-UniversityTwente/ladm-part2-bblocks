@@ -1,0 +1,61 @@
+Validation report for ogc.ladm.swg.profiles.tellaria.feature-collection - Tellaria feature collection
+=== Files ===
+Using examples/E3-cadastre.json from examples
+JSON-LD context is present - uplifting
+Output JSON-LD example_6_1.jsonld created
+Output Turtle example_6_1.ttl created
+=== End Files ===
+
+=== JSON Schema ===
+Validation passed
+=== End JSON Schema ===
+
+=== SHACL ===
+Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
+ - /github/workspace/_sources/vocabulary/part1/ontology.ttl
+ - /github/workspace/_sources/vocabulary/part2/ontology.ttl
+Validation result for _sources/profiles/tellaria/feature-collection/shapes.shacl: no results
+Focus nodes for _sources/profiles/tellaria/feature-collection/shapes.shacl:
+ - Shape <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#OwnershipSharesShape>: *none*
+
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
+Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
+ - Shape geojson:FeatureShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:LinkShape: *none*
+
+Validation result for _sources/vocabulary/part1/shapes.shacl: no results
+Focus nodes for _sources/vocabulary/part1/shapes.shacl:
+ - Shape part1:LA_AdministrativeSource.type-codeShape: *none*
+ - Shape part1:LA_AreaValue.type-codeShape: *none*
+ - Shape part1:LA_BAUnit.type-codeShape: *none*
+ - Shape part1:LA_GroupParty-sharesShape: *none*
+ - Shape part1:LA_GroupParty.type-codeShape: *none*
+ - Shape part1:LA_Party.civilStatus-codeShape: *none*
+ - Shape part1:LA_Party.humanSex-codeShape: *none*
+ - Shape part1:LA_Party.role-codeShape: *none*
+ - Shape part1:LA_Party.type-codeShape: *none*
+ - Shape part1:LA_Responsibility.type-codeShape: *none*
+ - Shape part1:LA_Restriction.type-codeShape: *none*
+ - Shape part1:LA_Right.type-codeShape: *none*
+ - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
+ - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
+ - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
+ - Shape part1:LA_VolumeValue.type-codeShape: *none*
+
+Validation result for _sources/vocabulary/part2/shapes.shacl: no results
+Focus nodes for _sources/vocabulary/part2/shapes.shacl:
+ - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*
+ - Shape part2:LA_LegalSpaceParcel.type-codeShape: _:cbd63a39f5262ff34bx0,_:cbd63a39f5262ff34bx1,_:cbd63a39f5262ff34bx2
+ - Shape part2:LA_Mortgage.type-codeShape: *none*
+ - Shape part2:LA_SpatialSource.type-codeShape: _:cbd63a39f5262ff34bx3
+
+=== End SHACL ===
+
+=== Semantic Uplift ===
+Running pre-uplift jq transform step from inline code
+=== End Semantic Uplift ===
+

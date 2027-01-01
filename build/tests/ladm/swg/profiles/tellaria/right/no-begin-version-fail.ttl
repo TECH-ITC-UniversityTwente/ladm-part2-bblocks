@@ -1,0 +1,17 @@
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://id.registry.tellaria.example/rrr/R-0008> a geojson:Feature,
+        part1:LA_Right ;
+    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-09> ;
+    part1:LA_RRR.rID [ part1:Oid.localId "R-0008" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
+    part1:LA_RRR.share [ part1:Fraction.denominator 1 ;
+            part1:Fraction.numerator 1 ] ;
+    part1:LA_RRR.shareCheck true ;
+    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0561> ;
+    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106-1> ;
+    part1:LA_Right.type <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2010-0561> .
+

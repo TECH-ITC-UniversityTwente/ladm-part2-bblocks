@@ -18,10 +18,10 @@
     "groupType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#family",
     "parties": [
       {
-        "party": "https://id.registry.tellaria.example/party/P-02"
+        "LA_PartyMember.party": "https://id.registry.tellaria.example/party/P-02"
       }
     ],
     "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233",
-    "ladmType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group"
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group"
   }
 }

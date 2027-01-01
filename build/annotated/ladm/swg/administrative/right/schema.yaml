@@ -13,7 +13,7 @@ allOf:
           description: LA_RightType.
 x-jsonld-extra-terms:
   LA_Right: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right
-  ladmType:
+  LA_Right.type:
     x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type
     x-jsonld-type: '@id'
 x-jsonld-prefixes:
@@ -27,4 +27,4 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.right
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-31'
+  dateOfLastChange: '2027-01-01'

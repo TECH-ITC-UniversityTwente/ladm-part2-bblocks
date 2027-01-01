@@ -54,7 +54,6 @@ properties:
     items:
       type: object
     description: ISO 19157 quality elements.
-    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality
   responsibleParty:
     type: array
     items:
@@ -88,6 +87,7 @@ dependentRequired:
   endLifespanVersion:
   - endEvent
 x-jsonld-extra-terms:
+  VersionedObject.quality: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality
   VersionedObject: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject
 x-jsonld-prefixes:
   part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
@@ -100,7 +100,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.core.versioned-object
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-12-31'
+  dateOfLastChange: '2027-01-01'
 
 ```
 
@@ -115,6 +115,7 @@ Links to the schema:
 ```jsonld
 {
   "@context": {
+    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
     "beginLifespanVersion": {
       "@id": "part1:VersionedObject.beginLifespanVersion",
@@ -132,7 +133,6 @@ Links to the schema:
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "quality": "part1:VersionedObject.quality",
     "responsibleParty": "part1:VersionedObject.source",
     "beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",

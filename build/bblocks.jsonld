@@ -219,7 +219,7 @@
   "name": "Building Blocks - LADM Part 2 (ISO 19152-2) Building Blocks",
   "abstract": "Implementation building blocks for ISO 19152-2:2025 Land Administration Domain Model (LADM), Part 2: Land registration,\ndeveloped as input to LADM Part 6 (Implementation aspects) in the OGC LADM Standards Working Group.\n",
   "description": "JSON encodings with JSON-LD contexts, SHACL rules and examples for the land registration classes of LADM Part 2,\nplus a profile for a fictional multi-agency jurisdiction (Tellaria) used as a shared worked example.\nThe blocks define how land registration data is exchanged between and within organisations, not how systems store it.\nThe examples are informative, not normative. Work in progress.\n",
-  "modified": "2027-01-01T09:02:44.372706",
+  "modified": "2027-01-01T09:12:57.044034",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "c485443d20bfa21ee56af00d6f336a0d2a745902",
@@ -339,6 +339,79 @@
       }
     },
     {
+      "itemIdentifier": "ogc.ladm.swg.exchange.change-event",
+      "name": "LADM change event",
+      "abstract": "A notification that a steward has started or ended versions of LADM objects, as a CloudEvents 1.0 event. Receivers read the new versions from the steward; the event carries no copy of the data.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "CloudEvents 1.0 specification",
+          "link": "https://github.com/cloudevents/spec"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "exchange",
+        "event"
+      ],
+      "group": "Exchange",
+      "shaclShapes": null,
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/exchange/change-event/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/exchange/change-event/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/exchange/change-event/schema.yaml",
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/exchange/change-event/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/exchange/change-event/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/exchange/change-event/",
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/exchange/change-event/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/exchange/change-event/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.exchange.change-event"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.exchange.change-event",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "LADM change event",
+      "ldContext": null,
+      "openAPIDocument": null,
+      "ontology": null,
+      "dependsOn": null,
+      "isProfileOf": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
       "itemIdentifier": "ogc.ladm.swg.vocabulary.codelists",
       "name": "LADM code lists (provisional)",
       "abstract": "The ISO 19152-1 and ISO 19152-2 code lists used by the land registration blocks, as SKOS concept schemes. Provisional terms of the OGC LADM SWG, published in this register until the DWG and SWG decide on a permanent namespace. Definitions come from the UML model of ISO 19152-1 and ISO 19152-2.",
@@ -376,7 +449,7 @@
         }
       ],
       "shaclShapes": null,
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/codelists/",
       "validationPassed": true,
       "documentation": {
@@ -437,7 +510,7 @@
           "format": "text/turtle"
         }
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/codelists/",
       "validationPassed": true,
       "documentation": {
@@ -591,7 +664,7 @@
         "bblocks://ogc.ladm.swg.core.datatypes",
         "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -693,7 +766,7 @@
           "dct:conformsTo": "shacl:"
         }
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ontology": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/vocabulary/part2/ontology.ttl",
         "prof:hasRole": "role:specification",
@@ -785,7 +858,7 @@
         "bblocks://ogc.ladm.swg.core.datatypes",
         "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/source/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -815,7 +888,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -901,7 +974,7 @@
         "bblocks://ogc.ladm.swg.core.versioned-object",
         "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -932,7 +1005,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -1018,7 +1091,7 @@
         "bblocks://ogc.ladm.swg.core.versioned-object",
         "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/rrr/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -1048,7 +1121,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -1134,7 +1207,7 @@
         "bblocks://ogc.ladm.swg.core.versioned-object",
         "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -1165,7 +1238,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -1251,7 +1324,7 @@
         "bblocks://ogc.ladm.swg.core.versioned-object",
         "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/spatial-unit/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -1281,7 +1354,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -1366,7 +1439,7 @@
         "bblocks://ogc.ladm.swg.core.source",
         "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -1397,7 +1470,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -1427,6 +1500,245 @@
       "openAPIDocument": null,
       "ontology": null,
       "isProfileOf": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.survey.spatial-source",
+      "name": "LADM LA_SpatialSource",
+      "abstract": "A source with spatial content, such as a survey (ISO 19152-2 LA_SpatialSource), with its LA_SpatialSourceType.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+          "link": "https://www.iso.org/standard/81263.html"
+        },
+        {
+          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+          "link": "https://www.iso.org/standard/81264.html"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "source",
+        "survey"
+      ],
+      "group": "Survey",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1",
+        "bblocks://ogc.ladm.swg.vocabulary.part2"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part2",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.core.datatypes",
+        "bblocks://ogc.ladm.swg.core.source",
+        "bblocks://ogc.ladm.swg.vocabulary.part1",
+        "bblocks://ogc.ladm.swg.vocabulary.part2"
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/survey/spatial-source/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/survey/spatial-source/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/survey/spatial-source/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/survey/spatial-source/schema.yaml",
+      "sourceLdContext": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/survey/spatial-source/context.jsonld",
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/survey/spatial-source/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/survey/spatial-source/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/survey/spatial-source/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/survey/spatial-source/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/survey/spatial-source/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.survey.spatial-source"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.survey.spatial-source",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "LADM LA_SpatialSource",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.baunit",
+      "name": "Tellaria LA_BAUnit",
+      "abstract": "Tellaria profile of LA_BAUnit. BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence. Every version records when it began.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.administrative.baunit"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.administrative.baunit",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/baunit/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/baunit/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/baunit/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/baunit/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/baunit/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.baunit"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.baunit",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_BAUnit",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
@@ -1481,7 +1793,7 @@
         "bblocks://ogc.ladm.swg.administrative.rrr",
         "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/responsibility/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -1512,7 +1824,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -1596,7 +1908,7 @@
         "bblocks://ogc.ladm.swg.administrative.rrr",
         "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -1627,7 +1939,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -1711,7 +2023,7 @@
         "bblocks://ogc.ladm.swg.administrative.rrr",
         "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -1742,7 +2054,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -1827,7 +2139,7 @@
         "bblocks://ogc.ladm.swg.party.party",
         "bblocks://ogc.ladm.swg.vocabulary.part1"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -1858,7 +2170,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -1888,6 +2200,228 @@
       "openAPIDocument": null,
       "ontology": null,
       "isProfileOf": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.party",
+      "name": "Tellaria LA_Party",
+      "abstract": "Tellaria profile of LA_Party. Parties are held by the Registry. External identifiers must be pseudonymous identifiers of the Base registers; national identification numbers are not allowed. Every version records when it began.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.party.party"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.party.party",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/party/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/party/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/party/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/party/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/party/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.party"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.party",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_Party",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.spatial-unit",
+      "name": "Tellaria LA_SpatialUnit",
+      "abstract": "Tellaria profile of LA_SpatialUnit. Spatial units are held by the Cadastre, zones of public-law restrictions by the Municipality. Every version records when it began.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.spatial-unit.spatial-unit"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists",
+        "bblocks://ogc.ladm.swg.spatial-unit.spatial-unit"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/spatial-unit/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/spatial-unit/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/spatial-unit/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/spatial-unit/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/spatial-unit/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.spatial-unit"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.spatial-unit",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_SpatialUnit",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
@@ -1955,7 +2489,7 @@
         "bblocks://ogc.ladm.swg.vocabulary.part1",
         "bblocks://ogc.ladm.swg.vocabulary.part2"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-building-unit/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -1986,7 +2520,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -2083,7 +2617,7 @@
         "bblocks://ogc.ladm.swg.vocabulary.part1",
         "bblocks://ogc.ladm.swg.vocabulary.part2"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -2114,7 +2648,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -2144,6 +2678,348 @@
       "openAPIDocument": null,
       "ontology": null,
       "isProfileOf": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.administrative-source",
+      "name": "Tellaria LA_AdministrativeSource",
+      "abstract": "Tellaria profile of LA_AdministrativeSource. Deeds are held by the Registry; permits and decisions by the Municipality.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.administrative.administrative-source"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.administrative.administrative-source",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/administrative-source/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/administrative-source/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/administrative-source/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/administrative-source/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/administrative-source/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.administrative-source"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.administrative-source",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_AdministrativeSource",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.spatial-source",
+      "name": "Tellaria LA_SpatialSource",
+      "abstract": "Tellaria profile of LA_SpatialSource. Spatial sources are held by the Cadastre.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.survey.spatial-source"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists",
+        "bblocks://ogc.ladm.swg.survey.spatial-source"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part2",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/spatial-source/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/spatial-source/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/spatial-source/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/spatial-source/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/spatial-source/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.spatial-source"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.spatial-source",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_SpatialSource",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.responsibility",
+      "name": "Tellaria LA_Responsibility",
+      "abstract": "Tellaria profile of LA_Responsibility. Responsibilities are held by the Registry. Every version records when it began.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.administrative.responsibility"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.administrative.responsibility",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/responsibility/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/responsibility/",
+      "validationPassed": false,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/responsibility/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/responsibility/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/responsibility/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.responsibility"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.responsibility",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_Responsibility",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
@@ -2210,7 +3086,7 @@
         "bblocks://ogc.ladm.swg.vocabulary.part1",
         "bblocks://ogc.ladm.swg.vocabulary.part2"
       ],
-      "dateOfLastChange": "2026-12-31",
+      "dateOfLastChange": "2027-01-01",
       "ldContext": {
         "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/context.jsonld",
         "prof:hasRole": "role:mapping",
@@ -2241,7 +3117,7 @@
         "additionalSteps": [
           {
             "type": "jq",
-            "code": "if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | walk(if type == \"object\" and has(\"type\") then (.ladmType = .type | del(.type)) else . end)) else . end",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
             "stage": "pre"
           }
         ]
@@ -2274,11 +3150,984 @@
       "skos:topConceptOf": {
         "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
       }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.restriction",
+      "name": "Tellaria LA_Restriction",
+      "abstract": "Tellaria profile of LA_Restriction. Private-law restrictions are held by the Registry, public-law restrictions by the Municipality. Every version records when it began.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.administrative.restriction"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.administrative.restriction",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/restriction/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/restriction/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/restriction/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/restriction/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/restriction/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.restriction"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.restriction",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_Restriction",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.right",
+      "name": "Tellaria LA_Right",
+      "abstract": "Tellaria profile of LA_Right. Rights are held by the Registry. Every version records when it began.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.administrative.right"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.administrative.right",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/right/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/right/",
+      "validationPassed": false,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/right/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/right/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/right/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.right"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.right",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_Right",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.group-party",
+      "name": "Tellaria LA_GroupParty",
+      "abstract": "Tellaria profile of LA_GroupParty. Group parties are held by the Registry. Every version records when it began.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.party.group-party"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.party.group-party",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/group-party/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/group-party/",
+      "validationPassed": false,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/group-party/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/group-party/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/group-party/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.group-party"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.group-party",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_GroupParty",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.legal-space-building-unit",
+      "name": "Tellaria LA_LegalSpaceBuildingUnit",
+      "abstract": "Tellaria profile of LA_LegalSpaceBuildingUnit. Apartments are held by the Cadastre. Every version records when it began.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists",
+        "bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part2",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/legal-space-building-unit/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/legal-space-building-unit/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/legal-space-building-unit/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/legal-space-building-unit/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/legal-space-building-unit/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.legal-space-building-unit"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-building-unit",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_LegalSpaceBuildingUnit",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.legal-space-parcel",
+      "name": "Tellaria LA_LegalSpaceParcel",
+      "abstract": "Tellaria profile of LA_LegalSpaceParcel. Parcels are held by the Cadastre. Every version records when it began.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists",
+        "bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part2",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/legal-space-parcel/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/legal-space-parcel/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/legal-space-parcel/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/legal-space-parcel/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/legal-space-parcel/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.legal-space-parcel"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-parcel",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_LegalSpaceParcel",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.exchange.feature-collection",
+      "name": "LADM feature collection",
+      "abstract": "A collection of LADM features of mixed classes, as published by one steward or exchanged as a change set.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "ISO 19152-1:2024, LADM Part 1: Generic conceptual model",
+          "link": "https://www.iso.org/standard/81263.html"
+        },
+        {
+          "title": "ISO 19152-2:2025, LADM Part 2: Land registration",
+          "link": "https://www.iso.org/standard/81264.html"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "exchange",
+        "collection"
+      ],
+      "group": "Exchange",
+      "isDescribedBy": [
+        "bblocks://ogc.ladm.swg.vocabulary.part1",
+        "bblocks://ogc.ladm.swg.vocabulary.part2"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part2",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.administrative.administrative-source",
+        "bblocks://ogc.ladm.swg.administrative.baunit",
+        "bblocks://ogc.ladm.swg.administrative.mortgage",
+        "bblocks://ogc.ladm.swg.administrative.responsibility",
+        "bblocks://ogc.ladm.swg.administrative.restriction",
+        "bblocks://ogc.ladm.swg.administrative.right",
+        "bblocks://ogc.ladm.swg.party.group-party",
+        "bblocks://ogc.ladm.swg.party.party",
+        "bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit",
+        "bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel",
+        "bblocks://ogc.ladm.swg.spatial-unit.spatial-unit",
+        "bblocks://ogc.ladm.swg.survey.spatial-source",
+        "bblocks://ogc.ladm.swg.vocabulary.part1",
+        "bblocks://ogc.ladm.swg.vocabulary.part2"
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/exchange/feature-collection/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/exchange/feature-collection/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/exchange/feature-collection/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/exchange/feature-collection/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/exchange/feature-collection/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/exchange/feature-collection/",
+      "validationPassed": true,
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/exchange/feature-collection/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/exchange/feature-collection/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.exchange.feature-collection"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.exchange.feature-collection",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "LADM feature collection",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isProfileOf": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.mortgage",
+      "name": "Tellaria LA_Mortgage",
+      "abstract": "Tellaria profile of LA_Mortgage. Mortgages are held by the Registry; amounts are in euro. Every version records when it began.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "profile"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.administrative.mortgage"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.administrative.mortgage",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part2",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/mortgage/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/mortgage/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/mortgage/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/mortgage/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/mortgage/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/mortgage/",
+      "validationPassed": true,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/mortgage/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/mortgage/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/mortgage/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.mortgage"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.mortgage",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria LA_Mortgage",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
+    },
+    {
+      "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.feature-collection",
+      "name": "Tellaria feature collection",
+      "abstract": "A collection of Tellaria objects: what one agency publishes, or the change set it sends after an event. Includes the rule that current ownership shares of a BAUnit add up to 1.",
+      "status": "under-development",
+      "dateTimeAddition": "2026-12-31T00:00:00Z",
+      "itemClass": "schema",
+      "version": "0.1",
+      "sources": [
+        {
+          "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+          "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+        }
+      ],
+      "tags": [
+        "ladm",
+        "tellaria",
+        "collection"
+      ],
+      "group": "Tellaria profile",
+      "isProfileOf": [
+        "bblocks://ogc.ladm.swg.exchange.feature-collection"
+      ],
+      "dependsOn": [
+        "bblocks://ogc.ladm.swg.exchange.feature-collection",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.administrative-source",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.baunit",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.codelists",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.group-party",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-building-unit",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-parcel",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.mortgage",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.party",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.responsibility",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.restriction",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.right",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.spatial-source",
+        "bblocks://ogc.ladm.swg.profiles.tellaria.spatial-unit"
+      ],
+      "shaclShapes": [
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/feature-collection/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.profiles.tellaria.feature-collection",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.geo.features.feature",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part1",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        },
+        {
+          "prof:hasArtifact": [
+            "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl"
+          ],
+          "rdfs:seeAlso": "bblocks://ogc.ladm.swg.vocabulary.part2",
+          "prof:hasRole": "role:validation",
+          "dct:format": "text/turtle",
+          "dct:conformsTo": "shacl:"
+        }
+      ],
+      "dateOfLastChange": "2027-01-01",
+      "schema": [
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/schema.yaml",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/yaml",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        },
+        {
+          "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/schema.json",
+          "prof:hasRole": "role:schema",
+          "dct:format": "application/json",
+          "dct:conformsTo": "https://json-schema.org/draft/2020-12/schema"
+        }
+      ],
+      "sourceSchema": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/feature-collection/schema.yaml",
+      "ldContext": {
+        "prof:hasArtifact": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/context.jsonld",
+        "prof:hasRole": "role:mapping",
+        "dct:format": "application/ld+json",
+        "dct:conformsTo": "https://www.w3.org/TR/json-ld11/"
+      },
+      "resolvedSchemaProperties": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/resolvedProperties.json",
+      "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/feature-collection/",
+      "validationPassed": false,
+      "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/profiles/tellaria/feature-collection/",
+      "semanticUplift": {
+        "additionalSteps": [
+          {
+            "type": "jq",
+            "code": "def ladm: {\"type\":{\"LA_Party\":\"LA_Party.type\",\"LA_GroupParty\":\"LA_Party.type\",\"LA_BAUnit\":\"LA_BAUnit.type\",\"LA_Right\":\"LA_Right.type\",\"LA_Restriction\":\"LA_Restriction.type\",\"LA_Mortgage\":\"LA_Restriction.type\",\"LA_Responsibility\":\"LA_Responsibility.type\",\"LA_AdministrativeSource\":\"LA_AdministrativeSource.type\",\"LA_SpatialSource\":\"LA_SpatialSource.type\",\"LA_LegalSpaceParcel\":\"LA_LegalSpaceParcel.type\",\"LA_LegalSpaceBuildingUnit\":\"LA_LegalSpaceBuildingUnit.type\"},\"source\":{\"LA_Right\":\"LA_RRR.source\",\"LA_Restriction\":\"LA_RRR.source\",\"LA_Responsibility\":\"LA_RRR.source\",\"LA_Mortgage\":\"LA_RRR.source\",\"LA_BAUnit\":\"LA_BAUnit.source\",\"LA_AdministrativeSource\":\"LA_Source.source\",\"LA_SpatialSource\":\"LA_Source.source\"},\"name\":{\"LA_Party\":\"LA_Party.name\",\"LA_GroupParty\":\"LA_Party.name\",\"LA_BAUnit\":\"LA_BAUnit.name\"},\"unit\":{\"LA_Right\":\"LA_RRR.unit\",\"LA_Restriction\":\"LA_RRR.unit\",\"LA_Responsibility\":\"LA_RRR.unit\",\"LA_Mortgage\":\"LA_RRR.unit\",\"LA_Party\":\"LA_Party.unit\",\"LA_GroupParty\":\"LA_Party.unit\"},\"quality\":{\"LA_AdministrativeSource\":\"LA_Source.quality\",\"LA_SpatialSource\":\"LA_Source.quality\",\"LA_Party\":\"VersionedObject.quality\",\"LA_GroupParty\":\"VersionedObject.quality\",\"LA_Right\":\"VersionedObject.quality\",\"LA_Restriction\":\"VersionedObject.quality\",\"LA_Responsibility\":\"VersionedObject.quality\",\"LA_Mortgage\":\"VersionedObject.quality\",\"LA_BAUnit\":\"VersionedObject.quality\",\"LA_SpatialUnit\":\"VersionedObject.quality\",\"LA_LegalSpaceParcel\":\"VersionedObject.quality\",\"LA_LegalSpaceBuildingUnit\":\"VersionedObject.quality\"}} as $M | (.featureType) as $ft | if (.properties | type) == \"object\" then .properties |= ((if has(\"area\") then .area |= map(if type == \"object\" and has(\"type\") then (.areaType = .type | del(.type)) else . end) else . end) | (if has(\"volume\") then .volume |= map(if type == \"object\" and has(\"type\") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has(\"parties\") then .parties |= map(with_entries(if .key == \"party\" or .key == \"share\" then .key = (\"LA_PartyMember.\" + .key) else . end)) else . end) | reduce ($M | keys[]) as $k (.; if has($k) and ($M[$k][$ft] != null) then (.[$M[$k][$ft]] = .[$k] | del(.[$k])) else . end)) else . end; if .type == \"FeatureCollection\" then .features |= map(ladm) else ladm end",
+            "stage": "pre"
+          }
+        ]
+      },
+      "documentation": {
+        "markdown": {
+          "mediatype": "text/markdown",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/feature-collection/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/feature-collection/index.json"
+        },
+        "bblocks-viewer": {
+          "mediatype": "text/html",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.feature-collection"
+        }
+      },
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.feature-collection",
+      "@type": [
+        "bblocks:Schema",
+        "skos:Concept",
+        "dcat:Dataset",
+        "bblocks:BBlock"
+      ],
+      "skos:prefLabel": "Tellaria feature collection",
+      "openAPIDocument": null,
+      "ontology": null,
+      "isDescribedBy": null,
+      "skos:topConceptOf": {
+        "@id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/"
+      }
     }
   ],
   "skos:hasTopConcept": [
     {
       "@id": "bblocks://ogc.ladm.swg.core.datatypes"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.exchange.change-event"
     },
     {
       "@id": "bblocks://ogc.ladm.swg.vocabulary.codelists"
@@ -2314,6 +4163,12 @@
       "@id": "bblocks://ogc.ladm.swg.administrative.administrative-source"
     },
     {
+      "@id": "bblocks://ogc.ladm.swg.survey.spatial-source"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.baunit"
+    },
+    {
       "@id": "bblocks://ogc.ladm.swg.administrative.responsibility"
     },
     {
@@ -2326,13 +4181,52 @@
       "@id": "bblocks://ogc.ladm.swg.party.group-party"
     },
     {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.party"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.spatial-unit"
+    },
+    {
       "@id": "bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit"
     },
     {
       "@id": "bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel"
     },
     {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.administrative-source"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.spatial-source"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.responsibility"
+    },
+    {
       "@id": "bblocks://ogc.ladm.swg.administrative.mortgage"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.restriction"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.right"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.group-party"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-building-unit"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-parcel"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.exchange.feature-collection"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.mortgage"
+    },
+    {
+      "@id": "bblocks://ogc.ladm.swg.profiles.tellaria.feature-collection"
     }
   ]
 }

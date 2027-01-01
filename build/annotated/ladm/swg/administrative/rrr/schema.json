@@ -72,9 +72,7 @@
                 },
                 "unit": {
                   "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref",
-                  "description": "Association unitRrr [1]: the BAUnit.",
-                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.unit",
-                  "x-jsonld-type": "@id"
+                  "description": "Association unitRrr [1]: the BAUnit."
                 },
                 "source": {
                   "type": "array",
@@ -82,9 +80,7 @@
                   "items": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
                   },
-                  "description": "Association rrrSource [1..*]: the administrative sources.",
-                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.source",
-                  "x-jsonld-type": "@id"
+                  "description": "Association rrrSource [1..*]: the administrative sources."
                 }
               }
             }
@@ -98,7 +94,15 @@
     "namespace": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace",
     "localId": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId",
     "numerator": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.numerator",
-    "denominator": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.denominator"
+    "denominator": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.denominator",
+    "LA_RRR.unit": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.unit",
+      "x-jsonld-type": "@id"
+    },
+    "LA_RRR.source": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.source",
+      "x-jsonld-type": "@id"
+    }
   },
   "x-jsonld-prefixes": {
     "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",
@@ -112,6 +116,6 @@
     "itemIdentifier": "ogc.ladm.swg.administrative.rrr",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2026-12-31"
+    "dateOfLastChange": "2027-01-01"
   }
 }

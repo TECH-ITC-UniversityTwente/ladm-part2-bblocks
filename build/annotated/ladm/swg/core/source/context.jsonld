@@ -111,11 +111,11 @@
       "@id": "part1:LA_Source.extArchiveID",
       "@type": "@id"
     },
-    "quality": "part1:LA_Source.quality",
-    "source": "part1:LA_Source.source",
     "LA_Source": "part1:LA_Source",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_Source.quality": "part1:LA_Source.quality",
+    "LA_Source.source": "part1:LA_Source.source",
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
