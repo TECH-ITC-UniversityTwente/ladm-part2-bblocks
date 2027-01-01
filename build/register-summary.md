@@ -6,6 +6,7 @@ developed as input to LADM Part 6 (Implementation aspects) in the OGC LADM Stand
 
 JSON encodings with JSON-LD contexts, SHACL rules and examples for the land registration classes of LADM Part 2,
 plus a profile for a fictional multi-agency jurisdiction (Tellaria) used as a shared worked example.
+The blocks define how land registration data is exchanged between and within organisations, not how systems store it.
 The examples are informative, not normative. Work in progress.
 
 

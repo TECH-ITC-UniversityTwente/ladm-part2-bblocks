@@ -218,8 +218,8 @@
   "metaRegistry": "https://w3id.org/ogc/bblocks/meta-register.json",
   "name": "Building Blocks - LADM Part 2 (ISO 19152-2) Building Blocks",
   "abstract": "Implementation building blocks for ISO 19152-2:2025 Land Administration Domain Model (LADM), Part 2: Land registration,\ndeveloped as input to LADM Part 6 (Implementation aspects) in the OGC LADM Standards Working Group.\n",
-  "description": "JSON encodings with JSON-LD contexts, SHACL rules and examples for the land registration classes of LADM Part 2,\nplus a profile for a fictional multi-agency jurisdiction (Tellaria) used as a shared worked example.\nThe examples are informative, not normative. Work in progress.\n",
-  "modified": "2026-12-31T16:16:10.986434",
+  "description": "JSON encodings with JSON-LD contexts, SHACL rules and examples for the land registration classes of LADM Part 2,\nplus a profile for a fictional multi-agency jurisdiction (Tellaria) used as a shared worked example.\nThe blocks define how land registration data is exchanged between and within organisations, not how systems store it.\nThe examples are informative, not normative. Work in progress.\n",
+  "modified": "2027-01-01T08:55:03.370464",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "c485443d20bfa21ee56af00d6f336a0d2a745902",
@@ -307,13 +307,13 @@
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/core/datatypes/",
       "validationPassed": true,
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/core/datatypes/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/core/datatypes/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/core/datatypes/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -380,13 +380,13 @@
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/codelists/",
       "validationPassed": true,
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/vocabulary/codelists/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/vocabulary/codelists/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/vocabulary/codelists/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -441,13 +441,13 @@
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/codelists/",
       "validationPassed": true,
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/codelists/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/codelists/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/codelists/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -520,13 +520,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/vocabulary/part1/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/vocabulary/part1/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/vocabulary/part1/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/vocabulary/part1/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -618,13 +618,13 @@
       "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/core/versioned-object/",
       "validationPassed": true,
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/core/versioned-object/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/core/versioned-object/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/core/versioned-object/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -704,13 +704,13 @@
       "validationPassed": true,
       "testOutputs": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks/blob/master/build/tests/ladm/swg/vocabulary/part2/",
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/vocabulary/part2/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/vocabulary/part2/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/vocabulary/part2/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -821,13 +821,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/core/source/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/core/source/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/core/source/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -938,13 +938,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/baunit/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/baunit/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/baunit/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1054,13 +1054,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/rrr/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/rrr/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/rrr/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1171,13 +1171,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/party/party/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/party/party/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/party/party/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1287,13 +1287,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/spatial-unit/spatial-unit/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/spatial-unit/spatial-unit/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/spatial-unit/spatial-unit/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1403,13 +1403,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/administrative-source/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/administrative-source/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/administrative-source/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1518,13 +1518,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/responsibility/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/responsibility/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/responsibility/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1633,13 +1633,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/restriction/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/restriction/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/restriction/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1748,13 +1748,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/right/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/right/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/right/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1864,13 +1864,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/party/group-party/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/party/group-party/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/party/group-party/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -1992,13 +1992,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/spatial-unit/legal-space-building-unit/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/spatial-unit/legal-space-building-unit/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/spatial-unit/legal-space-building-unit/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2120,13 +2120,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/spatial-unit/legal-space-parcel/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/spatial-unit/legal-space-parcel/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/spatial-unit/legal-space-parcel/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
@@ -2247,13 +2247,13 @@
         ]
       },
       "documentation": {
-        "json-full": {
-          "mediatype": "application/json",
-          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/mortgage/index.json"
-        },
         "markdown": {
           "mediatype": "text/markdown",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/mortgage/index.md"
+        },
+        "json-full": {
+          "mediatype": "application/json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/mortgage/index.json"
         },
         "bblocks-viewer": {
           "mediatype": "text/html",
