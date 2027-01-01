@@ -40,7 +40,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_1_1.ttl",
-              "size": 52,
+              "size": 51,
               "isError": false,
               "message": "Output Turtle example_1_1.ttl created"
             }
@@ -64,7 +64,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",

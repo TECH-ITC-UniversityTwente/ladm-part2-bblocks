@@ -85,55 +85,35 @@
       "@id": "geojson:geometry",
       "@container": "@list"
     },
-    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
-    "beginLifespanVersion": {
+    "VersionedObject.beginLifespanVersion": {
       "@id": "part1:VersionedObject.beginLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "endLifespanVersion": {
+    "VersionedObject.endLifespanVersion": {
       "@id": "part1:VersionedObject.endLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "beginRealWorldLifespanVersion": {
+    "VersionedObject.beginRealWorldLifespanVersion": {
       "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "endRealWorldLifespanVersion": {
+    "VersionedObject.endRealWorldLifespanVersion": {
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "responsibleParty": "part1:VersionedObject.source",
-    "beginEvent": {
+    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "VersionedObject.beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",
       "@type": "@id"
     },
-    "endEvent": {
+    "VersionedObject.endEvent": {
       "@id": "part1:VersionedObject.endEvent",
       "@type": "@id"
     },
-    "derivedFrom": {
+    "VersionedObject.source": "part1:VersionedObject.source",
+    "VersionedObject.derivedFrom": {
       "@id": "prov:wasDerivedFrom",
-      "@type": "@id"
-    },
-    "suID": "part1:LA_SpatialUnit.suID",
-    "label": "part1:LA_SpatialUnit.label",
-    "area": "part1:LA_SpatialUnit.area",
-    "volume": "part1:LA_SpatialUnit.volume",
-    "dimension": {
-      "@id": "part1:LA_SpatialUnit.dimension",
-      "@type": "@id"
-    },
-    "surfaceRelation": {
-      "@id": "part1:LA_SpatialUnit.surfaceRelation",
-      "@type": "@id"
-    },
-    "extAddressID": {
-      "@id": "part1:LA_SpatialUnit.extAddressID",
-      "@type": "@id"
-    },
-    "level": {
-      "@id": "part1:LA_SpatialUnit.level",
       "@type": "@id"
     },
     "LA_SpatialUnit": "part1:LA_SpatialUnit",
@@ -147,6 +127,26 @@
     "volumeSize": "part1:LA_VolumeValue.volumeSize",
     "volumeType": {
       "@id": "part1:LA_VolumeValue.type",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.suID": "part1:LA_SpatialUnit.suID",
+    "LA_SpatialUnit.label": "part1:LA_SpatialUnit.label",
+    "LA_SpatialUnit.area": "part1:LA_SpatialUnit.area",
+    "LA_SpatialUnit.volume": "part1:LA_SpatialUnit.volume",
+    "LA_SpatialUnit.dimension": {
+      "@id": "part1:LA_SpatialUnit.dimension",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.surfaceRelation": {
+      "@id": "part1:LA_SpatialUnit.surfaceRelation",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.extAddressID": {
+      "@id": "part1:LA_SpatialUnit.extAddressID",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.level": {
+      "@id": "part1:LA_SpatialUnit.level",
       "@type": "@id"
     },
     "geojson": "https://purl.org/geojson/vocab#",

@@ -85,35 +85,35 @@
       "@id": "geojson:geometry",
       "@container": "@list"
     },
-    "sID": "part1:LA_Source.sID",
-    "availabilityStatus": {
-      "@id": "part1:LA_Source.availabilityStatus",
-      "@type": "@id"
-    },
-    "submission": {
-      "@id": "part1:LA_Source.submission",
-      "@type": "xsd:dateTime"
-    },
-    "acceptance": {
-      "@id": "part1:LA_Source.acceptance",
-      "@type": "xsd:dateTime"
-    },
-    "recordation": {
-      "@id": "part1:LA_Source.recordation",
-      "@type": "xsd:dateTime"
-    },
-    "lifeSpanStamp": {
-      "@id": "part1:LA_Source.lifeSpanStamp",
-      "@type": "xsd:dateTime"
-    },
-    "maintype": "part1:LA_Source.maintype",
-    "extArchiveID": {
-      "@id": "part1:LA_Source.extArchiveID",
-      "@type": "@id"
-    },
     "LA_Source": "part1:LA_Source",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_Source.sID": "part1:LA_Source.sID",
+    "LA_Source.availabilityStatus": {
+      "@id": "part1:LA_Source.availabilityStatus",
+      "@type": "@id"
+    },
+    "LA_Source.submission": {
+      "@id": "part1:LA_Source.submission",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.acceptance": {
+      "@id": "part1:LA_Source.acceptance",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.recordation": {
+      "@id": "part1:LA_Source.recordation",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.lifeSpanStamp": {
+      "@id": "part1:LA_Source.lifeSpanStamp",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.maintype": "part1:LA_Source.maintype",
+    "LA_Source.extArchiveID": {
+      "@id": "part1:LA_Source.extArchiveID",
+      "@type": "@id"
+    },
     "LA_Source.quality": "part1:LA_Source.quality",
     "LA_Source.source": "part1:LA_Source.source",
     "geojson": "https://purl.org/geojson/vocab#",

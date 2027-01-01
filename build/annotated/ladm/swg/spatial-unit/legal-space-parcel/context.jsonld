@@ -98,13 +98,62 @@
       "@id": "part1:LA_VolumeValue.type",
       "@type": "@id"
     },
+    "LA_SpatialUnit.suID": "part1:LA_SpatialUnit.suID",
+    "LA_SpatialUnit.label": "part1:LA_SpatialUnit.label",
+    "LA_SpatialUnit.area": "part1:LA_SpatialUnit.area",
+    "LA_SpatialUnit.volume": "part1:LA_SpatialUnit.volume",
+    "LA_SpatialUnit.dimension": {
+      "@id": "part1:LA_SpatialUnit.dimension",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.surfaceRelation": {
+      "@id": "part1:LA_SpatialUnit.surfaceRelation",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.extAddressID": {
+      "@id": "part1:LA_SpatialUnit.extAddressID",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.level": {
+      "@id": "part1:LA_SpatialUnit.level",
+      "@type": "@id"
+    },
     "LA_LegalSpaceParcel": "part2:LA_LegalSpaceParcel",
     "LA_LegalSpaceParcel.type": {
       "@id": "part2:LA_LegalSpaceParcel.type",
       "@type": "@id"
     },
-    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
+    "VersionedObject.beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "VersionedObject.beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.source": "part1:VersionedObject.source",
+    "VersionedObject.derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
@@ -116,55 +165,6 @@
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
-    "beginLifespanVersion": {
-      "@id": "part1:VersionedObject.beginLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endLifespanVersion": {
-      "@id": "part1:VersionedObject.endLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "beginRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "responsibleParty": "part1:VersionedObject.source",
-    "beginEvent": {
-      "@id": "part1:VersionedObject.beginEvent",
-      "@type": "@id"
-    },
-    "endEvent": {
-      "@id": "part1:VersionedObject.endEvent",
-      "@type": "@id"
-    },
-    "derivedFrom": {
-      "@id": "prov:wasDerivedFrom",
-      "@type": "@id"
-    },
-    "suID": "part1:LA_SpatialUnit.suID",
-    "label": "part1:LA_SpatialUnit.label",
-    "area": "part1:LA_SpatialUnit.area",
-    "volume": "part1:LA_SpatialUnit.volume",
-    "dimension": {
-      "@id": "part1:LA_SpatialUnit.dimension",
-      "@type": "@id"
-    },
-    "surfaceRelation": {
-      "@id": "part1:LA_SpatialUnit.surfaceRelation",
-      "@type": "@id"
-    },
-    "extAddressID": {
-      "@id": "part1:LA_SpatialUnit.extAddressID",
-      "@type": "@id"
-    },
-    "level": {
-      "@id": "part1:LA_SpatialUnit.level",
-      "@type": "@id"
-    },
     "@version": 1.1
   }
 }

@@ -1,463 +1,419 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/context.jsonld",
-  "type": "FeatureCollection",
+  "@type": "FeatureCollection",
   "features": [
     {
-      "type": "Feature",
-      "featureType": "LA_SpatialSource",
-      "id": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
-      "geometry": null,
-      "place": null,
-      "time": null,
+      "@id": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
+      "@type": [
+        "Feature",
+        "LA_SpatialSource"
+      ],
       "properties": {
-        "sID": {
+        "LA_Source.sID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialsource/",
           "localId": "S-1998-0031"
         },
-        "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-        "acceptance": "1998-05-14T09:00:00Z",
-        "recordation": "1998-05-14T09:00:00Z",
-        "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#analogueMap"
+        "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#analogueMap",
+        "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+        "LA_Source.acceptance": "1998-05-14T09:00:00Z",
+        "LA_Source.recordation": "1998-05-14T09:00:00Z"
       }
     },
     {
-      "type": "Feature",
-      "featureType": "LA_SpatialSource",
-      "id": "https://id.cadastre.tellaria.example/spatialsource/S-2004-0009",
-      "geometry": null,
-      "place": null,
-      "time": null,
+      "@id": "https://id.cadastre.tellaria.example/spatialsource/S-2004-0009",
+      "@type": [
+        "Feature",
+        "LA_SpatialSource"
+      ],
       "properties": {
-        "sID": {
+        "LA_Source.sID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialsource/",
           "localId": "S-2004-0009"
         },
-        "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-        "acceptance": "2004-03-08T09:00:00Z",
-        "recordation": "2004-03-08T09:00:00Z",
-        "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#analogueMap"
+        "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#analogueMap",
+        "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+        "LA_Source.acceptance": "2004-03-08T09:00:00Z",
+        "LA_Source.recordation": "2004-03-08T09:00:00Z"
       }
     },
     {
-      "type": "Feature",
-      "featureType": "LA_SpatialSource",
-      "id": "https://id.cadastre.tellaria.example/spatialsource/S-2010-0012",
-      "geometry": null,
-      "place": null,
-      "time": null,
+      "@id": "https://id.cadastre.tellaria.example/spatialsource/S-2010-0012",
+      "@type": [
+        "Feature",
+        "LA_SpatialSource"
+      ],
       "properties": {
-        "sID": {
+        "LA_Source.sID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialsource/",
           "localId": "S-2010-0012"
         },
-        "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-        "acceptance": "2010-09-20T09:00:00Z",
-        "recordation": "2010-09-20T09:00:00Z",
-        "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile"
+        "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile",
+        "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+        "LA_Source.acceptance": "2010-09-20T09:00:00Z",
+        "LA_Source.recordation": "2010-09-20T09:00:00Z"
       }
     },
     {
-      "type": "Feature",
-      "featureType": "LA_LegalSpaceParcel",
-      "id": "https://id.cadastre.tellaria.example/spatialunit/A-101",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              500000,
-              5800000
-            ],
-            [
-              500018,
-              5800000
-            ],
-            [
-              500018,
-              5800025
-            ],
-            [
-              500000,
-              5800025
-            ],
-            [
-              500000,
-              5800000
-            ]
-          ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-101",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceParcel"
+      ],
       "properties": {
-        "suID": {
+        "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
           "localId": "A-101"
         },
-        "label": "A-101",
-        "area": [
+        "LA_SpatialUnit.label": "A-101",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
+        ],
+        "LA_SpatialUnit.area": [
           {
             "areaSize": 450,
             "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
           }
         ],
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-        "extAddressID": [
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "LA_SpatialUnit.extAddressID": [
           "https://id.ashford.tellaria.example/address/ML-1"
         ],
-        "beginLifespanVersion": "1998-05-14T09:00:00Z",
-        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
-        "LA_LegalSpaceParcel.type": [
-          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "featureType": "LA_LegalSpaceParcel",
-      "id": "https://id.cadastre.tellaria.example/spatialunit/A-102",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
+        "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031"
+      },
+      "dct:spatial": {
         "coordinates": [
           [
             [
+              500000,
+              5800000
+            ],
+            [
               500018,
               5800000
             ],
             [
-              500038,
-              5800000
-            ],
-            [
-              500038,
-              5800024
-            ],
-            [
               500018,
-              5800024
+              5800025
             ],
             [
-              500018,
+              500000,
+              5800025
+            ],
+            [
+              500000,
               5800000
             ]
           ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-102",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceParcel"
+      ],
       "properties": {
-        "suID": {
+        "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
           "localId": "A-102"
         },
-        "label": "A-102",
-        "area": [
+        "LA_SpatialUnit.label": "A-102",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
+        ],
+        "LA_SpatialUnit.area": [
           {
             "areaSize": 480,
             "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
           }
         ],
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-        "extAddressID": [
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "LA_SpatialUnit.extAddressID": [
           "https://id.ashford.tellaria.example/address/ML-3"
         ],
-        "beginLifespanVersion": "1998-05-14T09:00:00Z",
-        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
-        "LA_LegalSpaceParcel.type": [
-          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "featureType": "LA_LegalSpaceParcel",
-      "id": "https://id.cadastre.tellaria.example/spatialunit/A-103",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
+        "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031"
+      },
+      "dct:spatial": {
         "coordinates": [
           [
             [
+              500018,
+              5800000
+            ],
+            [
               500038,
               5800000
             ],
             [
-              500078,
-              5800000
-            ],
-            [
-              500078,
-              5800030
-            ],
-            [
               500038,
-              5800030
+              5800024
             ],
             [
-              500038,
+              500018,
+              5800024
+            ],
+            [
+              500018,
               5800000
             ]
           ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-103",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceParcel"
+      ],
       "properties": {
-        "suID": {
+        "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
           "localId": "A-103"
         },
-        "label": "A-103",
-        "area": [
+        "LA_SpatialUnit.label": "A-103",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#other"
+        ],
+        "LA_SpatialUnit.area": [
           {
             "areaSize": 1200,
             "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
           }
         ],
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-        "beginLifespanVersion": "1998-05-14T09:00:00Z",
-        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
-        "LA_LegalSpaceParcel.type": [
-          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#other"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "featureType": "LA_LegalSpaceParcel",
-      "id": "https://id.cadastre.tellaria.example/spatialunit/A-104",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031"
+      },
+      "dct:spatial": {
         "coordinates": [
           [
             [
+              500038,
+              5800000
+            ],
+            [
               500078,
               5800000
-            ],
-            [
-              500108,
-              5800000
-            ],
-            [
-              500108,
-              5800030
             ],
             [
               500078,
               5800030
             ],
             [
-              500078,
+              500038,
+              5800030
+            ],
+            [
+              500038,
               5800000
             ]
           ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-104",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceParcel"
+      ],
       "properties": {
-        "suID": {
+        "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
           "localId": "A-104"
         },
-        "label": "A-104",
-        "area": [
+        "LA_SpatialUnit.label": "A-104",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#vacant"
+        ],
+        "LA_SpatialUnit.area": [
           {
             "areaSize": 900,
             "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
           }
         ],
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-        "beginLifespanVersion": "1998-05-14T09:00:00Z",
-        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
-        "endLifespanVersion": "2027-06-20T09:00:00Z",
-        "endEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
-        "LA_LegalSpaceParcel.type": [
-          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#vacant"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "featureType": "LA_LegalSpaceParcel",
-      "id": "https://id.cadastre.tellaria.example/spatialunit/A-105",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
+        "VersionedObject.endLifespanVersion": "2027-06-20T09:00:00Z",
+        "VersionedObject.endEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007"
+      },
+      "dct:spatial": {
         "coordinates": [
           [
             [
               500078,
+              5800000
+            ],
+            [
+              500108,
+              5800000
+            ],
+            [
+              500108,
               5800030
-            ],
-            [
-              500104,
-              5800030
-            ],
-            [
-              500104,
-              5800050
-            ],
-            [
-              500078,
-              5800050
             ],
             [
               500078,
               5800030
+            ],
+            [
+              500078,
+              5800000
             ]
           ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-105",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceParcel"
+      ],
       "properties": {
-        "suID": {
+        "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
           "localId": "A-105"
         },
-        "label": "A-105",
-        "area": [
+        "LA_SpatialUnit.label": "A-105",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
+        ],
+        "LA_SpatialUnit.area": [
           {
             "areaSize": 520,
             "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
           }
         ],
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-        "extAddressID": [
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "LA_SpatialUnit.extAddressID": [
           "https://id.ashford.tellaria.example/address/ML-7"
         ],
-        "beginLifespanVersion": "1998-05-14T09:00:00Z",
-        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
-        "LA_LegalSpaceParcel.type": [
-          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "featureType": "LA_LegalSpaceParcel",
-      "id": "https://id.cadastre.tellaria.example/spatialunit/A-106",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
+        "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031"
+      },
+      "dct:spatial": {
         "coordinates": [
           [
             [
-              500108,
-              5800000
+              500078,
+              5800030
             ],
             [
-              500152,
-              5800000
+              500104,
+              5800030
             ],
             [
-              500152,
-              5800025
+              500104,
+              5800050
             ],
             [
-              500108,
-              5800025
+              500078,
+              5800050
             ],
             [
-              500108,
-              5800000
+              500078,
+              5800030
             ]
           ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-106",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceParcel"
+      ],
       "properties": {
-        "suID": {
+        "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
           "localId": "A-106"
         },
-        "label": "A-106",
-        "area": [
+        "LA_SpatialUnit.label": "A-106",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
+        ],
+        "LA_SpatialUnit.area": [
           {
             "areaSize": 1100,
             "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
           }
         ],
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-        "extAddressID": [
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "LA_SpatialUnit.extAddressID": [
           "https://id.ashford.tellaria.example/address/ML-9"
         ],
-        "beginLifespanVersion": "1998-05-14T09:00:00Z",
-        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
-        "LA_LegalSpaceParcel.type": [
-          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "featureType": "LA_LegalSpaceBuildingUnit",
-      "id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
+        "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031"
+      },
+      "dct:spatial": {
         "coordinates": [
           [
             [
-              500110,
-              5800002
+              500108,
+              5800000
             ],
             [
-              500120,
-              5800002
+              500152,
+              5800000
             ],
             [
-              500120,
-              5800010.5
+              500152,
+              5800025
             ],
             [
-              500110,
-              5800010.5
+              500108,
+              5800025
             ],
             [
-              500110,
-              5800002
+              500108,
+              5800000
             ]
           ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceBuildingUnit"
+      ],
       "properties": {
-        "suID": {
+        "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
           "localId": "U-106-1"
         },
-        "label": "9A",
-        "area": [
+        "LA_SpatialUnit.label": "9A",
+        "LA_LegalSpaceBuildingUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual",
+        "LA_SpatialUnit.area": [
           {
             "areaSize": 85,
             "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea"
           }
         ],
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D",
-        "level": "https://id.cadastre.tellaria.example/level/L-106-0",
-        "extAddressID": [
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D",
+        "LA_SpatialUnit.level": "https://id.cadastre.tellaria.example/level/L-106-0",
+        "LA_SpatialUnit.extAddressID": [
           "https://id.ashford.tellaria.example/address/ML-9A"
         ],
-        "extPhysicalBuildingUnitID": "https://id.ashford.tellaria.example/building/MC-9A",
-        "beginLifespanVersion": "2010-09-20T09:00:00Z",
-        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2010-0012",
-        "LA_LegalSpaceBuildingUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual"
-      }
-    },
-    {
-      "type": "Feature",
-      "featureType": "LA_LegalSpaceBuildingUnit",
-      "id": "https://id.cadastre.tellaria.example/spatialunit/U-106-2",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
+        "LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID": "https://id.ashford.tellaria.example/building/MC-9A",
+        "VersionedObject.beginLifespanVersion": "2010-09-20T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2010-0012"
+      },
+      "dct:spatial": {
         "coordinates": [
           [
             [
@@ -481,40 +437,39 @@
               5800002
             ]
           ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-2",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceBuildingUnit"
+      ],
       "properties": {
-        "suID": {
+        "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
           "localId": "U-106-2"
         },
-        "label": "9B",
-        "area": [
+        "LA_SpatialUnit.label": "9B",
+        "LA_LegalSpaceBuildingUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual",
+        "LA_SpatialUnit.area": [
           {
             "areaSize": 85,
             "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea"
           }
         ],
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D",
-        "level": "https://id.cadastre.tellaria.example/level/L-106-1",
-        "extAddressID": [
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D",
+        "LA_SpatialUnit.level": "https://id.cadastre.tellaria.example/level/L-106-1",
+        "LA_SpatialUnit.extAddressID": [
           "https://id.ashford.tellaria.example/address/ML-9B"
         ],
-        "extPhysicalBuildingUnitID": "https://id.ashford.tellaria.example/building/MC-9B",
-        "beginLifespanVersion": "2010-09-20T09:00:00Z",
-        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2010-0012",
-        "LA_LegalSpaceBuildingUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual"
-      }
-    },
-    {
-      "type": "Feature",
-      "featureType": "LA_LegalSpaceBuildingUnit",
-      "id": "https://id.cadastre.tellaria.example/spatialunit/U-106-3",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
+        "LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID": "https://id.ashford.tellaria.example/building/MC-9B",
+        "VersionedObject.beginLifespanVersion": "2010-09-20T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2010-0012"
+      },
+      "dct:spatial": {
         "coordinates": [
           [
             [
@@ -538,116 +493,169 @@
               5800002
             ]
           ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-3",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceBuildingUnit"
+      ],
       "properties": {
-        "suID": {
+        "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
           "localId": "U-106-3"
         },
-        "label": "9C",
-        "area": [
+        "LA_SpatialUnit.label": "9C",
+        "LA_LegalSpaceBuildingUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual",
+        "LA_SpatialUnit.area": [
           {
             "areaSize": 85,
             "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea"
           }
         ],
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D",
-        "level": "https://id.cadastre.tellaria.example/level/L-106-2",
-        "extAddressID": [
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D",
+        "LA_SpatialUnit.level": "https://id.cadastre.tellaria.example/level/L-106-2",
+        "LA_SpatialUnit.extAddressID": [
           "https://id.ashford.tellaria.example/address/ML-9C"
         ],
-        "extPhysicalBuildingUnitID": "https://id.ashford.tellaria.example/building/MC-9C",
-        "beginLifespanVersion": "2010-09-20T09:00:00Z",
-        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2010-0012",
-        "LA_LegalSpaceBuildingUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual"
-      }
-    },
-    {
-      "type": "Feature",
-      "featureType": "LA_SpatialSource",
-      "id": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
-      "geometry": null,
-      "place": null,
-      "time": null,
-      "properties": {
-        "sID": {
-          "namespace": "https://id.cadastre.tellaria.example/spatialsource/",
-          "localId": "S-2027-0007"
-        },
-        "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-        "acceptance": "2027-06-20T09:00:00Z",
-        "recordation": "2027-06-20T09:00:00Z",
-        "submission": "2027-06-02T09:00:00Z",
-        "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile"
-      }
-    },
-    {
-      "type": "Feature",
-      "featureType": "LA_LegalSpaceParcel",
-      "id": "https://id.cadastre.tellaria.example/spatialunit/A-107",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
+        "LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID": "https://id.ashford.tellaria.example/building/MC-9C",
+        "VersionedObject.beginLifespanVersion": "2010-09-20T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2010-0012"
+      },
+      "dct:spatial": {
         "coordinates": [
           [
             [
-              500078,
-              5800000
+              500110,
+              5800002
             ],
             [
-              500098,
-              5800000
+              500120,
+              5800002
             ],
             [
-              500098,
-              5800030
+              500120,
+              5800010.5
             ],
             [
-              500078,
-              5800030
+              500110,
+              5800010.5
             ],
             [
-              500078,
-              5800000
+              500110,
+              5800002
             ]
           ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
+      "@type": [
+        "Feature",
+        "LA_SpatialSource"
+      ],
       "properties": {
-        "suID": {
+        "LA_Source.sID": {
+          "namespace": "https://id.cadastre.tellaria.example/spatialsource/",
+          "localId": "S-2027-0007"
+        },
+        "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile",
+        "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+        "LA_Source.acceptance": "2027-06-20T09:00:00Z",
+        "LA_Source.recordation": "2027-06-20T09:00:00Z",
+        "LA_Source.submission": "2027-06-02T09:00:00Z"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-107",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceParcel"
+      ],
+      "properties": {
+        "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
           "localId": "A-107"
         },
-        "label": "A-107",
-        "area": [
+        "LA_SpatialUnit.label": "A-107",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#vacant"
+        ],
+        "LA_SpatialUnit.area": [
           {
             "areaSize": 600,
             "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
           }
         ],
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-        "beginLifespanVersion": "2027-06-20T09:00:00Z",
-        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
-        "derivedFrom": [
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "VersionedObject.beginLifespanVersion": "2027-06-20T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
+        "VersionedObject.derivedFrom": [
           "https://id.cadastre.tellaria.example/spatialunit/A-104/v/1"
-        ],
-        "LA_LegalSpaceParcel.type": [
-          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#vacant"
         ]
+      },
+      "dct:spatial": {
+        "coordinates": [
+          [
+            [
+              500078,
+              5800000
+            ],
+            [
+              500098,
+              5800000
+            ],
+            [
+              500098,
+              5800030
+            ],
+            [
+              500078,
+              5800030
+            ],
+            [
+              500078,
+              5800000
+            ]
+          ]
+        ],
+        "@type": "Polygon"
       }
     },
     {
-      "type": "Feature",
-      "featureType": "LA_LegalSpaceParcel",
-      "id": "https://id.cadastre.tellaria.example/spatialunit/A-108",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-108",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceParcel"
+      ],
+      "properties": {
+        "LA_SpatialUnit.suID": {
+          "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
+          "localId": "A-108"
+        },
+        "LA_SpatialUnit.label": "A-108",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#vacant"
+        ],
+        "LA_SpatialUnit.area": [
+          {
+            "areaSize": 300,
+            "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
+          }
+        ],
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "VersionedObject.beginLifespanVersion": "2027-06-20T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
+        "VersionedObject.derivedFrom": [
+          "https://id.cadastre.tellaria.example/spatialunit/A-104/v/1"
+        ]
+      },
+      "dct:spatial": {
         "coordinates": [
           [
             [
@@ -671,31 +679,8 @@
               5800000
             ]
           ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
-      "properties": {
-        "suID": {
-          "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
-          "localId": "A-108"
-        },
-        "label": "A-108",
-        "area": [
-          {
-            "areaSize": 300,
-            "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
-          }
         ],
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-        "beginLifespanVersion": "2027-06-20T09:00:00Z",
-        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
-        "derivedFrom": [
-          "https://id.cadastre.tellaria.example/spatialunit/A-104/v/1"
-        ],
-        "LA_LegalSpaceParcel.type": [
-          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#vacant"
-        ]
+        "@type": "Polygon"
       }
     }
   ]

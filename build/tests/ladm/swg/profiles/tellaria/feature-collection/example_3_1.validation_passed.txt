@@ -12,6 +12,7 @@ Validation passed
 
 === SHACL ===
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl
@@ -21,7 +22,7 @@ Focus nodes for _sources/profiles/tellaria/feature-collection/shapes.shacl:
 
 Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/party/P-14>,<https://id.registry.tellaria.example/rrr/R-0001>,<https://id.registry.tellaria.example/rrr/R-0012>,<https://id.registry.tellaria.example/source/D-2027-0101>
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -29,7 +30,7 @@ Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/fea
 
 Validation result for _sources/vocabulary/part1/shapes.shacl: no results
 Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb696d9b1ae46e11aax0
+ - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.registry.tellaria.example/source/D-2027-0101>
  - Shape part1:LA_AreaValue.type-codeShape: *none*
  - Shape part1:LA_BAUnit.type-codeShape: *none*
  - Shape part1:LA_GroupParty-sharesShape: *none*
@@ -37,11 +38,11 @@ Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_Party.civilStatus-codeShape: *none*
  - Shape part1:LA_Party.humanSex-codeShape: *none*
  - Shape part1:LA_Party.role-codeShape: *none*
- - Shape part1:LA_Party.type-codeShape: _:cb696d9b1ae46e11aax1
+ - Shape part1:LA_Party.type-codeShape: <https://id.registry.tellaria.example/party/P-14>
  - Shape part1:LA_Responsibility.type-codeShape: *none*
  - Shape part1:LA_Restriction.type-codeShape: *none*
- - Shape part1:LA_Right.type-codeShape: _:cb696d9b1ae46e11aax2,_:cb696d9b1ae46e11aax3
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
+ - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0001>,<https://id.registry.tellaria.example/rrr/R-0012>
+ - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.registry.tellaria.example/source/D-2027-0101>
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*

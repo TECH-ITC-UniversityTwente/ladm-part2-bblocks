@@ -66,23 +66,24 @@ Profile of `ogc.ladm.swg.party.group-party` for Tellaria, the fictional jurisdic
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_GroupParty",
-  "id": "https://id.registry.tellaria.example/party/G-01",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/party/G-01",
+  "@type": [
+    "Feature",
+    "LA_GroupParty"
+  ],
   "properties": {
-    "pID": {
+    "LA_Party.pID": {
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "G-01"
     },
-    "groupID": {
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group",
+    "LA_Party.name": "Okafor couple",
+    "LA_GroupParty.groupID": {
       "namespace": "https://id.registry.tellaria.example/group/",
       "localId": "G-01"
     },
-    "groupType": "https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity",
-    "parties": [
+    "LA_GroupParty.type": "https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity",
+    "LA_GroupParty.parties": [
       {
         "LA_PartyMember.party": "https://id.registry.tellaria.example/party/P-02",
         "LA_PartyMember.share": {
@@ -98,10 +99,8 @@ Profile of `ogc.ladm.swg.party.group-party` for Tellaria, the fictional jurisdic
         }
       }
     ],
-    "beginLifespanVersion": "2018-06-12T09:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233",
-    "LA_Party.name": "Okafor couple",
-    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group"
+    "VersionedObject.beginLifespanVersion": "2018-06-12T09:00:00Z",
+    "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233"
   }
 }
 ```
@@ -256,16 +255,43 @@ Links to the schema:
     "LA_Party": "part1:LA_Party",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_Party.pID": "part1:LA_Party.pID",
     "LA_Party.type": {
       "@id": "part1:LA_Party.type",
       "@type": "@id"
     },
     "LA_Party.name": "part1:LA_Party.name",
+    "LA_Party.extPID": "part1:LA_Party.extPID",
+    "LA_Party.role": {
+      "@id": "part1:LA_Party.role",
+      "@type": "@id"
+    },
+    "LA_Party.humanSex": {
+      "@id": "part1:LA_Party.humanSex",
+      "@type": "@id"
+    },
+    "LA_Party.civilStatus": {
+      "@id": "part1:LA_Party.civilStatus",
+      "@type": "@id"
+    },
+    "LA_Party.photo": {
+      "@id": "part1:LA_Party.photo",
+      "@type": "@id"
+    },
+    "LA_Party.fingerPrint": {
+      "@id": "part1:LA_Party.fingerPrint",
+      "@type": "@id"
+    },
+    "LA_Party.signature": {
+      "@id": "part1:LA_Party.signature",
+      "@type": "@id"
+    },
     "LA_Party.unit": {
       "@id": "part1:LA_Party.unit",
       "@type": "@id"
     },
     "LA_GroupParty": "part1:LA_GroupParty",
+    "LA_PartyMember": "part1:LA_PartyMember",
     "numerator": "part1:Fraction.numerator",
     "denominator": "part1:Fraction.denominator",
     "LA_PartyMember.party": {
@@ -273,8 +299,43 @@ Links to the schema:
       "@type": "@id"
     },
     "LA_PartyMember.share": "part1:LA_PartyMember.share",
-    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "LA_GroupParty.groupID": "part1:LA_GroupParty.groupID",
+    "LA_GroupParty.parties": "part1:LA_GroupParty.parties",
+    "LA_GroupParty.type": {
+      "@id": "part1:LA_GroupParty.type",
+      "@type": "@id"
+    },
     "VersionedObject": "part1:VersionedObject",
+    "VersionedObject.beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "VersionedObject.beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.source": "part1:VersionedObject.source",
+    "VersionedObject.derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
@@ -286,67 +347,6 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
-    "beginLifespanVersion": {
-      "@id": "part1:VersionedObject.beginLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endLifespanVersion": {
-      "@id": "part1:VersionedObject.endLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "beginRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "responsibleParty": "part1:VersionedObject.source",
-    "beginEvent": {
-      "@id": "part1:VersionedObject.beginEvent",
-      "@type": "@id"
-    },
-    "endEvent": {
-      "@id": "part1:VersionedObject.endEvent",
-      "@type": "@id"
-    },
-    "derivedFrom": {
-      "@id": "prov:wasDerivedFrom",
-      "@type": "@id"
-    },
-    "pID": "part1:LA_Party.pID",
-    "extPID": "part1:LA_Party.extPID",
-    "role": {
-      "@id": "part1:LA_Party.role",
-      "@type": "@id"
-    },
-    "humanSex": {
-      "@id": "part1:LA_Party.humanSex",
-      "@type": "@id"
-    },
-    "civilStatus": {
-      "@id": "part1:LA_Party.civilStatus",
-      "@type": "@id"
-    },
-    "photo": {
-      "@id": "part1:LA_Party.photo",
-      "@type": "@id"
-    },
-    "fingerPrint": {
-      "@id": "part1:LA_Party.fingerPrint",
-      "@type": "@id"
-    },
-    "signature": {
-      "@id": "part1:LA_Party.signature",
-      "@type": "@id"
-    },
-    "groupID": "part1:LA_GroupParty.groupID",
-    "groupType": {
-      "@id": "part1:LA_GroupParty.type",
-      "@type": "@id"
-    },
-    "parties": "part1:LA_GroupParty.parties",
     "@version": 1.1
   }
 }

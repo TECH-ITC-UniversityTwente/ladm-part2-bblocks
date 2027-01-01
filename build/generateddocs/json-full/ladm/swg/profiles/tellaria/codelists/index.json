@@ -14,17 +14,22 @@
     "tellaria"
   ],
   "group": "Tellaria profile",
-  "dependsOn": [
-    "ogc.ladm.swg.vocabulary.codelists"
-  ],
-  "shaclShapes": {},
   "resources": [
+    {
+      "role": "vocabulary",
+      "ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/codelists/data.ttl",
+      "format": "text/turtle"
+    },
     {
       "role": "data",
       "ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/codelists/data.ttl",
       "format": "text/turtle"
     }
   ],
+  "dependsOn": [
+    "ogc.ladm.swg.vocabulary.codelists"
+  ],
+  "shaclShapes": {},
   "dateOfLastChange": "2027-01-01",
   "sourceFiles": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/codelists/",
   "validationPassed": true,

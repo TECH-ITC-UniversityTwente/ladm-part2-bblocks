@@ -1,107 +1,103 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/context.jsonld",
-  "type": "FeatureCollection",
+  "@type": "FeatureCollection",
   "features": [
     {
-      "type": "Feature",
-      "featureType": "LA_AdministrativeSource",
-      "id": "https://id.registry.tellaria.example/source/D-2027-0101",
-      "geometry": null,
-      "place": null,
-      "time": null,
+      "@id": "https://id.registry.tellaria.example/source/D-2027-0101",
+      "@type": [
+        "Feature",
+        "LA_AdministrativeSource"
+      ],
       "properties": {
-        "sID": {
+        "LA_Source.sID": {
           "namespace": "https://id.registry.tellaria.example/source/",
           "localId": "D-2027-0101"
         },
-        "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-        "acceptance": "2027-03-15T10:00:00Z",
-        "recordation": "2027-03-15T10:00:00Z",
-        "maintype": "documentDigital",
-        "conveyancer": [
+        "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed",
+        "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+        "LA_Source.acceptance": "2027-03-15T10:00:00Z",
+        "LA_Source.recordation": "2027-03-15T10:00:00Z",
+        "LA_Source.maintype": "documentDigital",
+        "LA_AdministrativeSource.conveyancer": [
           "https://id.registry.tellaria.example/party/P-12"
-        ],
-        "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed"
+        ]
       }
     },
     {
-      "type": "Feature",
-      "featureType": "LA_Party",
-      "id": "https://id.registry.tellaria.example/party/P-14",
-      "geometry": null,
-      "place": null,
-      "time": null,
+      "@id": "https://id.registry.tellaria.example/party/P-14",
+      "@type": [
+        "Feature",
+        "LA_Party"
+      ],
       "properties": {
-        "pID": {
+        "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
           "localId": "P-14"
         },
-        "extPID": [
+        "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson",
+        "LA_Party.name": "Malik Rahman",
+        "LA_Party.extPID": [
           {
             "namespace": "https://id.persons.tellaria.example/",
             "localId": "r7j2ku"
           }
         ],
-        "beginLifespanVersion": "2027-03-15T10:00:00Z",
-        "beginEvent": "https://id.registry.tellaria.example/source/D-2027-0101",
-        "LA_Party.name": "Malik Rahman",
-        "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson"
+        "VersionedObject.beginLifespanVersion": "2027-03-15T10:00:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2027-0101"
       }
     },
     {
-      "type": "Feature",
-      "featureType": "LA_Right",
-      "id": "https://id.registry.tellaria.example/rrr/R-0001",
-      "geometry": null,
-      "place": null,
-      "time": null,
+      "@id": "https://id.registry.tellaria.example/rrr/R-0001",
+      "@type": [
+        "Feature",
+        "LA_Right"
+      ],
       "properties": {
-        "rID": {
+        "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
           "localId": "R-0001"
         },
-        "share": {
+        "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
+        "LA_RRR.share": {
           "numerator": 1,
           "denominator": 1
         },
-        "shareCheck": true,
-        "party": "https://id.registry.tellaria.example/party/P-01",
-        "beginLifespanVersion": "2015-04-02T10:00:00Z",
-        "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
-        "endLifespanVersion": "2027-03-15T10:00:00Z",
-        "endEvent": "https://id.registry.tellaria.example/source/D-2027-0101",
+        "LA_RRR.shareCheck": true,
+        "LA_RRR.party": "https://id.registry.tellaria.example/party/P-01",
+        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-101",
         "LA_RRR.source": [
           "https://id.registry.tellaria.example/source/D-2015-0101"
         ],
-        "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
-        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-101"
+        "VersionedObject.beginLifespanVersion": "2015-04-02T10:00:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
+        "VersionedObject.endLifespanVersion": "2027-03-15T10:00:00Z",
+        "VersionedObject.endEvent": "https://id.registry.tellaria.example/source/D-2027-0101"
       }
     },
     {
-      "type": "Feature",
-      "featureType": "LA_Right",
-      "id": "https://id.registry.tellaria.example/rrr/R-0012",
-      "geometry": null,
-      "place": null,
-      "time": null,
+      "@id": "https://id.registry.tellaria.example/rrr/R-0012",
+      "@type": [
+        "Feature",
+        "LA_Right"
+      ],
       "properties": {
-        "rID": {
+        "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
           "localId": "R-0012"
         },
-        "share": {
+        "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
+        "LA_RRR.share": {
           "numerator": 1,
           "denominator": 1
         },
-        "shareCheck": true,
-        "party": "https://id.registry.tellaria.example/party/P-14",
-        "beginLifespanVersion": "2027-03-15T10:00:00Z",
-        "beginEvent": "https://id.registry.tellaria.example/source/D-2027-0101",
+        "LA_RRR.shareCheck": true,
+        "LA_RRR.party": "https://id.registry.tellaria.example/party/P-14",
+        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-101",
         "LA_RRR.source": [
           "https://id.registry.tellaria.example/source/D-2027-0101"
         ],
-        "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
-        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-101"
+        "VersionedObject.beginLifespanVersion": "2027-03-15T10:00:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2027-0101"
       }
     }
   ]

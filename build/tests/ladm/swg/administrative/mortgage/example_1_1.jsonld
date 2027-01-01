@@ -1,33 +1,32 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/mortgage/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_Mortgage",
-  "id": "https://id.registry.tellaria.example/rrr/R-0003",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/rrr/R-0003",
+  "@type": [
+    "Feature",
+    "LA_Mortgage"
+  ],
   "properties": {
-    "rID": {
+    "LA_RRR.rID": {
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0003"
     },
-    "amount": {
+    "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage",
+    "LA_Mortgage.amount": {
       "value": 240000,
       "currency": "EUR"
     },
-    "interestRate": 2.9,
-    "ranking": 1,
-    "mortgageType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment",
-    "party": "https://id.registry.tellaria.example/party/P-04",
-    "right": [
+    "LA_Mortgage.interestRate": 2.9,
+    "LA_Mortgage.ranking": 1,
+    "LA_Mortgage.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment",
+    "LA_RRR.party": "https://id.registry.tellaria.example/party/P-04",
+    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-102",
+    "LA_Mortgage.right": [
       "https://id.registry.tellaria.example/rrr/R-0002"
     ],
-    "beginLifespanVersion": "2018-06-12T09:30:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234",
     "LA_RRR.source": [
       "https://id.registry.tellaria.example/source/M-2018-0234"
     ],
-    "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage",
-    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-102"
+    "VersionedObject.beginLifespanVersion": "2018-06-12T09:30:00Z",
+    "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234"
   }
 }

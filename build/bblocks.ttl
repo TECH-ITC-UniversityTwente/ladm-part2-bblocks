@@ -57,11 +57,11 @@
     dct:format "text/turtle" ;
     prov:wasAttributedTo _:cb33436c83f8e8686a9c6a6fcee091d3bde37ab072bf9dcd1e6493c45d85b71429c ;
     prov:wasGeneratedBy [ a prov:Activity ;
-            prov:endedAtTime "2027-01-01T09:13:14.968902"^^xsd:dateTime ;
-            prov:startedAtTime "2027-01-01T09:13:14.780788"^^xsd:dateTime ;
+            prov:endedAtTime "2027-01-01T09:32:56.035616"^^xsd:dateTime ;
+            prov:startedAtTime "2027-01-01T09:32:55.658420"^^xsd:dateTime ;
             prov:used [ a prov:Entity ;
                     dct:format "application/json" ;
-                    dct:hasVersion "git:5cbddf929e96dc515145976a152f72e865514ca4" ;
+                    dct:hasVersion "git:60c672bba86445564fc408a18b56b0d26fd8d037" ;
                     rdfs:seeAlso <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json> ],
                 [ a prov:Entity ;
                     dct:format "application/yaml" ;
@@ -247,7 +247,7 @@
         <bblocks://ogc.ladm.swg.profiles.tellaria.spatial-source>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.spatial-unit> ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed false .
+    bblocks:validationPassed true .
 
 <bblocks://ogc.ladm.swg.profiles.tellaria.group-party> a skos:Concept,
         dcat:Dataset,
@@ -300,7 +300,7 @@
     bblocks:dependsOn <bblocks://ogc.ladm.swg.party.group-party>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed false .
+    bblocks:validationPassed true .
 
 <bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-building-unit> a skos:Concept,
         dcat:Dataset,
@@ -580,7 +580,7 @@
     bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.responsibility>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed false .
+    bblocks:validationPassed true .
 
 <bblocks://ogc.ladm.swg.profiles.tellaria.restriction> a skos:Concept,
         dcat:Dataset,
@@ -686,7 +686,7 @@
     bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.right>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed false .
+    bblocks:validationPassed true .
 
 <bblocks://ogc.ladm.swg.profiles.tellaria.spatial-source> a skos:Concept,
         dcat:Dataset,
@@ -1824,7 +1824,10 @@
         "tellaria" ;
     prof:hasResource [ dct:format "text/turtle" ;
             prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/codelists/data.ttl> ;
-            prof:hasRole <https://tech-itc-universitytwente.github.io/data> ] ;
+            prof:hasRole <https://tech-itc-universitytwente.github.io/data> ],
+        [ dct:format "text/turtle" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/codelists/data.ttl> ;
+            prof:hasRole <https://tech-itc-universitytwente.github.io/vocabulary> ] ;
     bblocks:dependsOn <bblocks://ogc.ladm.swg.vocabulary.codelists> ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
@@ -1929,7 +1932,7 @@ plus a profile for a fictional multi-agency jurisdiction (Tellaria) used as a sh
 The blocks define how land registration data is exchanged between and within organisations, not how systems store it.
 The examples are informative, not normative. Work in progress.
 """^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:modified "2027-01-01T09:12:57.044034"^^xsd:dateTime ;
+    dct:modified "2027-01-01T09:32:31.396628"^^xsd:dateTime ;
     owl:imports <https://opengeospatial.github.io/bblocks/register.json> ;
     skos:hasTopConcept <bblocks://ogc.ladm.swg.administrative.administrative-source>,
         <bblocks://ogc.ladm.swg.administrative.baunit>,

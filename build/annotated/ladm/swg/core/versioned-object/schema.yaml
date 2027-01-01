@@ -9,21 +9,13 @@ properties:
   beginLifespanVersion:
     $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
     description: Start of this version in the system.
-    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginLifespanVersion
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
   endLifespanVersion:
     $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
     description: End of this version in the system; absent for the current version.
-    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endLifespanVersion
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
   beginRealWorldLifespanVersion:
     $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
-    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginRealWorldLifespanVersion
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
   endRealWorldLifespanVersion:
     $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
-    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endRealWorldLifespanVersion
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
   quality:
     type: array
     items:
@@ -36,19 +28,14 @@ properties:
     description: VersionedObject.source in ISO 19152-1 (ISO 19115 CI_Responsibility).
       Renamed because 'source' is also the role name of the associations to LA_Source
       (rrrSource, unitSource).
-    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.source
   beginEvent:
     $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
     description: The LA_Source that started this version (association 'begin', role
       'event', [1]).
-    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginEvent
-    x-jsonld-type: '@id'
   endEvent:
     $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
     description: The LA_Source that ended this version (association 'end', role 'event',
       [0..1]).
-    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endEvent
-    x-jsonld-type: '@id'
   derivedFrom:
     type: array
     items:
@@ -56,14 +43,34 @@ properties:
     description: 'Implementation extension, not in ISO 19152-1: the predecessor objects
       this object was derived from, for example the parent parcel of a subdivision
       (W3C PROV wasDerivedFrom).'
-    x-jsonld-id: http://www.w3.org/ns/prov#wasDerivedFrom
-    x-jsonld-type: '@id'
 dependentRequired:
   endLifespanVersion:
   - endEvent
 x-jsonld-extra-terms:
-  VersionedObject.quality: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality
   VersionedObject: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject
+  VersionedObject.beginLifespanVersion:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginLifespanVersion
+    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
+  VersionedObject.endLifespanVersion:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endLifespanVersion
+    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
+  VersionedObject.beginRealWorldLifespanVersion:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginRealWorldLifespanVersion
+    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
+  VersionedObject.endRealWorldLifespanVersion:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endRealWorldLifespanVersion
+    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
+  VersionedObject.quality: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality
+  VersionedObject.beginEvent:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginEvent
+    x-jsonld-type: '@id'
+  VersionedObject.endEvent:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endEvent
+    x-jsonld-type: '@id'
+  VersionedObject.source: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.source
+  VersionedObject.derivedFrom:
+    x-jsonld-id: http://www.w3.org/ns/prov#wasDerivedFrom
+    x-jsonld-type: '@id'
 x-jsonld-prefixes:
   part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
   xsd: http://www.w3.org/2001/XMLSchema#

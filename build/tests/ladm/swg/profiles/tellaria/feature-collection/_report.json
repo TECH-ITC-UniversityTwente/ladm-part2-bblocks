@@ -2,7 +2,7 @@
   "title": "Validation report for ogc.ladm.swg.profiles.tellaria.feature-collection - Tellaria feature collection",
   "bblockName": "Tellaria feature collection",
   "bblockId": "ogc.ladm.swg.profiles.tellaria.feature-collection",
-  "result": false,
+  "result": true,
   "items": [
     {
       "source": {
@@ -12,7 +12,7 @@
         "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/feature-collection/tests/two-owners-fail.json",
         "language": "json"
       },
-      "result": false,
+      "result": true,
       "hasWarnings": false,
       "sections": [
         {
@@ -21,8 +21,8 @@
           "entries": [
             {
               "op": "require-fail",
-              "isError": true,
-              "message": "Test was expected to fail but it did not."
+              "isError": false,
+              "message": "Test was expected to fail and it did."
             }
           ]
         },
@@ -49,7 +49,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "two-owners-fail.ttl",
-              "size": 8,
+              "size": 33,
               "isError": false,
               "message": "Output Turtle two-owners-fail.ttl created"
             }
@@ -73,14 +73,29 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
               "shaclFile": "_sources/profiles/tellaria/feature-collection/shapes.shacl",
-              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode <https://id.registry.tellaria.example/baunit/B-102> ;\n            sh:resultMessage \"The current ownership shares of a BAUnit must add up to 1.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint [ a sh:SPARQLConstraint ;\n                    sh:message \"The current ownership shares of a BAUnit must add up to 1.\" ;\n                    sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes> ;\n                    sh:select \"\"\"\n            SELECT $this (SUM(?n / ?d) AS ?total) WHERE {\n                ?r part1:LA_RRR.unit $this ;\n                   a part1:LA_Right ;\n                   part1:LA_Right.type ?t ;\n                   part1:LA_RRR.share ?s .\n                ?t skos:broader* <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> .\n                ?s part1:Fraction.numerator ?n ; part1:Fraction.denominator ?d .\n                FILTER NOT EXISTS { ?r part1:VersionedObject.endLifespanVersion ?end }\n            }\n            GROUP BY $this\n            HAVING (SUM(?n / ?d) != 1)\"\"\" ] ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#OwnershipSharesShape> ;\n            sh:value <https://id.registry.tellaria.example/baunit/B-102> ] .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/profiles/tellaria/feature-collection/shapes.shacl: no results"
+              "message": "Validation result for _sources/profiles/tellaria/feature-collection/shapes.shacl: 1 violation"
+            },
+            {
+              "op": "shacl-result",
+              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
+              "focusNode": "https://id.registry.tellaria.example/baunit/B-102",
+              "resultPath": null,
+              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
+              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#OwnershipSharesShape",
+              "sourceShapeDescription": "<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#OwnershipSharesShape>",
+              "value": "<https://id.registry.tellaria.example/baunit/B-102>",
+              "resultMessage": "The current ownership shares of a BAUnit must add up to 1.",
+              "shaclFile": "_sources/profiles/tellaria/feature-collection/shapes.shacl",
+              "isError": true,
+              "severity": "error",
+              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#OwnershipSharesShape>\n  Focus node: <https://id.registry.tellaria.example/baunit/B-102>\n  Value: <https://id.registry.tellaria.example/baunit/B-102>\n  Message: The current ownership shares of a BAUnit must add up to 1."
             },
             {
               "shaclFile": "_sources/profiles/tellaria/feature-collection/shapes.shacl",
@@ -105,7 +120,10 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0002>",
+                    "<https://id.registry.tellaria.example/rrr/R-0098>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -121,7 +139,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0002>,<https://id.registry.tellaria.example/rrr/R-0098>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -168,8 +186,8 @@
                 },
                 "part1:LA_Right.type-codeShape": {
                   "nodes": [
-                    "_:cb3500d50baf471461x0",
-                    "_:cb3500d50baf471461x1"
+                    "<https://id.registry.tellaria.example/rrr/R-0002>",
+                    "<https://id.registry.tellaria.example/rrr/R-0098>"
                   ]
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
@@ -186,7 +204,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: _:cb3500d50baf471461x0,_:cb3500d50baf471461x1\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0002>,<https://id.registry.tellaria.example/rrr/R-0098>\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -238,7 +256,7 @@
         "snippetIndex": 1,
         "language": "application/json"
       },
-      "result": false,
+      "result": true,
       "hasWarnings": false,
       "sections": [
         {
@@ -264,7 +282,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_1_1.ttl",
-              "size": 139,
+              "size": 612,
               "isError": false,
               "message": "Output Turtle example_1_1.ttl created"
             }
@@ -288,7 +306,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -328,7 +346,54 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/baunit/B-101>",
+                    "<https://id.registry.tellaria.example/baunit/B-102>",
+                    "<https://id.registry.tellaria.example/baunit/B-103>",
+                    "<https://id.registry.tellaria.example/baunit/B-104>",
+                    "<https://id.registry.tellaria.example/baunit/B-105>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-1>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-2>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-3>",
+                    "<https://id.registry.tellaria.example/baunit/B-106>",
+                    "<https://id.registry.tellaria.example/party/G-01>",
+                    "<https://id.registry.tellaria.example/party/P-01>",
+                    "<https://id.registry.tellaria.example/party/P-02>",
+                    "<https://id.registry.tellaria.example/party/P-03>",
+                    "<https://id.registry.tellaria.example/party/P-04>",
+                    "<https://id.registry.tellaria.example/party/P-05>",
+                    "<https://id.registry.tellaria.example/party/P-06>",
+                    "<https://id.registry.tellaria.example/party/P-07>",
+                    "<https://id.registry.tellaria.example/party/P-08>",
+                    "<https://id.registry.tellaria.example/party/P-09>",
+                    "<https://id.registry.tellaria.example/party/P-10>",
+                    "<https://id.registry.tellaria.example/party/P-11>",
+                    "<https://id.registry.tellaria.example/party/P-12>",
+                    "<https://id.registry.tellaria.example/party/P-13>",
+                    "<https://id.registry.tellaria.example/party/P-15>",
+                    "<https://id.registry.tellaria.example/rrr/R-0001>",
+                    "<https://id.registry.tellaria.example/rrr/R-0002>",
+                    "<https://id.registry.tellaria.example/rrr/R-0003>",
+                    "<https://id.registry.tellaria.example/rrr/R-0004>",
+                    "<https://id.registry.tellaria.example/rrr/R-0005>",
+                    "<https://id.registry.tellaria.example/rrr/R-0006>",
+                    "<https://id.registry.tellaria.example/rrr/R-0007>",
+                    "<https://id.registry.tellaria.example/rrr/R-0008>",
+                    "<https://id.registry.tellaria.example/rrr/R-0009>",
+                    "<https://id.registry.tellaria.example/rrr/R-0010>",
+                    "<https://id.registry.tellaria.example/rrr/R-0011>",
+                    "<https://id.registry.tellaria.example/source/D-1998-0007>",
+                    "<https://id.registry.tellaria.example/source/D-2004-0118>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0560>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0561>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0562>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0563>",
+                    "<https://id.registry.tellaria.example/source/D-2012-0420>",
+                    "<https://id.registry.tellaria.example/source/D-2015-0101>",
+                    "<https://id.registry.tellaria.example/source/D-2018-0233>",
+                    "<https://id.registry.tellaria.example/source/D-2021-0310>",
+                    "<https://id.registry.tellaria.example/source/M-2018-0234>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -344,91 +409,31 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/baunit/B-101>,<https://id.registry.tellaria.example/baunit/B-102>,<https://id.registry.tellaria.example/baunit/B-103>,<https://id.registry.tellaria.example/baunit/B-104>,<https://id.registry.tellaria.example/baunit/B-105>,<https://id.registry.tellaria.example/baunit/B-106-1>,<https://id.registry.tellaria.example/baunit/B-106-2>,<https://id.registry.tellaria.example/baunit/B-106-3>,<https://id.registry.tellaria.example/baunit/B-106>,<https://id.registry.tellaria.example/party/G-01>,<https://id.registry.tellaria.example/party/P-01>,<https://id.registry.tellaria.example/party/P-02>,<https://id.registry.tellaria.example/party/P-03>,<https://id.registry.tellaria.example/party/P-04>,<https://id.registry.tellaria.example/party/P-05>,<https://id.registry.tellaria.example/party/P-06>,<https://id.registry.tellaria.example/party/P-07>,<https://id.registry.tellaria.example/party/P-08>,<https://id.registry.tellaria.example/party/P-09>,<https://id.registry.tellaria.example/party/P-10>,<https://id.registry.tellaria.example/party/P-11>,<https://id.registry.tellaria.example/party/P-12>,<https://id.registry.tellaria.example/party/P-13>,<https://id.registry.tellaria.example/party/P-15>,<https://id.registry.tellaria.example/rrr/R-0001>,<https://id.registry.tellaria.example/rrr/R-0002>,<https://id.registry.tellaria.example/rrr/R-0003>,<https://id.registry.tellaria.example/rrr/R-0004>,<https://id.registry.tellaria.example/rrr/R-0005>,<https://id.registry.tellaria.example/rrr/R-0006>,<https://id.registry.tellaria.example/rrr/R-0007>,<https://id.registry.tellaria.example/rrr/R-0008>,<https://id.registry.tellaria.example/rrr/R-0009>,<https://id.registry.tellaria.example/rrr/R-0010>,<https://id.registry.tellaria.example/rrr/R-0011>,<https://id.registry.tellaria.example/source/D-1998-0007>,<https://id.registry.tellaria.example/source/D-2004-0118>,<https://id.registry.tellaria.example/source/D-2010-0560>,<https://id.registry.tellaria.example/source/D-2010-0561>,<https://id.registry.tellaria.example/source/D-2010-0562>,<https://id.registry.tellaria.example/source/D-2010-0563>,<https://id.registry.tellaria.example/source/D-2012-0420>,<https://id.registry.tellaria.example/source/D-2015-0101>,<https://id.registry.tellaria.example/source/D-2018-0233>,<https://id.registry.tellaria.example/source/D-2021-0310>,<https://id.registry.tellaria.example/source/M-2018-0234>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "graph": "@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0560> ;\n                    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106> ;\n                    part1:LA_Responsibility.type <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance> ] ;\n            sh:resultMessage \"Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint [ a sh:SPARQLConstraint ;\n                    sh:message \"Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it.\" ;\n                    sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;\n                    sh:select \"\"\"\n            SELECT $this ?value WHERE {\n                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Responsibility.type> ?value .\n                FILTER NOT EXISTS {\n                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .\n                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> .\n                }\n                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> . }\n            }\"\"\" ] ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_Responsibility.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance> ],\n        [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0561> ;\n                    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106-1> ;\n                    part1:LA_Right.type <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ] ;\n            sh:resultMessage \"Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint _:cb716734e9897f253cx8 ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_Right.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ],\n        [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0562> ;\n                    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106-2> ;\n                    part1:LA_Right.type <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ] ;\n            sh:resultMessage \"Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint _:cb716734e9897f253cx8 ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_Right.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ],\n        [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0563> ;\n                    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106-3> ;\n                    part1:LA_Right.type <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ] ;\n            sh:resultMessage \"Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint _:cb716734e9897f253cx8 ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_Right.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ] .\n\n_:cb716734e9897f253cx8 a sh:SPARQLConstraint ;\n    sh:message \"Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.\" ;\n    sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;\n    sh:select \"\"\"\n            SELECT $this ?value WHERE {\n                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type> ?value .\n                FILTER NOT EXISTS {\n                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .\n                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> .\n                }\n                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> . }\n            }\"\"\" .\n\n",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: 4 violations"
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb0b6af7ab3cb8c472x37",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Responsibility.type-codeShape",
-              "sourceShapeDescription": "part1:LA_Responsibility.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance>",
-              "resultMessage": "Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_Responsibility.type-codeShape\n  Focus node: _:cb0b6af7ab3cb8c472x37\n  Value: <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance>\n  Message: Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it."
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb0b6af7ab3cb8c472x38",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type-codeShape",
-              "sourceShapeDescription": "part1:LA_Right.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>",
-              "resultMessage": "Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_Right.type-codeShape\n  Focus node: _:cb0b6af7ab3cb8c472x38\n  Value: <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>\n  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it."
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb0b6af7ab3cb8c472x39",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type-codeShape",
-              "sourceShapeDescription": "part1:LA_Right.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>",
-              "resultMessage": "Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_Right.type-codeShape\n  Focus node: _:cb0b6af7ab3cb8c472x39\n  Value: <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>\n  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it."
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb0b6af7ab3cb8c472x40",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type-codeShape",
-              "sourceShapeDescription": "part1:LA_Right.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>",
-              "resultMessage": "Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_Right.type-codeShape\n  Focus node: _:cb0b6af7ab3cb8c472x40\n  Value: <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>\n  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it."
+              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: no results"
             },
             {
               "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
               "focusNodes": {
                 "part1:LA_AdministrativeSource.type-codeShape": {
                   "nodes": [
-                    "_:cb0b6af7ab3cb8c472x0",
-                    "_:cb0b6af7ab3cb8c472x1",
-                    "_:cb0b6af7ab3cb8c472x10",
-                    "_:cb0b6af7ab3cb8c472x2",
-                    "_:cb0b6af7ab3cb8c472x3",
-                    "_:cb0b6af7ab3cb8c472x4",
-                    "_:cb0b6af7ab3cb8c472x5",
-                    "_:cb0b6af7ab3cb8c472x6",
-                    "_:cb0b6af7ab3cb8c472x7",
-                    "_:cb0b6af7ab3cb8c472x8",
-                    "_:cb0b6af7ab3cb8c472x9"
+                    "<https://id.registry.tellaria.example/source/D-1998-0007>",
+                    "<https://id.registry.tellaria.example/source/D-2004-0118>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0560>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0561>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0562>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0563>",
+                    "<https://id.registry.tellaria.example/source/D-2012-0420>",
+                    "<https://id.registry.tellaria.example/source/D-2015-0101>",
+                    "<https://id.registry.tellaria.example/source/D-2018-0233>",
+                    "<https://id.registry.tellaria.example/source/D-2021-0310>",
+                    "<https://id.registry.tellaria.example/source/M-2018-0234>"
                   ]
                 },
                 "part1:LA_AreaValue.type-codeShape": {
@@ -436,22 +441,26 @@
                 },
                 "part1:LA_BAUnit.type-codeShape": {
                   "nodes": [
-                    "_:cb0b6af7ab3cb8c472x11",
-                    "_:cb0b6af7ab3cb8c472x12",
-                    "_:cb0b6af7ab3cb8c472x13",
-                    "_:cb0b6af7ab3cb8c472x14",
-                    "_:cb0b6af7ab3cb8c472x15",
-                    "_:cb0b6af7ab3cb8c472x16",
-                    "_:cb0b6af7ab3cb8c472x17",
-                    "_:cb0b6af7ab3cb8c472x18",
-                    "_:cb0b6af7ab3cb8c472x19"
+                    "<https://id.registry.tellaria.example/baunit/B-101>",
+                    "<https://id.registry.tellaria.example/baunit/B-102>",
+                    "<https://id.registry.tellaria.example/baunit/B-103>",
+                    "<https://id.registry.tellaria.example/baunit/B-104>",
+                    "<https://id.registry.tellaria.example/baunit/B-105>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-1>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-2>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-3>",
+                    "<https://id.registry.tellaria.example/baunit/B-106>"
                   ]
                 },
                 "part1:LA_GroupParty-sharesShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-01>"
+                  ]
                 },
                 "part1:LA_GroupParty.type-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-01>"
+                  ]
                 },
                 "part1:LA_Party.civilStatus-codeShape": {
                   "nodes": []
@@ -460,52 +469,68 @@
                   "nodes": []
                 },
                 "part1:LA_Party.role-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/P-04>",
+                    "<https://id.registry.tellaria.example/party/P-12>",
+                    "<https://id.registry.tellaria.example/party/P-13>"
+                  ]
                 },
                 "part1:LA_Party.type-codeShape": {
                   "nodes": [
-                    "_:cb0b6af7ab3cb8c472x20",
-                    "_:cb0b6af7ab3cb8c472x21",
-                    "_:cb0b6af7ab3cb8c472x22",
-                    "_:cb0b6af7ab3cb8c472x23",
-                    "_:cb0b6af7ab3cb8c472x24",
-                    "_:cb0b6af7ab3cb8c472x25",
-                    "_:cb0b6af7ab3cb8c472x26",
-                    "_:cb0b6af7ab3cb8c472x27",
-                    "_:cb0b6af7ab3cb8c472x28",
-                    "_:cb0b6af7ab3cb8c472x29",
-                    "_:cb0b6af7ab3cb8c472x30",
-                    "_:cb0b6af7ab3cb8c472x31",
-                    "_:cb0b6af7ab3cb8c472x32",
-                    "_:cb0b6af7ab3cb8c472x33",
-                    "_:cb0b6af7ab3cb8c472x34"
+                    "<https://id.registry.tellaria.example/party/G-01>",
+                    "<https://id.registry.tellaria.example/party/P-01>",
+                    "<https://id.registry.tellaria.example/party/P-02>",
+                    "<https://id.registry.tellaria.example/party/P-03>",
+                    "<https://id.registry.tellaria.example/party/P-04>",
+                    "<https://id.registry.tellaria.example/party/P-05>",
+                    "<https://id.registry.tellaria.example/party/P-06>",
+                    "<https://id.registry.tellaria.example/party/P-07>",
+                    "<https://id.registry.tellaria.example/party/P-08>",
+                    "<https://id.registry.tellaria.example/party/P-09>",
+                    "<https://id.registry.tellaria.example/party/P-10>",
+                    "<https://id.registry.tellaria.example/party/P-11>",
+                    "<https://id.registry.tellaria.example/party/P-12>",
+                    "<https://id.registry.tellaria.example/party/P-13>",
+                    "<https://id.registry.tellaria.example/party/P-15>"
                   ]
                 },
                 "part1:LA_Responsibility.type-codeShape": {
                   "nodes": [
-                    "_:cb0b6af7ab3cb8c472x37"
+                    "<https://id.registry.tellaria.example/rrr/R-0011>"
                   ]
                 },
                 "part1:LA_Restriction.type-codeShape": {
                   "nodes": [
-                    "_:cb0b6af7ab3cb8c472x36",
-                    "_:cb0b6af7ab3cb8c472x45"
+                    "<https://id.registry.tellaria.example/rrr/R-0003>",
+                    "<https://id.registry.tellaria.example/rrr/R-0006>"
                   ]
                 },
                 "part1:LA_Right.type-codeShape": {
                   "nodes": [
-                    "_:cb0b6af7ab3cb8c472x35",
-                    "_:cb0b6af7ab3cb8c472x38",
-                    "_:cb0b6af7ab3cb8c472x39",
-                    "_:cb0b6af7ab3cb8c472x40",
-                    "_:cb0b6af7ab3cb8c472x41",
-                    "_:cb0b6af7ab3cb8c472x42",
-                    "_:cb0b6af7ab3cb8c472x43",
-                    "_:cb0b6af7ab3cb8c472x44"
+                    "<https://id.registry.tellaria.example/rrr/R-0001>",
+                    "<https://id.registry.tellaria.example/rrr/R-0002>",
+                    "<https://id.registry.tellaria.example/rrr/R-0004>",
+                    "<https://id.registry.tellaria.example/rrr/R-0005>",
+                    "<https://id.registry.tellaria.example/rrr/R-0007>",
+                    "<https://id.registry.tellaria.example/rrr/R-0008>",
+                    "<https://id.registry.tellaria.example/rrr/R-0009>",
+                    "<https://id.registry.tellaria.example/rrr/R-0010>"
                   ]
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/source/D-1998-0007>",
+                    "<https://id.registry.tellaria.example/source/D-2004-0118>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0560>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0561>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0562>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0563>",
+                    "<https://id.registry.tellaria.example/source/D-2012-0420>",
+                    "<https://id.registry.tellaria.example/source/D-2015-0101>",
+                    "<https://id.registry.tellaria.example/source/D-2018-0233>",
+                    "<https://id.registry.tellaria.example/source/D-2021-0310>",
+                    "<https://id.registry.tellaria.example/source/M-2018-0234>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
                   "nodes": []
@@ -518,7 +543,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb0b6af7ab3cb8c472x0,_:cb0b6af7ab3cb8c472x1,_:cb0b6af7ab3cb8c472x10,_:cb0b6af7ab3cb8c472x2,_:cb0b6af7ab3cb8c472x3,_:cb0b6af7ab3cb8c472x4,_:cb0b6af7ab3cb8c472x5,_:cb0b6af7ab3cb8c472x6,_:cb0b6af7ab3cb8c472x7,_:cb0b6af7ab3cb8c472x8,_:cb0b6af7ab3cb8c472x9\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: _:cb0b6af7ab3cb8c472x11,_:cb0b6af7ab3cb8c472x12,_:cb0b6af7ab3cb8c472x13,_:cb0b6af7ab3cb8c472x14,_:cb0b6af7ab3cb8c472x15,_:cb0b6af7ab3cb8c472x16,_:cb0b6af7ab3cb8c472x17,_:cb0b6af7ab3cb8c472x18,_:cb0b6af7ab3cb8c472x19\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: _:cb0b6af7ab3cb8c472x20,_:cb0b6af7ab3cb8c472x21,_:cb0b6af7ab3cb8c472x22,_:cb0b6af7ab3cb8c472x23,_:cb0b6af7ab3cb8c472x24,_:cb0b6af7ab3cb8c472x25,_:cb0b6af7ab3cb8c472x26,_:cb0b6af7ab3cb8c472x27,_:cb0b6af7ab3cb8c472x28,_:cb0b6af7ab3cb8c472x29,_:cb0b6af7ab3cb8c472x30,_:cb0b6af7ab3cb8c472x31,_:cb0b6af7ab3cb8c472x32,_:cb0b6af7ab3cb8c472x33,_:cb0b6af7ab3cb8c472x34\n - Shape part1:LA_Responsibility.type-codeShape: _:cb0b6af7ab3cb8c472x37\n - Shape part1:LA_Restriction.type-codeShape: _:cb0b6af7ab3cb8c472x36,_:cb0b6af7ab3cb8c472x45\n - Shape part1:LA_Right.type-codeShape: _:cb0b6af7ab3cb8c472x35,_:cb0b6af7ab3cb8c472x38,_:cb0b6af7ab3cb8c472x39,_:cb0b6af7ab3cb8c472x40,_:cb0b6af7ab3cb8c472x41,_:cb0b6af7ab3cb8c472x42,_:cb0b6af7ab3cb8c472x43,_:cb0b6af7ab3cb8c472x44\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.registry.tellaria.example/source/D-1998-0007>,<https://id.registry.tellaria.example/source/D-2004-0118>,<https://id.registry.tellaria.example/source/D-2010-0560>,<https://id.registry.tellaria.example/source/D-2010-0561>,<https://id.registry.tellaria.example/source/D-2010-0562>,<https://id.registry.tellaria.example/source/D-2010-0563>,<https://id.registry.tellaria.example/source/D-2012-0420>,<https://id.registry.tellaria.example/source/D-2015-0101>,<https://id.registry.tellaria.example/source/D-2018-0233>,<https://id.registry.tellaria.example/source/D-2021-0310>,<https://id.registry.tellaria.example/source/M-2018-0234>\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: <https://id.registry.tellaria.example/baunit/B-101>,<https://id.registry.tellaria.example/baunit/B-102>,<https://id.registry.tellaria.example/baunit/B-103>,<https://id.registry.tellaria.example/baunit/B-104>,<https://id.registry.tellaria.example/baunit/B-105>,<https://id.registry.tellaria.example/baunit/B-106-1>,<https://id.registry.tellaria.example/baunit/B-106-2>,<https://id.registry.tellaria.example/baunit/B-106-3>,<https://id.registry.tellaria.example/baunit/B-106>\n - Shape part1:LA_GroupParty-sharesShape: <https://id.registry.tellaria.example/party/G-01>\n - Shape part1:LA_GroupParty.type-codeShape: <https://id.registry.tellaria.example/party/G-01>\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: <https://id.registry.tellaria.example/party/P-04>,<https://id.registry.tellaria.example/party/P-12>,<https://id.registry.tellaria.example/party/P-13>\n - Shape part1:LA_Party.type-codeShape: <https://id.registry.tellaria.example/party/G-01>,<https://id.registry.tellaria.example/party/P-01>,<https://id.registry.tellaria.example/party/P-02>,<https://id.registry.tellaria.example/party/P-03>,<https://id.registry.tellaria.example/party/P-04>,<https://id.registry.tellaria.example/party/P-05>,<https://id.registry.tellaria.example/party/P-06>,<https://id.registry.tellaria.example/party/P-07>,<https://id.registry.tellaria.example/party/P-08>,<https://id.registry.tellaria.example/party/P-09>,<https://id.registry.tellaria.example/party/P-10>,<https://id.registry.tellaria.example/party/P-11>,<https://id.registry.tellaria.example/party/P-12>,<https://id.registry.tellaria.example/party/P-13>,<https://id.registry.tellaria.example/party/P-15>\n - Shape part1:LA_Responsibility.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0011>\n - Shape part1:LA_Restriction.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0003>,<https://id.registry.tellaria.example/rrr/R-0006>\n - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0001>,<https://id.registry.tellaria.example/rrr/R-0002>,<https://id.registry.tellaria.example/rrr/R-0004>,<https://id.registry.tellaria.example/rrr/R-0005>,<https://id.registry.tellaria.example/rrr/R-0007>,<https://id.registry.tellaria.example/rrr/R-0008>,<https://id.registry.tellaria.example/rrr/R-0009>,<https://id.registry.tellaria.example/rrr/R-0010>\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.registry.tellaria.example/source/D-1998-0007>,<https://id.registry.tellaria.example/source/D-2004-0118>,<https://id.registry.tellaria.example/source/D-2010-0560>,<https://id.registry.tellaria.example/source/D-2010-0561>,<https://id.registry.tellaria.example/source/D-2010-0562>,<https://id.registry.tellaria.example/source/D-2010-0563>,<https://id.registry.tellaria.example/source/D-2012-0420>,<https://id.registry.tellaria.example/source/D-2015-0101>,<https://id.registry.tellaria.example/source/D-2018-0233>,<https://id.registry.tellaria.example/source/D-2021-0310>,<https://id.registry.tellaria.example/source/M-2018-0234>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -537,14 +562,16 @@
                   "nodes": []
                 },
                 "part2:LA_Mortgage.type-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0003>"
+                  ]
                 },
                 "part2:LA_SpatialSource.type-codeShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*\n - Shape part2:LA_Mortgage.type-codeShape: *none*\n - Shape part2:LA_SpatialSource.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*\n - Shape part2:LA_Mortgage.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0003>\n - Shape part2:LA_SpatialSource.type-codeShape: *none*\n"
             }
           ]
         },
@@ -596,7 +623,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_2_1.ttl",
-              "size": 24,
+              "size": 485,
               "isError": false,
               "message": "Output Turtle example_2_1.ttl created"
             }
@@ -620,7 +647,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -650,7 +677,20 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-101>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-102>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-103>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-105>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-106>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-1>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-2>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-3>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -666,7 +706,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>,<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>,<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>,<https://id.cadastre.tellaria.example/spatialunit/A-101>,<https://id.cadastre.tellaria.example/spatialunit/A-102>,<https://id.cadastre.tellaria.example/spatialunit/A-103>,<https://id.cadastre.tellaria.example/spatialunit/A-104>,<https://id.cadastre.tellaria.example/spatialunit/A-105>,<https://id.cadastre.tellaria.example/spatialunit/A-106>,<https://id.cadastre.tellaria.example/spatialunit/U-106-1>,<https://id.cadastre.tellaria.example/spatialunit/U-106-2>,<https://id.cadastre.tellaria.example/spatialunit/U-106-3>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -682,7 +722,17 @@
                   "nodes": []
                 },
                 "part1:LA_AreaValue.type-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-101>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-102>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-103>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-105>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-106>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-1>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-2>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-3>/part1:LA_SpatialUnit.area"
+                  ]
                 },
                 "part1:LA_BAUnit.type-codeShape": {
                   "nodes": []
@@ -715,10 +765,24 @@
                   "nodes": []
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-101>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-102>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-103>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-105>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-106>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-1>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-2>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-3>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.surfaceRelation-codeShape": {
                   "nodes": []
@@ -728,7 +792,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: <https://id.cadastre.tellaria.example/spatialunit/A-101>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-102>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-103>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-104>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-105>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-106>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/U-106-1>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/U-106-2>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/U-106-3>/part1:LA_SpatialUnit.area\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>,<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>,<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: <https://id.cadastre.tellaria.example/spatialunit/A-101>,<https://id.cadastre.tellaria.example/spatialunit/A-102>,<https://id.cadastre.tellaria.example/spatialunit/A-103>,<https://id.cadastre.tellaria.example/spatialunit/A-104>,<https://id.cadastre.tellaria.example/spatialunit/A-105>,<https://id.cadastre.tellaria.example/spatialunit/A-106>,<https://id.cadastre.tellaria.example/spatialunit/U-106-1>,<https://id.cadastre.tellaria.example/spatialunit/U-106-2>,<https://id.cadastre.tellaria.example/spatialunit/U-106-3>\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -742,19 +806,19 @@
               "focusNodes": {
                 "part2:LA_LegalSpaceBuildingUnit.type-codeShape": {
                   "nodes": [
-                    "_:cba17a1c715f5ae913x0",
-                    "_:cba17a1c715f5ae913x1",
-                    "_:cba17a1c715f5ae913x2"
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-1>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-2>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-3>"
                   ]
                 },
                 "part2:LA_LegalSpaceParcel.type-codeShape": {
                   "nodes": [
-                    "_:cba17a1c715f5ae913x3",
-                    "_:cba17a1c715f5ae913x4",
-                    "_:cba17a1c715f5ae913x5",
-                    "_:cba17a1c715f5ae913x6",
-                    "_:cba17a1c715f5ae913x7",
-                    "_:cba17a1c715f5ae913x8"
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-101>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-102>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-103>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-105>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-106>"
                   ]
                 },
                 "part2:LA_Mortgage.type-codeShape": {
@@ -762,14 +826,14 @@
                 },
                 "part2:LA_SpatialSource.type-codeShape": {
                   "nodes": [
-                    "_:cba17a1c715f5ae913x10",
-                    "_:cba17a1c715f5ae913x11",
-                    "_:cba17a1c715f5ae913x9"
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>"
                   ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: _:cba17a1c715f5ae913x0,_:cba17a1c715f5ae913x1,_:cba17a1c715f5ae913x2\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: _:cba17a1c715f5ae913x3,_:cba17a1c715f5ae913x4,_:cba17a1c715f5ae913x5,_:cba17a1c715f5ae913x6,_:cba17a1c715f5ae913x7,_:cba17a1c715f5ae913x8\n - Shape part2:LA_Mortgage.type-codeShape: *none*\n - Shape part2:LA_SpatialSource.type-codeShape: _:cba17a1c715f5ae913x10,_:cba17a1c715f5ae913x11,_:cba17a1c715f5ae913x9\n"
+              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: <https://id.cadastre.tellaria.example/spatialunit/U-106-1>,<https://id.cadastre.tellaria.example/spatialunit/U-106-2>,<https://id.cadastre.tellaria.example/spatialunit/U-106-3>\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: <https://id.cadastre.tellaria.example/spatialunit/A-101>,<https://id.cadastre.tellaria.example/spatialunit/A-102>,<https://id.cadastre.tellaria.example/spatialunit/A-103>,<https://id.cadastre.tellaria.example/spatialunit/A-104>,<https://id.cadastre.tellaria.example/spatialunit/A-105>,<https://id.cadastre.tellaria.example/spatialunit/A-106>\n - Shape part2:LA_Mortgage.type-codeShape: *none*\n - Shape part2:LA_SpatialSource.type-codeShape: <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>,<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>,<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>\n"
             }
           ]
         },
@@ -821,7 +885,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_3_1.ttl",
-              "size": 13,
+              "size": 60,
               "isError": false,
               "message": "Output Turtle example_3_1.ttl created"
             }
@@ -845,7 +909,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -877,7 +941,12 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/P-14>",
+                    "<https://id.registry.tellaria.example/rrr/R-0001>",
+                    "<https://id.registry.tellaria.example/rrr/R-0012>",
+                    "<https://id.registry.tellaria.example/source/D-2027-0101>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -893,7 +962,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/party/P-14>,<https://id.registry.tellaria.example/rrr/R-0001>,<https://id.registry.tellaria.example/rrr/R-0012>,<https://id.registry.tellaria.example/source/D-2027-0101>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -907,7 +976,7 @@
               "focusNodes": {
                 "part1:LA_AdministrativeSource.type-codeShape": {
                   "nodes": [
-                    "_:cb696d9b1ae46e11aax0"
+                    "<https://id.registry.tellaria.example/source/D-2027-0101>"
                   ]
                 },
                 "part1:LA_AreaValue.type-codeShape": {
@@ -933,7 +1002,7 @@
                 },
                 "part1:LA_Party.type-codeShape": {
                   "nodes": [
-                    "_:cb696d9b1ae46e11aax1"
+                    "<https://id.registry.tellaria.example/party/P-14>"
                   ]
                 },
                 "part1:LA_Responsibility.type-codeShape": {
@@ -944,12 +1013,14 @@
                 },
                 "part1:LA_Right.type-codeShape": {
                   "nodes": [
-                    "_:cb696d9b1ae46e11aax2",
-                    "_:cb696d9b1ae46e11aax3"
+                    "<https://id.registry.tellaria.example/rrr/R-0001>",
+                    "<https://id.registry.tellaria.example/rrr/R-0012>"
                   ]
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/source/D-2027-0101>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
                   "nodes": []
@@ -962,7 +1033,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb696d9b1ae46e11aax0\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: _:cb696d9b1ae46e11aax1\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: _:cb696d9b1ae46e11aax2,_:cb696d9b1ae46e11aax3\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.registry.tellaria.example/source/D-2027-0101>\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: <https://id.registry.tellaria.example/party/P-14>\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0001>,<https://id.registry.tellaria.example/rrr/R-0012>\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.registry.tellaria.example/source/D-2027-0101>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1040,7 +1111,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_4_1.ttl",
-              "size": 6,
+              "size": 32,
               "isError": false,
               "message": "Output Turtle example_4_1.ttl created"
             }
@@ -1064,7 +1135,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -1096,7 +1167,10 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0013>",
+                    "<https://id.registry.tellaria.example/source/M-2027-0102>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -1112,7 +1186,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0013>,<https://id.registry.tellaria.example/source/M-2027-0102>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1126,7 +1200,7 @@
               "focusNodes": {
                 "part1:LA_AdministrativeSource.type-codeShape": {
                   "nodes": [
-                    "_:cb06aef82491a3ef89x0"
+                    "<https://id.registry.tellaria.example/source/M-2027-0102>"
                   ]
                 },
                 "part1:LA_AreaValue.type-codeShape": {
@@ -1158,14 +1232,16 @@
                 },
                 "part1:LA_Restriction.type-codeShape": {
                   "nodes": [
-                    "_:cb06aef82491a3ef89x1"
+                    "<https://id.registry.tellaria.example/rrr/R-0013>"
                   ]
                 },
                 "part1:LA_Right.type-codeShape": {
                   "nodes": []
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/source/M-2027-0102>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
                   "nodes": []
@@ -1178,7 +1254,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb06aef82491a3ef89x0\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: _:cb06aef82491a3ef89x1\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.registry.tellaria.example/source/M-2027-0102>\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0013>\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.registry.tellaria.example/source/M-2027-0102>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1197,14 +1273,16 @@
                   "nodes": []
                 },
                 "part2:LA_Mortgage.type-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0013>"
+                  ]
                 },
                 "part2:LA_SpatialSource.type-codeShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*\n - Shape part2:LA_Mortgage.type-codeShape: *none*\n - Shape part2:LA_SpatialSource.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*\n - Shape part2:LA_Mortgage.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0013>\n - Shape part2:LA_SpatialSource.type-codeShape: *none*\n"
             }
           ]
         },
@@ -1230,7 +1308,7 @@
         "snippetIndex": 1,
         "language": "application/json"
       },
-      "result": false,
+      "result": true,
       "hasWarnings": false,
       "sections": [
         {
@@ -1256,7 +1334,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_5_1.ttl",
-              "size": 2,
+              "size": 13,
               "isError": false,
               "message": "Output Turtle example_5_1.ttl created"
             }
@@ -1280,7 +1358,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -1310,7 +1388,9 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.ashford.tellaria.example/permit/SUB-2027-03>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -1326,36 +1406,21 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.ashford.tellaria.example/permit/SUB-2027-03>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "graph": "@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_AdministrativeSource.type <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit> ] ;\n            sh:resultMessage \"Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint [ a sh:SPARQLConstraint ;\n                    sh:message \"Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.\" ;\n                    sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;\n                    sh:select \"\"\"\n            SELECT $this ?value WHERE {\n                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type> ?value .\n                FILTER NOT EXISTS {\n                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .\n                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> .\n                }\n                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> . }\n            }\"\"\" ] ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_AdministrativeSource.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit> ] .\n\n",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: 1 violation"
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb0b725be9a6e4da6cx0",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type-codeShape",
-              "sourceShapeDescription": "part1:LA_AdministrativeSource.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit>",
-              "resultMessage": "Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_AdministrativeSource.type-codeShape\n  Focus node: _:cb0b725be9a6e4da6cx0\n  Value: <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit>\n  Message: Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it."
+              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: no results"
             },
             {
               "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
               "focusNodes": {
                 "part1:LA_AdministrativeSource.type-codeShape": {
                   "nodes": [
-                    "_:cb0b725be9a6e4da6cx0"
+                    "<https://id.ashford.tellaria.example/permit/SUB-2027-03>"
                   ]
                 },
                 "part1:LA_AreaValue.type-codeShape": {
@@ -1392,7 +1457,9 @@
                   "nodes": []
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.ashford.tellaria.example/permit/SUB-2027-03>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
                   "nodes": []
@@ -1405,7 +1472,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb0b725be9a6e4da6cx0\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.ashford.tellaria.example/permit/SUB-2027-03>\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.ashford.tellaria.example/permit/SUB-2027-03>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1483,7 +1550,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_6_1.ttl",
-              "size": 8,
+              "size": 163,
               "isError": false,
               "message": "Output Turtle example_6_1.ttl created"
             }
@@ -1507,7 +1574,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -1537,7 +1604,12 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-107>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-108>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -1553,7 +1625,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>,<https://id.cadastre.tellaria.example/spatialunit/A-104>,<https://id.cadastre.tellaria.example/spatialunit/A-107>,<https://id.cadastre.tellaria.example/spatialunit/A-108>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1569,7 +1641,11 @@
                   "nodes": []
                 },
                 "part1:LA_AreaValue.type-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-107>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-108>/part1:LA_SpatialUnit.area"
+                  ]
                 },
                 "part1:LA_BAUnit.type-codeShape": {
                   "nodes": []
@@ -1602,10 +1678,16 @@
                   "nodes": []
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-107>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-108>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.surfaceRelation-codeShape": {
                   "nodes": []
@@ -1615,7 +1697,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: <https://id.cadastre.tellaria.example/spatialunit/A-104>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-107>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-108>/part1:LA_SpatialUnit.area\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: <https://id.cadastre.tellaria.example/spatialunit/A-104>,<https://id.cadastre.tellaria.example/spatialunit/A-107>,<https://id.cadastre.tellaria.example/spatialunit/A-108>\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1632,9 +1714,9 @@
                 },
                 "part2:LA_LegalSpaceParcel.type-codeShape": {
                   "nodes": [
-                    "_:cbd63a39f5262ff34bx0",
-                    "_:cbd63a39f5262ff34bx1",
-                    "_:cbd63a39f5262ff34bx2"
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-107>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-108>"
                   ]
                 },
                 "part2:LA_Mortgage.type-codeShape": {
@@ -1642,12 +1724,12 @@
                 },
                 "part2:LA_SpatialSource.type-codeShape": {
                   "nodes": [
-                    "_:cbd63a39f5262ff34bx3"
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>"
                   ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: _:cbd63a39f5262ff34bx0,_:cbd63a39f5262ff34bx1,_:cbd63a39f5262ff34bx2\n - Shape part2:LA_Mortgage.type-codeShape: *none*\n - Shape part2:LA_SpatialSource.type-codeShape: _:cbd63a39f5262ff34bx3\n"
+              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: <https://id.cadastre.tellaria.example/spatialunit/A-104>,<https://id.cadastre.tellaria.example/spatialunit/A-107>,<https://id.cadastre.tellaria.example/spatialunit/A-108>\n - Shape part2:LA_Mortgage.type-codeShape: *none*\n - Shape part2:LA_SpatialSource.type-codeShape: <https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>\n"
             }
           ]
         },
@@ -1699,7 +1781,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_7_1.ttl",
-              "size": 31,
+              "size": 133,
               "isError": false,
               "message": "Output Turtle example_7_1.ttl created"
             }
@@ -1723,7 +1805,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -1757,7 +1839,17 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/baunit/B-104>",
+                    "<https://id.registry.tellaria.example/baunit/B-107>",
+                    "<https://id.registry.tellaria.example/baunit/B-108>",
+                    "<https://id.registry.tellaria.example/rrr/R-0005>",
+                    "<https://id.registry.tellaria.example/rrr/R-0006>",
+                    "<https://id.registry.tellaria.example/rrr/R-0014>",
+                    "<https://id.registry.tellaria.example/rrr/R-0015>",
+                    "<https://id.registry.tellaria.example/rrr/R-0016>",
+                    "<https://id.registry.tellaria.example/source/D-2027-0240>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -1773,7 +1865,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/baunit/B-104>,<https://id.registry.tellaria.example/baunit/B-107>,<https://id.registry.tellaria.example/baunit/B-108>,<https://id.registry.tellaria.example/rrr/R-0005>,<https://id.registry.tellaria.example/rrr/R-0006>,<https://id.registry.tellaria.example/rrr/R-0014>,<https://id.registry.tellaria.example/rrr/R-0015>,<https://id.registry.tellaria.example/rrr/R-0016>,<https://id.registry.tellaria.example/source/D-2027-0240>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1787,7 +1879,7 @@
               "focusNodes": {
                 "part1:LA_AdministrativeSource.type-codeShape": {
                   "nodes": [
-                    "_:cbd706444249db2573x0"
+                    "<https://id.registry.tellaria.example/source/D-2027-0240>"
                   ]
                 },
                 "part1:LA_AreaValue.type-codeShape": {
@@ -1795,9 +1887,9 @@
                 },
                 "part1:LA_BAUnit.type-codeShape": {
                   "nodes": [
-                    "_:cbd706444249db2573x1",
-                    "_:cbd706444249db2573x2",
-                    "_:cbd706444249db2573x3"
+                    "<https://id.registry.tellaria.example/baunit/B-104>",
+                    "<https://id.registry.tellaria.example/baunit/B-107>",
+                    "<https://id.registry.tellaria.example/baunit/B-108>"
                   ]
                 },
                 "part1:LA_GroupParty-sharesShape": {
@@ -1823,19 +1915,21 @@
                 },
                 "part1:LA_Restriction.type-codeShape": {
                   "nodes": [
-                    "_:cbd706444249db2573x4",
-                    "_:cbd706444249db2573x7"
+                    "<https://id.registry.tellaria.example/rrr/R-0006>",
+                    "<https://id.registry.tellaria.example/rrr/R-0016>"
                   ]
                 },
                 "part1:LA_Right.type-codeShape": {
                   "nodes": [
-                    "_:cbd706444249db2573x5",
-                    "_:cbd706444249db2573x6",
-                    "_:cbd706444249db2573x8"
+                    "<https://id.registry.tellaria.example/rrr/R-0005>",
+                    "<https://id.registry.tellaria.example/rrr/R-0014>",
+                    "<https://id.registry.tellaria.example/rrr/R-0015>"
                   ]
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/source/D-2027-0240>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
                   "nodes": []
@@ -1848,7 +1942,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: _:cbd706444249db2573x0\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: _:cbd706444249db2573x1,_:cbd706444249db2573x2,_:cbd706444249db2573x3\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: _:cbd706444249db2573x4,_:cbd706444249db2573x7\n - Shape part1:LA_Right.type-codeShape: _:cbd706444249db2573x5,_:cbd706444249db2573x6,_:cbd706444249db2573x8\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.registry.tellaria.example/source/D-2027-0240>\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: <https://id.registry.tellaria.example/baunit/B-104>,<https://id.registry.tellaria.example/baunit/B-107>,<https://id.registry.tellaria.example/baunit/B-108>\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0006>,<https://id.registry.tellaria.example/rrr/R-0016>\n - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0005>,<https://id.registry.tellaria.example/rrr/R-0014>,<https://id.registry.tellaria.example/rrr/R-0015>\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.registry.tellaria.example/source/D-2027-0240>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -1926,7 +2020,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_8_1.ttl",
-              "size": 6,
+              "size": 34,
               "isError": false,
               "message": "Output Turtle example_8_1.ttl created"
             }
@@ -1950,7 +2044,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -1982,7 +2076,10 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0003>",
+                    "<https://id.registry.tellaria.example/source/M-2027-0305>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -1998,7 +2095,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0003>,<https://id.registry.tellaria.example/source/M-2027-0305>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2012,7 +2109,7 @@
               "focusNodes": {
                 "part1:LA_AdministrativeSource.type-codeShape": {
                   "nodes": [
-                    "_:cb9434147d26bb6389x0"
+                    "<https://id.registry.tellaria.example/source/M-2027-0305>"
                   ]
                 },
                 "part1:LA_AreaValue.type-codeShape": {
@@ -2044,14 +2141,16 @@
                 },
                 "part1:LA_Restriction.type-codeShape": {
                   "nodes": [
-                    "_:cb9434147d26bb6389x1"
+                    "<https://id.registry.tellaria.example/rrr/R-0003>"
                   ]
                 },
                 "part1:LA_Right.type-codeShape": {
                   "nodes": []
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/source/M-2027-0305>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
                   "nodes": []
@@ -2064,7 +2163,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb9434147d26bb6389x0\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: _:cb9434147d26bb6389x1\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.registry.tellaria.example/source/M-2027-0305>\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0003>\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.registry.tellaria.example/source/M-2027-0305>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2083,14 +2182,16 @@
                   "nodes": []
                 },
                 "part2:LA_Mortgage.type-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0003>"
+                  ]
                 },
                 "part2:LA_SpatialSource.type-codeShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*\n - Shape part2:LA_Mortgage.type-codeShape: *none*\n - Shape part2:LA_SpatialSource.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*\n - Shape part2:LA_Mortgage.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0003>\n - Shape part2:LA_SpatialSource.type-codeShape: *none*\n"
             }
           ]
         },
@@ -2116,7 +2217,7 @@
         "snippetIndex": 1,
         "language": "application/json"
       },
-      "result": false,
+      "result": true,
       "hasWarnings": false,
       "sections": [
         {
@@ -2142,7 +2243,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_9_1.ttl",
-              "size": 10,
+              "size": 82,
               "isError": false,
               "message": "Output Turtle example_9_1.ttl created"
             }
@@ -2166,7 +2267,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -2198,7 +2299,12 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.ashford.tellaria.example/baunit/HZ-01>",
+                    "<https://id.ashford.tellaria.example/decision/DEC-2027-11>",
+                    "<https://id.ashford.tellaria.example/restriction/HZ-01>",
+                    "<https://id.ashford.tellaria.example/zone/HZ-01>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -2214,51 +2320,21 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.ashford.tellaria.example/baunit/HZ-01>,<https://id.ashford.tellaria.example/decision/DEC-2027-11>,<https://id.ashford.tellaria.example/restriction/HZ-01>,<https://id.ashford.tellaria.example/zone/HZ-01>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "graph": "@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_AdministrativeSource.type <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision> ] ;\n            sh:resultMessage \"Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint [ a sh:SPARQLConstraint ;\n                    sh:message \"Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.\" ;\n                    sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;\n                    sh:select \"\"\"\n            SELECT $this ?value WHERE {\n                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type> ?value .\n                FILTER NOT EXISTS {\n                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .\n                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> .\n                }\n                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> . }\n            }\"\"\" ] ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_AdministrativeSource.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision> ],\n        [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_RRR.source <https://id.ashford.tellaria.example/decision/DEC-2027-11> ;\n                    part1:LA_RRR.unit <https://id.ashford.tellaria.example/baunit/HZ-01> ;\n                    part1:LA_Restriction.type <https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone> ] ;\n            sh:resultMessage \"Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint [ a sh:SPARQLConstraint ;\n                    sh:message \"Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it.\" ;\n                    sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;\n                    sh:select \"\"\"\n            SELECT $this ?value WHERE {\n                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.type> ?value .\n                FILTER NOT EXISTS {\n                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .\n                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> .\n                }\n                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> . }\n            }\"\"\" ] ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_Restriction.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone> ] .\n\n",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: 2 violations"
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb97c424f8898adebfx1",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type-codeShape",
-              "sourceShapeDescription": "part1:LA_AdministrativeSource.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision>",
-              "resultMessage": "Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_AdministrativeSource.type-codeShape\n  Focus node: _:cb97c424f8898adebfx1\n  Value: <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision>\n  Message: Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it."
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb97c424f8898adebfx3",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.type-codeShape",
-              "sourceShapeDescription": "part1:LA_Restriction.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone>",
-              "resultMessage": "Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_Restriction.type-codeShape\n  Focus node: _:cb97c424f8898adebfx3\n  Value: <https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone>\n  Message: Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it."
+              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: no results"
             },
             {
               "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
               "focusNodes": {
                 "part1:LA_AdministrativeSource.type-codeShape": {
                   "nodes": [
-                    "_:cb97c424f8898adebfx1"
+                    "<https://id.ashford.tellaria.example/decision/DEC-2027-11>"
                   ]
                 },
                 "part1:LA_AreaValue.type-codeShape": {
@@ -2266,7 +2342,7 @@
                 },
                 "part1:LA_BAUnit.type-codeShape": {
                   "nodes": [
-                    "_:cb97c424f8898adebfx2"
+                    "<https://id.ashford.tellaria.example/baunit/HZ-01>"
                   ]
                 },
                 "part1:LA_GroupParty-sharesShape": {
@@ -2292,17 +2368,21 @@
                 },
                 "part1:LA_Restriction.type-codeShape": {
                   "nodes": [
-                    "_:cb97c424f8898adebfx3"
+                    "<https://id.ashford.tellaria.example/restriction/HZ-01>"
                   ]
                 },
                 "part1:LA_Right.type-codeShape": {
                   "nodes": []
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.ashford.tellaria.example/decision/DEC-2027-11>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.ashford.tellaria.example/zone/HZ-01>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.surfaceRelation-codeShape": {
                   "nodes": []
@@ -2312,7 +2392,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb97c424f8898adebfx1\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: _:cb97c424f8898adebfx2\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: _:cb97c424f8898adebfx3\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.ashford.tellaria.example/decision/DEC-2027-11>\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: <https://id.ashford.tellaria.example/baunit/HZ-01>\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: <https://id.ashford.tellaria.example/restriction/HZ-01>\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.ashford.tellaria.example/decision/DEC-2027-11>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: <https://id.ashford.tellaria.example/zone/HZ-01>\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2364,7 +2444,7 @@
         "snippetIndex": 1,
         "language": "application/json"
       },
-      "result": false,
+      "result": true,
       "hasWarnings": false,
       "sections": [
         {
@@ -2390,7 +2470,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_10_1.ttl",
-              "size": 176,
+              "size": 791,
               "isError": false,
               "message": "Output Turtle example_10_1.ttl created"
             }
@@ -2414,7 +2494,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -2456,7 +2536,66 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/baunit/B-101>",
+                    "<https://id.registry.tellaria.example/baunit/B-102>",
+                    "<https://id.registry.tellaria.example/baunit/B-103>",
+                    "<https://id.registry.tellaria.example/baunit/B-104>",
+                    "<https://id.registry.tellaria.example/baunit/B-105>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-1>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-2>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-3>",
+                    "<https://id.registry.tellaria.example/baunit/B-106>",
+                    "<https://id.registry.tellaria.example/baunit/B-107>",
+                    "<https://id.registry.tellaria.example/baunit/B-108>",
+                    "<https://id.registry.tellaria.example/party/G-01>",
+                    "<https://id.registry.tellaria.example/party/P-01>",
+                    "<https://id.registry.tellaria.example/party/P-02>",
+                    "<https://id.registry.tellaria.example/party/P-03>",
+                    "<https://id.registry.tellaria.example/party/P-04>",
+                    "<https://id.registry.tellaria.example/party/P-05>",
+                    "<https://id.registry.tellaria.example/party/P-06>",
+                    "<https://id.registry.tellaria.example/party/P-07>",
+                    "<https://id.registry.tellaria.example/party/P-08>",
+                    "<https://id.registry.tellaria.example/party/P-09>",
+                    "<https://id.registry.tellaria.example/party/P-10>",
+                    "<https://id.registry.tellaria.example/party/P-11>",
+                    "<https://id.registry.tellaria.example/party/P-12>",
+                    "<https://id.registry.tellaria.example/party/P-13>",
+                    "<https://id.registry.tellaria.example/party/P-14>",
+                    "<https://id.registry.tellaria.example/party/P-15>",
+                    "<https://id.registry.tellaria.example/rrr/R-0001>",
+                    "<https://id.registry.tellaria.example/rrr/R-0002>",
+                    "<https://id.registry.tellaria.example/rrr/R-0003>",
+                    "<https://id.registry.tellaria.example/rrr/R-0004>",
+                    "<https://id.registry.tellaria.example/rrr/R-0005>",
+                    "<https://id.registry.tellaria.example/rrr/R-0006>",
+                    "<https://id.registry.tellaria.example/rrr/R-0007>",
+                    "<https://id.registry.tellaria.example/rrr/R-0008>",
+                    "<https://id.registry.tellaria.example/rrr/R-0009>",
+                    "<https://id.registry.tellaria.example/rrr/R-0010>",
+                    "<https://id.registry.tellaria.example/rrr/R-0011>",
+                    "<https://id.registry.tellaria.example/rrr/R-0012>",
+                    "<https://id.registry.tellaria.example/rrr/R-0013>",
+                    "<https://id.registry.tellaria.example/rrr/R-0014>",
+                    "<https://id.registry.tellaria.example/rrr/R-0015>",
+                    "<https://id.registry.tellaria.example/rrr/R-0016>",
+                    "<https://id.registry.tellaria.example/source/D-1998-0007>",
+                    "<https://id.registry.tellaria.example/source/D-2004-0118>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0560>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0561>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0562>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0563>",
+                    "<https://id.registry.tellaria.example/source/D-2012-0420>",
+                    "<https://id.registry.tellaria.example/source/D-2015-0101>",
+                    "<https://id.registry.tellaria.example/source/D-2018-0233>",
+                    "<https://id.registry.tellaria.example/source/D-2021-0310>",
+                    "<https://id.registry.tellaria.example/source/D-2027-0101>",
+                    "<https://id.registry.tellaria.example/source/D-2027-0240>",
+                    "<https://id.registry.tellaria.example/source/M-2018-0234>",
+                    "<https://id.registry.tellaria.example/source/M-2027-0102>",
+                    "<https://id.registry.tellaria.example/source/M-2027-0305>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -2472,95 +2611,35 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/baunit/B-101>,<https://id.registry.tellaria.example/baunit/B-102>,<https://id.registry.tellaria.example/baunit/B-103>,<https://id.registry.tellaria.example/baunit/B-104>,<https://id.registry.tellaria.example/baunit/B-105>,<https://id.registry.tellaria.example/baunit/B-106-1>,<https://id.registry.tellaria.example/baunit/B-106-2>,<https://id.registry.tellaria.example/baunit/B-106-3>,<https://id.registry.tellaria.example/baunit/B-106>,<https://id.registry.tellaria.example/baunit/B-107>,<https://id.registry.tellaria.example/baunit/B-108>,<https://id.registry.tellaria.example/party/G-01>,<https://id.registry.tellaria.example/party/P-01>,<https://id.registry.tellaria.example/party/P-02>,<https://id.registry.tellaria.example/party/P-03>,<https://id.registry.tellaria.example/party/P-04>,<https://id.registry.tellaria.example/party/P-05>,<https://id.registry.tellaria.example/party/P-06>,<https://id.registry.tellaria.example/party/P-07>,<https://id.registry.tellaria.example/party/P-08>,<https://id.registry.tellaria.example/party/P-09>,<https://id.registry.tellaria.example/party/P-10>,<https://id.registry.tellaria.example/party/P-11>,<https://id.registry.tellaria.example/party/P-12>,<https://id.registry.tellaria.example/party/P-13>,<https://id.registry.tellaria.example/party/P-14>,<https://id.registry.tellaria.example/party/P-15>,<https://id.registry.tellaria.example/rrr/R-0001>,<https://id.registry.tellaria.example/rrr/R-0002>,<https://id.registry.tellaria.example/rrr/R-0003>,<https://id.registry.tellaria.example/rrr/R-0004>,<https://id.registry.tellaria.example/rrr/R-0005>,<https://id.registry.tellaria.example/rrr/R-0006>,<https://id.registry.tellaria.example/rrr/R-0007>,<https://id.registry.tellaria.example/rrr/R-0008>,<https://id.registry.tellaria.example/rrr/R-0009>,<https://id.registry.tellaria.example/rrr/R-0010>,<https://id.registry.tellaria.example/rrr/R-0011>,<https://id.registry.tellaria.example/rrr/R-0012>,<https://id.registry.tellaria.example/rrr/R-0013>,<https://id.registry.tellaria.example/rrr/R-0014>,<https://id.registry.tellaria.example/rrr/R-0015>,<https://id.registry.tellaria.example/rrr/R-0016>,<https://id.registry.tellaria.example/source/D-1998-0007>,<https://id.registry.tellaria.example/source/D-2004-0118>,<https://id.registry.tellaria.example/source/D-2010-0560>,<https://id.registry.tellaria.example/source/D-2010-0561>,<https://id.registry.tellaria.example/source/D-2010-0562>,<https://id.registry.tellaria.example/source/D-2010-0563>,<https://id.registry.tellaria.example/source/D-2012-0420>,<https://id.registry.tellaria.example/source/D-2015-0101>,<https://id.registry.tellaria.example/source/D-2018-0233>,<https://id.registry.tellaria.example/source/D-2021-0310>,<https://id.registry.tellaria.example/source/D-2027-0101>,<https://id.registry.tellaria.example/source/D-2027-0240>,<https://id.registry.tellaria.example/source/M-2018-0234>,<https://id.registry.tellaria.example/source/M-2027-0102>,<https://id.registry.tellaria.example/source/M-2027-0305>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "graph": "@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0560> ;\n                    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106> ;\n                    part1:LA_Responsibility.type <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance> ] ;\n            sh:resultMessage \"Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint [ a sh:SPARQLConstraint ;\n                    sh:message \"Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it.\" ;\n                    sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;\n                    sh:select \"\"\"\n            SELECT $this ?value WHERE {\n                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Responsibility.type> ?value .\n                FILTER NOT EXISTS {\n                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .\n                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> .\n                }\n                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ResponsibilityType> . }\n            }\"\"\" ] ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_Responsibility.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance> ],\n        [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0561> ;\n                    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106-1> ;\n                    part1:LA_Right.type <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ] ;\n            sh:resultMessage \"Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint _:cb716734e9897f253cx8 ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_Right.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ],\n        [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0562> ;\n                    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106-2> ;\n                    part1:LA_Right.type <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ] ;\n            sh:resultMessage \"Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint _:cb716734e9897f253cx8 ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_Right.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ],\n        [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2010-0563> ;\n                    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-106-3> ;\n                    part1:LA_Right.type <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ] ;\n            sh:resultMessage \"Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint _:cb716734e9897f253cx8 ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_Right.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight> ] .\n\n_:cb716734e9897f253cx8 a sh:SPARQLConstraint ;\n    sh:message \"Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.\" ;\n    sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;\n    sh:select \"\"\"\n            SELECT $this ?value WHERE {\n                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type> ?value .\n                FILTER NOT EXISTS {\n                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .\n                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> .\n                }\n                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType> . }\n            }\"\"\" .\n\n",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: 4 violations"
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cbd3676192d4513b84x44",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Responsibility.type-codeShape",
-              "sourceShapeDescription": "part1:LA_Responsibility.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance>",
-              "resultMessage": "Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_Responsibility.type-codeShape\n  Focus node: _:cbd3676192d4513b84x44\n  Value: <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance>\n  Message: Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it."
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cbd3676192d4513b84x45",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type-codeShape",
-              "sourceShapeDescription": "part1:LA_Right.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>",
-              "resultMessage": "Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_Right.type-codeShape\n  Focus node: _:cbd3676192d4513b84x45\n  Value: <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>\n  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it."
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cbd3676192d4513b84x46",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type-codeShape",
-              "sourceShapeDescription": "part1:LA_Right.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>",
-              "resultMessage": "Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_Right.type-codeShape\n  Focus node: _:cbd3676192d4513b84x46\n  Value: <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>\n  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it."
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cbd3676192d4513b84x47",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Right.type-codeShape",
-              "sourceShapeDescription": "part1:LA_Right.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>",
-              "resultMessage": "Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_Right.type-codeShape\n  Focus node: _:cbd3676192d4513b84x47\n  Value: <https://defs.tellaria.example/codelist/LA_RightType/apartmentRight>\n  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it."
+              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: no results"
             },
             {
               "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
               "focusNodes": {
                 "part1:LA_AdministrativeSource.type-codeShape": {
                   "nodes": [
-                    "_:cbd3676192d4513b84x0",
-                    "_:cbd3676192d4513b84x1",
-                    "_:cbd3676192d4513b84x10",
-                    "_:cbd3676192d4513b84x11",
-                    "_:cbd3676192d4513b84x12",
-                    "_:cbd3676192d4513b84x13",
-                    "_:cbd3676192d4513b84x14",
-                    "_:cbd3676192d4513b84x2",
-                    "_:cbd3676192d4513b84x3",
-                    "_:cbd3676192d4513b84x4",
-                    "_:cbd3676192d4513b84x5",
-                    "_:cbd3676192d4513b84x6",
-                    "_:cbd3676192d4513b84x7",
-                    "_:cbd3676192d4513b84x8",
-                    "_:cbd3676192d4513b84x9"
+                    "<https://id.registry.tellaria.example/source/D-1998-0007>",
+                    "<https://id.registry.tellaria.example/source/D-2004-0118>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0560>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0561>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0562>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0563>",
+                    "<https://id.registry.tellaria.example/source/D-2012-0420>",
+                    "<https://id.registry.tellaria.example/source/D-2015-0101>",
+                    "<https://id.registry.tellaria.example/source/D-2018-0233>",
+                    "<https://id.registry.tellaria.example/source/D-2021-0310>",
+                    "<https://id.registry.tellaria.example/source/D-2027-0101>",
+                    "<https://id.registry.tellaria.example/source/D-2027-0240>",
+                    "<https://id.registry.tellaria.example/source/M-2018-0234>",
+                    "<https://id.registry.tellaria.example/source/M-2027-0102>",
+                    "<https://id.registry.tellaria.example/source/M-2027-0305>"
                   ]
                 },
                 "part1:LA_AreaValue.type-codeShape": {
@@ -2568,24 +2647,28 @@
                 },
                 "part1:LA_BAUnit.type-codeShape": {
                   "nodes": [
-                    "_:cbd3676192d4513b84x15",
-                    "_:cbd3676192d4513b84x16",
-                    "_:cbd3676192d4513b84x17",
-                    "_:cbd3676192d4513b84x18",
-                    "_:cbd3676192d4513b84x19",
-                    "_:cbd3676192d4513b84x20",
-                    "_:cbd3676192d4513b84x21",
-                    "_:cbd3676192d4513b84x22",
-                    "_:cbd3676192d4513b84x23",
-                    "_:cbd3676192d4513b84x24",
-                    "_:cbd3676192d4513b84x25"
+                    "<https://id.registry.tellaria.example/baunit/B-101>",
+                    "<https://id.registry.tellaria.example/baunit/B-102>",
+                    "<https://id.registry.tellaria.example/baunit/B-103>",
+                    "<https://id.registry.tellaria.example/baunit/B-104>",
+                    "<https://id.registry.tellaria.example/baunit/B-105>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-1>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-2>",
+                    "<https://id.registry.tellaria.example/baunit/B-106-3>",
+                    "<https://id.registry.tellaria.example/baunit/B-106>",
+                    "<https://id.registry.tellaria.example/baunit/B-107>",
+                    "<https://id.registry.tellaria.example/baunit/B-108>"
                   ]
                 },
                 "part1:LA_GroupParty-sharesShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-01>"
+                  ]
                 },
                 "part1:LA_GroupParty.type-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/G-01>"
+                  ]
                 },
                 "part1:LA_Party.civilStatus-codeShape": {
                   "nodes": []
@@ -2594,58 +2677,78 @@
                   "nodes": []
                 },
                 "part1:LA_Party.role-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/party/P-04>",
+                    "<https://id.registry.tellaria.example/party/P-12>",
+                    "<https://id.registry.tellaria.example/party/P-13>"
+                  ]
                 },
                 "part1:LA_Party.type-codeShape": {
                   "nodes": [
-                    "_:cbd3676192d4513b84x26",
-                    "_:cbd3676192d4513b84x27",
-                    "_:cbd3676192d4513b84x28",
-                    "_:cbd3676192d4513b84x29",
-                    "_:cbd3676192d4513b84x30",
-                    "_:cbd3676192d4513b84x31",
-                    "_:cbd3676192d4513b84x32",
-                    "_:cbd3676192d4513b84x33",
-                    "_:cbd3676192d4513b84x34",
-                    "_:cbd3676192d4513b84x35",
-                    "_:cbd3676192d4513b84x36",
-                    "_:cbd3676192d4513b84x37",
-                    "_:cbd3676192d4513b84x38",
-                    "_:cbd3676192d4513b84x39",
-                    "_:cbd3676192d4513b84x40",
-                    "_:cbd3676192d4513b84x41"
+                    "<https://id.registry.tellaria.example/party/G-01>",
+                    "<https://id.registry.tellaria.example/party/P-01>",
+                    "<https://id.registry.tellaria.example/party/P-02>",
+                    "<https://id.registry.tellaria.example/party/P-03>",
+                    "<https://id.registry.tellaria.example/party/P-04>",
+                    "<https://id.registry.tellaria.example/party/P-05>",
+                    "<https://id.registry.tellaria.example/party/P-06>",
+                    "<https://id.registry.tellaria.example/party/P-07>",
+                    "<https://id.registry.tellaria.example/party/P-08>",
+                    "<https://id.registry.tellaria.example/party/P-09>",
+                    "<https://id.registry.tellaria.example/party/P-10>",
+                    "<https://id.registry.tellaria.example/party/P-11>",
+                    "<https://id.registry.tellaria.example/party/P-12>",
+                    "<https://id.registry.tellaria.example/party/P-13>",
+                    "<https://id.registry.tellaria.example/party/P-14>",
+                    "<https://id.registry.tellaria.example/party/P-15>"
                   ]
                 },
                 "part1:LA_Responsibility.type-codeShape": {
                   "nodes": [
-                    "_:cbd3676192d4513b84x44"
+                    "<https://id.registry.tellaria.example/rrr/R-0011>"
                   ]
                 },
                 "part1:LA_Restriction.type-codeShape": {
                   "nodes": [
-                    "_:cbd3676192d4513b84x43",
-                    "_:cbd3676192d4513b84x54",
-                    "_:cbd3676192d4513b84x56",
-                    "_:cbd3676192d4513b84x57"
+                    "<https://id.registry.tellaria.example/rrr/R-0003>",
+                    "<https://id.registry.tellaria.example/rrr/R-0006>",
+                    "<https://id.registry.tellaria.example/rrr/R-0013>",
+                    "<https://id.registry.tellaria.example/rrr/R-0016>"
                   ]
                 },
                 "part1:LA_Right.type-codeShape": {
                   "nodes": [
-                    "_:cbd3676192d4513b84x42",
-                    "_:cbd3676192d4513b84x45",
-                    "_:cbd3676192d4513b84x46",
-                    "_:cbd3676192d4513b84x47",
-                    "_:cbd3676192d4513b84x48",
-                    "_:cbd3676192d4513b84x49",
-                    "_:cbd3676192d4513b84x50",
-                    "_:cbd3676192d4513b84x51",
-                    "_:cbd3676192d4513b84x52",
-                    "_:cbd3676192d4513b84x53",
-                    "_:cbd3676192d4513b84x55"
+                    "<https://id.registry.tellaria.example/rrr/R-0001>",
+                    "<https://id.registry.tellaria.example/rrr/R-0002>",
+                    "<https://id.registry.tellaria.example/rrr/R-0004>",
+                    "<https://id.registry.tellaria.example/rrr/R-0005>",
+                    "<https://id.registry.tellaria.example/rrr/R-0007>",
+                    "<https://id.registry.tellaria.example/rrr/R-0008>",
+                    "<https://id.registry.tellaria.example/rrr/R-0009>",
+                    "<https://id.registry.tellaria.example/rrr/R-0010>",
+                    "<https://id.registry.tellaria.example/rrr/R-0012>",
+                    "<https://id.registry.tellaria.example/rrr/R-0014>",
+                    "<https://id.registry.tellaria.example/rrr/R-0015>"
                   ]
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/source/D-1998-0007>",
+                    "<https://id.registry.tellaria.example/source/D-2004-0118>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0560>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0561>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0562>",
+                    "<https://id.registry.tellaria.example/source/D-2010-0563>",
+                    "<https://id.registry.tellaria.example/source/D-2012-0420>",
+                    "<https://id.registry.tellaria.example/source/D-2015-0101>",
+                    "<https://id.registry.tellaria.example/source/D-2018-0233>",
+                    "<https://id.registry.tellaria.example/source/D-2021-0310>",
+                    "<https://id.registry.tellaria.example/source/D-2027-0101>",
+                    "<https://id.registry.tellaria.example/source/D-2027-0240>",
+                    "<https://id.registry.tellaria.example/source/M-2018-0234>",
+                    "<https://id.registry.tellaria.example/source/M-2027-0102>",
+                    "<https://id.registry.tellaria.example/source/M-2027-0305>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
                   "nodes": []
@@ -2658,7 +2761,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: _:cbd3676192d4513b84x0,_:cbd3676192d4513b84x1,_:cbd3676192d4513b84x10,_:cbd3676192d4513b84x11,_:cbd3676192d4513b84x12,_:cbd3676192d4513b84x13,_:cbd3676192d4513b84x14,_:cbd3676192d4513b84x2,_:cbd3676192d4513b84x3,_:cbd3676192d4513b84x4,_:cbd3676192d4513b84x5,_:cbd3676192d4513b84x6,_:cbd3676192d4513b84x7,_:cbd3676192d4513b84x8,_:cbd3676192d4513b84x9\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: _:cbd3676192d4513b84x15,_:cbd3676192d4513b84x16,_:cbd3676192d4513b84x17,_:cbd3676192d4513b84x18,_:cbd3676192d4513b84x19,_:cbd3676192d4513b84x20,_:cbd3676192d4513b84x21,_:cbd3676192d4513b84x22,_:cbd3676192d4513b84x23,_:cbd3676192d4513b84x24,_:cbd3676192d4513b84x25\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: _:cbd3676192d4513b84x26,_:cbd3676192d4513b84x27,_:cbd3676192d4513b84x28,_:cbd3676192d4513b84x29,_:cbd3676192d4513b84x30,_:cbd3676192d4513b84x31,_:cbd3676192d4513b84x32,_:cbd3676192d4513b84x33,_:cbd3676192d4513b84x34,_:cbd3676192d4513b84x35,_:cbd3676192d4513b84x36,_:cbd3676192d4513b84x37,_:cbd3676192d4513b84x38,_:cbd3676192d4513b84x39,_:cbd3676192d4513b84x40,_:cbd3676192d4513b84x41\n - Shape part1:LA_Responsibility.type-codeShape: _:cbd3676192d4513b84x44\n - Shape part1:LA_Restriction.type-codeShape: _:cbd3676192d4513b84x43,_:cbd3676192d4513b84x54,_:cbd3676192d4513b84x56,_:cbd3676192d4513b84x57\n - Shape part1:LA_Right.type-codeShape: _:cbd3676192d4513b84x42,_:cbd3676192d4513b84x45,_:cbd3676192d4513b84x46,_:cbd3676192d4513b84x47,_:cbd3676192d4513b84x48,_:cbd3676192d4513b84x49,_:cbd3676192d4513b84x50,_:cbd3676192d4513b84x51,_:cbd3676192d4513b84x52,_:cbd3676192d4513b84x53,_:cbd3676192d4513b84x55\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.registry.tellaria.example/source/D-1998-0007>,<https://id.registry.tellaria.example/source/D-2004-0118>,<https://id.registry.tellaria.example/source/D-2010-0560>,<https://id.registry.tellaria.example/source/D-2010-0561>,<https://id.registry.tellaria.example/source/D-2010-0562>,<https://id.registry.tellaria.example/source/D-2010-0563>,<https://id.registry.tellaria.example/source/D-2012-0420>,<https://id.registry.tellaria.example/source/D-2015-0101>,<https://id.registry.tellaria.example/source/D-2018-0233>,<https://id.registry.tellaria.example/source/D-2021-0310>,<https://id.registry.tellaria.example/source/D-2027-0101>,<https://id.registry.tellaria.example/source/D-2027-0240>,<https://id.registry.tellaria.example/source/M-2018-0234>,<https://id.registry.tellaria.example/source/M-2027-0102>,<https://id.registry.tellaria.example/source/M-2027-0305>\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: <https://id.registry.tellaria.example/baunit/B-101>,<https://id.registry.tellaria.example/baunit/B-102>,<https://id.registry.tellaria.example/baunit/B-103>,<https://id.registry.tellaria.example/baunit/B-104>,<https://id.registry.tellaria.example/baunit/B-105>,<https://id.registry.tellaria.example/baunit/B-106-1>,<https://id.registry.tellaria.example/baunit/B-106-2>,<https://id.registry.tellaria.example/baunit/B-106-3>,<https://id.registry.tellaria.example/baunit/B-106>,<https://id.registry.tellaria.example/baunit/B-107>,<https://id.registry.tellaria.example/baunit/B-108>\n - Shape part1:LA_GroupParty-sharesShape: <https://id.registry.tellaria.example/party/G-01>\n - Shape part1:LA_GroupParty.type-codeShape: <https://id.registry.tellaria.example/party/G-01>\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: <https://id.registry.tellaria.example/party/P-04>,<https://id.registry.tellaria.example/party/P-12>,<https://id.registry.tellaria.example/party/P-13>\n - Shape part1:LA_Party.type-codeShape: <https://id.registry.tellaria.example/party/G-01>,<https://id.registry.tellaria.example/party/P-01>,<https://id.registry.tellaria.example/party/P-02>,<https://id.registry.tellaria.example/party/P-03>,<https://id.registry.tellaria.example/party/P-04>,<https://id.registry.tellaria.example/party/P-05>,<https://id.registry.tellaria.example/party/P-06>,<https://id.registry.tellaria.example/party/P-07>,<https://id.registry.tellaria.example/party/P-08>,<https://id.registry.tellaria.example/party/P-09>,<https://id.registry.tellaria.example/party/P-10>,<https://id.registry.tellaria.example/party/P-11>,<https://id.registry.tellaria.example/party/P-12>,<https://id.registry.tellaria.example/party/P-13>,<https://id.registry.tellaria.example/party/P-14>,<https://id.registry.tellaria.example/party/P-15>\n - Shape part1:LA_Responsibility.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0011>\n - Shape part1:LA_Restriction.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0003>,<https://id.registry.tellaria.example/rrr/R-0006>,<https://id.registry.tellaria.example/rrr/R-0013>,<https://id.registry.tellaria.example/rrr/R-0016>\n - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0001>,<https://id.registry.tellaria.example/rrr/R-0002>,<https://id.registry.tellaria.example/rrr/R-0004>,<https://id.registry.tellaria.example/rrr/R-0005>,<https://id.registry.tellaria.example/rrr/R-0007>,<https://id.registry.tellaria.example/rrr/R-0008>,<https://id.registry.tellaria.example/rrr/R-0009>,<https://id.registry.tellaria.example/rrr/R-0010>,<https://id.registry.tellaria.example/rrr/R-0012>,<https://id.registry.tellaria.example/rrr/R-0014>,<https://id.registry.tellaria.example/rrr/R-0015>\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.registry.tellaria.example/source/D-1998-0007>,<https://id.registry.tellaria.example/source/D-2004-0118>,<https://id.registry.tellaria.example/source/D-2010-0560>,<https://id.registry.tellaria.example/source/D-2010-0561>,<https://id.registry.tellaria.example/source/D-2010-0562>,<https://id.registry.tellaria.example/source/D-2010-0563>,<https://id.registry.tellaria.example/source/D-2012-0420>,<https://id.registry.tellaria.example/source/D-2015-0101>,<https://id.registry.tellaria.example/source/D-2018-0233>,<https://id.registry.tellaria.example/source/D-2021-0310>,<https://id.registry.tellaria.example/source/D-2027-0101>,<https://id.registry.tellaria.example/source/D-2027-0240>,<https://id.registry.tellaria.example/source/M-2018-0234>,<https://id.registry.tellaria.example/source/M-2027-0102>,<https://id.registry.tellaria.example/source/M-2027-0305>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2677,14 +2780,17 @@
                   "nodes": []
                 },
                 "part2:LA_Mortgage.type-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/rrr/R-0003>",
+                    "<https://id.registry.tellaria.example/rrr/R-0013>"
+                  ]
                 },
                 "part2:LA_SpatialSource.type-codeShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*\n - Shape part2:LA_Mortgage.type-codeShape: *none*\n - Shape part2:LA_SpatialSource.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*\n - Shape part2:LA_Mortgage.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0003>,<https://id.registry.tellaria.example/rrr/R-0013>\n - Shape part2:LA_SpatialSource.type-codeShape: *none*\n"
             }
           ]
         },
@@ -2736,7 +2842,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_11_1.ttl",
-              "size": 30,
+              "size": 598,
               "isError": false,
               "message": "Output Turtle example_11_1.ttl created"
             }
@@ -2760,7 +2866,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -2790,7 +2896,23 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-101>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-102>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-103>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-105>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-106>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-107>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-108>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-1>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-2>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-3>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -2806,7 +2928,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>,<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>,<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>,<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>,<https://id.cadastre.tellaria.example/spatialunit/A-101>,<https://id.cadastre.tellaria.example/spatialunit/A-102>,<https://id.cadastre.tellaria.example/spatialunit/A-103>,<https://id.cadastre.tellaria.example/spatialunit/A-104>,<https://id.cadastre.tellaria.example/spatialunit/A-105>,<https://id.cadastre.tellaria.example/spatialunit/A-106>,<https://id.cadastre.tellaria.example/spatialunit/A-107>,<https://id.cadastre.tellaria.example/spatialunit/A-108>,<https://id.cadastre.tellaria.example/spatialunit/U-106-1>,<https://id.cadastre.tellaria.example/spatialunit/U-106-2>,<https://id.cadastre.tellaria.example/spatialunit/U-106-3>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2822,7 +2944,19 @@
                   "nodes": []
                 },
                 "part1:LA_AreaValue.type-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-101>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-102>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-103>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-105>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-106>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-107>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-108>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-1>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-2>/part1:LA_SpatialUnit.area",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-3>/part1:LA_SpatialUnit.area"
+                  ]
                 },
                 "part1:LA_BAUnit.type-codeShape": {
                   "nodes": []
@@ -2855,10 +2989,27 @@
                   "nodes": []
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-101>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-102>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-103>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-105>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-106>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-107>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-108>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-1>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-2>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-3>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.surfaceRelation-codeShape": {
                   "nodes": []
@@ -2868,7 +3019,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: <https://id.cadastre.tellaria.example/spatialunit/A-101>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-102>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-103>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-104>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-105>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-106>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-107>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/A-108>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/U-106-1>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/U-106-2>/part1:LA_SpatialUnit.area,<https://id.cadastre.tellaria.example/spatialunit/U-106-3>/part1:LA_SpatialUnit.area\n - Shape part1:LA_BAUnit.type-codeShape: *none*\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>,<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>,<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>,<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: <https://id.cadastre.tellaria.example/spatialunit/A-101>,<https://id.cadastre.tellaria.example/spatialunit/A-102>,<https://id.cadastre.tellaria.example/spatialunit/A-103>,<https://id.cadastre.tellaria.example/spatialunit/A-104>,<https://id.cadastre.tellaria.example/spatialunit/A-105>,<https://id.cadastre.tellaria.example/spatialunit/A-106>,<https://id.cadastre.tellaria.example/spatialunit/A-107>,<https://id.cadastre.tellaria.example/spatialunit/A-108>,<https://id.cadastre.tellaria.example/spatialunit/U-106-1>,<https://id.cadastre.tellaria.example/spatialunit/U-106-2>,<https://id.cadastre.tellaria.example/spatialunit/U-106-3>\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -2882,21 +3033,21 @@
               "focusNodes": {
                 "part2:LA_LegalSpaceBuildingUnit.type-codeShape": {
                   "nodes": [
-                    "_:cbf397eaf04a03eddcx0",
-                    "_:cbf397eaf04a03eddcx1",
-                    "_:cbf397eaf04a03eddcx2"
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-1>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-2>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/U-106-3>"
                   ]
                 },
                 "part2:LA_LegalSpaceParcel.type-codeShape": {
                   "nodes": [
-                    "_:cbf397eaf04a03eddcx10",
-                    "_:cbf397eaf04a03eddcx3",
-                    "_:cbf397eaf04a03eddcx4",
-                    "_:cbf397eaf04a03eddcx5",
-                    "_:cbf397eaf04a03eddcx6",
-                    "_:cbf397eaf04a03eddcx7",
-                    "_:cbf397eaf04a03eddcx8",
-                    "_:cbf397eaf04a03eddcx9"
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-101>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-102>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-103>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-104>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-105>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-106>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-107>",
+                    "<https://id.cadastre.tellaria.example/spatialunit/A-108>"
                   ]
                 },
                 "part2:LA_Mortgage.type-codeShape": {
@@ -2904,15 +3055,15 @@
                 },
                 "part2:LA_SpatialSource.type-codeShape": {
                   "nodes": [
-                    "_:cbf397eaf04a03eddcx11",
-                    "_:cbf397eaf04a03eddcx12",
-                    "_:cbf397eaf04a03eddcx13",
-                    "_:cbf397eaf04a03eddcx14"
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>",
+                    "<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>"
                   ]
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: _:cbf397eaf04a03eddcx0,_:cbf397eaf04a03eddcx1,_:cbf397eaf04a03eddcx2\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: _:cbf397eaf04a03eddcx10,_:cbf397eaf04a03eddcx3,_:cbf397eaf04a03eddcx4,_:cbf397eaf04a03eddcx5,_:cbf397eaf04a03eddcx6,_:cbf397eaf04a03eddcx7,_:cbf397eaf04a03eddcx8,_:cbf397eaf04a03eddcx9\n - Shape part2:LA_Mortgage.type-codeShape: *none*\n - Shape part2:LA_SpatialSource.type-codeShape: _:cbf397eaf04a03eddcx11,_:cbf397eaf04a03eddcx12,_:cbf397eaf04a03eddcx13,_:cbf397eaf04a03eddcx14\n"
+              "message": "Focus nodes for _sources/vocabulary/part2/shapes.shacl:\n - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: <https://id.cadastre.tellaria.example/spatialunit/U-106-1>,<https://id.cadastre.tellaria.example/spatialunit/U-106-2>,<https://id.cadastre.tellaria.example/spatialunit/U-106-3>\n - Shape part2:LA_LegalSpaceParcel.type-codeShape: <https://id.cadastre.tellaria.example/spatialunit/A-101>,<https://id.cadastre.tellaria.example/spatialunit/A-102>,<https://id.cadastre.tellaria.example/spatialunit/A-103>,<https://id.cadastre.tellaria.example/spatialunit/A-104>,<https://id.cadastre.tellaria.example/spatialunit/A-105>,<https://id.cadastre.tellaria.example/spatialunit/A-106>,<https://id.cadastre.tellaria.example/spatialunit/A-107>,<https://id.cadastre.tellaria.example/spatialunit/A-108>\n - Shape part2:LA_Mortgage.type-codeShape: *none*\n - Shape part2:LA_SpatialSource.type-codeShape: <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>,<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>,<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>,<https://id.cadastre.tellaria.example/spatialsource/S-2027-0007>\n"
             }
           ]
         },
@@ -2938,7 +3089,7 @@
         "snippetIndex": 1,
         "language": "application/json"
       },
-      "result": false,
+      "result": true,
       "hasWarnings": false,
       "sections": [
         {
@@ -2964,7 +3115,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_12_1.ttl",
-              "size": 12,
+              "size": 94,
               "isError": false,
               "message": "Output Turtle example_12_1.ttl created"
             }
@@ -2988,7 +3139,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl\n - /github/workspace/_sources/vocabulary/part2/ontology.ttl"
             },
             {
               "op": "shacl-report",
@@ -3020,7 +3171,13 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
                 "geojson:FeatureShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.ashford.tellaria.example/baunit/HZ-01>",
+                    "<https://id.ashford.tellaria.example/decision/DEC-2027-11>",
+                    "<https://id.ashford.tellaria.example/permit/SUB-2027-03>",
+                    "<https://id.ashford.tellaria.example/restriction/HZ-01>",
+                    "<https://id.ashford.tellaria.example/zone/HZ-01>"
+                  ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
@@ -3036,67 +3193,22 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.ashford.tellaria.example/baunit/HZ-01>,<https://id.ashford.tellaria.example/decision/DEC-2027-11>,<https://id.ashford.tellaria.example/permit/SUB-2027-03>,<https://id.ashford.tellaria.example/restriction/HZ-01>,<https://id.ashford.tellaria.example/zone/HZ-01>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "graph": "@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms false ;\n    sh:result [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_AdministrativeSource.type <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision> ] ;\n            sh:resultMessage \"Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint _:cbfd9c9511d84e8e1ax6 ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_AdministrativeSource.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision> ],\n        [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_AdministrativeSource.type <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit> ] ;\n            sh:resultMessage \"Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint _:cbfd9c9511d84e8e1ax6 ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_AdministrativeSource.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit> ],\n        [ a sh:ValidationResult ;\n            sh:focusNode [ part1:LA_RRR.source <https://id.ashford.tellaria.example/decision/DEC-2027-11> ;\n                    part1:LA_RRR.unit <https://id.ashford.tellaria.example/baunit/HZ-01> ;\n                    part1:LA_Restriction.type <https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone> ] ;\n            sh:resultMessage \"Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it.\" ;\n            sh:resultSeverity sh:Violation ;\n            sh:sourceConstraint [ a sh:SPARQLConstraint ;\n                    sh:message \"Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it.\" ;\n                    sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;\n                    sh:select \"\"\"\n            SELECT $this ?value WHERE {\n                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.type> ?value .\n                FILTER NOT EXISTS {\n                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .\n                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> .\n                }\n                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType> . }\n            }\"\"\" ] ;\n            sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;\n            sh:sourceShape part1:LA_Restriction.type-codeShape ;\n            sh:value <https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone> ] .\n\n_:cbfd9c9511d84e8e1ax6 a sh:SPARQLConstraint ;\n    sh:message \"Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.\" ;\n    sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1/shapes> ;\n    sh:select \"\"\"\n            SELECT $this ?value WHERE {\n                $this <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type> ?value .\n                FILTER NOT EXISTS {\n                    ?value (skos:broader|skos:broadMatch|skos:exactMatch|skos:closeMatch)* ?c .\n                    ?c skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> .\n                }\n                FILTER NOT EXISTS { ?value skos:inScheme ?n . ?n prov:wasDerivedFrom <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType> . }\n            }\"\"\" .\n\n",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: 3 violations"
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb9de4db6de43c041cx1",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type-codeShape",
-              "sourceShapeDescription": "part1:LA_AdministrativeSource.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision>",
-              "resultMessage": "Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_AdministrativeSource.type-codeShape\n  Focus node: _:cb9de4db6de43c041cx1\n  Value: <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision>\n  Message: Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it."
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb9de4db6de43c041cx2",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_AdministrativeSource.type-codeShape",
-              "sourceShapeDescription": "part1:LA_AdministrativeSource.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit>",
-              "resultMessage": "Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_AdministrativeSource.type-codeShape\n  Focus node: _:cb9de4db6de43c041cx2\n  Value: <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit>\n  Message: Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it."
-            },
-            {
-              "op": "shacl-result",
-              "resultSeverity": "http://www.w3.org/ns/shacl#Violation",
-              "focusNode": "cb9de4db6de43c041cx4",
-              "resultPath": null,
-              "sourceConstraintComponent": "http://www.w3.org/ns/shacl#SPARQLConstraintComponent",
-              "sourceShape": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.type-codeShape",
-              "sourceShapeDescription": "part1:LA_Restriction.type-codeShape",
-              "value": "<https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone>",
-              "resultMessage": "Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it.",
-              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
-              "isError": true,
-              "severity": "error",
-              "message": "Violation (sh:SPARQLConstraintComponent):\n  Source shape: part1:LA_Restriction.type-codeShape\n  Focus node: _:cb9de4db6de43c041cx4\n  Value: <https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone>\n  Message: Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it."
+              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: no results"
             },
             {
               "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
               "focusNodes": {
                 "part1:LA_AdministrativeSource.type-codeShape": {
                   "nodes": [
-                    "_:cb9de4db6de43c041cx1",
-                    "_:cb9de4db6de43c041cx2"
+                    "<https://id.ashford.tellaria.example/decision/DEC-2027-11>",
+                    "<https://id.ashford.tellaria.example/permit/SUB-2027-03>"
                   ]
                 },
                 "part1:LA_AreaValue.type-codeShape": {
@@ -3104,7 +3216,7 @@
                 },
                 "part1:LA_BAUnit.type-codeShape": {
                   "nodes": [
-                    "_:cb9de4db6de43c041cx3"
+                    "<https://id.ashford.tellaria.example/baunit/HZ-01>"
                   ]
                 },
                 "part1:LA_GroupParty-sharesShape": {
@@ -3130,17 +3242,22 @@
                 },
                 "part1:LA_Restriction.type-codeShape": {
                   "nodes": [
-                    "_:cb9de4db6de43c041cx4"
+                    "<https://id.ashford.tellaria.example/restriction/HZ-01>"
                   ]
                 },
                 "part1:LA_Right.type-codeShape": {
                   "nodes": []
                 },
                 "part1:LA_Source.availabilityStatus-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.ashford.tellaria.example/decision/DEC-2027-11>",
+                    "<https://id.ashford.tellaria.example/permit/SUB-2027-03>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.dimension-codeShape": {
-                  "nodes": []
+                  "nodes": [
+                    "<https://id.ashford.tellaria.example/zone/HZ-01>"
+                  ]
                 },
                 "part1:LA_SpatialUnit.surfaceRelation-codeShape": {
                   "nodes": []
@@ -3150,7 +3267,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb9de4db6de43c041cx1,_:cb9de4db6de43c041cx2\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: _:cb9de4db6de43c041cx3\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: _:cb9de4db6de43c041cx4\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.ashford.tellaria.example/decision/DEC-2027-11>,<https://id.ashford.tellaria.example/permit/SUB-2027-03>\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: <https://id.ashford.tellaria.example/baunit/HZ-01>\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: <https://id.ashford.tellaria.example/restriction/HZ-01>\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.ashford.tellaria.example/decision/DEC-2027-11>,<https://id.ashford.tellaria.example/permit/SUB-2027-03>\n - Shape part1:LA_SpatialUnit.dimension-codeShape: <https://id.ashford.tellaria.example/zone/HZ-01>\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -3197,7 +3314,7 @@
   "hasWarnings": false,
   "counts": {
     "total": 13,
-    "passed": 7,
-    "failed": 6
+    "passed": 13,
+    "failed": 0
   }
 }

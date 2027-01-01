@@ -1,22 +1,22 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_GroupParty",
-  "id": "https://id.registry.tellaria.example/party/G-98",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/party/G-98",
+  "@type": [
+    "Feature",
+    "LA_GroupParty"
+  ],
   "properties": {
-    "pID": {
+    "LA_Party.pID": {
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "G-98"
     },
-    "groupID": {
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group",
+    "LA_GroupParty.groupID": {
       "namespace": "https://id.registry.tellaria.example/group/",
       "localId": "G-98"
     },
-    "groupType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#family",
-    "parties": [
+    "LA_GroupParty.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_GroupPartyType#family",
+    "LA_GroupParty.parties": [
       {
         "LA_PartyMember.party": "https://id.registry.tellaria.example/party/P-02",
         "LA_PartyMember.share": {
@@ -32,7 +32,6 @@
         }
       }
     ],
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233",
-    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group"
+    "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233"
   }
 }

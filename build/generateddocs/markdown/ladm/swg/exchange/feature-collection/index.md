@@ -15,14 +15,14 @@ that ended carries `endLifespanVersion` and `endEvent`; a new object or version 
 
 ### Semantic uplift
 
-The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type`, and some names (`type`, `source`, `name`, `unit`, `quality`, and `party` and `share` of
-group members) mean different things in different classes. A `jq` step in `semantic-uplift.yaml`
-therefore qualifies these names by their UML owner class inside `properties` (for example `type` of an
-LA_Right becomes `LA_Right.type`) before the JSON-LD context is applied. This lets one context serve
-collections that mix parties, BAUnits, RRRs and sources. Area and volume values use `areaType` and
-`volumeType`. Clients that turn this JSON into RDF must run the
-same step; it is published with the block.
+Before the JSON-LD context is applied, a `jq` step in `semantic-uplift.yaml` replaces every LADM property
+name inside `properties` by its name qualified with the UML owner class (for example `share` of an LA_Right
+becomes `LA_RRR.share`, `type` becomes `LA_Right.type`), and turns `id`, `type` and `featureType` into
+`@id` and `@type`. The JSON keeps the ISO 19152 names; only the RDF conversion sees the qualified ones.
+This avoids two problems: JSON-FG maps `type` to `@type`, which clashes with the LADM attributes called
+`type`; and names such as `source` or `unit` mean different things in different classes, which would
+break one context for collections of mixed classes. Clients that turn this JSON into RDF must run the
+same step; it is published with the block. Area and volume values use `areaType` and `volumeType`.
 
 ## Schema
 
@@ -118,18 +118,74 @@ Links to the schema:
     "LA_Party": "part1:LA_Party",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_Party.pID": "part1:LA_Party.pID",
     "LA_Party.type": {
       "@id": "part1:LA_Party.type",
       "@type": "@id"
     },
     "LA_Party.name": "part1:LA_Party.name",
+    "LA_Party.extPID": "part1:LA_Party.extPID",
+    "LA_Party.role": {
+      "@id": "part1:LA_Party.role",
+      "@type": "@id"
+    },
+    "LA_Party.humanSex": {
+      "@id": "part1:LA_Party.humanSex",
+      "@type": "@id"
+    },
+    "LA_Party.civilStatus": {
+      "@id": "part1:LA_Party.civilStatus",
+      "@type": "@id"
+    },
+    "LA_Party.photo": {
+      "@id": "part1:LA_Party.photo",
+      "@type": "@id"
+    },
+    "LA_Party.fingerPrint": {
+      "@id": "part1:LA_Party.fingerPrint",
+      "@type": "@id"
+    },
+    "LA_Party.signature": {
+      "@id": "part1:LA_Party.signature",
+      "@type": "@id"
+    },
     "LA_Party.unit": {
       "@id": "part1:LA_Party.unit",
       "@type": "@id"
     },
-    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
+    "VersionedObject.beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "VersionedObject.beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.source": "part1:VersionedObject.source",
+    "VersionedObject.derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
     "LA_GroupParty": "part1:LA_GroupParty",
+    "LA_PartyMember": "part1:LA_PartyMember",
     "numerator": "part1:Fraction.numerator",
     "denominator": "part1:Fraction.denominator",
     "LA_PartyMember.party": {
@@ -137,17 +193,41 @@ Links to the schema:
       "@type": "@id"
     },
     "LA_PartyMember.share": "part1:LA_PartyMember.share",
+    "LA_GroupParty.groupID": "part1:LA_GroupParty.groupID",
+    "LA_GroupParty.parties": "part1:LA_GroupParty.parties",
+    "LA_GroupParty.type": {
+      "@id": "part1:LA_GroupParty.type",
+      "@type": "@id"
+    },
     "LA_BAUnit": "part1:LA_BAUnit",
+    "LA_BAUnit.uID": "part1:LA_BAUnit.uID",
+    "LA_BAUnit.name": "part1:LA_BAUnit.name",
     "LA_BAUnit.type": {
       "@id": "part1:LA_BAUnit.type",
       "@type": "@id"
     },
-    "LA_BAUnit.name": "part1:LA_BAUnit.name",
+    "LA_BAUnit.su": {
+      "@id": "part1:LA_BAUnit.su",
+      "@type": "@id"
+    },
+    "LA_BAUnit.rrr": {
+      "@id": "part1:LA_BAUnit.rrr",
+      "@type": "@id"
+    },
     "LA_BAUnit.source": {
       "@id": "part1:LA_BAUnit.source",
       "@type": "@id"
     },
     "LA_RRR": "part1:LA_RRR",
+    "LA_RRR.rID": "part1:LA_RRR.rID",
+    "LA_RRR.description": "part1:LA_RRR.description",
+    "LA_RRR.share": "part1:LA_RRR.share",
+    "LA_RRR.shareCheck": "part1:LA_RRR.shareCheck",
+    "LA_RRR.timeSpec": "part1:LA_RRR.timeSpec",
+    "LA_RRR.party": {
+      "@id": "part1:LA_RRR.party",
+      "@type": "@id"
+    },
     "LA_RRR.unit": {
       "@id": "part1:LA_RRR.unit",
       "@type": "@id"
@@ -166,20 +246,67 @@ Links to the schema:
       "@id": "part1:LA_Restriction.type",
       "@type": "@id"
     },
+    "LA_Restriction.partyRequired": "part1:LA_Restriction.partyRequired",
     "LA_Mortgage": "part2:LA_Mortgage",
     "value": "rdf:value",
     "currency": "schema:currency",
+    "LA_Mortgage.amount": "part2:LA_Mortgage.amount",
+    "LA_Mortgage.interestRate": "part2:LA_Mortgage.interestRate",
+    "LA_Mortgage.ranking": "part2:LA_Mortgage.ranking",
+    "LA_Mortgage.right": {
+      "@id": "part2:LA_Mortgage.right",
+      "@type": "@id"
+    },
+    "LA_Mortgage.type": {
+      "@id": "part2:LA_Mortgage.type",
+      "@type": "@id"
+    },
     "LA_Responsibility": "part1:LA_Responsibility",
     "LA_Responsibility.type": {
       "@id": "part1:LA_Responsibility.type",
       "@type": "@id"
     },
     "LA_Source": "part1:LA_Source",
+    "LA_Source.sID": "part1:LA_Source.sID",
+    "LA_Source.availabilityStatus": {
+      "@id": "part1:LA_Source.availabilityStatus",
+      "@type": "@id"
+    },
+    "LA_Source.submission": {
+      "@id": "part1:LA_Source.submission",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.acceptance": {
+      "@id": "part1:LA_Source.acceptance",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.recordation": {
+      "@id": "part1:LA_Source.recordation",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.lifeSpanStamp": {
+      "@id": "part1:LA_Source.lifeSpanStamp",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.maintype": "part1:LA_Source.maintype",
+    "LA_Source.extArchiveID": {
+      "@id": "part1:LA_Source.extArchiveID",
+      "@type": "@id"
+    },
     "LA_Source.quality": "part1:LA_Source.quality",
     "LA_Source.source": "part1:LA_Source.source",
     "LA_AdministrativeSource": "part1:LA_AdministrativeSource",
     "LA_AdministrativeSource.type": {
       "@id": "part1:LA_AdministrativeSource.type",
+      "@type": "@id"
+    },
+    "LA_AdministrativeSource.text": {
+      "@id": "part1:LA_AdministrativeSource.text",
+      "@type": "@id"
+    },
+    "LA_AdministrativeSource.rootOfTitle": "part1:LA_AdministrativeSource.rootOfTitle",
+    "LA_AdministrativeSource.conveyancer": {
+      "@id": "part1:LA_AdministrativeSource.conveyancer",
       "@type": "@id"
     },
     "LA_SpatialSource": "part2:LA_SpatialSource",
@@ -198,6 +325,26 @@ Links to the schema:
       "@id": "part1:LA_VolumeValue.type",
       "@type": "@id"
     },
+    "LA_SpatialUnit.suID": "part1:LA_SpatialUnit.suID",
+    "LA_SpatialUnit.label": "part1:LA_SpatialUnit.label",
+    "LA_SpatialUnit.area": "part1:LA_SpatialUnit.area",
+    "LA_SpatialUnit.volume": "part1:LA_SpatialUnit.volume",
+    "LA_SpatialUnit.dimension": {
+      "@id": "part1:LA_SpatialUnit.dimension",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.surfaceRelation": {
+      "@id": "part1:LA_SpatialUnit.surfaceRelation",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.extAddressID": {
+      "@id": "part1:LA_SpatialUnit.extAddressID",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.level": {
+      "@id": "part1:LA_SpatialUnit.level",
+      "@type": "@id"
+    },
     "LA_LegalSpaceParcel": "part2:LA_LegalSpaceParcel",
     "LA_LegalSpaceParcel.type": {
       "@id": "part2:LA_LegalSpaceParcel.type",
@@ -206,6 +353,10 @@ Links to the schema:
     "LA_LegalSpaceBuildingUnit": "part2:LA_LegalSpaceBuildingUnit",
     "LA_LegalSpaceBuildingUnit.type": {
       "@id": "part2:LA_LegalSpaceBuildingUnit.type",
+      "@type": "@id"
+    },
+    "LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID": {
+      "@id": "part2:LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID",
       "@type": "@id"
     },
     "geojson": "https://purl.org/geojson/vocab#",

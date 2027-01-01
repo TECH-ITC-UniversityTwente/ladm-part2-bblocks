@@ -48,25 +48,24 @@ Profile of `ogc.ladm.swg.administrative.administrative-source` for Tellaria, the
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_AdministrativeSource",
-  "id": "https://id.registry.tellaria.example/source/D-2018-0233",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/source/D-2018-0233",
+  "@type": [
+    "Feature",
+    "LA_AdministrativeSource"
+  ],
   "properties": {
-    "sID": {
+    "LA_Source.sID": {
       "namespace": "https://id.registry.tellaria.example/source/",
       "localId": "D-2018-0233"
     },
-    "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-    "acceptance": "2018-06-12T09:00:00Z",
-    "recordation": "2018-06-12T09:00:00Z",
-    "maintype": "documentDigital",
-    "conveyancer": [
+    "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed",
+    "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+    "LA_Source.acceptance": "2018-06-12T09:00:00Z",
+    "LA_Source.recordation": "2018-06-12T09:00:00Z",
+    "LA_Source.maintype": "documentDigital",
+    "LA_AdministrativeSource.conveyancer": [
       "https://id.registry.tellaria.example/party/P-12"
-    ],
-    "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed"
+    ]
   }
 }
 ```
@@ -212,11 +211,46 @@ Links to the schema:
     "LA_Source": "part1:LA_Source",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_Source.sID": "part1:LA_Source.sID",
+    "LA_Source.availabilityStatus": {
+      "@id": "part1:LA_Source.availabilityStatus",
+      "@type": "@id"
+    },
+    "LA_Source.submission": {
+      "@id": "part1:LA_Source.submission",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.acceptance": {
+      "@id": "part1:LA_Source.acceptance",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.recordation": {
+      "@id": "part1:LA_Source.recordation",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.lifeSpanStamp": {
+      "@id": "part1:LA_Source.lifeSpanStamp",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.maintype": "part1:LA_Source.maintype",
+    "LA_Source.extArchiveID": {
+      "@id": "part1:LA_Source.extArchiveID",
+      "@type": "@id"
+    },
     "LA_Source.quality": "part1:LA_Source.quality",
     "LA_Source.source": "part1:LA_Source.source",
     "LA_AdministrativeSource": "part1:LA_AdministrativeSource",
     "LA_AdministrativeSource.type": {
       "@id": "part1:LA_AdministrativeSource.type",
+      "@type": "@id"
+    },
+    "LA_AdministrativeSource.text": {
+      "@id": "part1:LA_AdministrativeSource.text",
+      "@type": "@id"
+    },
+    "LA_AdministrativeSource.rootOfTitle": "part1:LA_AdministrativeSource.rootOfTitle",
+    "LA_AdministrativeSource.conveyancer": {
+      "@id": "part1:LA_AdministrativeSource.conveyancer",
       "@type": "@id"
     },
     "geojson": "https://purl.org/geojson/vocab#",
@@ -230,41 +264,6 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
-    "sID": "part1:LA_Source.sID",
-    "availabilityStatus": {
-      "@id": "part1:LA_Source.availabilityStatus",
-      "@type": "@id"
-    },
-    "submission": {
-      "@id": "part1:LA_Source.submission",
-      "@type": "xsd:dateTime"
-    },
-    "acceptance": {
-      "@id": "part1:LA_Source.acceptance",
-      "@type": "xsd:dateTime"
-    },
-    "recordation": {
-      "@id": "part1:LA_Source.recordation",
-      "@type": "xsd:dateTime"
-    },
-    "lifeSpanStamp": {
-      "@id": "part1:LA_Source.lifeSpanStamp",
-      "@type": "xsd:dateTime"
-    },
-    "maintype": "part1:LA_Source.maintype",
-    "extArchiveID": {
-      "@id": "part1:LA_Source.extArchiveID",
-      "@type": "@id"
-    },
-    "text": {
-      "@id": "part1:LA_AdministrativeSource.text",
-      "@type": "@id"
-    },
-    "rootOfTitle": "part1:LA_AdministrativeSource.rootOfTitle",
-    "conveyancer": {
-      "@id": "part1:LA_AdministrativeSource.conveyancer",
-      "@type": "@id"
-    },
     "@version": 1.1
   }
 }

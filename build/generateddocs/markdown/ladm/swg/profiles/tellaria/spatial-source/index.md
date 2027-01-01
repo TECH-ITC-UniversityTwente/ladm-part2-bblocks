@@ -45,22 +45,21 @@ Profile of `ogc.ladm.swg.survey.spatial-source` for Tellaria, the fictional juri
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_SpatialSource",
-  "id": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
+  "@type": [
+    "Feature",
+    "LA_SpatialSource"
+  ],
   "properties": {
-    "sID": {
+    "LA_Source.sID": {
       "namespace": "https://id.cadastre.tellaria.example/spatialsource/",
       "localId": "S-2027-0007"
     },
-    "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-    "acceptance": "2027-06-20T09:00:00Z",
-    "recordation": "2027-06-20T09:00:00Z",
-    "submission": "2027-06-02T09:00:00Z",
-    "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile"
+    "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile",
+    "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+    "LA_Source.acceptance": "2027-06-20T09:00:00Z",
+    "LA_Source.recordation": "2027-06-20T09:00:00Z",
+    "LA_Source.submission": "2027-06-02T09:00:00Z"
   }
 }
 ```
@@ -206,6 +205,32 @@ Links to the schema:
     "LA_Source": "part1:LA_Source",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_Source.sID": "part1:LA_Source.sID",
+    "LA_Source.availabilityStatus": {
+      "@id": "part1:LA_Source.availabilityStatus",
+      "@type": "@id"
+    },
+    "LA_Source.submission": {
+      "@id": "part1:LA_Source.submission",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.acceptance": {
+      "@id": "part1:LA_Source.acceptance",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.recordation": {
+      "@id": "part1:LA_Source.recordation",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.lifeSpanStamp": {
+      "@id": "part1:LA_Source.lifeSpanStamp",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.maintype": "part1:LA_Source.maintype",
+    "LA_Source.extArchiveID": {
+      "@id": "part1:LA_Source.extArchiveID",
+      "@type": "@id"
+    },
     "LA_Source.quality": "part1:LA_Source.quality",
     "LA_Source.source": "part1:LA_Source.source",
     "LA_SpatialSource": "part2:LA_SpatialSource",
@@ -224,32 +249,6 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
-    "sID": "part1:LA_Source.sID",
-    "availabilityStatus": {
-      "@id": "part1:LA_Source.availabilityStatus",
-      "@type": "@id"
-    },
-    "submission": {
-      "@id": "part1:LA_Source.submission",
-      "@type": "xsd:dateTime"
-    },
-    "acceptance": {
-      "@id": "part1:LA_Source.acceptance",
-      "@type": "xsd:dateTime"
-    },
-    "recordation": {
-      "@id": "part1:LA_Source.recordation",
-      "@type": "xsd:dateTime"
-    },
-    "lifeSpanStamp": {
-      "@id": "part1:LA_Source.lifeSpanStamp",
-      "@type": "xsd:dateTime"
-    },
-    "maintype": "part1:LA_Source.maintype",
-    "extArchiveID": {
-      "@id": "part1:LA_Source.extArchiveID",
-      "@type": "@id"
-    },
     "@version": 1.1
   }
 }

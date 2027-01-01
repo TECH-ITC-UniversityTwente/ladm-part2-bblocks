@@ -51,27 +51,26 @@ Profile of `ogc.ladm.swg.administrative.restriction` for Tellaria, the fictional
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_Restriction",
-  "id": "https://id.registry.tellaria.example/rrr/R-0006",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/rrr/R-0006",
+  "@type": [
+    "Feature",
+    "LA_Restriction"
+  ],
   "properties": {
-    "rID": {
+    "LA_RRR.rID": {
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0006"
     },
-    "description": "Right of way along the footpath to A-105",
-    "partyRequired": true,
-    "party": "https://id.registry.tellaria.example/party/P-15",
-    "beginLifespanVersion": "2004-03-08T11:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118",
+    "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude",
+    "LA_RRR.description": "Right of way along the footpath to A-105",
+    "LA_Restriction.partyRequired": true,
+    "LA_RRR.party": "https://id.registry.tellaria.example/party/P-15",
+    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-104",
     "LA_RRR.source": [
       "https://id.registry.tellaria.example/source/D-2004-0118"
     ],
-    "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude",
-    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-104"
+    "VersionedObject.beginLifespanVersion": "2004-03-08T11:00:00Z",
+    "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118"
   }
 }
 ```
@@ -223,6 +222,15 @@ Links to the schema:
     "localId": "part1:Oid.localId",
     "numerator": "part1:Fraction.numerator",
     "denominator": "part1:Fraction.denominator",
+    "LA_RRR.rID": "part1:LA_RRR.rID",
+    "LA_RRR.description": "part1:LA_RRR.description",
+    "LA_RRR.share": "part1:LA_RRR.share",
+    "LA_RRR.shareCheck": "part1:LA_RRR.shareCheck",
+    "LA_RRR.timeSpec": "part1:LA_RRR.timeSpec",
+    "LA_RRR.party": {
+      "@id": "part1:LA_RRR.party",
+      "@type": "@id"
+    },
     "LA_RRR.unit": {
       "@id": "part1:LA_RRR.unit",
       "@type": "@id"
@@ -236,8 +244,38 @@ Links to the schema:
       "@id": "part1:LA_Restriction.type",
       "@type": "@id"
     },
-    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "LA_Restriction.partyRequired": "part1:LA_Restriction.partyRequired",
     "VersionedObject": "part1:VersionedObject",
+    "VersionedObject.beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "VersionedObject.beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.source": "part1:VersionedObject.source",
+    "VersionedObject.derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
@@ -249,45 +287,6 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
-    "beginLifespanVersion": {
-      "@id": "part1:VersionedObject.beginLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endLifespanVersion": {
-      "@id": "part1:VersionedObject.endLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "beginRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "responsibleParty": "part1:VersionedObject.source",
-    "beginEvent": {
-      "@id": "part1:VersionedObject.beginEvent",
-      "@type": "@id"
-    },
-    "endEvent": {
-      "@id": "part1:VersionedObject.endEvent",
-      "@type": "@id"
-    },
-    "derivedFrom": {
-      "@id": "prov:wasDerivedFrom",
-      "@type": "@id"
-    },
-    "rID": "part1:LA_RRR.rID",
-    "description": "part1:LA_RRR.description",
-    "share": "part1:LA_RRR.share",
-    "shareCheck": "part1:LA_RRR.shareCheck",
-    "timeSpec": "part1:LA_RRR.timeSpec",
-    "party": {
-      "@id": "part1:LA_RRR.party",
-      "@type": "@id"
-    },
-    "partyRequired": "part1:LA_Restriction.partyRequired",
     "@version": 1.1
   }
 }

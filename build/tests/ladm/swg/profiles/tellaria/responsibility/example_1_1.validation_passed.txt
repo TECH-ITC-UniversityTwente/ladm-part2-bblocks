@@ -12,6 +12,7 @@ Validation passed
 
 === SHACL ===
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
 Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
@@ -22,14 +23,7 @@ Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/fea
  - Shape geojson:GeometryShape: *none*
  - Shape geojson:LinkShape: *none*
 
-Validation result for _sources/vocabulary/part1/shapes.shacl: 1 violation
-
-** Validation error **
-Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Responsibility.type-codeShape
-  Focus node: <https://id.registry.tellaria.example/rrr/R-0011>
-  Value: <https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance>
-  Message: Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it.
+Validation result for _sources/vocabulary/part1/shapes.shacl: no results
 Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_AdministrativeSource.type-codeShape: *none*
  - Shape part1:LA_AreaValue.type-codeShape: *none*

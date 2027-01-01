@@ -1,59 +1,57 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/context.jsonld",
-  "type": "FeatureCollection",
+  "@type": "FeatureCollection",
   "features": [
     {
-      "type": "Feature",
-      "featureType": "LA_AdministrativeSource",
-      "id": "https://id.registry.tellaria.example/source/M-2027-0102",
-      "geometry": null,
-      "place": null,
-      "time": null,
+      "@id": "https://id.registry.tellaria.example/source/M-2027-0102",
+      "@type": [
+        "Feature",
+        "LA_AdministrativeSource"
+      ],
       "properties": {
-        "sID": {
+        "LA_Source.sID": {
           "namespace": "https://id.registry.tellaria.example/source/",
           "localId": "M-2027-0102"
         },
-        "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-        "acceptance": "2027-03-15T10:30:00Z",
-        "recordation": "2027-03-15T10:30:00Z",
-        "maintype": "documentDigital",
-        "conveyancer": [
+        "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#mortgage",
+        "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+        "LA_Source.acceptance": "2027-03-15T10:30:00Z",
+        "LA_Source.recordation": "2027-03-15T10:30:00Z",
+        "LA_Source.maintype": "documentDigital",
+        "LA_AdministrativeSource.conveyancer": [
           "https://id.registry.tellaria.example/party/P-12"
-        ],
-        "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#mortgage"
+        ]
       }
     },
     {
-      "type": "Feature",
-      "featureType": "LA_Mortgage",
-      "id": "https://id.registry.tellaria.example/rrr/R-0013",
-      "geometry": null,
-      "place": null,
-      "time": null,
+      "@id": "https://id.registry.tellaria.example/rrr/R-0013",
+      "@type": [
+        "Feature",
+        "LA_Mortgage"
+      ],
       "properties": {
-        "rID": {
+        "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
           "localId": "R-0013"
         },
-        "amount": {
+        "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage",
+        "LA_Mortgage.amount": {
           "value": 310000,
           "currency": "EUR"
         },
-        "interestRate": 3.4,
-        "ranking": 1,
-        "mortgageType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#linear",
-        "right": [
+        "LA_Mortgage.interestRate": 3.4,
+        "LA_Mortgage.ranking": 1,
+        "LA_Mortgage.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#linear",
+        "LA_Mortgage.right": [
           "https://id.registry.tellaria.example/rrr/R-0012"
         ],
-        "party": "https://id.registry.tellaria.example/party/P-04",
-        "beginLifespanVersion": "2027-03-15T10:30:00Z",
-        "beginEvent": "https://id.registry.tellaria.example/source/M-2027-0102",
+        "LA_RRR.party": "https://id.registry.tellaria.example/party/P-04",
+        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-101",
         "LA_RRR.source": [
           "https://id.registry.tellaria.example/source/M-2027-0102"
         ],
-        "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage",
-        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-101"
+        "VersionedObject.beginLifespanVersion": "2027-03-15T10:30:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/M-2027-0102"
       }
     }
   ]

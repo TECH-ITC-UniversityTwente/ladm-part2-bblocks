@@ -15,12 +15,13 @@ allOf:
         extPhysicalBuildingUnitID:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
           description: The physical building unit, usually held by another steward.
-          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID
-          x-jsonld-type: '@id'
 x-jsonld-extra-terms:
   LA_LegalSpaceBuildingUnit: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_LegalSpaceBuildingUnit
   LA_LegalSpaceBuildingUnit.type:
     x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_LegalSpaceBuildingUnit.type
+    x-jsonld-type: '@id'
+  LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID
     x-jsonld-type: '@id'
 x-jsonld-prefixes:
   part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#

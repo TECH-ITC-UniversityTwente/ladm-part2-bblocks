@@ -48,24 +48,23 @@ Profile of `ogc.ladm.swg.administrative.baunit` for Tellaria, the fictional juri
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_BAUnit",
-  "id": "https://id.registry.tellaria.example/baunit/B-102",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/baunit/B-102",
+  "@type": [
+    "Feature",
+    "LA_BAUnit"
+  ],
   "properties": {
-    "uID": {
+    "LA_BAUnit.uID": {
       "namespace": "https://id.registry.tellaria.example/baunit/",
       "localId": "B-102"
     },
-    "su": [
+    "LA_BAUnit.name": "3 Mill Lane",
+    "LA_BAUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit",
+    "LA_BAUnit.su": [
       "https://id.cadastre.tellaria.example/spatialunit/A-102/v/1"
     ],
-    "beginLifespanVersion": "1998-05-14T09:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-1998-0007",
-    "LA_BAUnit.name": "3 Mill Lane",
-    "LA_BAUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit"
+    "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
+    "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-1998-0007"
   }
 }
 ```
@@ -217,17 +216,55 @@ Links to the schema:
     "LA_BAUnit": "part1:LA_BAUnit",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_BAUnit.uID": "part1:LA_BAUnit.uID",
+    "LA_BAUnit.name": "part1:LA_BAUnit.name",
     "LA_BAUnit.type": {
       "@id": "part1:LA_BAUnit.type",
       "@type": "@id"
     },
-    "LA_BAUnit.name": "part1:LA_BAUnit.name",
+    "LA_BAUnit.su": {
+      "@id": "part1:LA_BAUnit.su",
+      "@type": "@id"
+    },
+    "LA_BAUnit.rrr": {
+      "@id": "part1:LA_BAUnit.rrr",
+      "@type": "@id"
+    },
     "LA_BAUnit.source": {
       "@id": "part1:LA_BAUnit.source",
       "@type": "@id"
     },
-    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
+    "VersionedObject.beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "VersionedObject.beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.source": "part1:VersionedObject.source",
+    "VersionedObject.derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
@@ -239,44 +276,6 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
-    "beginLifespanVersion": {
-      "@id": "part1:VersionedObject.beginLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endLifespanVersion": {
-      "@id": "part1:VersionedObject.endLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "beginRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "responsibleParty": "part1:VersionedObject.source",
-    "beginEvent": {
-      "@id": "part1:VersionedObject.beginEvent",
-      "@type": "@id"
-    },
-    "endEvent": {
-      "@id": "part1:VersionedObject.endEvent",
-      "@type": "@id"
-    },
-    "derivedFrom": {
-      "@id": "prov:wasDerivedFrom",
-      "@type": "@id"
-    },
-    "uID": "part1:LA_BAUnit.uID",
-    "su": {
-      "@id": "part1:LA_BAUnit.su",
-      "@type": "@id"
-    },
-    "rrr": {
-      "@id": "part1:LA_BAUnit.rrr",
-      "@type": "@id"
-    },
     "@version": 1.1
   }
 }

@@ -1,27 +1,26 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_Right",
-  "id": "https://id.registry.tellaria.example/rrr/R-0008",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/rrr/R-0008",
+  "@type": [
+    "Feature",
+    "LA_Right"
+  ],
   "properties": {
-    "rID": {
+    "LA_RRR.rID": {
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0008"
     },
-    "share": {
+    "LA_Right.type": "https://defs.tellaria.example/codelist/LA_RightType/apartmentRight",
+    "LA_RRR.share": {
       "numerator": 1,
       "denominator": 1
     },
-    "shareCheck": true,
-    "party": "https://id.registry.tellaria.example/party/P-09",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2010-0561",
+    "LA_RRR.shareCheck": true,
+    "LA_RRR.party": "https://id.registry.tellaria.example/party/P-09",
+    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-106-1",
     "LA_RRR.source": [
       "https://id.registry.tellaria.example/source/D-2010-0561"
     ],
-    "LA_Right.type": "https://defs.tellaria.example/codelist/LA_RightType/apartmentRight",
-    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-106-1"
+    "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2010-0561"
   }
 }

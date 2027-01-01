@@ -1,11 +1,21 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_SpatialUnit",
-  "id": "https://id.ashford.tellaria.example/zone/HZ-01",
-  "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-  "place": {
-    "type": "Polygon",
+  "@id": "https://id.ashford.tellaria.example/zone/HZ-01",
+  "@type": [
+    "Feature",
+    "LA_SpatialUnit"
+  ],
+  "properties": {
+    "LA_SpatialUnit.suID": {
+      "namespace": "https://id.ashford.tellaria.example/zone/",
+      "localId": "HZ-01"
+    },
+    "LA_SpatialUnit.label": "Mill Lane heritage zone",
+    "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+    "VersionedObject.beginLifespanVersion": "2027-11-01T09:00:00Z",
+    "VersionedObject.beginEvent": "https://id.ashford.tellaria.example/decision/DEC-2027-11"
+  },
+  "dct:spatial": {
     "coordinates": [
       [
         [
@@ -29,18 +39,7 @@
           5799998
         ]
       ]
-    ]
-  },
-  "geometry": null,
-  "time": null,
-  "properties": {
-    "suID": {
-      "namespace": "https://id.ashford.tellaria.example/zone/",
-      "localId": "HZ-01"
-    },
-    "label": "Mill Lane heritage zone",
-    "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-    "beginLifespanVersion": "2027-11-01T09:00:00Z",
-    "beginEvent": "https://id.ashford.tellaria.example/decision/DEC-2027-11"
+    ],
+    "@type": "Polygon"
   }
 }

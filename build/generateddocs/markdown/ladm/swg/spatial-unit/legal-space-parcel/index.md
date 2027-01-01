@@ -15,14 +15,14 @@ Code values are concept URIs; labels are looked up from the code list.
 
 ### Semantic uplift
 
-The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type`, and some names (`type`, `source`, `name`, `unit`, `quality`, and `party` and `share` of
-group members) mean different things in different classes. A `jq` step in `semantic-uplift.yaml`
-therefore qualifies these names by their UML owner class inside `properties` (for example `type` of an
-LA_Right becomes `LA_Right.type`) before the JSON-LD context is applied. This lets one context serve
-collections that mix parties, BAUnits, RRRs and sources. Area and volume values use `areaType` and
-`volumeType`. Clients that turn this JSON into RDF must run the
-same step; it is published with the block.
+Before the JSON-LD context is applied, a `jq` step in `semantic-uplift.yaml` replaces every LADM property
+name inside `properties` by its name qualified with the UML owner class (for example `share` of an LA_Right
+becomes `LA_RRR.share`, `type` becomes `LA_Right.type`), and turns `id`, `type` and `featureType` into
+`@id` and `@type`. The JSON keeps the ISO 19152 names; only the RDF conversion sees the qualified ones.
+This avoids two problems: JSON-FG maps `type` to `@type`, which clashes with the LADM attributes called
+`type`; and names such as `source` or `unit` mean different things in different classes, which would
+break one context for collections of mixed classes. Clients that turn this JSON into RDF must run the
+same step; it is published with the block. Area and volume values use `areaType` and `volumeType`.
 
 ## Examples
 
@@ -94,12 +94,34 @@ Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_LegalSpaceParcel",
-  "id": "https://id.cadastre.tellaria.example/spatialunit/A-102",
-  "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-  "place": {
-    "type": "Polygon",
+  "@id": "https://id.cadastre.tellaria.example/spatialunit/A-102",
+  "@type": [
+    "Feature",
+    "LA_LegalSpaceParcel"
+  ],
+  "properties": {
+    "LA_SpatialUnit.suID": {
+      "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
+      "localId": "A-102"
+    },
+    "LA_SpatialUnit.label": "A-102",
+    "LA_LegalSpaceParcel.type": [
+      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
+    ],
+    "LA_SpatialUnit.area": [
+      {
+        "areaSize": 480,
+        "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
+      }
+    ],
+    "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+    "LA_SpatialUnit.extAddressID": [
+      "https://id.ashford.tellaria.example/address/ML-3"
+    ],
+    "VersionedObject.beginLifespanVersion": "1998-05-14T08:00:00Z",
+    "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031"
+  },
+  "dct:spatial": {
     "coordinates": [
       [
         [
@@ -123,31 +145,8 @@ Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the
           5800000
         ]
       ]
-    ]
-  },
-  "geometry": null,
-  "time": null,
-  "properties": {
-    "suID": {
-      "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
-      "localId": "A-102"
-    },
-    "label": "A-102",
-    "area": [
-      {
-        "areaSize": 480,
-        "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
-      }
     ],
-    "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-    "extAddressID": [
-      "https://id.ashford.tellaria.example/address/ML-3"
-    ],
-    "beginLifespanVersion": "1998-05-14T08:00:00Z",
-    "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
-    "LA_LegalSpaceParcel.type": [
-      "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
-    ]
+    "@type": "Polygon"
   }
 }
 ```
@@ -156,7 +155,6 @@ Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the
 ```ttl
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <http://www.opengis.net/def/glossary/term/> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix part2: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -166,7 +164,6 @@ Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the
         part2:LA_LegalSpaceParcel ;
     dct:spatial [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 500018 5800000 ) ( 500038 5800000 ) ( 500038 5800024 ) ( 500018 5800024 ) ( 500018 5800000 ) ) ) ] ;
-    ns1:CoordinateReferenceSystemCRS "http://www.opengis.net/def/crs/EPSG/0/25832" ;
     part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 480 ;
             part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea> ] ;
     part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;
@@ -329,13 +326,62 @@ Links to the schema:
       "@id": "part1:LA_VolumeValue.type",
       "@type": "@id"
     },
+    "LA_SpatialUnit.suID": "part1:LA_SpatialUnit.suID",
+    "LA_SpatialUnit.label": "part1:LA_SpatialUnit.label",
+    "LA_SpatialUnit.area": "part1:LA_SpatialUnit.area",
+    "LA_SpatialUnit.volume": "part1:LA_SpatialUnit.volume",
+    "LA_SpatialUnit.dimension": {
+      "@id": "part1:LA_SpatialUnit.dimension",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.surfaceRelation": {
+      "@id": "part1:LA_SpatialUnit.surfaceRelation",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.extAddressID": {
+      "@id": "part1:LA_SpatialUnit.extAddressID",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.level": {
+      "@id": "part1:LA_SpatialUnit.level",
+      "@type": "@id"
+    },
     "LA_LegalSpaceParcel": "part2:LA_LegalSpaceParcel",
     "LA_LegalSpaceParcel.type": {
       "@id": "part2:LA_LegalSpaceParcel.type",
       "@type": "@id"
     },
-    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
+    "VersionedObject.beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "VersionedObject.beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.source": "part1:VersionedObject.source",
+    "VersionedObject.derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
@@ -347,55 +393,6 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
-    "beginLifespanVersion": {
-      "@id": "part1:VersionedObject.beginLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endLifespanVersion": {
-      "@id": "part1:VersionedObject.endLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "beginRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "responsibleParty": "part1:VersionedObject.source",
-    "beginEvent": {
-      "@id": "part1:VersionedObject.beginEvent",
-      "@type": "@id"
-    },
-    "endEvent": {
-      "@id": "part1:VersionedObject.endEvent",
-      "@type": "@id"
-    },
-    "derivedFrom": {
-      "@id": "prov:wasDerivedFrom",
-      "@type": "@id"
-    },
-    "suID": "part1:LA_SpatialUnit.suID",
-    "label": "part1:LA_SpatialUnit.label",
-    "area": "part1:LA_SpatialUnit.area",
-    "volume": "part1:LA_SpatialUnit.volume",
-    "dimension": {
-      "@id": "part1:LA_SpatialUnit.dimension",
-      "@type": "@id"
-    },
-    "surfaceRelation": {
-      "@id": "part1:LA_SpatialUnit.surfaceRelation",
-      "@type": "@id"
-    },
-    "extAddressID": {
-      "@id": "part1:LA_SpatialUnit.extAddressID",
-      "@type": "@id"
-    },
-    "level": {
-      "@id": "part1:LA_SpatialUnit.level",
-      "@type": "@id"
-    },
     "@version": 1.1
   }
 }

@@ -18,8 +18,7 @@
           "type": "object",
           "properties": {
             "partyRequired": {
-              "type": "boolean",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.partyRequired"
+              "type": "boolean"
             },
             "type": {
               "description": "LA_RestrictionType."
@@ -34,7 +33,8 @@
     "LA_Restriction.type": {
       "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.type",
       "x-jsonld-type": "@id"
-    }
+    },
+    "LA_Restriction.partyRequired": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Restriction.partyRequired"
   },
   "x-jsonld-prefixes": {
     "part1": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#",

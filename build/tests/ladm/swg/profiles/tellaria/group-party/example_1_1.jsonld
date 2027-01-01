@@ -1,22 +1,23 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_GroupParty",
-  "id": "https://id.registry.tellaria.example/party/G-01",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/party/G-01",
+  "@type": [
+    "Feature",
+    "LA_GroupParty"
+  ],
   "properties": {
-    "pID": {
+    "LA_Party.pID": {
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "G-01"
     },
-    "groupID": {
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group",
+    "LA_Party.name": "Okafor couple",
+    "LA_GroupParty.groupID": {
       "namespace": "https://id.registry.tellaria.example/group/",
       "localId": "G-01"
     },
-    "groupType": "https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity",
-    "parties": [
+    "LA_GroupParty.type": "https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity",
+    "LA_GroupParty.parties": [
       {
         "LA_PartyMember.party": "https://id.registry.tellaria.example/party/P-02",
         "LA_PartyMember.share": {
@@ -32,9 +33,7 @@
         }
       }
     ],
-    "beginLifespanVersion": "2018-06-12T09:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233",
-    "LA_Party.name": "Okafor couple",
-    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group"
+    "VersionedObject.beginLifespanVersion": "2018-06-12T09:00:00Z",
+    "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2018-0233"
   }
 }

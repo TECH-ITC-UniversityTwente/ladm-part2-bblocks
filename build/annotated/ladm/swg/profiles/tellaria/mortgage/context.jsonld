@@ -90,6 +90,15 @@
     "localId": "part1:Oid.localId",
     "numerator": "part1:Fraction.numerator",
     "denominator": "part1:Fraction.denominator",
+    "LA_RRR.rID": "part1:LA_RRR.rID",
+    "LA_RRR.description": "part1:LA_RRR.description",
+    "LA_RRR.share": "part1:LA_RRR.share",
+    "LA_RRR.shareCheck": "part1:LA_RRR.shareCheck",
+    "LA_RRR.timeSpec": "part1:LA_RRR.timeSpec",
+    "LA_RRR.party": {
+      "@id": "part1:LA_RRR.party",
+      "@type": "@id"
+    },
     "LA_RRR.unit": {
       "@id": "part1:LA_RRR.unit",
       "@type": "@id"
@@ -103,11 +112,52 @@
       "@id": "part1:LA_Restriction.type",
       "@type": "@id"
     },
+    "LA_Restriction.partyRequired": "part1:LA_Restriction.partyRequired",
     "LA_Mortgage": "part2:LA_Mortgage",
     "value": "rdf:value",
     "currency": "schema:currency",
-    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "LA_Mortgage.amount": "part2:LA_Mortgage.amount",
+    "LA_Mortgage.interestRate": "part2:LA_Mortgage.interestRate",
+    "LA_Mortgage.ranking": "part2:LA_Mortgage.ranking",
+    "LA_Mortgage.right": {
+      "@id": "part2:LA_Mortgage.right",
+      "@type": "@id"
+    },
+    "LA_Mortgage.type": {
+      "@id": "part2:LA_Mortgage.type",
+      "@type": "@id"
+    },
     "VersionedObject": "part1:VersionedObject",
+    "VersionedObject.beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "VersionedObject.beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.source": "part1:VersionedObject.source",
+    "VersionedObject.derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
@@ -119,56 +169,6 @@
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
-    "beginLifespanVersion": {
-      "@id": "part1:VersionedObject.beginLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endLifespanVersion": {
-      "@id": "part1:VersionedObject.endLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "beginRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "responsibleParty": "part1:VersionedObject.source",
-    "beginEvent": {
-      "@id": "part1:VersionedObject.beginEvent",
-      "@type": "@id"
-    },
-    "endEvent": {
-      "@id": "part1:VersionedObject.endEvent",
-      "@type": "@id"
-    },
-    "derivedFrom": {
-      "@id": "prov:wasDerivedFrom",
-      "@type": "@id"
-    },
-    "rID": "part1:LA_RRR.rID",
-    "description": "part1:LA_RRR.description",
-    "share": "part1:LA_RRR.share",
-    "shareCheck": "part1:LA_RRR.shareCheck",
-    "timeSpec": "part1:LA_RRR.timeSpec",
-    "party": {
-      "@id": "part1:LA_RRR.party",
-      "@type": "@id"
-    },
-    "partyRequired": "part1:LA_Restriction.partyRequired",
-    "amount": "part2:LA_Mortgage.amount",
-    "interestRate": "part2:LA_Mortgage.interestRate",
-    "ranking": "part2:LA_Mortgage.ranking",
-    "mortgageType": {
-      "@id": "part2:LA_Mortgage.type",
-      "@type": "@id"
-    },
-    "right": {
-      "@id": "part2:LA_Mortgage.right",
-      "@type": "@id"
-    },
     "@version": 1.1
   }
 }

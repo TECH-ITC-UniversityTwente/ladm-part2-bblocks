@@ -1,17 +1,16 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_Party",
-  "id": "https://id.registry.tellaria.example/party/P-97",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/party/P-97",
+  "@type": [
+    "Feature",
+    "LA_Party"
+  ],
   "properties": {
-    "pID": {
+    "LA_Party.pID": {
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-97"
     },
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
-    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#alien"
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#alien",
+    "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101"
   }
 }

@@ -17,13 +17,10 @@ allOf:
           const: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#group
         groupID:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
-          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.groupID
         groupType:
           $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
           description: LA_GroupPartyType. Named 'type' in ISO 19152-1, where it redefines
             LA_Party.type; renamed here so that both values can be given.
-          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.type
-          x-jsonld-type: '@id'
         parties:
           type: array
           minItems: 2
@@ -42,15 +39,20 @@ allOf:
                 $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
               endLifespanVersion:
                 $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime
-          x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.parties
 x-jsonld-extra-terms:
   LA_GroupParty: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty
+  LA_PartyMember: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember
   numerator: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.numerator
   denominator: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.denominator
   LA_PartyMember.party:
     x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.party
     x-jsonld-type: '@id'
   LA_PartyMember.share: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_PartyMember.share
+  LA_GroupParty.groupID: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.groupID
+  LA_GroupParty.parties: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.parties
+  LA_GroupParty.type:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.type
+    x-jsonld-type: '@id'
 x-jsonld-prefixes:
   part1: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#
   part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#

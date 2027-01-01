@@ -18,25 +18,19 @@ ValidationError: 'source' is a required property
 Failed validating 'required' in schema['allOf'][0]['allOf'][1]['properties']['properties']['allOf'][1]:
     {'type': 'object',
      'required': ['rID', 'type', 'unit', 'source'],
-     'properties': {'rID': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid',
-                            'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.rID'},
-                    'description': {'type': 'string',
-                                    'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.description'},
+     'properties': {'rID': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid'},
+                    'description': {'type': 'string'},
                     'type': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue',
                              'description': 'LA_RightType, '
                                             'LA_RestrictionType or '
                                             'LA_ResponsibilityType, '
                                             'depending on the class.'},
-                    'share': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction',
-                              'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.share'},
-                    'shareCheck': {'type': 'boolean',
-                                   'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.shareCheck'},
-                    'timeSpec': {'type': 'string',
-                                 'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.timeSpec'},
+                    'share': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction'},
+                    'shareCheck': {'type': 'boolean'},
+                    'timeSpec': {'type': 'string'},
                     'party': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',
-                              'description': 'Association rrrParty [0..1].',
-                              'x-jsonld-id': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.party',
-                              'x-jsonld-type': '@id'},
+                              'description': 'Association rrrParty '
+                                             '[0..1].'},
                     'unit': {'$ref': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref',
                              'description': 'Association unitRrr [1]: the '
                                             'BAUnit.'},

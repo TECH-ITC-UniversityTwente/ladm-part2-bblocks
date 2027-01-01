@@ -72,9 +72,9 @@
     <body>
         <div class="container">
             <h1 class="title">Building blocks validation report</h1>
-            <small class="datetime">Generated at 2027-01-01T09:13:14.770149+00:00</small>
-                <p class="summary fw-semibold text-danger">
-                    Number of passing building blocks: 31 / 35 (88.57%)
+            <small class="datetime">Generated at 2027-01-01T09:32:55.645076+00:00</small>
+                <p class="summary fw-semibold text-success">
+                    Number of passing building blocks: 35 / 35 (100%)
                 </p>
             <div class="text-end small" id="expand-collapse">
                 <a href="#" class="expand-all">Expand all</a>
@@ -1507,6 +1507,7 @@ On instance[&#x27;properties&#x27;][&#x27;su&#x27;][0]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl</div>
                                                                     
@@ -1596,6 +1597,7 @@ On instance[&#x27;properties&#x27;][&#x27;su&#x27;][0]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl</div>
                                                                     
@@ -2044,23 +2046,15 @@ Failed validating &#x27;dependentRequired&#x27; in schema[&#x27;allOf&#x27;][0][
      &#x27;properties&#x27;: {&#x27;beginLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;,
                                              &#x27;description&#x27;: &#x27;Start of this &#x27;
                                                             &#x27;version in &#x27;
-                                                            &#x27;the system.&#x27;,
-                                             &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginLifespanVersion&#x27;,
-                                             &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                                                            &#x27;the system.&#x27;},
                     &#x27;endLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;,
                                            &#x27;description&#x27;: &#x27;End of this &#x27;
                                                           &#x27;version in the &#x27;
                                                           &#x27;system; absent &#x27;
                                                           &#x27;for the current &#x27;
-                                                          &#x27;version.&#x27;,
-                                           &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endLifespanVersion&#x27;,
-                                           &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
-                    &#x27;beginRealWorldLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;,
-                                                      &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginRealWorldLifespanVersion&#x27;,
-                                                      &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
-                    &#x27;endRealWorldLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;,
-                                                    &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endRealWorldLifespanVersion&#x27;,
-                                                    &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                                                          &#x27;version.&#x27;},
+                    &#x27;beginRealWorldLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;},
+                    &#x27;endRealWorldLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;},
                     &#x27;quality&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
                                 &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;object&#x27;},
                                 &#x27;description&#x27;: &#x27;ISO 19157 quality &#x27;
@@ -2077,22 +2071,17 @@ Failed validating &#x27;dependentRequired&#x27; in schema[&#x27;allOf&#x27;][0][
                                                         &#x27;the associations &#x27;
                                                         &#x27;to LA_Source &#x27;
                                                         &#x27;(rrrSource, &#x27;
-                                                        &#x27;unitSource).&#x27;,
-                                         &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.source&#x27;},
+                                                        &#x27;unitSource).&#x27;},
                     &#x27;beginEvent&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref&#x27;,
                                    &#x27;description&#x27;: &#x27;The LA_Source that &#x27;
                                                   &#x27;started this version &#x27;
                                                   &quot;(association &#x27;begin&#x27;, &quot;
-                                                  &quot;role &#x27;event&#x27;, [1]).&quot;,
-                                   &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginEvent&#x27;,
-                                   &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                                                  &quot;role &#x27;event&#x27;, [1]).&quot;},
                     &#x27;endEvent&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref&#x27;,
                                  &#x27;description&#x27;: &#x27;The LA_Source that ended &#x27;
                                                 &#x27;this version (association &#x27;
                                                 &quot;&#x27;end&#x27;, role &#x27;event&#x27;, &quot;
-                                                &#x27;[0..1]).&#x27;,
-                                 &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endEvent&#x27;,
-                                 &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                                                &#x27;[0..1]).&#x27;},
                     &#x27;derivedFrom&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
                                     &#x27;items&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref&#x27;},
                                     &#x27;description&#x27;: &#x27;Implementation &#x27;
@@ -2104,12 +2093,25 @@ Failed validating &#x27;dependentRequired&#x27; in schema[&#x27;allOf&#x27;][0][
                                                    &#x27;example the parent &#x27;
                                                    &#x27;parcel of a &#x27;
                                                    &#x27;subdivision (W3C PROV &#x27;
-                                                   &#x27;wasDerivedFrom).&#x27;,
-                                    &#x27;x-jsonld-id&#x27;: &#x27;http://www.w3.org/ns/prov#wasDerivedFrom&#x27;,
-                                    &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;}},
+                                                   &#x27;wasDerivedFrom).&#x27;}},
      &#x27;dependentRequired&#x27;: {&#x27;endLifespanVersion&#x27;: [&#x27;endEvent&#x27;]},
-     &#x27;x-jsonld-extra-terms&#x27;: {&#x27;VersionedObject.quality&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality&#x27;,
-                              &#x27;VersionedObject&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject&#x27;},
+     &#x27;x-jsonld-extra-terms&#x27;: {&#x27;VersionedObject&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject&#x27;,
+                              &#x27;VersionedObject.beginLifespanVersion&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginLifespanVersion&#x27;,
+                                                                       &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                              &#x27;VersionedObject.endLifespanVersion&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endLifespanVersion&#x27;,
+                                                                     &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                              &#x27;VersionedObject.beginRealWorldLifespanVersion&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginRealWorldLifespanVersion&#x27;,
+                                                                                &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                              &#x27;VersionedObject.endRealWorldLifespanVersion&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endRealWorldLifespanVersion&#x27;,
+                                                                              &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                              &#x27;VersionedObject.quality&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality&#x27;,
+                              &#x27;VersionedObject.beginEvent&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginEvent&#x27;,
+                                                             &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                              &#x27;VersionedObject.endEvent&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endEvent&#x27;,
+                                                           &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                              &#x27;VersionedObject.source&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.source&#x27;,
+                              &#x27;VersionedObject.derivedFrom&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;http://www.w3.org/ns/prov#wasDerivedFrom&#x27;,
+                                                              &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;}},
      &#x27;x-jsonld-prefixes&#x27;: {&#x27;part1&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#&#x27;,
                            &#x27;xsd&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#&#x27;,
                            &#x27;prov&#x27;: &#x27;http://www.w3.org/ns/prov#&#x27;,
@@ -2238,23 +2240,15 @@ Failed validating &#x27;required&#x27; in schema[&#x27;allOf&#x27;][0][&#x27;all
      &#x27;properties&#x27;: {&#x27;beginLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;,
                                              &#x27;description&#x27;: &#x27;Start of this &#x27;
                                                             &#x27;version in &#x27;
-                                                            &#x27;the system.&#x27;,
-                                             &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginLifespanVersion&#x27;,
-                                             &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                                                            &#x27;the system.&#x27;},
                     &#x27;endLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;,
                                            &#x27;description&#x27;: &#x27;End of this &#x27;
                                                           &#x27;version in the &#x27;
                                                           &#x27;system; absent &#x27;
                                                           &#x27;for the current &#x27;
-                                                          &#x27;version.&#x27;,
-                                           &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endLifespanVersion&#x27;,
-                                           &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
-                    &#x27;beginRealWorldLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;,
-                                                      &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginRealWorldLifespanVersion&#x27;,
-                                                      &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
-                    &#x27;endRealWorldLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;,
-                                                    &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endRealWorldLifespanVersion&#x27;,
-                                                    &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                                                          &#x27;version.&#x27;},
+                    &#x27;beginRealWorldLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;},
+                    &#x27;endRealWorldLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;},
                     &#x27;quality&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
                                 &#x27;items&#x27;: {&#x27;type&#x27;: &#x27;object&#x27;},
                                 &#x27;description&#x27;: &#x27;ISO 19157 quality &#x27;
@@ -2271,22 +2265,17 @@ Failed validating &#x27;required&#x27; in schema[&#x27;allOf&#x27;][0][&#x27;all
                                                         &#x27;the associations &#x27;
                                                         &#x27;to LA_Source &#x27;
                                                         &#x27;(rrrSource, &#x27;
-                                                        &#x27;unitSource).&#x27;,
-                                         &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.source&#x27;},
+                                                        &#x27;unitSource).&#x27;},
                     &#x27;beginEvent&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref&#x27;,
                                    &#x27;description&#x27;: &#x27;The LA_Source that &#x27;
                                                   &#x27;started this version &#x27;
                                                   &quot;(association &#x27;begin&#x27;, &quot;
-                                                  &quot;role &#x27;event&#x27;, [1]).&quot;,
-                                   &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginEvent&#x27;,
-                                   &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                                                  &quot;role &#x27;event&#x27;, [1]).&quot;},
                     &#x27;endEvent&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref&#x27;,
                                  &#x27;description&#x27;: &#x27;The LA_Source that ended &#x27;
                                                 &#x27;this version (association &#x27;
                                                 &quot;&#x27;end&#x27;, role &#x27;event&#x27;, &quot;
-                                                &#x27;[0..1]).&#x27;,
-                                 &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endEvent&#x27;,
-                                 &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                                                &#x27;[0..1]).&#x27;},
                     &#x27;derivedFrom&#x27;: {&#x27;type&#x27;: &#x27;array&#x27;,
                                     &#x27;items&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref&#x27;},
                                     &#x27;description&#x27;: &#x27;Implementation &#x27;
@@ -2298,12 +2287,25 @@ Failed validating &#x27;required&#x27; in schema[&#x27;allOf&#x27;][0][&#x27;all
                                                    &#x27;example the parent &#x27;
                                                    &#x27;parcel of a &#x27;
                                                    &#x27;subdivision (W3C PROV &#x27;
-                                                   &#x27;wasDerivedFrom).&#x27;,
-                                    &#x27;x-jsonld-id&#x27;: &#x27;http://www.w3.org/ns/prov#wasDerivedFrom&#x27;,
-                                    &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;}},
+                                                   &#x27;wasDerivedFrom).&#x27;}},
      &#x27;dependentRequired&#x27;: {&#x27;endLifespanVersion&#x27;: [&#x27;endEvent&#x27;]},
-     &#x27;x-jsonld-extra-terms&#x27;: {&#x27;VersionedObject.quality&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality&#x27;,
-                              &#x27;VersionedObject&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject&#x27;},
+     &#x27;x-jsonld-extra-terms&#x27;: {&#x27;VersionedObject&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject&#x27;,
+                              &#x27;VersionedObject.beginLifespanVersion&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginLifespanVersion&#x27;,
+                                                                       &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                              &#x27;VersionedObject.endLifespanVersion&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endLifespanVersion&#x27;,
+                                                                     &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                              &#x27;VersionedObject.beginRealWorldLifespanVersion&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginRealWorldLifespanVersion&#x27;,
+                                                                                &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                              &#x27;VersionedObject.endRealWorldLifespanVersion&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endRealWorldLifespanVersion&#x27;,
+                                                                              &#x27;x-jsonld-type&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#dateTime&#x27;},
+                              &#x27;VersionedObject.quality&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.quality&#x27;,
+                              &#x27;VersionedObject.beginEvent&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.beginEvent&#x27;,
+                                                             &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                              &#x27;VersionedObject.endEvent&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.endEvent&#x27;,
+                                                           &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                              &#x27;VersionedObject.source&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#VersionedObject.source&#x27;,
+                              &#x27;VersionedObject.derivedFrom&#x27;: {&#x27;x-jsonld-id&#x27;: &#x27;http://www.w3.org/ns/prov#wasDerivedFrom&#x27;,
+                                                              &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;}},
      &#x27;x-jsonld-prefixes&#x27;: {&#x27;part1&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#&#x27;,
                            &#x27;xsd&#x27;: &#x27;http://www.w3.org/2001/XMLSchema#&#x27;,
                            &#x27;prov&#x27;: &#x27;http://www.w3.org/ns/prov#&#x27;,
@@ -2422,25 +2424,19 @@ On instance[&#x27;properties&#x27;]:
 Failed validating &#x27;required&#x27; in schema[&#x27;allOf&#x27;][0][&#x27;allOf&#x27;][1][&#x27;properties&#x27;][&#x27;properties&#x27;][&#x27;allOf&#x27;][1]:
     {&#x27;type&#x27;: &#x27;object&#x27;,
      &#x27;required&#x27;: [&#x27;rID&#x27;, &#x27;type&#x27;, &#x27;unit&#x27;, &#x27;source&#x27;],
-     &#x27;properties&#x27;: {&#x27;rID&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid&#x27;,
-                            &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.rID&#x27;},
-                    &#x27;description&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
-                                    &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.description&#x27;},
+     &#x27;properties&#x27;: {&#x27;rID&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid&#x27;},
+                    &#x27;description&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
                     &#x27;type&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue&#x27;,
                              &#x27;description&#x27;: &#x27;LA_RightType, &#x27;
                                             &#x27;LA_RestrictionType or &#x27;
                                             &#x27;LA_ResponsibilityType, &#x27;
                                             &#x27;depending on the class.&#x27;},
-                    &#x27;share&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction&#x27;,
-                              &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.share&#x27;},
-                    &#x27;shareCheck&#x27;: {&#x27;type&#x27;: &#x27;boolean&#x27;,
-                                   &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.shareCheck&#x27;},
-                    &#x27;timeSpec&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;,
-                                 &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.timeSpec&#x27;},
+                    &#x27;share&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction&#x27;},
+                    &#x27;shareCheck&#x27;: {&#x27;type&#x27;: &#x27;boolean&#x27;},
+                    &#x27;timeSpec&#x27;: {&#x27;type&#x27;: &#x27;string&#x27;},
                     &#x27;party&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref&#x27;,
-                              &#x27;description&#x27;: &#x27;Association rrrParty [0..1].&#x27;,
-                              &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.party&#x27;,
-                              &#x27;x-jsonld-type&#x27;: &#x27;@id&#x27;},
+                              &#x27;description&#x27;: &#x27;Association rrrParty &#x27;
+                                             &#x27;[0..1].&#x27;},
                     &#x27;unit&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref&#x27;,
                              &#x27;description&#x27;: &#x27;Association unitRrr [1]: the &#x27;
                                             &#x27;BAUnit.&#x27;},
@@ -2976,8 +2972,7 @@ Failed validating &#x27;minItems&#x27; in schema[&#x27;allOf&#x27;][1][&#x27;pro
                &#x27;properties&#x27;: {&#x27;party&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref&#x27;},
                               &#x27;share&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction&#x27;},
                               &#x27;beginLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;},
-                              &#x27;endLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;}}},
-     &#x27;x-jsonld-id&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_GroupParty.parties&#x27;}
+                              &#x27;endLifespanVersion&#x27;: {&#x27;$ref&#x27;: &#x27;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/DateTime&#x27;}}}}
 
 On instance[&#x27;properties&#x27;][&#x27;parties&#x27;]:
     [{&#x27;party&#x27;: &#x27;https://id.registry.tellaria.example/party/P-02&#x27;}]</div>
@@ -3205,6 +3200,7 @@ On instance[&#x27;properties&#x27;][&#x27;extPID&#x27;][0][&#x27;namespace&#x27;
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl</div>
                                                                     
@@ -3294,6 +3290,7 @@ On instance[&#x27;properties&#x27;][&#x27;extPID&#x27;][0][&#x27;namespace&#x27;
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl</div>
                                                                     
@@ -3408,6 +3405,7 @@ On instance[&#x27;properties&#x27;][&#x27;extPID&#x27;][0][&#x27;namespace&#x27;
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl</div>
                                                                     
@@ -3774,6 +3772,7 @@ On instance[&#x27;properties&#x27;][&#x27;extPID&#x27;][0][&#x27;namespace&#x27;
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl</div>
                                                                     
@@ -3888,6 +3887,7 @@ On instance[&#x27;properties&#x27;][&#x27;extPID&#x27;][0][&#x27;namespace&#x27;
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -3951,7 +3951,7 @@ On instance[&#x27;properties&#x27;][&#x27;extPID&#x27;][0][&#x27;namespace&#x27;
                         </div>
                         <div class="accordion-item bblock-report" data-bblock-id="ogc.ladm.swg.profiles.tellaria.responsibility" id="bblock-ogc.ladm.swg.profiles.tellaria.responsibility">
                             <h2 class="accordion-header bblock-title anchor-container">
-                                <button class="accordion-button " type="button"
+                                <button class="accordion-button collapsed" type="button"
                                     data-bs-toggle="collapse"
                                     data-bs-target="#bblock-collapse-ogc\.ladm\.swg\.profiles\.tellaria\.responsibility">
                                     <div class="flex-fill">
@@ -3960,16 +3960,16 @@ On instance[&#x27;properties&#x27;][&#x27;extPID&#x27;][0][&#x27;namespace&#x27;
                                         <a class="anchor" href="#bblock-ogc.ladm.swg.profiles.tellaria.responsibility">¶</a>
                                     </div>
 
-                                    <span class="badge text-bg-danger me-2">
-                                            Tests Failed
-                                            (0% passed)
+                                    <span class="badge text-bg-success me-2">
+                                            Passed
+                                            (100% passed)
                                     </span>
                                 </button>
                             </h2>
-                            <div class="accordion-collapse collapse show" id="bblock-collapse-ogc.ladm.swg.profiles.tellaria.responsibility">
+                            <div class="accordion-collapse collapse " id="bblock-collapse-ogc.ladm.swg.profiles.tellaria.responsibility">
                                 <div class="accordion-body">
-                                        <p class="summary fw-semibold text-danger">
-                                            Test passed: 0 / 1
+                                        <p class="summary fw-semibold text-success">
+                                            Test passed: 1 / 1
                                         </p>
                                         <div class="card mb-2 validation-item " id="item-ogc.ladm.swg.profiles.tellaria.responsibility-1">
                                             <div class="card-body">
@@ -3985,7 +3985,7 @@ On instance[&#x27;properties&#x27;][&#x27;extPID&#x27;][0][&#x27;namespace&#x27;
                                                     <span class="badge bg-secondary example">Example</span>
                                                     <a class="anchor" href="#item-ogc.ladm.swg.profiles.tellaria.responsibility-1">¶</a>
                                                     <div class="float-end">
-                                                            <span class="badge text-bg-danger me-2">Failed</span>
+                                                            <span class="badge text-bg-success me-2">Passed</span>
                                                     </div>
                                                 </div>
                                                 <div class="card-text mt-2 validation-text collapse" id="uid-38">
@@ -4014,6 +4014,7 @@ On instance[&#x27;properties&#x27;][&#x27;extPID&#x27;][0][&#x27;namespace&#x27;
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl</div>
                                                                     
@@ -4030,14 +4031,7 @@ On instance[&#x27;properties&#x27;][&#x27;extPID&#x27;][0][&#x27;namespace&#x27;
 </div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: 1 violation</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Responsibility.type-codeShape
-  Focus node: &lt;https://id.registry.tellaria.example/rrr/R-0011&gt;
-  Value: &lt;https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance&gt;
-  Message: Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it.</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: no results</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
@@ -4374,6 +4368,7 @@ On instance[&#x27;featureType&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl</div>
                                                                     
@@ -4425,7 +4420,7 @@ On instance[&#x27;featureType&#x27;]:
                         </div>
                         <div class="accordion-item bblock-report" data-bblock-id="ogc.ladm.swg.profiles.tellaria.right" id="bblock-ogc.ladm.swg.profiles.tellaria.right">
                             <h2 class="accordion-header bblock-title anchor-container">
-                                <button class="accordion-button " type="button"
+                                <button class="accordion-button collapsed" type="button"
                                     data-bs-toggle="collapse"
                                     data-bs-target="#bblock-collapse-ogc\.ladm\.swg\.profiles\.tellaria\.right">
                                     <div class="flex-fill">
@@ -4434,16 +4429,16 @@ On instance[&#x27;featureType&#x27;]:
                                         <a class="anchor" href="#bblock-ogc.ladm.swg.profiles.tellaria.right">¶</a>
                                     </div>
 
-                                    <span class="badge text-bg-danger me-2">
-                                            Tests Failed
-                                            (50% passed)
+                                    <span class="badge text-bg-success me-2">
+                                            Passed
+                                            (100% passed)
                                     </span>
                                 </button>
                             </h2>
-                            <div class="accordion-collapse collapse show" id="bblock-collapse-ogc.ladm.swg.profiles.tellaria.right">
+                            <div class="accordion-collapse collapse " id="bblock-collapse-ogc.ladm.swg.profiles.tellaria.right">
                                 <div class="accordion-body">
-                                        <p class="summary fw-semibold text-danger">
-                                            Test passed: 1 / 2
+                                        <p class="summary fw-semibold text-success">
+                                            Test passed: 2 / 2
                                         </p>
                                         <div class="card mb-2 validation-item require-fail" id="item-ogc.ladm.swg.profiles.tellaria.right-1">
                                             <div class="card-body">
@@ -4508,6 +4503,7 @@ On instance[&#x27;properties&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl</div>
                                                                     
@@ -4524,14 +4520,7 @@ On instance[&#x27;properties&#x27;]:
 </div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: 1 violation</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Right.type-codeShape
-  Focus node: &lt;https://id.registry.tellaria.example/rrr/R-0008&gt;
-  Value: &lt;https://defs.tellaria.example/codelist/LA_RightType/apartmentRight&gt;
-  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: no results</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
@@ -4575,7 +4564,7 @@ On instance[&#x27;properties&#x27;]:
                                                     <span class="badge bg-secondary example">Example</span>
                                                     <a class="anchor" href="#item-ogc.ladm.swg.profiles.tellaria.right-2">¶</a>
                                                     <div class="float-end">
-                                                            <span class="badge text-bg-danger me-2">Failed</span>
+                                                            <span class="badge text-bg-success me-2">Passed</span>
                                                     </div>
                                                 </div>
                                                 <div class="card-text mt-2 validation-text collapse" id="uid-43">
@@ -4604,6 +4593,7 @@ On instance[&#x27;properties&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl</div>
                                                                     
@@ -4620,14 +4610,7 @@ On instance[&#x27;properties&#x27;]:
 </div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: 1 violation</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Right.type-codeShape
-  Focus node: &lt;https://id.registry.tellaria.example/rrr/R-0008&gt;
-  Value: &lt;https://defs.tellaria.example/codelist/LA_RightType/apartmentRight&gt;
-  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: no results</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
@@ -4662,7 +4645,7 @@ On instance[&#x27;properties&#x27;]:
                         </div>
                         <div class="accordion-item bblock-report" data-bblock-id="ogc.ladm.swg.profiles.tellaria.group-party" id="bblock-ogc.ladm.swg.profiles.tellaria.group-party">
                             <h2 class="accordion-header bblock-title anchor-container">
-                                <button class="accordion-button " type="button"
+                                <button class="accordion-button collapsed" type="button"
                                     data-bs-toggle="collapse"
                                     data-bs-target="#bblock-collapse-ogc\.ladm\.swg\.profiles\.tellaria\.group-party">
                                     <div class="flex-fill">
@@ -4671,16 +4654,16 @@ On instance[&#x27;properties&#x27;]:
                                         <a class="anchor" href="#bblock-ogc.ladm.swg.profiles.tellaria.group-party">¶</a>
                                     </div>
 
-                                    <span class="badge text-bg-danger me-2">
-                                            Tests Failed
-                                            (0% passed)
+                                    <span class="badge text-bg-success me-2">
+                                            Passed
+                                            (100% passed)
                                     </span>
                                 </button>
                             </h2>
-                            <div class="accordion-collapse collapse show" id="bblock-collapse-ogc.ladm.swg.profiles.tellaria.group-party">
+                            <div class="accordion-collapse collapse " id="bblock-collapse-ogc.ladm.swg.profiles.tellaria.group-party">
                                 <div class="accordion-body">
-                                        <p class="summary fw-semibold text-danger">
-                                            Test passed: 0 / 1
+                                        <p class="summary fw-semibold text-success">
+                                            Test passed: 1 / 1
                                         </p>
                                         <div class="card mb-2 validation-item " id="item-ogc.ladm.swg.profiles.tellaria.group-party-1">
                                             <div class="card-body">
@@ -4696,7 +4679,7 @@ On instance[&#x27;properties&#x27;]:
                                                     <span class="badge bg-secondary example">Example</span>
                                                     <a class="anchor" href="#item-ogc.ladm.swg.profiles.tellaria.group-party-1">¶</a>
                                                     <div class="float-end">
-                                                            <span class="badge text-bg-danger me-2">Failed</span>
+                                                            <span class="badge text-bg-success me-2">Passed</span>
                                                     </div>
                                                 </div>
                                                 <div class="card-text mt-2 validation-text collapse" id="uid-44">
@@ -4725,6 +4708,7 @@ On instance[&#x27;properties&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl</div>
                                                                     
@@ -4741,14 +4725,7 @@ On instance[&#x27;properties&#x27;]:
 </div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: 1 violation</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_GroupParty.type-codeShape
-  Focus node: &lt;https://id.registry.tellaria.example/party/G-01&gt;
-  Value: &lt;https://defs.tellaria.example/codelist/LA_GroupPartyType/maritalCommunity&gt;
-  Message: Value of LA_GroupParty.type is not a concept of LA_GroupPartyType, nor of a code list derived from it.</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: no results</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
@@ -4846,6 +4823,7 @@ On instance[&#x27;properties&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -4985,6 +4963,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -5086,6 +5065,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -5235,6 +5215,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -5298,7 +5279,7 @@ On instance[&#x27;id&#x27;]:
                         </div>
                         <div class="accordion-item bblock-report" data-bblock-id="ogc.ladm.swg.profiles.tellaria.feature-collection" id="bblock-ogc.ladm.swg.profiles.tellaria.feature-collection">
                             <h2 class="accordion-header bblock-title anchor-container">
-                                <button class="accordion-button " type="button"
+                                <button class="accordion-button collapsed" type="button"
                                     data-bs-toggle="collapse"
                                     data-bs-target="#bblock-collapse-ogc\.ladm\.swg\.profiles\.tellaria\.feature-collection">
                                     <div class="flex-fill">
@@ -5307,16 +5288,16 @@ On instance[&#x27;id&#x27;]:
                                         <a class="anchor" href="#bblock-ogc.ladm.swg.profiles.tellaria.feature-collection">¶</a>
                                     </div>
 
-                                    <span class="badge text-bg-danger me-2">
-                                            Tests Failed
-                                            (53.85% passed)
+                                    <span class="badge text-bg-success me-2">
+                                            Passed
+                                            (100% passed)
                                     </span>
                                 </button>
                             </h2>
-                            <div class="accordion-collapse collapse show" id="bblock-collapse-ogc.ladm.swg.profiles.tellaria.feature-collection">
+                            <div class="accordion-collapse collapse " id="bblock-collapse-ogc.ladm.swg.profiles.tellaria.feature-collection">
                                 <div class="accordion-body">
-                                        <p class="summary fw-semibold text-danger">
-                                            Test passed: 7 / 13
+                                        <p class="summary fw-semibold text-success">
+                                            Test passed: 13 / 13
                                         </p>
                                         <div class="card mb-2 validation-item require-fail" id="item-ogc.ladm.swg.profiles.tellaria.feature-collection-1">
                                             <div class="card-body">
@@ -5333,7 +5314,7 @@ On instance[&#x27;id&#x27;]:
                                                         <span class="badge text-bg-info">Requires fail</span>
                                                     <a class="anchor" href="#item-ogc.ladm.swg.profiles.tellaria.feature-collection-1">¶</a>
                                                     <div class="float-end">
-                                                            <span class="badge text-bg-danger me-2">Failed</span>
+                                                            <span class="badge text-bg-success me-2">Passed</span>
                                                     </div>
                                                 </div>
                                                 <div class="card-text mt-2 validation-text collapse" id="uid-49">
@@ -5342,7 +5323,7 @@ On instance[&#x27;id&#x27;]:
                                                                 
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-general text-danger">Test was expected to fail but it did not.</div>
+                                                                    <div class="font-monospace entry-message section-general ">Test was expected to fail and it did.</div>
                                                                     <div class="font-monospace subsection-title mt-2">Files</div>
                                                                 
                                                                     
@@ -5367,12 +5348,20 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/tellaria/feature-collection/shapes.shacl: no results</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/profiles/tellaria/feature-collection/shapes.shacl: 1 violation</div>
+                                                                    
+                                                                    
+                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
+  Source shape: &lt;https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#OwnershipSharesShape&gt;
+  Focus node: &lt;https://id.registry.tellaria.example/baunit/B-102&gt;
+  Value: &lt;https://id.registry.tellaria.example/baunit/B-102&gt;
+  Message: The current ownership shares of a BAUnit must add up to 1.</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/profiles/tellaria/feature-collection/shapes.shacl:
@@ -5384,7 +5373,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.registry.tellaria.example/rrr/R-0002&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0098&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -5407,7 +5396,7 @@ On instance[&#x27;id&#x27;]:
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
  - Shape part1:LA_Restriction.type-codeShape: *none*
- - Shape part1:LA_Right.type-codeShape: _:cb3500d50baf471461x0,_:cb3500d50baf471461x1
+ - Shape part1:LA_Right.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0002&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0098&gt;
  - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
@@ -5447,7 +5436,7 @@ On instance[&#x27;id&#x27;]:
                                                     <span class="badge bg-secondary example">Example</span>
                                                     <a class="anchor" href="#item-ogc.ladm.swg.profiles.tellaria.feature-collection-2">¶</a>
                                                     <div class="float-end">
-                                                            <span class="badge text-bg-danger me-2">Failed</span>
+                                                            <span class="badge text-bg-success me-2">Passed</span>
                                                     </div>
                                                 </div>
                                                 <div class="card-text mt-2 validation-text collapse" id="uid-50">
@@ -5476,6 +5465,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -5493,7 +5483,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.registry.tellaria.example/baunit/B-101&gt;,&lt;https://id.registry.tellaria.example/baunit/B-102&gt;,&lt;https://id.registry.tellaria.example/baunit/B-103&gt;,&lt;https://id.registry.tellaria.example/baunit/B-104&gt;,&lt;https://id.registry.tellaria.example/baunit/B-105&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-1&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-2&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-3&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106&gt;,&lt;https://id.registry.tellaria.example/party/G-01&gt;,&lt;https://id.registry.tellaria.example/party/P-01&gt;,&lt;https://id.registry.tellaria.example/party/P-02&gt;,&lt;https://id.registry.tellaria.example/party/P-03&gt;,&lt;https://id.registry.tellaria.example/party/P-04&gt;,&lt;https://id.registry.tellaria.example/party/P-05&gt;,&lt;https://id.registry.tellaria.example/party/P-06&gt;,&lt;https://id.registry.tellaria.example/party/P-07&gt;,&lt;https://id.registry.tellaria.example/party/P-08&gt;,&lt;https://id.registry.tellaria.example/party/P-09&gt;,&lt;https://id.registry.tellaria.example/party/P-10&gt;,&lt;https://id.registry.tellaria.example/party/P-11&gt;,&lt;https://id.registry.tellaria.example/party/P-12&gt;,&lt;https://id.registry.tellaria.example/party/P-13&gt;,&lt;https://id.registry.tellaria.example/party/P-15&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0001&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0002&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0003&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0004&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0005&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0006&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0007&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0008&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0009&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0010&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0011&gt;,&lt;https://id.registry.tellaria.example/source/D-1998-0007&gt;,&lt;https://id.registry.tellaria.example/source/D-2004-0118&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0560&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0561&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0562&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0563&gt;,&lt;https://id.registry.tellaria.example/source/D-2012-0420&gt;,&lt;https://id.registry.tellaria.example/source/D-2015-0101&gt;,&lt;https://id.registry.tellaria.example/source/D-2018-0233&gt;,&lt;https://id.registry.tellaria.example/source/D-2021-0310&gt;,&lt;https://id.registry.tellaria.example/source/M-2018-0234&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -5501,51 +5491,23 @@ On instance[&#x27;id&#x27;]:
 </div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: 4 violations</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Responsibility.type-codeShape
-  Focus node: _:cb0b6af7ab3cb8c472x37
-  Value: &lt;https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance&gt;
-  Message: Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it.</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Right.type-codeShape
-  Focus node: _:cb0b6af7ab3cb8c472x38
-  Value: &lt;https://defs.tellaria.example/codelist/LA_RightType/apartmentRight&gt;
-  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Right.type-codeShape
-  Focus node: _:cb0b6af7ab3cb8c472x39
-  Value: &lt;https://defs.tellaria.example/codelist/LA_RightType/apartmentRight&gt;
-  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Right.type-codeShape
-  Focus node: _:cb0b6af7ab3cb8c472x40
-  Value: &lt;https://defs.tellaria.example/codelist/LA_RightType/apartmentRight&gt;
-  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: no results</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb0b6af7ab3cb8c472x0,_:cb0b6af7ab3cb8c472x1,_:cb0b6af7ab3cb8c472x10,_:cb0b6af7ab3cb8c472x2,_:cb0b6af7ab3cb8c472x3,_:cb0b6af7ab3cb8c472x4,_:cb0b6af7ab3cb8c472x5,_:cb0b6af7ab3cb8c472x6,_:cb0b6af7ab3cb8c472x7,_:cb0b6af7ab3cb8c472x8,_:cb0b6af7ab3cb8c472x9
+ - Shape part1:LA_AdministrativeSource.type-codeShape: &lt;https://id.registry.tellaria.example/source/D-1998-0007&gt;,&lt;https://id.registry.tellaria.example/source/D-2004-0118&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0560&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0561&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0562&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0563&gt;,&lt;https://id.registry.tellaria.example/source/D-2012-0420&gt;,&lt;https://id.registry.tellaria.example/source/D-2015-0101&gt;,&lt;https://id.registry.tellaria.example/source/D-2018-0233&gt;,&lt;https://id.registry.tellaria.example/source/D-2021-0310&gt;,&lt;https://id.registry.tellaria.example/source/M-2018-0234&gt;
  - Shape part1:LA_AreaValue.type-codeShape: *none*
- - Shape part1:LA_BAUnit.type-codeShape: _:cb0b6af7ab3cb8c472x11,_:cb0b6af7ab3cb8c472x12,_:cb0b6af7ab3cb8c472x13,_:cb0b6af7ab3cb8c472x14,_:cb0b6af7ab3cb8c472x15,_:cb0b6af7ab3cb8c472x16,_:cb0b6af7ab3cb8c472x17,_:cb0b6af7ab3cb8c472x18,_:cb0b6af7ab3cb8c472x19
- - Shape part1:LA_GroupParty-sharesShape: *none*
- - Shape part1:LA_GroupParty.type-codeShape: *none*
+ - Shape part1:LA_BAUnit.type-codeShape: &lt;https://id.registry.tellaria.example/baunit/B-101&gt;,&lt;https://id.registry.tellaria.example/baunit/B-102&gt;,&lt;https://id.registry.tellaria.example/baunit/B-103&gt;,&lt;https://id.registry.tellaria.example/baunit/B-104&gt;,&lt;https://id.registry.tellaria.example/baunit/B-105&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-1&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-2&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-3&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106&gt;
+ - Shape part1:LA_GroupParty-sharesShape: &lt;https://id.registry.tellaria.example/party/G-01&gt;
+ - Shape part1:LA_GroupParty.type-codeShape: &lt;https://id.registry.tellaria.example/party/G-01&gt;
  - Shape part1:LA_Party.civilStatus-codeShape: *none*
  - Shape part1:LA_Party.humanSex-codeShape: *none*
- - Shape part1:LA_Party.role-codeShape: *none*
- - Shape part1:LA_Party.type-codeShape: _:cb0b6af7ab3cb8c472x20,_:cb0b6af7ab3cb8c472x21,_:cb0b6af7ab3cb8c472x22,_:cb0b6af7ab3cb8c472x23,_:cb0b6af7ab3cb8c472x24,_:cb0b6af7ab3cb8c472x25,_:cb0b6af7ab3cb8c472x26,_:cb0b6af7ab3cb8c472x27,_:cb0b6af7ab3cb8c472x28,_:cb0b6af7ab3cb8c472x29,_:cb0b6af7ab3cb8c472x30,_:cb0b6af7ab3cb8c472x31,_:cb0b6af7ab3cb8c472x32,_:cb0b6af7ab3cb8c472x33,_:cb0b6af7ab3cb8c472x34
- - Shape part1:LA_Responsibility.type-codeShape: _:cb0b6af7ab3cb8c472x37
- - Shape part1:LA_Restriction.type-codeShape: _:cb0b6af7ab3cb8c472x36,_:cb0b6af7ab3cb8c472x45
- - Shape part1:LA_Right.type-codeShape: _:cb0b6af7ab3cb8c472x35,_:cb0b6af7ab3cb8c472x38,_:cb0b6af7ab3cb8c472x39,_:cb0b6af7ab3cb8c472x40,_:cb0b6af7ab3cb8c472x41,_:cb0b6af7ab3cb8c472x42,_:cb0b6af7ab3cb8c472x43,_:cb0b6af7ab3cb8c472x44
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
+ - Shape part1:LA_Party.role-codeShape: &lt;https://id.registry.tellaria.example/party/P-04&gt;,&lt;https://id.registry.tellaria.example/party/P-12&gt;,&lt;https://id.registry.tellaria.example/party/P-13&gt;
+ - Shape part1:LA_Party.type-codeShape: &lt;https://id.registry.tellaria.example/party/G-01&gt;,&lt;https://id.registry.tellaria.example/party/P-01&gt;,&lt;https://id.registry.tellaria.example/party/P-02&gt;,&lt;https://id.registry.tellaria.example/party/P-03&gt;,&lt;https://id.registry.tellaria.example/party/P-04&gt;,&lt;https://id.registry.tellaria.example/party/P-05&gt;,&lt;https://id.registry.tellaria.example/party/P-06&gt;,&lt;https://id.registry.tellaria.example/party/P-07&gt;,&lt;https://id.registry.tellaria.example/party/P-08&gt;,&lt;https://id.registry.tellaria.example/party/P-09&gt;,&lt;https://id.registry.tellaria.example/party/P-10&gt;,&lt;https://id.registry.tellaria.example/party/P-11&gt;,&lt;https://id.registry.tellaria.example/party/P-12&gt;,&lt;https://id.registry.tellaria.example/party/P-13&gt;,&lt;https://id.registry.tellaria.example/party/P-15&gt;
+ - Shape part1:LA_Responsibility.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0011&gt;
+ - Shape part1:LA_Restriction.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0003&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0006&gt;
+ - Shape part1:LA_Right.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0001&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0002&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0004&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0005&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0007&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0008&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0009&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0010&gt;
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.registry.tellaria.example/source/D-1998-0007&gt;,&lt;https://id.registry.tellaria.example/source/D-2004-0118&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0560&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0561&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0562&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0563&gt;,&lt;https://id.registry.tellaria.example/source/D-2012-0420&gt;,&lt;https://id.registry.tellaria.example/source/D-2015-0101&gt;,&lt;https://id.registry.tellaria.example/source/D-2018-0233&gt;,&lt;https://id.registry.tellaria.example/source/D-2021-0310&gt;,&lt;https://id.registry.tellaria.example/source/M-2018-0234&gt;
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
@@ -5558,7 +5520,7 @@ On instance[&#x27;id&#x27;]:
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part2/shapes.shacl:
  - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*
  - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*
- - Shape part2:LA_Mortgage.type-codeShape: *none*
+ - Shape part2:LA_Mortgage.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0003&gt;
  - Shape part2:LA_SpatialSource.type-codeShape: *none*
 </div>
                                                                     <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
@@ -5613,6 +5575,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -5630,7 +5593,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.cadastre.tellaria.example/spatialsource/S-1998-0031&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2004-0009&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2010-0012&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-101&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-103&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-105&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-106&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-2&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-3&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -5643,7 +5606,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_AdministrativeSource.type-codeShape: *none*
- - Shape part1:LA_AreaValue.type-codeShape: *none*
+ - Shape part1:LA_AreaValue.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-101&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-103&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-105&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-106&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-2&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-3&gt;/part1:LA_SpatialUnit.area
  - Shape part1:LA_BAUnit.type-codeShape: *none*
  - Shape part1:LA_GroupParty-sharesShape: *none*
  - Shape part1:LA_GroupParty.type-codeShape: *none*
@@ -5654,8 +5617,8 @@ On instance[&#x27;id&#x27;]:
  - Shape part1:LA_Responsibility.type-codeShape: *none*
  - Shape part1:LA_Restriction.type-codeShape: *none*
  - Shape part1:LA_Right.type-codeShape: *none*
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
- - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.cadastre.tellaria.example/spatialsource/S-1998-0031&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2004-0009&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2010-0012&gt;
+ - Shape part1:LA_SpatialUnit.dimension-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-101&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-103&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-105&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-106&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-2&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-3&gt;
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
 </div>
@@ -5665,10 +5628,10 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part2/shapes.shacl:
- - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: _:cba17a1c715f5ae913x0,_:cba17a1c715f5ae913x1,_:cba17a1c715f5ae913x2
- - Shape part2:LA_LegalSpaceParcel.type-codeShape: _:cba17a1c715f5ae913x3,_:cba17a1c715f5ae913x4,_:cba17a1c715f5ae913x5,_:cba17a1c715f5ae913x6,_:cba17a1c715f5ae913x7,_:cba17a1c715f5ae913x8
+ - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-2&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-3&gt;
+ - Shape part2:LA_LegalSpaceParcel.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-101&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-103&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-105&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-106&gt;
  - Shape part2:LA_Mortgage.type-codeShape: *none*
- - Shape part2:LA_SpatialSource.type-codeShape: _:cba17a1c715f5ae913x10,_:cba17a1c715f5ae913x11,_:cba17a1c715f5ae913x9
+ - Shape part2:LA_SpatialSource.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialsource/S-1998-0031&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2004-0009&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2010-0012&gt;
 </div>
                                                                     <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
                                                                 
@@ -5722,6 +5685,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -5739,7 +5703,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.registry.tellaria.example/party/P-14&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0001&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0012&gt;,&lt;https://id.registry.tellaria.example/source/D-2027-0101&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -5751,7 +5715,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb696d9b1ae46e11aax0
+ - Shape part1:LA_AdministrativeSource.type-codeShape: &lt;https://id.registry.tellaria.example/source/D-2027-0101&gt;
  - Shape part1:LA_AreaValue.type-codeShape: *none*
  - Shape part1:LA_BAUnit.type-codeShape: *none*
  - Shape part1:LA_GroupParty-sharesShape: *none*
@@ -5759,11 +5723,11 @@ On instance[&#x27;id&#x27;]:
  - Shape part1:LA_Party.civilStatus-codeShape: *none*
  - Shape part1:LA_Party.humanSex-codeShape: *none*
  - Shape part1:LA_Party.role-codeShape: *none*
- - Shape part1:LA_Party.type-codeShape: _:cb696d9b1ae46e11aax1
+ - Shape part1:LA_Party.type-codeShape: &lt;https://id.registry.tellaria.example/party/P-14&gt;
  - Shape part1:LA_Responsibility.type-codeShape: *none*
  - Shape part1:LA_Restriction.type-codeShape: *none*
- - Shape part1:LA_Right.type-codeShape: _:cb696d9b1ae46e11aax2,_:cb696d9b1ae46e11aax3
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
+ - Shape part1:LA_Right.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0001&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0012&gt;
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.registry.tellaria.example/source/D-2027-0101&gt;
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
@@ -5831,6 +5795,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -5848,7 +5813,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.registry.tellaria.example/rrr/R-0013&gt;,&lt;https://id.registry.tellaria.example/source/M-2027-0102&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -5860,7 +5825,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb06aef82491a3ef89x0
+ - Shape part1:LA_AdministrativeSource.type-codeShape: &lt;https://id.registry.tellaria.example/source/M-2027-0102&gt;
  - Shape part1:LA_AreaValue.type-codeShape: *none*
  - Shape part1:LA_BAUnit.type-codeShape: *none*
  - Shape part1:LA_GroupParty-sharesShape: *none*
@@ -5870,9 +5835,9 @@ On instance[&#x27;id&#x27;]:
  - Shape part1:LA_Party.role-codeShape: *none*
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
- - Shape part1:LA_Restriction.type-codeShape: _:cb06aef82491a3ef89x1
+ - Shape part1:LA_Restriction.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0013&gt;
  - Shape part1:LA_Right.type-codeShape: *none*
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.registry.tellaria.example/source/M-2027-0102&gt;
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
@@ -5885,7 +5850,7 @@ On instance[&#x27;id&#x27;]:
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part2/shapes.shacl:
  - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*
  - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*
- - Shape part2:LA_Mortgage.type-codeShape: *none*
+ - Shape part2:LA_Mortgage.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0013&gt;
  - Shape part2:LA_SpatialSource.type-codeShape: *none*
 </div>
                                                                     <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
@@ -5911,7 +5876,7 @@ On instance[&#x27;id&#x27;]:
                                                     <span class="badge bg-secondary example">Example</span>
                                                     <a class="anchor" href="#item-ogc.ladm.swg.profiles.tellaria.feature-collection-6">¶</a>
                                                     <div class="float-end">
-                                                            <span class="badge text-bg-danger me-2">Failed</span>
+                                                            <span class="badge text-bg-success me-2">Passed</span>
                                                     </div>
                                                 </div>
                                                 <div class="card-text mt-2 validation-text collapse" id="uid-54">
@@ -5940,6 +5905,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -5957,7 +5923,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.ashford.tellaria.example/permit/SUB-2027-03&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -5965,18 +5931,11 @@ On instance[&#x27;id&#x27;]:
 </div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: 1 violation</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_AdministrativeSource.type-codeShape
-  Focus node: _:cb0b725be9a6e4da6cx0
-  Value: &lt;https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit&gt;
-  Message: Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: no results</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb0b725be9a6e4da6cx0
+ - Shape part1:LA_AdministrativeSource.type-codeShape: &lt;https://id.ashford.tellaria.example/permit/SUB-2027-03&gt;
  - Shape part1:LA_AreaValue.type-codeShape: *none*
  - Shape part1:LA_BAUnit.type-codeShape: *none*
  - Shape part1:LA_GroupParty-sharesShape: *none*
@@ -5988,7 +5947,7 @@ On instance[&#x27;id&#x27;]:
  - Shape part1:LA_Responsibility.type-codeShape: *none*
  - Shape part1:LA_Restriction.type-codeShape: *none*
  - Shape part1:LA_Right.type-codeShape: *none*
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.ashford.tellaria.example/permit/SUB-2027-03&gt;
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
@@ -6056,6 +6015,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -6073,7 +6033,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.cadastre.tellaria.example/spatialsource/S-2027-0007&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-107&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-108&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -6086,7 +6046,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_AdministrativeSource.type-codeShape: *none*
- - Shape part1:LA_AreaValue.type-codeShape: *none*
+ - Shape part1:LA_AreaValue.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-107&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-108&gt;/part1:LA_SpatialUnit.area
  - Shape part1:LA_BAUnit.type-codeShape: *none*
  - Shape part1:LA_GroupParty-sharesShape: *none*
  - Shape part1:LA_GroupParty.type-codeShape: *none*
@@ -6097,8 +6057,8 @@ On instance[&#x27;id&#x27;]:
  - Shape part1:LA_Responsibility.type-codeShape: *none*
  - Shape part1:LA_Restriction.type-codeShape: *none*
  - Shape part1:LA_Right.type-codeShape: *none*
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
- - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.cadastre.tellaria.example/spatialsource/S-2027-0007&gt;
+ - Shape part1:LA_SpatialUnit.dimension-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-107&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-108&gt;
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
 </div>
@@ -6109,9 +6069,9 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part2/shapes.shacl:
  - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*
- - Shape part2:LA_LegalSpaceParcel.type-codeShape: _:cbd63a39f5262ff34bx0,_:cbd63a39f5262ff34bx1,_:cbd63a39f5262ff34bx2
+ - Shape part2:LA_LegalSpaceParcel.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-107&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-108&gt;
  - Shape part2:LA_Mortgage.type-codeShape: *none*
- - Shape part2:LA_SpatialSource.type-codeShape: _:cbd63a39f5262ff34bx3
+ - Shape part2:LA_SpatialSource.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialsource/S-2027-0007&gt;
 </div>
                                                                     <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
                                                                 
@@ -6165,6 +6125,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -6182,7 +6143,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.registry.tellaria.example/baunit/B-104&gt;,&lt;https://id.registry.tellaria.example/baunit/B-107&gt;,&lt;https://id.registry.tellaria.example/baunit/B-108&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0005&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0006&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0014&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0015&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0016&gt;,&lt;https://id.registry.tellaria.example/source/D-2027-0240&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -6194,9 +6155,9 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: _:cbd706444249db2573x0
+ - Shape part1:LA_AdministrativeSource.type-codeShape: &lt;https://id.registry.tellaria.example/source/D-2027-0240&gt;
  - Shape part1:LA_AreaValue.type-codeShape: *none*
- - Shape part1:LA_BAUnit.type-codeShape: _:cbd706444249db2573x1,_:cbd706444249db2573x2,_:cbd706444249db2573x3
+ - Shape part1:LA_BAUnit.type-codeShape: &lt;https://id.registry.tellaria.example/baunit/B-104&gt;,&lt;https://id.registry.tellaria.example/baunit/B-107&gt;,&lt;https://id.registry.tellaria.example/baunit/B-108&gt;
  - Shape part1:LA_GroupParty-sharesShape: *none*
  - Shape part1:LA_GroupParty.type-codeShape: *none*
  - Shape part1:LA_Party.civilStatus-codeShape: *none*
@@ -6204,9 +6165,9 @@ On instance[&#x27;id&#x27;]:
  - Shape part1:LA_Party.role-codeShape: *none*
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
- - Shape part1:LA_Restriction.type-codeShape: _:cbd706444249db2573x4,_:cbd706444249db2573x7
- - Shape part1:LA_Right.type-codeShape: _:cbd706444249db2573x5,_:cbd706444249db2573x6,_:cbd706444249db2573x8
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
+ - Shape part1:LA_Restriction.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0006&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0016&gt;
+ - Shape part1:LA_Right.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0005&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0014&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0015&gt;
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.registry.tellaria.example/source/D-2027-0240&gt;
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
@@ -6274,6 +6235,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -6291,7 +6253,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.registry.tellaria.example/rrr/R-0003&gt;,&lt;https://id.registry.tellaria.example/source/M-2027-0305&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -6303,7 +6265,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb9434147d26bb6389x0
+ - Shape part1:LA_AdministrativeSource.type-codeShape: &lt;https://id.registry.tellaria.example/source/M-2027-0305&gt;
  - Shape part1:LA_AreaValue.type-codeShape: *none*
  - Shape part1:LA_BAUnit.type-codeShape: *none*
  - Shape part1:LA_GroupParty-sharesShape: *none*
@@ -6313,9 +6275,9 @@ On instance[&#x27;id&#x27;]:
  - Shape part1:LA_Party.role-codeShape: *none*
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
- - Shape part1:LA_Restriction.type-codeShape: _:cb9434147d26bb6389x1
+ - Shape part1:LA_Restriction.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0003&gt;
  - Shape part1:LA_Right.type-codeShape: *none*
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.registry.tellaria.example/source/M-2027-0305&gt;
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
@@ -6328,7 +6290,7 @@ On instance[&#x27;id&#x27;]:
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part2/shapes.shacl:
  - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*
  - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*
- - Shape part2:LA_Mortgage.type-codeShape: *none*
+ - Shape part2:LA_Mortgage.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0003&gt;
  - Shape part2:LA_SpatialSource.type-codeShape: *none*
 </div>
                                                                     <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
@@ -6354,7 +6316,7 @@ On instance[&#x27;id&#x27;]:
                                                     <span class="badge bg-secondary example">Example</span>
                                                     <a class="anchor" href="#item-ogc.ladm.swg.profiles.tellaria.feature-collection-10">¶</a>
                                                     <div class="float-end">
-                                                            <span class="badge text-bg-danger me-2">Failed</span>
+                                                            <span class="badge text-bg-success me-2">Passed</span>
                                                     </div>
                                                 </div>
                                                 <div class="card-text mt-2 validation-text collapse" id="uid-58">
@@ -6383,6 +6345,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -6400,7 +6363,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.ashford.tellaria.example/baunit/HZ-01&gt;,&lt;https://id.ashford.tellaria.example/decision/DEC-2027-11&gt;,&lt;https://id.ashford.tellaria.example/restriction/HZ-01&gt;,&lt;https://id.ashford.tellaria.example/zone/HZ-01&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -6408,27 +6371,13 @@ On instance[&#x27;id&#x27;]:
 </div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: 2 violations</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_AdministrativeSource.type-codeShape
-  Focus node: _:cb97c424f8898adebfx1
-  Value: &lt;https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision&gt;
-  Message: Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Restriction.type-codeShape
-  Focus node: _:cb97c424f8898adebfx3
-  Value: &lt;https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone&gt;
-  Message: Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it.</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: no results</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb97c424f8898adebfx1
+ - Shape part1:LA_AdministrativeSource.type-codeShape: &lt;https://id.ashford.tellaria.example/decision/DEC-2027-11&gt;
  - Shape part1:LA_AreaValue.type-codeShape: *none*
- - Shape part1:LA_BAUnit.type-codeShape: _:cb97c424f8898adebfx2
+ - Shape part1:LA_BAUnit.type-codeShape: &lt;https://id.ashford.tellaria.example/baunit/HZ-01&gt;
  - Shape part1:LA_GroupParty-sharesShape: *none*
  - Shape part1:LA_GroupParty.type-codeShape: *none*
  - Shape part1:LA_Party.civilStatus-codeShape: *none*
@@ -6436,10 +6385,10 @@ On instance[&#x27;id&#x27;]:
  - Shape part1:LA_Party.role-codeShape: *none*
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
- - Shape part1:LA_Restriction.type-codeShape: _:cb97c424f8898adebfx3
+ - Shape part1:LA_Restriction.type-codeShape: &lt;https://id.ashford.tellaria.example/restriction/HZ-01&gt;
  - Shape part1:LA_Right.type-codeShape: *none*
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
- - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.ashford.tellaria.example/decision/DEC-2027-11&gt;
+ - Shape part1:LA_SpatialUnit.dimension-codeShape: &lt;https://id.ashford.tellaria.example/zone/HZ-01&gt;
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
 </div>
@@ -6477,7 +6426,7 @@ On instance[&#x27;id&#x27;]:
                                                     <span class="badge bg-secondary example">Example</span>
                                                     <a class="anchor" href="#item-ogc.ladm.swg.profiles.tellaria.feature-collection-11">¶</a>
                                                     <div class="float-end">
-                                                            <span class="badge text-bg-danger me-2">Failed</span>
+                                                            <span class="badge text-bg-success me-2">Passed</span>
                                                     </div>
                                                 </div>
                                                 <div class="card-text mt-2 validation-text collapse" id="uid-59">
@@ -6506,6 +6455,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -6523,7 +6473,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.registry.tellaria.example/baunit/B-101&gt;,&lt;https://id.registry.tellaria.example/baunit/B-102&gt;,&lt;https://id.registry.tellaria.example/baunit/B-103&gt;,&lt;https://id.registry.tellaria.example/baunit/B-104&gt;,&lt;https://id.registry.tellaria.example/baunit/B-105&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-1&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-2&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-3&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106&gt;,&lt;https://id.registry.tellaria.example/baunit/B-107&gt;,&lt;https://id.registry.tellaria.example/baunit/B-108&gt;,&lt;https://id.registry.tellaria.example/party/G-01&gt;,&lt;https://id.registry.tellaria.example/party/P-01&gt;,&lt;https://id.registry.tellaria.example/party/P-02&gt;,&lt;https://id.registry.tellaria.example/party/P-03&gt;,&lt;https://id.registry.tellaria.example/party/P-04&gt;,&lt;https://id.registry.tellaria.example/party/P-05&gt;,&lt;https://id.registry.tellaria.example/party/P-06&gt;,&lt;https://id.registry.tellaria.example/party/P-07&gt;,&lt;https://id.registry.tellaria.example/party/P-08&gt;,&lt;https://id.registry.tellaria.example/party/P-09&gt;,&lt;https://id.registry.tellaria.example/party/P-10&gt;,&lt;https://id.registry.tellaria.example/party/P-11&gt;,&lt;https://id.registry.tellaria.example/party/P-12&gt;,&lt;https://id.registry.tellaria.example/party/P-13&gt;,&lt;https://id.registry.tellaria.example/party/P-14&gt;,&lt;https://id.registry.tellaria.example/party/P-15&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0001&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0002&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0003&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0004&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0005&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0006&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0007&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0008&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0009&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0010&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0011&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0012&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0013&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0014&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0015&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0016&gt;,&lt;https://id.registry.tellaria.example/source/D-1998-0007&gt;,&lt;https://id.registry.tellaria.example/source/D-2004-0118&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0560&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0561&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0562&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0563&gt;,&lt;https://id.registry.tellaria.example/source/D-2012-0420&gt;,&lt;https://id.registry.tellaria.example/source/D-2015-0101&gt;,&lt;https://id.registry.tellaria.example/source/D-2018-0233&gt;,&lt;https://id.registry.tellaria.example/source/D-2021-0310&gt;,&lt;https://id.registry.tellaria.example/source/D-2027-0101&gt;,&lt;https://id.registry.tellaria.example/source/D-2027-0240&gt;,&lt;https://id.registry.tellaria.example/source/M-2018-0234&gt;,&lt;https://id.registry.tellaria.example/source/M-2027-0102&gt;,&lt;https://id.registry.tellaria.example/source/M-2027-0305&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -6531,51 +6481,23 @@ On instance[&#x27;id&#x27;]:
 </div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: 4 violations</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Responsibility.type-codeShape
-  Focus node: _:cbd3676192d4513b84x44
-  Value: &lt;https://defs.tellaria.example/codelist/LA_ResponsibilityType/commonPartsMaintenance&gt;
-  Message: Value of LA_Responsibility.type is not a concept of LA_ResponsibilityType, nor of a code list derived from it.</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Right.type-codeShape
-  Focus node: _:cbd3676192d4513b84x45
-  Value: &lt;https://defs.tellaria.example/codelist/LA_RightType/apartmentRight&gt;
-  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Right.type-codeShape
-  Focus node: _:cbd3676192d4513b84x46
-  Value: &lt;https://defs.tellaria.example/codelist/LA_RightType/apartmentRight&gt;
-  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Right.type-codeShape
-  Focus node: _:cbd3676192d4513b84x47
-  Value: &lt;https://defs.tellaria.example/codelist/LA_RightType/apartmentRight&gt;
-  Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: no results</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: _:cbd3676192d4513b84x0,_:cbd3676192d4513b84x1,_:cbd3676192d4513b84x10,_:cbd3676192d4513b84x11,_:cbd3676192d4513b84x12,_:cbd3676192d4513b84x13,_:cbd3676192d4513b84x14,_:cbd3676192d4513b84x2,_:cbd3676192d4513b84x3,_:cbd3676192d4513b84x4,_:cbd3676192d4513b84x5,_:cbd3676192d4513b84x6,_:cbd3676192d4513b84x7,_:cbd3676192d4513b84x8,_:cbd3676192d4513b84x9
+ - Shape part1:LA_AdministrativeSource.type-codeShape: &lt;https://id.registry.tellaria.example/source/D-1998-0007&gt;,&lt;https://id.registry.tellaria.example/source/D-2004-0118&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0560&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0561&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0562&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0563&gt;,&lt;https://id.registry.tellaria.example/source/D-2012-0420&gt;,&lt;https://id.registry.tellaria.example/source/D-2015-0101&gt;,&lt;https://id.registry.tellaria.example/source/D-2018-0233&gt;,&lt;https://id.registry.tellaria.example/source/D-2021-0310&gt;,&lt;https://id.registry.tellaria.example/source/D-2027-0101&gt;,&lt;https://id.registry.tellaria.example/source/D-2027-0240&gt;,&lt;https://id.registry.tellaria.example/source/M-2018-0234&gt;,&lt;https://id.registry.tellaria.example/source/M-2027-0102&gt;,&lt;https://id.registry.tellaria.example/source/M-2027-0305&gt;
  - Shape part1:LA_AreaValue.type-codeShape: *none*
- - Shape part1:LA_BAUnit.type-codeShape: _:cbd3676192d4513b84x15,_:cbd3676192d4513b84x16,_:cbd3676192d4513b84x17,_:cbd3676192d4513b84x18,_:cbd3676192d4513b84x19,_:cbd3676192d4513b84x20,_:cbd3676192d4513b84x21,_:cbd3676192d4513b84x22,_:cbd3676192d4513b84x23,_:cbd3676192d4513b84x24,_:cbd3676192d4513b84x25
- - Shape part1:LA_GroupParty-sharesShape: *none*
- - Shape part1:LA_GroupParty.type-codeShape: *none*
+ - Shape part1:LA_BAUnit.type-codeShape: &lt;https://id.registry.tellaria.example/baunit/B-101&gt;,&lt;https://id.registry.tellaria.example/baunit/B-102&gt;,&lt;https://id.registry.tellaria.example/baunit/B-103&gt;,&lt;https://id.registry.tellaria.example/baunit/B-104&gt;,&lt;https://id.registry.tellaria.example/baunit/B-105&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-1&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-2&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106-3&gt;,&lt;https://id.registry.tellaria.example/baunit/B-106&gt;,&lt;https://id.registry.tellaria.example/baunit/B-107&gt;,&lt;https://id.registry.tellaria.example/baunit/B-108&gt;
+ - Shape part1:LA_GroupParty-sharesShape: &lt;https://id.registry.tellaria.example/party/G-01&gt;
+ - Shape part1:LA_GroupParty.type-codeShape: &lt;https://id.registry.tellaria.example/party/G-01&gt;
  - Shape part1:LA_Party.civilStatus-codeShape: *none*
  - Shape part1:LA_Party.humanSex-codeShape: *none*
- - Shape part1:LA_Party.role-codeShape: *none*
- - Shape part1:LA_Party.type-codeShape: _:cbd3676192d4513b84x26,_:cbd3676192d4513b84x27,_:cbd3676192d4513b84x28,_:cbd3676192d4513b84x29,_:cbd3676192d4513b84x30,_:cbd3676192d4513b84x31,_:cbd3676192d4513b84x32,_:cbd3676192d4513b84x33,_:cbd3676192d4513b84x34,_:cbd3676192d4513b84x35,_:cbd3676192d4513b84x36,_:cbd3676192d4513b84x37,_:cbd3676192d4513b84x38,_:cbd3676192d4513b84x39,_:cbd3676192d4513b84x40,_:cbd3676192d4513b84x41
- - Shape part1:LA_Responsibility.type-codeShape: _:cbd3676192d4513b84x44
- - Shape part1:LA_Restriction.type-codeShape: _:cbd3676192d4513b84x43,_:cbd3676192d4513b84x54,_:cbd3676192d4513b84x56,_:cbd3676192d4513b84x57
- - Shape part1:LA_Right.type-codeShape: _:cbd3676192d4513b84x42,_:cbd3676192d4513b84x45,_:cbd3676192d4513b84x46,_:cbd3676192d4513b84x47,_:cbd3676192d4513b84x48,_:cbd3676192d4513b84x49,_:cbd3676192d4513b84x50,_:cbd3676192d4513b84x51,_:cbd3676192d4513b84x52,_:cbd3676192d4513b84x53,_:cbd3676192d4513b84x55
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
+ - Shape part1:LA_Party.role-codeShape: &lt;https://id.registry.tellaria.example/party/P-04&gt;,&lt;https://id.registry.tellaria.example/party/P-12&gt;,&lt;https://id.registry.tellaria.example/party/P-13&gt;
+ - Shape part1:LA_Party.type-codeShape: &lt;https://id.registry.tellaria.example/party/G-01&gt;,&lt;https://id.registry.tellaria.example/party/P-01&gt;,&lt;https://id.registry.tellaria.example/party/P-02&gt;,&lt;https://id.registry.tellaria.example/party/P-03&gt;,&lt;https://id.registry.tellaria.example/party/P-04&gt;,&lt;https://id.registry.tellaria.example/party/P-05&gt;,&lt;https://id.registry.tellaria.example/party/P-06&gt;,&lt;https://id.registry.tellaria.example/party/P-07&gt;,&lt;https://id.registry.tellaria.example/party/P-08&gt;,&lt;https://id.registry.tellaria.example/party/P-09&gt;,&lt;https://id.registry.tellaria.example/party/P-10&gt;,&lt;https://id.registry.tellaria.example/party/P-11&gt;,&lt;https://id.registry.tellaria.example/party/P-12&gt;,&lt;https://id.registry.tellaria.example/party/P-13&gt;,&lt;https://id.registry.tellaria.example/party/P-14&gt;,&lt;https://id.registry.tellaria.example/party/P-15&gt;
+ - Shape part1:LA_Responsibility.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0011&gt;
+ - Shape part1:LA_Restriction.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0003&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0006&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0013&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0016&gt;
+ - Shape part1:LA_Right.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0001&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0002&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0004&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0005&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0007&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0008&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0009&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0010&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0012&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0014&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0015&gt;
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.registry.tellaria.example/source/D-1998-0007&gt;,&lt;https://id.registry.tellaria.example/source/D-2004-0118&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0560&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0561&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0562&gt;,&lt;https://id.registry.tellaria.example/source/D-2010-0563&gt;,&lt;https://id.registry.tellaria.example/source/D-2012-0420&gt;,&lt;https://id.registry.tellaria.example/source/D-2015-0101&gt;,&lt;https://id.registry.tellaria.example/source/D-2018-0233&gt;,&lt;https://id.registry.tellaria.example/source/D-2021-0310&gt;,&lt;https://id.registry.tellaria.example/source/D-2027-0101&gt;,&lt;https://id.registry.tellaria.example/source/D-2027-0240&gt;,&lt;https://id.registry.tellaria.example/source/M-2018-0234&gt;,&lt;https://id.registry.tellaria.example/source/M-2027-0102&gt;,&lt;https://id.registry.tellaria.example/source/M-2027-0305&gt;
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
@@ -6588,7 +6510,7 @@ On instance[&#x27;id&#x27;]:
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part2/shapes.shacl:
  - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: *none*
  - Shape part2:LA_LegalSpaceParcel.type-codeShape: *none*
- - Shape part2:LA_Mortgage.type-codeShape: *none*
+ - Shape part2:LA_Mortgage.type-codeShape: &lt;https://id.registry.tellaria.example/rrr/R-0003&gt;,&lt;https://id.registry.tellaria.example/rrr/R-0013&gt;
  - Shape part2:LA_SpatialSource.type-codeShape: *none*
 </div>
                                                                     <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
@@ -6643,6 +6565,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -6660,7 +6583,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.cadastre.tellaria.example/spatialsource/S-1998-0031&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2004-0009&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2010-0012&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2027-0007&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-101&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-103&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-105&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-106&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-107&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-108&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-2&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-3&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -6673,7 +6596,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_AdministrativeSource.type-codeShape: *none*
- - Shape part1:LA_AreaValue.type-codeShape: *none*
+ - Shape part1:LA_AreaValue.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-101&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-103&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-105&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-106&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-107&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/A-108&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-2&gt;/part1:LA_SpatialUnit.area,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-3&gt;/part1:LA_SpatialUnit.area
  - Shape part1:LA_BAUnit.type-codeShape: *none*
  - Shape part1:LA_GroupParty-sharesShape: *none*
  - Shape part1:LA_GroupParty.type-codeShape: *none*
@@ -6684,8 +6607,8 @@ On instance[&#x27;id&#x27;]:
  - Shape part1:LA_Responsibility.type-codeShape: *none*
  - Shape part1:LA_Restriction.type-codeShape: *none*
  - Shape part1:LA_Right.type-codeShape: *none*
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
- - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.cadastre.tellaria.example/spatialsource/S-1998-0031&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2004-0009&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2010-0012&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2027-0007&gt;
+ - Shape part1:LA_SpatialUnit.dimension-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-101&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-103&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-105&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-106&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-107&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-108&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-2&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-3&gt;
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
 </div>
@@ -6695,10 +6618,10 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part2/shapes.shacl:
- - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: _:cbf397eaf04a03eddcx0,_:cbf397eaf04a03eddcx1,_:cbf397eaf04a03eddcx2
- - Shape part2:LA_LegalSpaceParcel.type-codeShape: _:cbf397eaf04a03eddcx10,_:cbf397eaf04a03eddcx3,_:cbf397eaf04a03eddcx4,_:cbf397eaf04a03eddcx5,_:cbf397eaf04a03eddcx6,_:cbf397eaf04a03eddcx7,_:cbf397eaf04a03eddcx8,_:cbf397eaf04a03eddcx9
+ - Shape part2:LA_LegalSpaceBuildingUnit.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/U-106-1&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-2&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/U-106-3&gt;
+ - Shape part2:LA_LegalSpaceParcel.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialunit/A-101&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-102&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-103&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-104&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-105&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-106&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-107&gt;,&lt;https://id.cadastre.tellaria.example/spatialunit/A-108&gt;
  - Shape part2:LA_Mortgage.type-codeShape: *none*
- - Shape part2:LA_SpatialSource.type-codeShape: _:cbf397eaf04a03eddcx11,_:cbf397eaf04a03eddcx12,_:cbf397eaf04a03eddcx13,_:cbf397eaf04a03eddcx14
+ - Shape part2:LA_SpatialSource.type-codeShape: &lt;https://id.cadastre.tellaria.example/spatialsource/S-1998-0031&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2004-0009&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2010-0012&gt;,&lt;https://id.cadastre.tellaria.example/spatialsource/S-2027-0007&gt;
 </div>
                                                                     <div class="font-monospace subsection-title mt-2">Semantic Uplift</div>
                                                                 
@@ -6723,7 +6646,7 @@ On instance[&#x27;id&#x27;]:
                                                     <span class="badge bg-secondary example">Example</span>
                                                     <a class="anchor" href="#item-ogc.ladm.swg.profiles.tellaria.feature-collection-13">¶</a>
                                                     <div class="float-end">
-                                                            <span class="badge text-bg-danger me-2">Failed</span>
+                                                            <span class="badge text-bg-success me-2">Passed</span>
                                                     </div>
                                                 </div>
                                                 <div class="card-text mt-2 validation-text collapse" id="uid-61">
@@ -6752,6 +6675,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl</div>
@@ -6769,7 +6693,7 @@ On instance[&#x27;id&#x27;]:
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: &lt;https://id.ashford.tellaria.example/baunit/HZ-01&gt;,&lt;https://id.ashford.tellaria.example/decision/DEC-2027-11&gt;,&lt;https://id.ashford.tellaria.example/permit/SUB-2027-03&gt;,&lt;https://id.ashford.tellaria.example/restriction/HZ-01&gt;,&lt;https://id.ashford.tellaria.example/zone/HZ-01&gt;
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -6777,34 +6701,13 @@ On instance[&#x27;id&#x27;]:
 </div>
                                                                     
                                                                     
-                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: 3 violations</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_AdministrativeSource.type-codeShape
-  Focus node: _:cb9de4db6de43c041cx1
-  Value: &lt;https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision&gt;
-  Message: Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_AdministrativeSource.type-codeShape
-  Focus node: _:cb9de4db6de43c041cx2
-  Value: &lt;https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit&gt;
-  Message: Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.</div>
-                                                                    
-                                                                    
-                                                                    <div class="font-monospace entry-message section-shacl text-danger">Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Restriction.type-codeShape
-  Focus node: _:cb9de4db6de43c041cx4
-  Value: &lt;https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone&gt;
-  Message: Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it.</div>
+                                                                    <div class="font-monospace entry-message section-shacl ">Validation result for _sources/vocabulary/part1/shapes.shacl: no results</div>
                                                                     
                                                                     
                                                                     <div class="font-monospace entry-message section-shacl ">Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb9de4db6de43c041cx1,_:cb9de4db6de43c041cx2
+ - Shape part1:LA_AdministrativeSource.type-codeShape: &lt;https://id.ashford.tellaria.example/decision/DEC-2027-11&gt;,&lt;https://id.ashford.tellaria.example/permit/SUB-2027-03&gt;
  - Shape part1:LA_AreaValue.type-codeShape: *none*
- - Shape part1:LA_BAUnit.type-codeShape: _:cb9de4db6de43c041cx3
+ - Shape part1:LA_BAUnit.type-codeShape: &lt;https://id.ashford.tellaria.example/baunit/HZ-01&gt;
  - Shape part1:LA_GroupParty-sharesShape: *none*
  - Shape part1:LA_GroupParty.type-codeShape: *none*
  - Shape part1:LA_Party.civilStatus-codeShape: *none*
@@ -6812,10 +6715,10 @@ On instance[&#x27;id&#x27;]:
  - Shape part1:LA_Party.role-codeShape: *none*
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
- - Shape part1:LA_Restriction.type-codeShape: _:cb9de4db6de43c041cx4
+ - Shape part1:LA_Restriction.type-codeShape: &lt;https://id.ashford.tellaria.example/restriction/HZ-01&gt;
  - Shape part1:LA_Right.type-codeShape: *none*
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
- - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
+ - Shape part1:LA_Source.availabilityStatus-codeShape: &lt;https://id.ashford.tellaria.example/decision/DEC-2027-11&gt;,&lt;https://id.ashford.tellaria.example/permit/SUB-2027-03&gt;
+ - Shape part1:LA_SpatialUnit.dimension-codeShape: &lt;https://id.ashford.tellaria.example/zone/HZ-01&gt;
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
 </div>

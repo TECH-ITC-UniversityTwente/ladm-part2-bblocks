@@ -72,12 +72,22 @@ Profile of `ogc.ladm.swg.spatial-unit.spatial-unit` for Tellaria, the fictional 
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_SpatialUnit",
-  "id": "https://id.ashford.tellaria.example/zone/HZ-01",
-  "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-  "place": {
-    "type": "Polygon",
+  "@id": "https://id.ashford.tellaria.example/zone/HZ-01",
+  "@type": [
+    "Feature",
+    "LA_SpatialUnit"
+  ],
+  "properties": {
+    "LA_SpatialUnit.suID": {
+      "namespace": "https://id.ashford.tellaria.example/zone/",
+      "localId": "HZ-01"
+    },
+    "LA_SpatialUnit.label": "Mill Lane heritage zone",
+    "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+    "VersionedObject.beginLifespanVersion": "2027-11-01T09:00:00Z",
+    "VersionedObject.beginEvent": "https://id.ashford.tellaria.example/decision/DEC-2027-11"
+  },
+  "dct:spatial": {
     "coordinates": [
       [
         [
@@ -101,19 +111,8 @@ Profile of `ogc.ladm.swg.spatial-unit.spatial-unit` for Tellaria, the fictional 
           5799998
         ]
       ]
-    ]
-  },
-  "geometry": null,
-  "time": null,
-  "properties": {
-    "suID": {
-      "namespace": "https://id.ashford.tellaria.example/zone/",
-      "localId": "HZ-01"
-    },
-    "label": "Mill Lane heritage zone",
-    "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-    "beginLifespanVersion": "2027-11-01T09:00:00Z",
-    "beginEvent": "https://id.ashford.tellaria.example/decision/DEC-2027-11"
+    ],
+    "@type": "Polygon"
   }
 }
 ```
@@ -122,7 +121,6 @@ Profile of `ogc.ladm.swg.spatial-unit.spatial-unit` for Tellaria, the fictional 
 ```ttl
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <http://www.opengis.net/def/glossary/term/> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -131,7 +129,6 @@ Profile of `ogc.ladm.swg.spatial-unit.spatial-unit` for Tellaria, the fictional 
         part1:LA_SpatialUnit ;
     dct:spatial [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 500076 5799998 ) ( 500154 5799998 ) ( 500154 5800052 ) ( 500076 5800052 ) ( 500076 5799998 ) ) ) ] ;
-    ns1:CoordinateReferenceSystemCRS "http://www.opengis.net/def/crs/EPSG/0/25832" ;
     part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;
     part1:LA_SpatialUnit.label "Mill Lane heritage zone" ;
     part1:LA_SpatialUnit.suID [ part1:Oid.localId "HZ-01" ;
@@ -275,8 +272,57 @@ Links to the schema:
       "@id": "part1:LA_VolumeValue.type",
       "@type": "@id"
     },
-    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "LA_SpatialUnit.suID": "part1:LA_SpatialUnit.suID",
+    "LA_SpatialUnit.label": "part1:LA_SpatialUnit.label",
+    "LA_SpatialUnit.area": "part1:LA_SpatialUnit.area",
+    "LA_SpatialUnit.volume": "part1:LA_SpatialUnit.volume",
+    "LA_SpatialUnit.dimension": {
+      "@id": "part1:LA_SpatialUnit.dimension",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.surfaceRelation": {
+      "@id": "part1:LA_SpatialUnit.surfaceRelation",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.extAddressID": {
+      "@id": "part1:LA_SpatialUnit.extAddressID",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.level": {
+      "@id": "part1:LA_SpatialUnit.level",
+      "@type": "@id"
+    },
     "VersionedObject": "part1:VersionedObject",
+    "VersionedObject.beginLifespanVersion": {
+      "@id": "part1:VersionedObject.beginLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endLifespanVersion": {
+      "@id": "part1:VersionedObject.endLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.beginRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.endRealWorldLifespanVersion": {
+      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
+      "@type": "xsd:dateTime"
+    },
+    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "VersionedObject.beginEvent": {
+      "@id": "part1:VersionedObject.beginEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.endEvent": {
+      "@id": "part1:VersionedObject.endEvent",
+      "@type": "@id"
+    },
+    "VersionedObject.source": "part1:VersionedObject.source",
+    "VersionedObject.derivedFrom": {
+      "@id": "prov:wasDerivedFrom",
+      "@type": "@id"
+    },
     "geojson": "https://purl.org/geojson/vocab#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
@@ -288,55 +334,6 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
-    "beginLifespanVersion": {
-      "@id": "part1:VersionedObject.beginLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endLifespanVersion": {
-      "@id": "part1:VersionedObject.endLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "beginRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "endRealWorldLifespanVersion": {
-      "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
-      "@type": "xsd:dateTime"
-    },
-    "responsibleParty": "part1:VersionedObject.source",
-    "beginEvent": {
-      "@id": "part1:VersionedObject.beginEvent",
-      "@type": "@id"
-    },
-    "endEvent": {
-      "@id": "part1:VersionedObject.endEvent",
-      "@type": "@id"
-    },
-    "derivedFrom": {
-      "@id": "prov:wasDerivedFrom",
-      "@type": "@id"
-    },
-    "suID": "part1:LA_SpatialUnit.suID",
-    "label": "part1:LA_SpatialUnit.label",
-    "area": "part1:LA_SpatialUnit.area",
-    "volume": "part1:LA_SpatialUnit.volume",
-    "dimension": {
-      "@id": "part1:LA_SpatialUnit.dimension",
-      "@type": "@id"
-    },
-    "surfaceRelation": {
-      "@id": "part1:LA_SpatialUnit.surfaceRelation",
-      "@type": "@id"
-    },
-    "extAddressID": {
-      "@id": "part1:LA_SpatialUnit.extAddressID",
-      "@type": "@id"
-    },
-    "level": {
-      "@id": "part1:LA_SpatialUnit.level",
-      "@type": "@id"
-    },
     "@version": 1.1
   }
 }

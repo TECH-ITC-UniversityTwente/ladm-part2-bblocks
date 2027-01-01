@@ -1,24 +1,23 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/administrative-source/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_AdministrativeSource",
-  "id": "https://id.registry.tellaria.example/source/D-2018-0233",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/source/D-2018-0233",
+  "@type": [
+    "Feature",
+    "LA_AdministrativeSource"
+  ],
   "properties": {
-    "sID": {
+    "LA_Source.sID": {
       "namespace": "https://id.registry.tellaria.example/source/",
       "localId": "D-2018-0233"
     },
-    "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-    "submission": "2018-06-01T14:00:00Z",
-    "acceptance": "2018-06-12T09:00:00Z",
-    "recordation": "2018-06-12T09:00:00Z",
-    "maintype": "documentDigital",
-    "conveyancer": [
+    "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed",
+    "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+    "LA_Source.submission": "2018-06-01T14:00:00Z",
+    "LA_Source.acceptance": "2018-06-12T09:00:00Z",
+    "LA_Source.recordation": "2018-06-12T09:00:00Z",
+    "LA_Source.maintype": "documentDigital",
+    "LA_AdministrativeSource.conveyancer": [
       "https://id.registry.tellaria.example/party/P-12"
-    ],
-    "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed"
+    ]
   }
 }

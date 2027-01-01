@@ -12,6 +12,7 @@ Validation passed
 
 === SHACL ===
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
+ - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl
@@ -21,38 +22,17 @@ Focus nodes for _sources/profiles/tellaria/feature-collection/shapes.shacl:
 
 Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: *none*
+ - Shape geojson:FeatureShape: <https://id.ashford.tellaria.example/baunit/HZ-01>,<https://id.ashford.tellaria.example/decision/DEC-2027-11>,<https://id.ashford.tellaria.example/permit/SUB-2027-03>,<https://id.ashford.tellaria.example/restriction/HZ-01>,<https://id.ashford.tellaria.example/zone/HZ-01>
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
  - Shape geojson:LinkShape: *none*
 
-Validation result for _sources/vocabulary/part1/shapes.shacl: 3 violations
-
-** Validation error **
-Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_AdministrativeSource.type-codeShape
-  Focus node: _:cb9de4db6de43c041cx1
-  Value: <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision>
-  Message: Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.
-
-** Validation error **
-Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_AdministrativeSource.type-codeShape
-  Focus node: _:cb9de4db6de43c041cx2
-  Value: <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit>
-  Message: Value of LA_AdministrativeSource.type is not a concept of LA_AdministrativeSourceType, nor of a code list derived from it.
-
-** Validation error **
-Violation (sh:SPARQLConstraintComponent):
-  Source shape: part1:LA_Restriction.type-codeShape
-  Focus node: _:cb9de4db6de43c041cx4
-  Value: <https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone>
-  Message: Value of LA_Restriction.type is not a concept of LA_RestrictionType, nor of a code list derived from it.
+Validation result for _sources/vocabulary/part1/shapes.shacl: no results
 Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: _:cb9de4db6de43c041cx1,_:cb9de4db6de43c041cx2
+ - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.ashford.tellaria.example/decision/DEC-2027-11>,<https://id.ashford.tellaria.example/permit/SUB-2027-03>
  - Shape part1:LA_AreaValue.type-codeShape: *none*
- - Shape part1:LA_BAUnit.type-codeShape: _:cb9de4db6de43c041cx3
+ - Shape part1:LA_BAUnit.type-codeShape: <https://id.ashford.tellaria.example/baunit/HZ-01>
  - Shape part1:LA_GroupParty-sharesShape: *none*
  - Shape part1:LA_GroupParty.type-codeShape: *none*
  - Shape part1:LA_Party.civilStatus-codeShape: *none*
@@ -60,10 +40,10 @@ Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_Party.role-codeShape: *none*
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
- - Shape part1:LA_Restriction.type-codeShape: _:cb9de4db6de43c041cx4
+ - Shape part1:LA_Restriction.type-codeShape: <https://id.ashford.tellaria.example/restriction/HZ-01>
  - Shape part1:LA_Right.type-codeShape: *none*
- - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
- - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
+ - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.ashford.tellaria.example/decision/DEC-2027-11>,<https://id.ashford.tellaria.example/permit/SUB-2027-03>
+ - Shape part1:LA_SpatialUnit.dimension-codeShape: <https://id.ashford.tellaria.example/zone/HZ-01>
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
 

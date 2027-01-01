@@ -32,44 +32,30 @@
           ],
           "properties": {
             "sID": {
-              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.sID"
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid"
             },
             "availabilityStatus": {
               "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
-              "description": "LA_AvailabilityStatusType.",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.availabilityStatus",
-              "x-jsonld-type": "@id"
+              "description": "LA_AvailabilityStatusType."
             },
             "submission": {
-              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/DateTime",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.submission",
-              "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#dateTime"
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/DateTime"
             },
             "acceptance": {
-              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/DateTime",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.acceptance",
-              "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#dateTime"
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/DateTime"
             },
             "recordation": {
-              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/DateTime",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.recordation",
-              "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#dateTime"
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/DateTime"
             },
             "lifeSpanStamp": {
-              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/DateTime",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.lifeSpanStamp",
-              "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#dateTime"
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/DateTime"
             },
             "maintype": {
               "type": "string",
-              "description": "ISO 19115 CI_PresentationFormCode.",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.maintype"
+              "description": "ISO 19115 CI_PresentationFormCode."
             },
             "extArchiveID": {
-              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.extArchiveID",
-              "x-jsonld-type": "@id"
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
             },
             "quality": {
               "type": "array",
@@ -93,6 +79,32 @@
     "LA_Source": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source",
     "namespace": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace",
     "localId": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId",
+    "LA_Source.sID": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.sID",
+    "LA_Source.availabilityStatus": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.availabilityStatus",
+      "x-jsonld-type": "@id"
+    },
+    "LA_Source.submission": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.submission",
+      "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "LA_Source.acceptance": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.acceptance",
+      "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "LA_Source.recordation": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.recordation",
+      "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "LA_Source.lifeSpanStamp": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.lifeSpanStamp",
+      "x-jsonld-type": "http://www.w3.org/2001/XMLSchema#dateTime"
+    },
+    "LA_Source.maintype": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.maintype",
+    "LA_Source.extArchiveID": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.extArchiveID",
+      "x-jsonld-type": "@id"
+    },
     "LA_Source.quality": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.quality",
     "LA_Source.source": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_Source.source"
   },

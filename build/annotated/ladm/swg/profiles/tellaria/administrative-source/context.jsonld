@@ -88,11 +88,46 @@
     "LA_Source": "part1:LA_Source",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_Source.sID": "part1:LA_Source.sID",
+    "LA_Source.availabilityStatus": {
+      "@id": "part1:LA_Source.availabilityStatus",
+      "@type": "@id"
+    },
+    "LA_Source.submission": {
+      "@id": "part1:LA_Source.submission",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.acceptance": {
+      "@id": "part1:LA_Source.acceptance",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.recordation": {
+      "@id": "part1:LA_Source.recordation",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.lifeSpanStamp": {
+      "@id": "part1:LA_Source.lifeSpanStamp",
+      "@type": "xsd:dateTime"
+    },
+    "LA_Source.maintype": "part1:LA_Source.maintype",
+    "LA_Source.extArchiveID": {
+      "@id": "part1:LA_Source.extArchiveID",
+      "@type": "@id"
+    },
     "LA_Source.quality": "part1:LA_Source.quality",
     "LA_Source.source": "part1:LA_Source.source",
     "LA_AdministrativeSource": "part1:LA_AdministrativeSource",
     "LA_AdministrativeSource.type": {
       "@id": "part1:LA_AdministrativeSource.type",
+      "@type": "@id"
+    },
+    "LA_AdministrativeSource.text": {
+      "@id": "part1:LA_AdministrativeSource.text",
+      "@type": "@id"
+    },
+    "LA_AdministrativeSource.rootOfTitle": "part1:LA_AdministrativeSource.rootOfTitle",
+    "LA_AdministrativeSource.conveyancer": {
+      "@id": "part1:LA_AdministrativeSource.conveyancer",
       "@type": "@id"
     },
     "geojson": "https://purl.org/geojson/vocab#",
@@ -106,41 +141,6 @@
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
-    "sID": "part1:LA_Source.sID",
-    "availabilityStatus": {
-      "@id": "part1:LA_Source.availabilityStatus",
-      "@type": "@id"
-    },
-    "submission": {
-      "@id": "part1:LA_Source.submission",
-      "@type": "xsd:dateTime"
-    },
-    "acceptance": {
-      "@id": "part1:LA_Source.acceptance",
-      "@type": "xsd:dateTime"
-    },
-    "recordation": {
-      "@id": "part1:LA_Source.recordation",
-      "@type": "xsd:dateTime"
-    },
-    "lifeSpanStamp": {
-      "@id": "part1:LA_Source.lifeSpanStamp",
-      "@type": "xsd:dateTime"
-    },
-    "maintype": "part1:LA_Source.maintype",
-    "extArchiveID": {
-      "@id": "part1:LA_Source.extArchiveID",
-      "@type": "@id"
-    },
-    "text": {
-      "@id": "part1:LA_AdministrativeSource.text",
-      "@type": "@id"
-    },
-    "rootOfTitle": "part1:LA_AdministrativeSource.rootOfTitle",
-    "conveyancer": {
-      "@id": "part1:LA_AdministrativeSource.conveyancer",
-      "@type": "@id"
-    },
     "@version": 1.1
   }
 }

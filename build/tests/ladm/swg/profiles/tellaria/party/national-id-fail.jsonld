@@ -1,25 +1,24 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_Party",
-  "id": "https://id.registry.tellaria.example/party/P-01",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/party/P-01",
+  "@type": [
+    "Feature",
+    "LA_Party"
+  ],
   "properties": {
-    "pID": {
+    "LA_Party.pID": {
       "namespace": "https://id.registry.tellaria.example/party/",
       "localId": "P-01"
     },
-    "extPID": [
+    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson",
+    "LA_Party.name": "Anna Berg",
+    "LA_Party.extPID": [
       {
         "namespace": "https://national-id.tellaria.example/",
         "localId": "19850312-4411"
       }
     ],
-    "beginLifespanVersion": "2015-04-02T10:00:00Z",
-    "beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101",
-    "LA_Party.name": "Anna Berg",
-    "LA_Party.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_PartyType#naturalPerson"
+    "VersionedObject.beginLifespanVersion": "2015-04-02T10:00:00Z",
+    "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2015-0101"
   }
 }

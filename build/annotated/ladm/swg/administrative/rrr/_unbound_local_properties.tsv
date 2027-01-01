@@ -1,4 +1,10 @@
 path
+/properties/rID
+/properties/description
 /properties/type
+/properties/share
+/properties/shareCheck
+/properties/timeSpec
+/properties/party
 /properties/unit
 /properties/source

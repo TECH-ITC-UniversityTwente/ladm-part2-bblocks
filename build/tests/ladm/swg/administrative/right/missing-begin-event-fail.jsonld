@@ -1,22 +1,21 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/context.jsonld",
-  "type": "Feature",
-  "featureType": "LA_Right",
-  "id": "https://id.registry.tellaria.example/rrr/R-0002",
-  "geometry": null,
-  "place": null,
-  "time": null,
+  "@id": "https://id.registry.tellaria.example/rrr/R-0002",
+  "@type": [
+    "Feature",
+    "LA_Right"
+  ],
   "properties": {
-    "rID": {
+    "LA_RRR.rID": {
       "namespace": "https://id.registry.tellaria.example/rrr/",
       "localId": "R-0002"
     },
-    "party": "https://id.registry.tellaria.example/party/G-01",
-    "beginLifespanVersion": "2018-06-12T09:00:00Z",
+    "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
+    "LA_RRR.party": "https://id.registry.tellaria.example/party/G-01",
+    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-102",
     "LA_RRR.source": [
       "https://id.registry.tellaria.example/source/D-2018-0233"
     ],
-    "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
-    "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-102"
+    "VersionedObject.beginLifespanVersion": "2018-06-12T09:00:00Z"
   }
 }

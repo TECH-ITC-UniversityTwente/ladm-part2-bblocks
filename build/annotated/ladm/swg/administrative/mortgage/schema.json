@@ -15,33 +15,26 @@
           "type": "object",
           "properties": {
             "amount": {
-              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Currency",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.amount"
+              "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Currency"
             },
             "interestRate": {
               "type": "number",
-              "minimum": 0,
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.interestRate"
+              "minimum": 0
             },
             "ranking": {
               "type": "integer",
-              "minimum": 1,
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.ranking"
+              "minimum": 1
             },
             "mortgageType": {
               "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/CodeValue",
-              "description": "LA_MortgageType: linear, levelPayment or microcredit. Named 'type' in ISO 19152-2; renamed because 'type' already holds the LA_RestrictionType value.",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.type",
-              "x-jsonld-type": "@id"
+              "description": "LA_MortgageType: linear, levelPayment or microcredit. Named 'type' in ISO 19152-2; renamed because 'type' already holds the LA_RestrictionType value."
             },
             "right": {
               "type": "array",
               "items": {
                 "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
               },
-              "description": "Association mortgageRight: the rights the mortgage encumbers.",
-              "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.right",
-              "x-jsonld-type": "@id"
+              "description": "Association mortgageRight: the rights the mortgage encumbers."
             }
           }
         }
@@ -51,7 +44,18 @@
   "x-jsonld-extra-terms": {
     "LA_Mortgage": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage",
     "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#value",
-    "currency": "https://schema.org/currency"
+    "currency": "https://schema.org/currency",
+    "LA_Mortgage.amount": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.amount",
+    "LA_Mortgage.interestRate": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.interestRate",
+    "LA_Mortgage.ranking": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.ranking",
+    "LA_Mortgage.right": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.right",
+      "x-jsonld-type": "@id"
+    },
+    "LA_Mortgage.type": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#LA_Mortgage.type",
+      "x-jsonld-type": "@id"
+    }
   },
   "x-jsonld-prefixes": {
     "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",

@@ -15,14 +15,14 @@ Code values are concept URIs; labels are looked up from the code list.
 
 ### Semantic uplift
 
-The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type`, and some names (`type`, `source`, `name`, `unit`, `quality`, and `party` and `share` of
-group members) mean different things in different classes. A `jq` step in `semantic-uplift.yaml`
-therefore qualifies these names by their UML owner class inside `properties` (for example `type` of an
-LA_Right becomes `LA_Right.type`) before the JSON-LD context is applied. This lets one context serve
-collections that mix parties, BAUnits, RRRs and sources. Area and volume values use `areaType` and
-`volumeType`. Clients that turn this JSON into RDF must run the
-same step; it is published with the block.
+Before the JSON-LD context is applied, a `jq` step in `semantic-uplift.yaml` replaces every LADM property
+name inside `properties` by its name qualified with the UML owner class (for example `share` of an LA_Right
+becomes `LA_RRR.share`, `type` becomes `LA_Right.type`), and turns `id`, `type` and `featureType` into
+`@id` and `@type`. The JSON keeps the ISO 19152 names; only the RDF conversion sees the qualified ones.
+This avoids two problems: JSON-FG maps `type` to `@type`, which clashes with the LADM attributes called
+`type`; and names such as `source` or `unit` mean different things in different classes, which would
+break one context for collections of mixed classes. Clients that turn this JSON into RDF must run the
+same step; it is published with the block. Area and volume values use `areaType` and `volumeType`.
 
 ## Schema
 
@@ -59,28 +59,21 @@ allOf:
         properties:
           rID:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Oid
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.rID
           description:
             type: string
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.description
           type:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/CodeValue
             description: LA_RightType, LA_RestrictionType or LA_ResponsibilityType,
               depending on the class.
           share:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Fraction
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.share
           shareCheck:
             type: boolean
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.shareCheck
           timeSpec:
             type: string
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.timeSpec
           party:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: Association rrrParty [0..1].
-            x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.party
-            x-jsonld-type: '@id'
           unit:
             $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: 'Association unitRrr [1]: the BAUnit.'
@@ -96,6 +89,14 @@ x-jsonld-extra-terms:
   localId: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId
   numerator: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.numerator
   denominator: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Fraction.denominator
+  LA_RRR.rID: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.rID
+  LA_RRR.description: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.description
+  LA_RRR.share: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.share
+  LA_RRR.shareCheck: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.shareCheck
+  LA_RRR.timeSpec: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.timeSpec
+  LA_RRR.party:
+    x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.party
+    x-jsonld-type: '@id'
   LA_RRR.unit:
     x-jsonld-id: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_RRR.unit
     x-jsonld-type: '@id'
@@ -213,44 +214,35 @@ Links to the schema:
       "@id": "geojson:geometry",
       "@container": "@list"
     },
-    "VersionedObject.quality": "part1:VersionedObject.quality",
     "VersionedObject": "part1:VersionedObject",
-    "beginLifespanVersion": {
+    "VersionedObject.beginLifespanVersion": {
       "@id": "part1:VersionedObject.beginLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "endLifespanVersion": {
+    "VersionedObject.endLifespanVersion": {
       "@id": "part1:VersionedObject.endLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "beginRealWorldLifespanVersion": {
+    "VersionedObject.beginRealWorldLifespanVersion": {
       "@id": "part1:VersionedObject.beginRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "endRealWorldLifespanVersion": {
+    "VersionedObject.endRealWorldLifespanVersion": {
       "@id": "part1:VersionedObject.endRealWorldLifespanVersion",
       "@type": "xsd:dateTime"
     },
-    "responsibleParty": "part1:VersionedObject.source",
-    "beginEvent": {
+    "VersionedObject.quality": "part1:VersionedObject.quality",
+    "VersionedObject.beginEvent": {
       "@id": "part1:VersionedObject.beginEvent",
       "@type": "@id"
     },
-    "endEvent": {
+    "VersionedObject.endEvent": {
       "@id": "part1:VersionedObject.endEvent",
       "@type": "@id"
     },
-    "derivedFrom": {
+    "VersionedObject.source": "part1:VersionedObject.source",
+    "VersionedObject.derivedFrom": {
       "@id": "prov:wasDerivedFrom",
-      "@type": "@id"
-    },
-    "rID": "part1:LA_RRR.rID",
-    "description": "part1:LA_RRR.description",
-    "share": "part1:LA_RRR.share",
-    "shareCheck": "part1:LA_RRR.shareCheck",
-    "timeSpec": "part1:LA_RRR.timeSpec",
-    "party": {
-      "@id": "part1:LA_RRR.party",
       "@type": "@id"
     },
     "LA_RRR": "part1:LA_RRR",
@@ -258,6 +250,15 @@ Links to the schema:
     "localId": "part1:Oid.localId",
     "numerator": "part1:Fraction.numerator",
     "denominator": "part1:Fraction.denominator",
+    "LA_RRR.rID": "part1:LA_RRR.rID",
+    "LA_RRR.description": "part1:LA_RRR.description",
+    "LA_RRR.share": "part1:LA_RRR.share",
+    "LA_RRR.shareCheck": "part1:LA_RRR.shareCheck",
+    "LA_RRR.timeSpec": "part1:LA_RRR.timeSpec",
+    "LA_RRR.party": {
+      "@id": "part1:LA_RRR.party",
+      "@type": "@id"
+    },
     "LA_RRR.unit": {
       "@id": "part1:LA_RRR.unit",
       "@type": "@id"

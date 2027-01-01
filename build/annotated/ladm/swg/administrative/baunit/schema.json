@@ -34,8 +34,7 @@
               ],
               "properties": {
                 "uID": {
-                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid",
-                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.uID"
+                  "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Oid"
                 },
                 "name": {
                   "type": "string"
@@ -49,18 +48,14 @@
                   "items": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
                   },
-                  "description": "Association suBaunit: the spatial units of this BAUnit, usually held by another steward.",
-                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.su",
-                  "x-jsonld-type": "@id"
+                  "description": "Association suBaunit: the spatial units of this BAUnit, usually held by another steward."
                 },
                 "rrr": {
                   "type": "array",
                   "items": {
                     "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.json#/$defs/Ref"
                   },
-                  "description": "Association unitRrr. Optional here because each RRR names its BAUnit in 'unit'.",
-                  "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.rrr",
-                  "x-jsonld-type": "@id"
+                  "description": "Association unitRrr. Optional here because each RRR names its BAUnit in 'unit'."
                 },
                 "source": {
                   "type": "array",
@@ -80,11 +75,20 @@
     "LA_BAUnit": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit",
     "namespace": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.namespace",
     "localId": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#Oid.localId",
+    "LA_BAUnit.uID": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.uID",
+    "LA_BAUnit.name": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.name",
     "LA_BAUnit.type": {
       "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.type",
       "x-jsonld-type": "@id"
     },
-    "LA_BAUnit.name": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.name",
+    "LA_BAUnit.su": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.su",
+      "x-jsonld-type": "@id"
+    },
+    "LA_BAUnit.rrr": {
+      "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.rrr",
+      "x-jsonld-type": "@id"
+    },
     "LA_BAUnit.source": {
       "x-jsonld-id": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.source",
       "x-jsonld-type": "@id"
