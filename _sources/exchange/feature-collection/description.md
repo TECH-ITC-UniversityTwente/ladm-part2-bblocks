@@ -4,11 +4,11 @@ that ended carries `endLifespanVersion` and `endEvent`; a new object or version 
 
 ### Semantic uplift
 
-The JSON-FG context maps the member name `type` to `@type`. Several LADM classes have an attribute
-called `type`, and some names (`type`, `source`, `name`, `unit`, `quality`, and `party` and `share` of
-group members) mean different things in different classes. A `jq` step in `semantic-uplift.yaml`
-therefore qualifies these names by their UML owner class inside `properties` (for example `type` of an
-LA_Right becomes `LA_Right.type`) before the JSON-LD context is applied. This lets one context serve
-collections that mix parties, BAUnits, RRRs and sources. Area and volume values use `areaType` and
-`volumeType`. Clients that turn this JSON into RDF must run the
-same step; it is published with the block.
+Before the JSON-LD context is applied, a `jq` step in `semantic-uplift.yaml` replaces every LADM property
+name inside `properties` by its name qualified with the UML owner class (for example `share` of an LA_Right
+becomes `LA_RRR.share`, `type` becomes `LA_Right.type`), and turns `id`, `type` and `featureType` into
+`@id` and `@type`. The JSON keeps the ISO 19152 names; only the RDF conversion sees the qualified ones.
+This avoids two problems: JSON-FG maps `type` to `@type`, which clashes with the LADM attributes called
+`type`; and names such as `source` or `unit` mean different things in different classes, which would
+break one context for collections of mixed classes. Clients that turn this JSON into RDF must run the
+same step; it is published with the block. Area and volume values use `areaType` and `volumeType`.

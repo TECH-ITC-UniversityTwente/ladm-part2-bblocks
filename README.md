@@ -19,16 +19,14 @@ whatever they are. It conforms **at the interface**: the data its services publi
 against these blocks. Where land administration is split over several agencies, each agency conforms for the
 objects it is responsible for, and refers to the objects of the others by URI.
 
-The consequence of this approach is that all the data that an agency needs for the interfaces of its business processes is available as compliant LADM data services. The same is true for other agencies, notaries, banks or the public use. One interface then serves internal and external use, and the organisation's own applications no longer depend on how the database behind it is structured.
+The consequence is that everything an agency needs for its business processes becomes available through data
+services that conform to these blocks, placed in front of its existing system. Other agencies, notaries, banks and
+the public use the same services. One interface serves internal and external use, and the agency's own applications
+no longer depend on how the database behind it is structured.
 
-### Ways to use the blocks
-
-From light to deep:
-
-1. **Validate** incoming data against the blocks before accepting it.
-2. **Publish** existing data through a service, for example OGC API - Features, by mapping the internal data to the blocks.
-3. **Profile** the blocks for a country or agency: its own code lists, identifier rules and required fields, in a register that imports this one. The Tellaria profile is the worked example.
-4. **Build** a new system whose data model follows the blocks.
+That one interface does four things: it **checks** what comes in against the blocks, **publishes** what goes out,
+is **profiled** to the rules and code lists of the country or agency, and is the basis on which new applications
+are **built**. The Tellaria profile and the PostGIS example in this register show how.
 
 ## Contents
 

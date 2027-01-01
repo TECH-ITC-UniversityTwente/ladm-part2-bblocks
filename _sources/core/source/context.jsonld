@@ -9,33 +9,33 @@
     "LA_Source": "part1:LA_Source",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
-    "LA_Source.quality": "part1:LA_Source.quality",
-    "LA_Source.source": "part1:LA_Source.source",
-    "sID": "part1:LA_Source.sID",
-    "availabilityStatus": {
+    "LA_Source.sID": "part1:LA_Source.sID",
+    "LA_Source.availabilityStatus": {
       "@id": "part1:LA_Source.availabilityStatus",
       "@type": "@id"
     },
-    "submission": {
+    "LA_Source.submission": {
       "@id": "part1:LA_Source.submission",
       "@type": "xsd:dateTime"
     },
-    "acceptance": {
+    "LA_Source.acceptance": {
       "@id": "part1:LA_Source.acceptance",
       "@type": "xsd:dateTime"
     },
-    "recordation": {
+    "LA_Source.recordation": {
       "@id": "part1:LA_Source.recordation",
       "@type": "xsd:dateTime"
     },
-    "lifeSpanStamp": {
+    "LA_Source.lifeSpanStamp": {
       "@id": "part1:LA_Source.lifeSpanStamp",
       "@type": "xsd:dateTime"
     },
-    "maintype": "part1:LA_Source.maintype",
-    "extArchiveID": {
+    "LA_Source.maintype": "part1:LA_Source.maintype",
+    "LA_Source.extArchiveID": {
       "@id": "part1:LA_Source.extArchiveID",
       "@type": "@id"
-    }
+    },
+    "LA_Source.quality": "part1:LA_Source.quality",
+    "LA_Source.source": "part1:LA_Source.source"
   }
 }

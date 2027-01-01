@@ -11,6 +11,18 @@
     "tellaria"
   ],
   "group": "Tellaria profile",
+  "resources": [
+    {
+      "role": "vocabulary",
+      "ref": "data.ttl",
+      "format": "text/turtle"
+    },
+    {
+      "role": "data",
+      "ref": "data.ttl",
+      "format": "text/turtle"
+    }
+  ],
   "dependsOn": [
     "bblocks://ogc.ladm.swg.vocabulary.codelists"
   ]

@@ -11,12 +11,12 @@
       "@id": "part1:LA_AdministrativeSource.type",
       "@type": "@id"
     },
-    "text": {
+    "LA_AdministrativeSource.text": {
       "@id": "part1:LA_AdministrativeSource.text",
       "@type": "@id"
     },
-    "rootOfTitle": "part1:LA_AdministrativeSource.rootOfTitle",
-    "conveyancer": {
+    "LA_AdministrativeSource.rootOfTitle": "part1:LA_AdministrativeSource.rootOfTitle",
+    "LA_AdministrativeSource.conveyancer": {
       "@id": "part1:LA_AdministrativeSource.conveyancer",
       "@type": "@id"
     }

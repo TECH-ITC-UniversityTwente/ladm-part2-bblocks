@@ -9,39 +9,39 @@
     "LA_Party": "part1:LA_Party",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_Party.pID": "part1:LA_Party.pID",
     "LA_Party.type": {
       "@id": "part1:LA_Party.type",
       "@type": "@id"
     },
     "LA_Party.name": "part1:LA_Party.name",
-    "LA_Party.unit": {
-      "@id": "part1:LA_Party.unit",
-      "@type": "@id"
-    },
-    "pID": "part1:LA_Party.pID",
-    "extPID": "part1:LA_Party.extPID",
-    "role": {
+    "LA_Party.extPID": "part1:LA_Party.extPID",
+    "LA_Party.role": {
       "@id": "part1:LA_Party.role",
       "@type": "@id"
     },
-    "humanSex": {
+    "LA_Party.humanSex": {
       "@id": "part1:LA_Party.humanSex",
       "@type": "@id"
     },
-    "civilStatus": {
+    "LA_Party.civilStatus": {
       "@id": "part1:LA_Party.civilStatus",
       "@type": "@id"
     },
-    "photo": {
+    "LA_Party.photo": {
       "@id": "part1:LA_Party.photo",
       "@type": "@id"
     },
-    "fingerPrint": {
+    "LA_Party.fingerPrint": {
       "@id": "part1:LA_Party.fingerPrint",
       "@type": "@id"
     },
-    "signature": {
+    "LA_Party.signature": {
       "@id": "part1:LA_Party.signature",
+      "@type": "@id"
+    },
+    "LA_Party.unit": {
+      "@id": "part1:LA_Party.unit",
       "@type": "@id"
     }
   }

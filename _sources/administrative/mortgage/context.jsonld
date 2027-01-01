@@ -7,16 +7,16 @@
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
     "LA_Mortgage": "part2:LA_Mortgage",
-    "amount": "part2:LA_Mortgage.amount",
     "value": "rdf:value",
     "currency": "schema:currency",
-    "interestRate": "part2:LA_Mortgage.interestRate",
-    "ranking": "part2:LA_Mortgage.ranking",
-    "right": {
+    "LA_Mortgage.amount": "part2:LA_Mortgage.amount",
+    "LA_Mortgage.interestRate": "part2:LA_Mortgage.interestRate",
+    "LA_Mortgage.ranking": "part2:LA_Mortgage.ranking",
+    "LA_Mortgage.right": {
       "@id": "part2:LA_Mortgage.right",
       "@type": "@id"
     },
-    "mortgageType": {
+    "LA_Mortgage.type": {
       "@id": "part2:LA_Mortgage.type",
       "@type": "@id"
     }

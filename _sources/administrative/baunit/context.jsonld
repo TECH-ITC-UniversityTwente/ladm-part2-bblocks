@@ -9,22 +9,22 @@
     "LA_BAUnit": "part1:LA_BAUnit",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
+    "LA_BAUnit.uID": "part1:LA_BAUnit.uID",
+    "LA_BAUnit.name": "part1:LA_BAUnit.name",
     "LA_BAUnit.type": {
       "@id": "part1:LA_BAUnit.type",
       "@type": "@id"
     },
-    "LA_BAUnit.name": "part1:LA_BAUnit.name",
-    "LA_BAUnit.source": {
-      "@id": "part1:LA_BAUnit.source",
-      "@type": "@id"
-    },
-    "uID": "part1:LA_BAUnit.uID",
-    "su": {
+    "LA_BAUnit.su": {
       "@id": "part1:LA_BAUnit.su",
       "@type": "@id"
     },
-    "rrr": {
+    "LA_BAUnit.rrr": {
       "@id": "part1:LA_BAUnit.rrr",
+      "@type": "@id"
+    },
+    "LA_BAUnit.source": {
+      "@id": "part1:LA_BAUnit.source",
       "@type": "@id"
     }
   }

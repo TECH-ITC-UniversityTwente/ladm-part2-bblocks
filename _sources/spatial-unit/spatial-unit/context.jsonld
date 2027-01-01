@@ -9,34 +9,35 @@
     "LA_SpatialUnit": "part1:LA_SpatialUnit",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
-    "suID": "part1:LA_SpatialUnit.suID",
-    "label": "part1:LA_SpatialUnit.label",
-    "dimension": {
-      "@id": "part1:LA_SpatialUnit.dimension",
-      "@type": "@id"
-    },
-    "surfaceRelation": {
-      "@id": "part1:LA_SpatialUnit.surfaceRelation",
-      "@type": "@id"
-    },
-    "extAddressID": {
-      "@id": "part1:LA_SpatialUnit.extAddressID",
-      "@type": "@id"
-    },
-    "level": {
-      "@id": "part1:LA_SpatialUnit.level",
-      "@type": "@id"
-    },
-    "area": "part1:LA_SpatialUnit.area",
     "areaSize": "part1:LA_AreaValue.areaSize",
     "areaType": {
       "@id": "part1:LA_AreaValue.type",
       "@type": "@id"
     },
-    "volume": "part1:LA_SpatialUnit.volume",
     "volumeSize": "part1:LA_VolumeValue.volumeSize",
     "volumeType": {
       "@id": "part1:LA_VolumeValue.type",
+      "@type": "@id"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "LA_SpatialUnit.suID": "part1:LA_SpatialUnit.suID",
+    "LA_SpatialUnit.label": "part1:LA_SpatialUnit.label",
+    "LA_SpatialUnit.area": "part1:LA_SpatialUnit.area",
+    "LA_SpatialUnit.volume": "part1:LA_SpatialUnit.volume",
+    "LA_SpatialUnit.dimension": {
+      "@id": "part1:LA_SpatialUnit.dimension",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.surfaceRelation": {
+      "@id": "part1:LA_SpatialUnit.surfaceRelation",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.extAddressID": {
+      "@id": "part1:LA_SpatialUnit.extAddressID",
+      "@type": "@id"
+    },
+    "LA_SpatialUnit.level": {
+      "@id": "part1:LA_SpatialUnit.level",
       "@type": "@id"
     }
   }
