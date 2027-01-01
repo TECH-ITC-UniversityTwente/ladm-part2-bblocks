@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_E3" targetNamespace="https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/workflows/E3" exporter="LADM Part 2 building blocks generator" exporterVersion="0.1">
+  <documentation>E3 Subdivision of A-104. Tellaria scenario, informative example for LADM Part 6. Each task documents the LADM objects it creates or ends and the source it records.</documentation>
+  <collaboration id="Collab_E3">
+    <participant id="Part_owner" name="Owner: Harbor Developments (P-06)" processRef="Proc_E3_owner"/>
+    <participant id="Part_municipality" name="Municipality" processRef="Proc_E3_municipality"/>
+    <participant id="Part_surveyor" name="Licensed surveyor (P-13)" processRef="Proc_E3_surveyor"/>
+    <participant id="Part_cadastre" name="Cadastre" processRef="Proc_E3_cadastre"/>
+    <participant id="Part_notary" name="Notary (P-12)" processRef="Proc_E3_notary"/>
+    <participant id="Part_registry" name="Registry" processRef="Proc_E3_registry"/>
+    <messageFlow id="Msg_0" name="application" sourceRef="o_apply" targetRef="m_start"/>
+    <messageFlow id="Msg_1" name="permit" sourceRef="m_publish" targetRef="o_permit"/>
+    <messageFlow id="Msg_2" name="order" sourceRef="o_order" targetRef="s_start"/>
+    <messageFlow id="Msg_3" name="survey" sourceRef="s_submit" targetRef="c_start"/>
+    <messageFlow id="Msg_4" name="returned survey" sourceRef="c_return" targetRef="Part_surveyor"/>
+    <messageFlow id="Msg_5" name="change event" sourceRef="c_publish" targetRef="n_start"/>
+    <messageFlow id="Msg_6" name="change event" sourceRef="c_publish" targetRef="r_start"/>
+    <messageFlow id="Msg_7" name="deed" sourceRef="n_submit" targetRef="r_deed"/>
+    <messageFlow id="Msg_8" name="change event" sourceRef="r_publish" targetRef="Part_cadastre"/>
+    <messageFlow id="Msg_9" name="change event" sourceRef="r_publish" targetRef="Part_municipality"/>
+  </collaboration>
+  <process id="Proc_E3_owner" isExecutable="false">
+    <startEvent id="o_start" name="Decides to subdivide A-104"><outgoing>Seq_0</outgoing></startEvent>
+    <sendTask id="o_apply" name="Apply for a subdivision permit"><incoming>Seq_0</incoming><outgoing>Seq_1</outgoing></sendTask>
+    <intermediateCatchEvent id="o_permit" name="Permit received"><incoming>Seq_1</incoming><outgoing>Seq_2</outgoing><messageEventDefinition id="MED_o_permit"/></intermediateCatchEvent>
+    <sendTask id="o_order" name="Commission the survey"><incoming>Seq_2</incoming><outgoing>Seq_3</outgoing></sendTask>
+    <endEvent id="o_end" name="Survey commissioned"><incoming>Seq_3</incoming></endEvent>
+    <sequenceFlow id="Seq_0" sourceRef="o_start" targetRef="o_apply"/>
+    <sequenceFlow id="Seq_1" sourceRef="o_apply" targetRef="o_permit"/>
+    <sequenceFlow id="Seq_2" sourceRef="o_permit" targetRef="o_order"/>
+    <sequenceFlow id="Seq_3" sourceRef="o_order" targetRef="o_end"/>
+  </process>
+  <process id="Proc_E3_municipality" isExecutable="false">
+    <startEvent id="m_start" name="Application received"><outgoing>Seq_4</outgoing><messageEventDefinition id="MED_m_start"/></startEvent>
+    <task id="m_decide" name="Decide and record permit SUB-2027-03"><documentation>Records source SUB-2027-03 (acceptance and recordation dates). Data: scenario/tellaria/events/E3/municipality.json</documentation><incoming>Seq_4</incoming><outgoing>Seq_5</outgoing></task>
+    <sendTask id="m_publish" name="Issue permit; publish change event"><documentation>Publishes the change set and a CloudEvents change event (id municipality-E3). Receivers read the new versions from the municipality; the event carries no copy. Data: scenario/tellaria/events/E3/change-events.json</documentation><incoming>Seq_5</incoming><outgoing>Seq_6</outgoing></sendTask>
+    <endEvent id="m_end" name="Permit issued"><incoming>Seq_6</incoming></endEvent>
+    <sequenceFlow id="Seq_4" sourceRef="m_start" targetRef="m_decide"/>
+    <sequenceFlow id="Seq_5" sourceRef="m_decide" targetRef="m_publish"/>
+    <sequenceFlow id="Seq_6" sourceRef="m_publish" targetRef="m_end"/>
+  </process>
+  <process id="Proc_E3_surveyor" isExecutable="false">
+    <startEvent id="s_start" name="Survey commissioned"><outgoing>Seq_7</outgoing><messageEventDefinition id="MED_s_start"/></startEvent>
+    <task id="s_survey" name="Survey the new boundaries"><documentation>Fieldwork and computation; results in a GNSS survey file.</documentation><incoming>Seq_7</incoming><outgoing>Seq_8</outgoing></task>
+    <sendTask id="s_submit" name="Submit survey S-2027-0007"><documentation>Sets submission on the spatial source.</documentation><incoming>Seq_8</incoming><outgoing>Seq_9</outgoing></sendTask>
+    <endEvent id="s_end" name="Survey submitted"><incoming>Seq_9</incoming></endEvent>
+    <sequenceFlow id="Seq_7" sourceRef="s_start" targetRef="s_survey"/>
+    <sequenceFlow id="Seq_8" sourceRef="s_survey" targetRef="s_submit"/>
+    <sequenceFlow id="Seq_9" sourceRef="s_submit" targetRef="s_end"/>
+  </process>
+  <process id="Proc_E3_cadastre" isExecutable="false">
+    <startEvent id="c_start" name="Survey received"><outgoing>Seq_10</outgoing><messageEventDefinition id="MED_c_start"/></startEvent>
+    <task id="c_check" name="Check survey against the permit"><documentation>Reads permit SUB-2027-03 from the Municipality by URI.</documentation><incoming>Seq_10</incoming><outgoing>Seq_11</outgoing></task>
+    <exclusiveGateway id="c_gw" name="Accepted?"><incoming>Seq_11</incoming><outgoing>Seq_12</outgoing><outgoing>Seq_13</outgoing></exclusiveGateway>
+    <sendTask id="c_return" name="Return survey to the surveyor"><documentation>Not recorded as LADM data: LA_Source has no status for a rejected submission.</documentation><incoming>Seq_13</incoming><outgoing>Seq_14</outgoing></sendTask>
+    <endEvent id="c_rejected" name="Survey returned"><incoming>Seq_14</incoming></endEvent>
+    <task id="c_record" name="Record S-2027-0007; end A-104; create A-107, A-108"><documentation>Records source S-2027-0007 (acceptance and recordation dates). Ends the current versions of A-104 (endLifespanVersion, endEvent = S-2027-0007). Creates A-107, A-108 (beginLifespanVersion, beginEvent = S-2027-0007). The new parcels record derivedFrom A-104/v/1. Data: scenario/tellaria/events/E3/cadastre.json</documentation><incoming>Seq_12</incoming><outgoing>Seq_15</outgoing></task>
+    <sendTask id="c_publish" name="Publish change set and change event"><documentation>Publishes the change set and a CloudEvents change event (id cadastre-E3). Receivers read the new versions from the cadastre; the event carries no copy. Data: scenario/tellaria/events/E3/change-events.json</documentation><incoming>Seq_15</incoming><outgoing>Seq_16</outgoing></sendTask>
+    <endEvent id="c_end" name="Parcels updated"><incoming>Seq_16</incoming></endEvent>
+    <sequenceFlow id="Seq_10" sourceRef="c_start" targetRef="c_check"/>
+    <sequenceFlow id="Seq_11" sourceRef="c_check" targetRef="c_gw"/>
+    <sequenceFlow id="Seq_12" sourceRef="c_gw" targetRef="c_record" name="yes"/>
+    <sequenceFlow id="Seq_13" sourceRef="c_gw" targetRef="c_return" name="no"/>
+    <sequenceFlow id="Seq_14" sourceRef="c_return" targetRef="c_rejected"/>
+    <sequenceFlow id="Seq_15" sourceRef="c_record" targetRef="c_publish"/>
+    <sequenceFlow id="Seq_16" sourceRef="c_publish" targetRef="c_end"/>
+  </process>
+  <process id="Proc_E3_notary" isExecutable="false">
+    <startEvent id="n_start" name="New parcels published"><documentation>The notary subscribes to change events of the Cadastre.</documentation><outgoing>Seq_17</outgoing><messageEventDefinition id="MED_n_start"/></startEvent>
+    <task id="n_deed" name="Draw up deed of division D-2027-0240"><documentation>Refers to A-107/v/1 and A-108/v/1 by version URI.</documentation><incoming>Seq_17</incoming><outgoing>Seq_18</outgoing></task>
+    <sendTask id="n_submit" name="Submit deed to the Registry"><incoming>Seq_18</incoming><outgoing>Seq_19</outgoing></sendTask>
+    <endEvent id="n_end" name="Deed submitted"><incoming>Seq_19</incoming></endEvent>
+    <sequenceFlow id="Seq_17" sourceRef="n_start" targetRef="n_deed"/>
+    <sequenceFlow id="Seq_18" sourceRef="n_deed" targetRef="n_submit"/>
+    <sequenceFlow id="Seq_19" sourceRef="n_submit" targetRef="n_end"/>
+  </process>
+  <process id="Proc_E3_registry" isExecutable="false">
+    <startEvent id="r_start" name="Cadastral change event received"><documentation>The Registry reads A-107 and A-108 from the Cadastre; it does not copy them.</documentation><outgoing>Seq_20</outgoing><messageEventDefinition id="MED_r_start"/></startEvent>
+    <intermediateCatchEvent id="r_deed" name="Deed received"><incoming>Seq_20</incoming><outgoing>Seq_21</outgoing><messageEventDefinition id="MED_r_deed"/></intermediateCatchEvent>
+    <task id="r_check" name="Check deed against the new parcels"><incoming>Seq_21</incoming><outgoing>Seq_22</outgoing></task>
+    <task id="r_record" name="Record D-2027-0240; end B-104, R-0005, R-0006; create B-107, B-108, R-0014, R-0015, R-0016"><documentation>Records source D-2027-0240 (acceptance and recordation dates). Ends the current versions of B-104, R-0005, R-0006 (endLifespanVersion, endEvent = D-2027-0240). Creates B-107, B-108, R-0014, R-0015, R-0016 (beginLifespanVersion, beginEvent = D-2027-0240). The right of way continues only on B-108, where the footpath lies. Data: scenario/tellaria/events/E3/registry.json</documentation><incoming>Seq_22</incoming><outgoing>Seq_23</outgoing></task>
+    <sendTask id="r_publish" name="Publish change set and change event"><documentation>Publishes the change set and a CloudEvents change event (id registry-E3). Receivers read the new versions from the registry; the event carries no copy. Data: scenario/tellaria/events/E3/change-events.json</documentation><incoming>Seq_23</incoming><outgoing>Seq_24</outgoing></sendTask>
+    <endEvent id="r_end" name="Subdivision registered"><incoming>Seq_24</incoming></endEvent>
+    <sequenceFlow id="Seq_20" sourceRef="r_start" targetRef="r_deed"/>
+    <sequenceFlow id="Seq_21" sourceRef="r_deed" targetRef="r_check"/>
+    <sequenceFlow id="Seq_22" sourceRef="r_check" targetRef="r_record"/>
+    <sequenceFlow id="Seq_23" sourceRef="r_record" targetRef="r_publish"/>
+    <sequenceFlow id="Seq_24" sourceRef="r_publish" targetRef="r_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diag_E3"><bpmndi:BPMNPlane id="Plane_E3" bpmnElement="Collab_E3">
+    <bpmndi:BPMNShape id="Part_owner_di" bpmnElement="Part_owner" isHorizontal="true"><dc:Bounds x="80" y="40" width="3720" height="240"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Part_municipality_di" bpmnElement="Part_municipality" isHorizontal="true"><dc:Bounds x="80" y="310" width="3720" height="240"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Part_surveyor_di" bpmnElement="Part_surveyor" isHorizontal="true"><dc:Bounds x="80" y="580" width="3720" height="240"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Part_cadastre_di" bpmnElement="Part_cadastre" isHorizontal="true"><dc:Bounds x="80" y="850" width="3720" height="240"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Part_notary_di" bpmnElement="Part_notary" isHorizontal="true"><dc:Bounds x="80" y="1120" width="3720" height="240"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Part_registry_di" bpmnElement="Part_registry" isHorizontal="true"><dc:Bounds x="80" y="1390" width="3720" height="240"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_start_di" bpmnElement="o_start"><dc:Bounds x="202" y="112" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_apply_di" bpmnElement="o_apply"><dc:Bounds x="320" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="m_start_di" bpmnElement="m_start"><dc:Bounds x="522" y="382" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="m_decide_di" bpmnElement="m_decide"><dc:Bounds x="640" y="360" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="m_publish_di" bpmnElement="m_publish"><dc:Bounds x="800" y="360" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="m_end_di" bpmnElement="m_end"><dc:Bounds x="1002" y="382" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_permit_di" bpmnElement="o_permit"><dc:Bounds x="1002" y="112" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_order_di" bpmnElement="o_order"><dc:Bounds x="1120" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="o_end_di" bpmnElement="o_end"><dc:Bounds x="1322" y="112" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="s_start_di" bpmnElement="s_start"><dc:Bounds x="1322" y="652" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="s_survey_di" bpmnElement="s_survey"><dc:Bounds x="1440" y="630" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="s_submit_di" bpmnElement="s_submit"><dc:Bounds x="1600" y="630" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="s_end_di" bpmnElement="s_end"><dc:Bounds x="1802" y="652" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="c_start_di" bpmnElement="c_start"><dc:Bounds x="1802" y="922" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="c_check_di" bpmnElement="c_check"><dc:Bounds x="1920" y="900" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="c_gw_di" bpmnElement="c_gw"><dc:Bounds x="2115" y="915" width="50" height="50"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="c_return_di" bpmnElement="c_return"><dc:Bounds x="2240" y="1000" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="c_rejected_di" bpmnElement="c_rejected"><dc:Bounds x="2442" y="1022" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="c_record_di" bpmnElement="c_record"><dc:Bounds x="2240" y="900" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="c_publish_di" bpmnElement="c_publish"><dc:Bounds x="2400" y="900" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="c_end_di" bpmnElement="c_end"><dc:Bounds x="2602" y="922" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="n_start_di" bpmnElement="n_start"><dc:Bounds x="2602" y="1192" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="n_deed_di" bpmnElement="n_deed"><dc:Bounds x="2720" y="1170" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="n_submit_di" bpmnElement="n_submit"><dc:Bounds x="2880" y="1170" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="n_end_di" bpmnElement="n_end"><dc:Bounds x="3082" y="1192" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_start_di" bpmnElement="r_start"><dc:Bounds x="2602" y="1462" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_deed_di" bpmnElement="r_deed"><dc:Bounds x="3082" y="1462" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_check_di" bpmnElement="r_check"><dc:Bounds x="3200" y="1440" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_record_di" bpmnElement="r_record"><dc:Bounds x="3360" y="1440" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_publish_di" bpmnElement="r_publish"><dc:Bounds x="3520" y="1440" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="r_end_di" bpmnElement="r_end"><dc:Bounds x="3722" y="1462" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Seq_0_di" bpmnElement="Seq_0"><di:waypoint x="238" y="130"/><di:waypoint x="320" y="130"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_1_di" bpmnElement="Seq_1"><di:waypoint x="440" y="130"/><di:waypoint x="1002" y="130"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_2_di" bpmnElement="Seq_2"><di:waypoint x="1038" y="130"/><di:waypoint x="1120" y="130"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_3_di" bpmnElement="Seq_3"><di:waypoint x="1240" y="130"/><di:waypoint x="1322" y="130"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_4_di" bpmnElement="Seq_4"><di:waypoint x="558" y="400"/><di:waypoint x="640" y="400"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_5_di" bpmnElement="Seq_5"><di:waypoint x="760" y="400"/><di:waypoint x="800" y="400"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_6_di" bpmnElement="Seq_6"><di:waypoint x="920" y="400"/><di:waypoint x="1002" y="400"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_7_di" bpmnElement="Seq_7"><di:waypoint x="1358" y="670"/><di:waypoint x="1440" y="670"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_8_di" bpmnElement="Seq_8"><di:waypoint x="1560" y="670"/><di:waypoint x="1600" y="670"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_9_di" bpmnElement="Seq_9"><di:waypoint x="1720" y="670"/><di:waypoint x="1802" y="670"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_10_di" bpmnElement="Seq_10"><di:waypoint x="1838" y="940"/><di:waypoint x="1920" y="940"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_11_di" bpmnElement="Seq_11"><di:waypoint x="2040" y="940"/><di:waypoint x="2115" y="940"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_12_di" bpmnElement="Seq_12"><di:waypoint x="2165" y="940"/><di:waypoint x="2240" y="940"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_13_di" bpmnElement="Seq_13"><di:waypoint x="2140" y="965"/><di:waypoint x="2140" y="1040"/><di:waypoint x="2240" y="1040"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_14_di" bpmnElement="Seq_14"><di:waypoint x="2360" y="1040"/><di:waypoint x="2442" y="1040"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_15_di" bpmnElement="Seq_15"><di:waypoint x="2360" y="940"/><di:waypoint x="2400" y="940"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_16_di" bpmnElement="Seq_16"><di:waypoint x="2520" y="940"/><di:waypoint x="2602" y="940"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_17_di" bpmnElement="Seq_17"><di:waypoint x="2638" y="1210"/><di:waypoint x="2720" y="1210"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_18_di" bpmnElement="Seq_18"><di:waypoint x="2840" y="1210"/><di:waypoint x="2880" y="1210"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_19_di" bpmnElement="Seq_19"><di:waypoint x="3000" y="1210"/><di:waypoint x="3082" y="1210"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_20_di" bpmnElement="Seq_20"><di:waypoint x="2638" y="1480"/><di:waypoint x="3082" y="1480"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_21_di" bpmnElement="Seq_21"><di:waypoint x="3118" y="1480"/><di:waypoint x="3200" y="1480"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_22_di" bpmnElement="Seq_22"><di:waypoint x="3320" y="1480"/><di:waypoint x="3360" y="1480"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_23_di" bpmnElement="Seq_23"><di:waypoint x="3480" y="1480"/><di:waypoint x="3520" y="1480"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_24_di" bpmnElement="Seq_24"><di:waypoint x="3640" y="1480"/><di:waypoint x="3722" y="1480"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Msg_0_di" bpmnElement="Msg_0"><di:waypoint x="372" y="170"/><di:waypoint x="372" y="295"/><di:waypoint x="540" y="295"/><di:waypoint x="540" y="382"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Msg_1_di" bpmnElement="Msg_1"><di:waypoint x="860" y="360"/><di:waypoint x="860" y="295"/><di:waypoint x="1020" y="295"/><di:waypoint x="1020" y="148"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Msg_2_di" bpmnElement="Msg_2"><di:waypoint x="1188" y="170"/><di:waypoint x="1188" y="565"/><di:waypoint x="1340" y="565"/><di:waypoint x="1340" y="652"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Msg_3_di" bpmnElement="Msg_3"><di:waypoint x="1652" y="710"/><di:waypoint x="1652" y="835"/><di:waypoint x="1820" y="835"/><di:waypoint x="1820" y="922"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Msg_4_di" bpmnElement="Msg_4"><di:waypoint x="2360" y="1020"/><di:waypoint x="2376" y="1020"/><di:waypoint x="2376" y="820"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Msg_5_di" bpmnElement="Msg_5"><di:waypoint x="2520" y="960"/><di:waypoint x="2540" y="960"/><di:waypoint x="2540" y="1105"/><di:waypoint x="2620" y="1105"/><di:waypoint x="2620" y="1192"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Msg_6_di" bpmnElement="Msg_6"><di:waypoint x="2520" y="960"/><di:waypoint x="2532" y="960"/><di:waypoint x="2532" y="1375"/><di:waypoint x="2620" y="1375"/><di:waypoint x="2620" y="1462"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Msg_7_di" bpmnElement="Msg_7"><di:waypoint x="2940" y="1250"/><di:waypoint x="2940" y="1375"/><di:waypoint x="3100" y="1375"/><di:waypoint x="3100" y="1462"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Msg_8_di" bpmnElement="Msg_8"><di:waypoint x="3588" y="1440"/><di:waypoint x="3588" y="1090"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Msg_9_di" bpmnElement="Msg_9"><di:waypoint x="3572" y="1440"/><di:waypoint x="3572" y="550"/></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>

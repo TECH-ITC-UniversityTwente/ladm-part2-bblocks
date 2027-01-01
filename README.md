@@ -38,6 +38,7 @@ are **built**. The Tellaria profile and the PostGIS example in this register sho
 | `_sources/profiles/tellaria` | The profile for **Tellaria**, a fictional jurisdiction where land administration is split over several agencies: rules per agency, national code lists, and the scenario datasets as examples |
 | `scenario/tellaria` | The Tellaria datasets: each agency's data at baseline and after each of the five events of 2027, and the change sets and change events of each event |
 | `implementation/postgis` | An informative example of the *publish* path: one PostGIS schema per agency, the scenario loaded, and views that emit block-conformant JSON |
+| `workflows` | Informative process models of the five events: BPMN 2.0 files (one pool per organisation, with message flows between agencies) and a README with Mermaid views and the life cycles of sources, rights and spatial units |
 | `def` | Resolvable pages and Turtle for the provisional namespace |
 
 Block identifiers start with `ogc.ladm.swg.`.

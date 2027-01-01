@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_E5" targetNamespace="https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/workflows/E5" exporter="LADM Part 2 building blocks generator" exporterVersion="0.1">
+  <documentation>E5 Heritage zone. Tellaria scenario, informative example for LADM Part 6. Each task documents the LADM objects it creates or ends and the source it records.</documentation>
+  <collaboration id="Collab_E5">
+    <participant id="Part_municipality" name="Municipality" processRef="Proc_E5_municipality"/>
+    <participant id="Part_others" name="Registry and Cadastre"/>
+    <messageFlow id="Msg_0" name="change event" sourceRef="m_publish" targetRef="Part_others"/>
+  </collaboration>
+  <process id="Proc_E5_municipality" isExecutable="false">
+    <startEvent id="m_start" name="Council designates a heritage zone"><outgoing>Seq_0</outgoing></startEvent>
+    <task id="m_record" name="Record DEC-2027-11; create zone HZ-01, baunit HZ-01, restriction HZ-01"><documentation>Records source DEC-2027-11 (acceptance and recordation dates). Creates zone HZ-01, baunit HZ-01, restriction HZ-01 (beginLifespanVersion, beginEvent = DEC-2027-11). The zone is the Municipality&#x27;s own spatial unit and BAUnit; the restriction is a public-law LA_Restriction held by the Municipality. Data: scenario/tellaria/events/E5/municipality.json</documentation><incoming>Seq_0</incoming><outgoing>Seq_1</outgoing></task>
+    <sendTask id="m_publish" name="Publish change set and change event"><documentation>Publishes the change set and a CloudEvents change event (id municipality-E5). Receivers read the new versions from the municipality; the event carries no copy. Data: scenario/tellaria/events/E5/change-events.json</documentation><incoming>Seq_1</incoming><outgoing>Seq_2</outgoing></sendTask>
+    <endEvent id="m_end" name="Heritage zone in force"><incoming>Seq_2</incoming></endEvent>
+    <sequenceFlow id="Seq_0" sourceRef="m_start" targetRef="m_record"/>
+    <sequenceFlow id="Seq_1" sourceRef="m_record" targetRef="m_publish"/>
+    <sequenceFlow id="Seq_2" sourceRef="m_publish" targetRef="m_end"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diag_E5"><bpmndi:BPMNPlane id="Plane_E5" bpmnElement="Collab_E5">
+    <bpmndi:BPMNShape id="Part_municipality_di" bpmnElement="Part_municipality" isHorizontal="true"><dc:Bounds x="80" y="40" width="680" height="240"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Part_others_di" bpmnElement="Part_others" isHorizontal="true"><dc:Bounds x="80" y="310" width="680" height="240"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="m_start_di" bpmnElement="m_start"><dc:Bounds x="202" y="112" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="m_record_di" bpmnElement="m_record"><dc:Bounds x="320" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="m_publish_di" bpmnElement="m_publish"><dc:Bounds x="480" y="90" width="120" height="80"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="m_end_di" bpmnElement="m_end"><dc:Bounds x="682" y="112" width="36" height="36"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Seq_0_di" bpmnElement="Seq_0"><di:waypoint x="238" y="130"/><di:waypoint x="320" y="130"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_1_di" bpmnElement="Seq_1"><di:waypoint x="440" y="130"/><di:waypoint x="480" y="130"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Seq_2_di" bpmnElement="Seq_2"><di:waypoint x="600" y="130"/><di:waypoint x="682" y="130"/></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Msg_0_di" bpmnElement="Msg_0"><di:waypoint x="532" y="170"/><di:waypoint x="532" y="310"/></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>
