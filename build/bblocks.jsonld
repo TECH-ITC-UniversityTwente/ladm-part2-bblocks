@@ -219,7 +219,7 @@
   "name": "Building Blocks - LADM Part 2 (ISO 19152-2) Building Blocks",
   "abstract": "Implementation building blocks for ISO 19152-2:2025 Land Administration Domain Model (LADM), Part 2: Land registration,\ndeveloped as input to LADM Part 6 (Implementation aspects) in the OGC LADM Standards Working Group.\n",
   "description": "JSON encodings with JSON-LD contexts, SHACL rules and examples for the land registration classes of LADM Part 2,\nplus a profile for a fictional multi-agency jurisdiction (Tellaria) used as a shared worked example.\nThe blocks define how land registration data is exchanged between and within organisations, not how systems store it.\nThe examples are informative, not normative. Work in progress.\n",
-  "modified": "2027-01-02T14:28:39.556166",
+  "modified": "2027-01-02T20:22:27.421260",
   "tooling": {
     "bblocks-postprocess": {
       "commitId": "c485443d20bfa21ee56af00d6f336a0d2a745902",
