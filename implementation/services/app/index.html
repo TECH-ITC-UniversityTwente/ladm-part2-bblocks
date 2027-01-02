@@ -36,7 +36,8 @@
   .card { border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; margin: 5px 0; background: white; }
   .card .t { font-weight: 600; } .card .s { color: var(--muted); font-size: 12px; }
   .hint { color: var(--muted); }
-  a.uri { color: inherit; text-decoration: underline dotted; cursor: pointer; font-size: 12px; word-break: break-all; }
+  a.uri, a.href { color: inherit; text-decoration: underline dotted; cursor: pointer; font-size: 12px; word-break: break-all; }
+  .card .t a.uri { font-size: inherit; }
   #console { border-top: 2px solid var(--ink); display: grid; grid-template-rows: auto 1fr; min-height: 0; background: #1e1e1e; color: #ddd; font: 12px/1.45 Consolas, "Cascadia Mono", monospace; }
   #console form { display: flex; gap: 6px; padding: 6px 10px; background: #2a2a2a; }
   #console input { flex: 1; background: #111; color: #eee; border: 1px solid #444; padding: 4px 6px; font: inherit; }
@@ -163,7 +164,8 @@ async function draw() {
     get(`/municipality/collections/spatialunits/items?${q({ at: S.at, limit: 1000 })}`, "the zones, for the map")]);
   S.parcels = (c.features || []).filter(f => f.place);
   S.zones = (m.features || []).filter(f => f.place);
-  const all = S.parcels.concat(S.zones).flatMap(f => f.place.coordinates[0]);
+  // the frame is the extent of everything ever published (read once at the start), so nothing moves between dates
+  const all = S.ext ? [[S.ext[0], S.ext[1]], [S.ext[2], S.ext[3]]] : S.parcels.concat(S.zones).flatMap(f => f.place.coordinates[0]);
   if (!all.length) { $("svg").innerHTML = ""; return; }
   const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
   const x0 = Math.min(...xs) - 6, x1 = Math.max(...xs) + 6, y0 = Math.min(...ys) - 6, y1 = Math.max(...ys) + 9;
@@ -211,9 +213,10 @@ async function select(id, quiet) {
     // a reference to a version that is no longer the Cadastre's version at this time: legal evidence of what was registered
     const note = u => { const f = S.parcels.find(x => x.id === u.replace(/\/v\/\d+$/, "")); const v = ver(u);
       return f && f.versionId && v && ver(f.versionId) !== v ? ` <span class="hint">(the Cadastre now has v/${ver(f.versionId)})</span>` : ""; };
-    h += `<div class="card"><div class="t">BAUnit ${esc(local(b.id))}${b.versionId ? " v/" + ver(b.versionId) : ""}${b.properties.name ? " · " + esc(b.properties.name) : ""}</div>` +
-         `<div class="s">refers to ${(b.properties.su || []).map(u => `<a class="uri" data-uri="${esc(u)}">${esc(u.replace(/^https:\/\/[^/]+\//, ""))}</a>${note(u)}`).join(", ")}</div></div>`;
     const link = rel(b, REL_RRR);
+    h += `<div class="card"><div class="t">BAUnit <a class="uri" data-uri="${esc(b.id)}" title="Resolve this BAUnit">${esc(local(b.id))}</a>${b.versionId ? " v/" + ver(b.versionId) : ""}${b.properties.name ? " · " + esc(b.properties.name) : ""}</div>` +
+         `<div class="s">refers to ${(b.properties.su || []).map(u => `<a class="uri" data-uri="${esc(u)}">${esc(u.replace(/^https:\/\/[^/]+\//, ""))}</a>${note(u)}`).join(", ")}` +
+         (link ? `<br>its RRRs: <a class="href" data-href="${esc(link.href)}" title="${esc(link.href)}">link LA_BAUnit.rrr</a>` : "") + `</div></div>`;
     const rrr = link ? await get(path(link.href), `Registry: the RRRs of ${local(b.id)}, by following the BAUnit's link (rel LA_BAUnit.rrr)`)
                      : await get(`/registry/collections/rrr/items?${q({ unit: b.id, at: S.at })}`, `Registry: the RRRs whose unit is ${local(b.id)}`);
     for (const r of rrr.features || []) {
@@ -238,6 +241,8 @@ async function select(id, quiet) {
     const zb = await get(`/municipality/collections/baunits/items?${q({ su: zone.id, at: S.at })}`, `Municipality: the BAUnits whose su refers to zone ${local(zone.id)}`);
     for (const b of zb.features || []) {
       const link = rel(b, REL_RRR);
+      h += `<div class="card"><div class="t">BAUnit <a class="uri" data-uri="${esc(b.id)}" title="Resolve this BAUnit">${esc(local(b.id))}</a>${b.properties.name ? " · " + esc(b.properties.name) : ""}</div>` +
+           (link ? `<div class="s">its restrictions: <a class="href" data-href="${esc(link.href)}" title="${esc(link.href)}">link LA_BAUnit.rrr</a></div>` : "") + `</div>`;
       const rs = link ? await get(path(link.href), `Municipality: the restrictions of ${local(b.id)}, by following the BAUnit's link (rel LA_BAUnit.rrr)`)
                       : await get(`/municipality/collections/rrr/items?${q({ unit: b.id, at: S.at })}`, `Municipality: the restrictions whose unit is ${local(b.id)}`);
       for (const x of rs.features || [])
@@ -250,6 +255,13 @@ async function select(id, quiet) {
 
 // URIs are links: clicking one dereferences it through /resolve, like following an identifier to its agency
 document.addEventListener("click", e => {
+  const l = e.target.closest("a.href");                 // a link the service gave: follow it as it is
+  if (l) {
+    e.preventDefault();
+    interaction(`Follow ${decodeURIComponent(path(l.dataset.href))}`, "the link the service put on the BAUnit: its RRRs, computed when asked");
+    get(path(l.dataset.href), "the RRRs that name this BAUnit in unit");
+    return;
+  }
   const u = e.target.closest("a.uri, .jlink");
   if (!u) return;
   e.preventDefault();
@@ -260,9 +272,13 @@ $("form").onsubmit = e => { e.preventDefault(); interaction("Your request"); get
 $("clear").onclick = () => { $("log").innerHTML = ""; step = 0; };
 
 (async () => {
-  interaction("Start", "read the timeline, the filters the Registry offers, then the map");
+  interaction("Start", "read the timeline, the filters the Registry offers, the map frame, then the map");
   const stops = await timeline();
   await get("/registry/collections/baunits/queryables", "the properties the Registry lets others filter BAUnits on: su finds the BAUnits of a spatial unit");
+  const ext = (await Promise.all(["cadastre", "municipality"].map(a =>
+    get(`/${a}/collections/spatialunits`, `the ${a}'s spatial units: their extent over all versions sets the map frame`))))
+    .map(c => ((c.extent || {}).spatial || {}).bbox).filter(Boolean).map(b => b[0]);
+  if (ext.length) S.ext = [Math.min(...ext.map(b => b[0])), Math.min(...ext.map(b => b[1])), Math.max(...ext.map(b => b[2])), Math.max(...ext.map(b => b[3]))];
   const params = new URLSearchParams(location.search);
   const at = params.get("at");
   const i = at ? stops.findIndex(s => s.at && s.at.startsWith(at)) : stops.length - 1;

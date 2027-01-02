@@ -25,7 +25,7 @@ localhost, not for production.
 | `/registry/`, `/cadastre/`, `/municipality/` | The landing page of each agency's service. Each service reads only its own schema |
 | `…/conformance` | The standards the service follows: OGC API – Features (core, GeoJSON, queryables) and JSON-FG |
 | `…/collections` | The agency's collections: `parties`, `baunits`, `rrr`, `sources`, `spatialunits`, as far as it holds them |
-| `…/collections/{c}` | One collection, with links to its items and its queryables |
+| `…/collections/{c}` | One collection, with links to its items and its queryables. For spatial units also its extent: the box around every version ever published, and when the first began |
 | `…/collections/{c}/queryables` | The properties the collection can be filtered on, as a JSON Schema (OGC API – Features Part 3). For BAUnits: `type` and `su`, the reference that lets another agency find the BAUnits of its spatial unit |
 | `…/collections/{c}/items` | A feature collection of block features |
 | `…/collections/{c}/items/{localId}` | One block feature, such as `/registry/collections/rrr/items/R-0013` |
@@ -76,6 +76,10 @@ Errors are JSON with a code and a description (400 for a wrong parameter, 404 fo
   It also asks the Municipality which zones overlap the parcel, and follows the links to their restrictions. The
   other spatial units of the same BAUnit are shaded on the map: 7 Mill Lane (B-105) has a house parcel, A-105, and
   a detached garden, A-109. A BAUnit that refers to a version the Cadastre has since replaced says so.
+- **In the details**, a BAUnit's identifier resolves the BAUnit, and *link LA_BAUnit.rrr* follows the link the
+  service put on it, so both responses can be shown in the console without typing.
+- **The map frame** is the extent of both agencies' spatial units over all versions, read once at the start, so
+  nothing moves when the timeline reaches a date with more or fewer objects, such as the heritage zone of E5.
 - **The console** shows each action (a click on the map, on the timeline or on a URI) as a heading, followed by the
   requests it caused, numbered in order, each with its agency, status, time, number of features and the reason for
   the request: "Registry: the BAUnits whose su refers to A-102". A click on a request shows its answer, with the

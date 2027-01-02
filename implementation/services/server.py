@@ -253,7 +253,27 @@ class Handler(BaseHTTPRequestHandler):
                        self.link(f"/{agency}/collections/{c}/queryables", REL_QUERYABLES, "The properties to filter on", "application/schema+json")]}
         if c == "spatialunits":
             d["storageCrs"] = CRS
+            d["extent"] = self.extent(agency, types)
         return d
+
+    def extent(self, agency, types):
+        """Where and when: the box around every version the agency ever published, so a map can stay put in time."""
+        _, feats, _, _ = query_items(self.db, agency, types, {"datetime": "1900-01-01T00:00:00Z/..", "limit": "1000"})
+        pts = []
+        def walk(c):
+            if c and isinstance(c[0], (int, float)): pts.append(c)
+            else:
+                for x in c or []: walk(x)
+        for f in feats:
+            walk((f.get("place") or {}).get("coordinates"))
+        begins = sorted(b for f in feats for b in [(f.get("properties") or {}).get("beginLifespanVersion")] if b)
+        ext = {}
+        if pts:
+            xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+            ext["spatial"] = {"bbox": [[min(xs), min(ys), max(xs), max(ys)]], "crs": CRS}
+        if begins:
+            ext["temporal"] = {"interval": [[begins[0], None]]}
+        return ext
 
     def link(self, path, rel, title=None, typ="application/json"):
         l = {"href": f"{self.base}{path}", "rel": rel, "type": typ}
