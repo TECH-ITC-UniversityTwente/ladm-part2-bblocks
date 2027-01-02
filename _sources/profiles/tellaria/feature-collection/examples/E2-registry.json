@@ -27,6 +27,7 @@
       "type": "Feature",
       "featureType": "LA_Mortgage",
       "id": "https://id.registry.tellaria.example/rrr/R-0013",
+      "versionId": "https://id.registry.tellaria.example/rrr/R-0013/v/1",
       "geometry": null,
       "place": null,
       "time": null,

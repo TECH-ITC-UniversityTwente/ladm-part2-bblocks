@@ -1,6 +1,6 @@
 {
   "name": "Tellaria feature collection",
-  "abstract": "A collection of Tellaria objects: what one agency publishes, or the change set it sends after an event. Includes the rule that current ownership shares of a BAUnit add up to 1.",
+  "abstract": "A collection of Tellaria objects, such as the change set an agency sends after an event. Includes the rule that current ownership shares of a BAUnit add up to 1.",
   "status": "under-development",
   "dateTimeAddition": "2026-12-31T00:00:00Z",
   "itemClass": "schema",

@@ -6,6 +6,7 @@
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
+    "dct": "http://purl.org/dc/terms/",
     "LA_GroupParty": "part1:LA_GroupParty",
     "LA_PartyMember": "part1:LA_PartyMember",
     "numerator": "part1:Fraction.numerator",

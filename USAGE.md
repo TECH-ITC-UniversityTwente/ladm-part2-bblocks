@@ -73,10 +73,14 @@ The blocks describe what crosses the boundary of a system. How an agency stores 
   `https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership`.
   Labels in each language come from the code list, not from the data.
 - **Each agency mints its own identifiers** and refers to the objects of other agencies by their URIs. Where a
-  reference is legal evidence, it points to a specific version: `{URI}/v/{n}`.
+  reference is legal evidence, it points to a specific version: `{URI}/v/{n}`. Every version states its own version
+  URI in `versionId`, next to the object's `id`; in RDF the version URI identifies the version, so the versions of
+  one object stay apart.
 - **Changes travel as change sets.** After an event, each agency publishes one feature collection with the
   versions it started and ended, and announces it with a change event (CloudEvents 1.0). Receivers read the data
-  from the agency that holds it; the event carries no copy. See `scenario/tellaria/events/` for the five events.
+  from the agency that holds it; the event carries no copy. See `scenario/tellaria/events/` for the six events.
+- **Services and applications build on the same data.** [`implementation/services`](implementation/services) serves
+  each agency's data as block features, with an app that combines the three agencies by following URIs.
 - **Existing databases can publish block data.** [`implementation/postgis`](implementation/postgis) shows one
   way: views over an ordinary relational design that emit exactly the block JSON.
 - **The processes behind the data** are modelled in [`workflows`](workflows): who records what, in which order,
@@ -139,7 +143,7 @@ To write your own:
    The generic blocks can then be referred to by identifier, such as `bblocks://ogc.ladm.swg.administrative.right`.
 2. **Add one block per class you constrain**, with `isProfileOf` set to the generic block in its `bblock.json`.
    Its `schema.yaml` takes the generic schema and adds your rules. Tellaria's rights must have a Registry
-   identifier and a begin date:
+   identifier, a version URI and a begin date:
 
    ```yaml
    allOf:
@@ -153,6 +157,11 @@ To write your own:
          type: object
          required:
          - beginLifespanVersion
+       versionId:
+         type: string
+         pattern: ^https://id\.registry\.tellaria\.example/rrr/
+     required:
+     - versionId
    ```
 
    Copy the `semantic-uplift.yaml` of the generic block unchanged, so your data becomes the same RDF.
@@ -168,7 +177,9 @@ To write your own:
    ```
 
 4. **Write rules across objects as SHACL** on a profile of the feature collection. Tellaria's
-   `OwnershipSharesShape` checks that current ownership shares add up to 1.
+   `OwnershipSharesShape` checks that current ownership shares add up to 1. A rule that only a complete dataset can
+   meet goes on a separate dataset profile, so that change sets are not held to it: Tellaria's dataset block checks
+   that every current BAUnit has at least one current RRR.
 5. **Add a failing test for every rule**: a file in the block's `tests/` folder whose name ends in `-fail.json`.
    The build passes only if that file is rejected, which proves the rule works.
 
@@ -197,10 +208,11 @@ register to GitHub Pages.
 | `_sources/` | The blocks, one folder each, grouped as `core`, `party`, `administrative`, `spatial-unit`, `survey`, `vocabulary` and `exchange`; `profiles/tellaria` is the Tellaria profile. A class block has `bblock.json`, `schema.yaml`, `semantic-uplift.yaml`, `description.md`, `examples.yaml` and, where needed, `shapes.shacl` and `tests/` | by hand |
 | `bblocks-config.yaml` | Name, description and identifier prefix of the register, and the registers it imports | by hand |
 | `def/` | The provisional namespace: a page and a Turtle file for the Part 1 terms, the Part 2 terms and each code list, served as they are by GitHub Pages | by hand |
-| `scenario/tellaria/` | The worked example: each agency's data at baseline and after each event (`snapshots/`), and the change sets and change events of each event (`events/E1` to `E5`) | by hand |
+| `scenario/tellaria/` | The worked example: each agency's data at baseline and after each event (`snapshots/`), and the change sets and change events of each event (`events/E1` to `E6`) | by hand |
 | `implementation/postgis/` | The PostGIS example: SQL per agency, the baseline and the events (`sql/`), the round-trip test (`test/`) and the queries for a demo (`demo/`) | by hand; tested by the `postgis-example` workflow |
 | `implementation/filegdb/` | The file geodatabase example: the mapping to geodatabase tables (`mapping.py`), the geodatabase access (`store.py`) and the round-trip test (`run.py`) | by hand; tested by the `filegdb-example` workflow |
-| `workflows/` | The five events as BPMN 2.0 files (`bpmn/`), and a README with Mermaid views and life cycles | by hand |
+| `implementation/services/` | Data services for the three agencies over the PostGIS example (`server.py`), and the app (`app/index.html`) | by hand |
+| `workflows/` | The six events as BPMN 2.0 files (`bpmn/`), and a README with Mermaid views and life cycles | by hand |
 | `tools/` | `check_json.py` (check a file against a block) and `dependency_graph.py` (draw the dependency diagrams) | by hand |
 | `README.md`, `USAGE.md` | What the register is for, and this guide | by hand, except the diagrams between the `deps:` markers |
 | `build/` | Annotated schemas and contexts, test results, the register in JSON and RDF | the OGC postprocessor, on every push; never edit |
@@ -210,8 +222,8 @@ register to GitHub Pages.
 The scenario appears in several places, which must agree. A change to the Tellaria data is made in each of them:
 
 - `scenario/tellaria/` (the datasets);
-- the examples of the Tellaria blocks: `_sources/profiles/tellaria/*/examples.yaml`, and the copies of the datasets in
-  `_sources/profiles/tellaria/feature-collection/examples/`;
+- the examples of the Tellaria blocks: `_sources/profiles/tellaria/*/examples.yaml`, the copies of the change sets in
+  `_sources/profiles/tellaria/feature-collection/examples/` and of the datasets in `_sources/profiles/tellaria/dataset/examples/`;
 - `implementation/postgis/sql/05-baseline.sql` and `sql/events/`, which the PostGIS test compares with the datasets
   (the file geodatabase test reads the datasets and change sets directly, so it follows them);
 - `workflows/`, where the recording steps name the objects each event creates and ends.

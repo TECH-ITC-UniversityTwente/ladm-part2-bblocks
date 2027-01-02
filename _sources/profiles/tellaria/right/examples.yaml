@@ -7,6 +7,7 @@ examples:
         "type": "Feature",
         "featureType": "LA_Right",
         "id": "https://id.registry.tellaria.example/rrr/R-0008",
+        "versionId": "https://id.registry.tellaria.example/rrr/R-0008/v/1",
         "geometry": null,
         "place": null,
         "time": null,

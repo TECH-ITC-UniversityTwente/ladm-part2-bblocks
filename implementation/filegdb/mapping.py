@@ -241,6 +241,8 @@ def from_rows(row, geom, children):
                 items.append(item)
         _put(props, path, items)
     f = {"type": "Feature", "featureType": ft, "id": row["object_uri"]}
+    if spec["table"] in VERSIONED_TABLES:
+        f["versionId"] = row["version_uri"]
     if TABLES[spec["table"]]:
         if row.get("coord_ref_sys"):
             f["coordRefSys"] = row["coord_ref_sys"]

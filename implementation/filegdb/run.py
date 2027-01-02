@@ -1,10 +1,10 @@
 """Round-trip test of the file geodatabase example.
 
 For each agency of the Tellaria scenario (Registry, Cadastre, Municipality) it creates a file geodatabase, loads
-the agency's baseline, and records the five events by applying the agency's change sets in order, as its own
+the agency's baseline, and records the events by applying the agency's change sets in order, as its own
 system would. After every step it exports the agency's data as block JSON and compares it with
-scenario/tellaria/snapshots. It also checks that no reference inside an agency dangles, and that a second
-version overlapping an existing one is refused. Exit code 0 when everything holds, 1 otherwise.
+scenario/tellaria/snapshots, version by version. It also checks that no reference inside an agency dangles, that
+every current BAUnit has a current RRR, and that a second version overlapping an existing one is refused. Exit code 0 when everything holds, 1 otherwise.
 
     python implementation/filegdb/run.py                      # file geodatabases, with GDAL 3.6 or later
     python implementation/filegdb/run.py --out gdb            # keep the .gdb folders in ./gdb, to open in ArcGIS Pro or QGIS
@@ -26,7 +26,7 @@ import compare               # noqa: E402
 
 SCENARIO = ROOT / "scenario" / "tellaria"
 STEWARDS = ["registry", "cadastre", "municipality"]
-EVENTS = ["E1", "E2", "E3", "E4", "E5"]
+EVENTS = sorted((d.name for d in (SCENARIO / "events").iterdir() if d.is_dir()), key=lambda n: int(n[1:]))
 
 
 class Refused(Exception):
@@ -81,7 +81,13 @@ class Agency:
         existing = self.versions(table, feature["id"])
         props = feature.get("properties") or {}
         begin = props.get("beginLifespanVersion")
-        same = [r for r in existing if r.get("begin_lifespan") == begin] if table in M.VERSIONED_TABLES else existing
+        n = int(feature["versionId"].rsplit("/", 1)[1]) if "versionId" in feature else None   # the version it states
+        if table not in M.VERSIONED_TABLES:
+            same = existing
+        elif n is not None:
+            same = [r for r in existing if r["version"] == n]
+        else:
+            same = [r for r in existing if r.get("begin_lifespan") == begin]
         if same:                                                   # the same version: update it (usually its end)
             t, row, geom, kids = M.to_rows(feature, same[-1]["version"])
             if kids != self._children_of(row["version_uri"]) or (geom is not None and not M.TABLES[t]):
@@ -98,6 +104,8 @@ class Agency:
                 if overlaps(begin, end, r.get("begin_lifespan"), r.get("end_lifespan")):
                     raise Refused(f"{feature['id']}: new version overlaps version {r['version']}")
         version = (existing[-1]["version"] + 1) if existing else 1
+        if n is not None and n != version:
+            raise Refused(f"{feature['id']}: version {n} given, but the next version is {version}")
         t, row, geom, kids = M.to_rows(feature, version)
         self._check_codes(t, row)
         for ct, rows in kids.items():
@@ -120,18 +128,14 @@ class Agency:
         return self.kids.get(vuri, {})
 
     def export(self):
-        """The agency's data as a feature collection: the latest version of every object."""
+        """The agency's data as a feature collection: every version of every object, ended versions included."""
         kids = collections.defaultdict(lambda: collections.defaultdict(list))
         for ct in self.children:
             for r, _ in self.s.rows(ct):
                 kids[r["parent"]][ct].append(r)
         feats = []
         for t in M.TABLES:
-            latest = {}
-            for r, g in self.s.rows(t):
-                if r["object_uri"] not in latest or r["version"] > latest[r["object_uri"]][0]["version"]:
-                    latest[r["object_uri"]] = (r, g)
-            for r, g in latest.values():
+            for r, g in sorted(self.s.rows(t), key=lambda rg: (rg[0]["object_uri"], rg[0]["version"])):
                 feats.append(M.from_rows(r, normalise(g), kids[r["version_uri"]]))
         return {"type": "FeatureCollection", "features": feats}
 
@@ -221,9 +225,21 @@ def main():
     ok &= not outside
     ok &= dangling == 0
 
+    # ISO 19152-1: a BAUnit has 1..* RRRs. The RRR holds the reference, so this is checked on the agency's data.
+    lonely = []
+    for st, ag in agencies.items():
+        feats = [f for f in ag.export()["features"] if "endLifespanVersion" not in f["properties"]]
+        units = {f["properties"].get("unit") for f in feats if M.FEATURE_TYPES[f["featureType"]]["table"] == "rrr"}
+        lonely += [f["versionId"] for f in feats if f["featureType"] == "LA_BAUnit" and f["id"] not in units]
+    for x in lonely:
+        print(f"  without a current RRR: {x}")
+    print(f"Current BAUnits without a current RRR: {len(lonely)}")
+    ok &= not lonely
+
     reg = agencies["registry"]
     r2 = next(f for f in reg.export()["features"] if f["id"].endswith("/rrr/R-0002"))
     second = json.loads(json.dumps(r2))
+    second["versionId"] = r2["id"] + "/v/2"
     second["properties"]["beginLifespanVersion"] = "2027-12-01T00:00:00Z"
     try:
         reg.apply(second)

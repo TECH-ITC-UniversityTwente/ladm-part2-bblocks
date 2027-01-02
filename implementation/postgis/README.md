@@ -13,7 +13,7 @@ same pattern: map its tables to the block properties, and publish the result.
 | `sql/01-codelists.sql` | Schema `codelist`: the LADM code lists and the Tellaria extensions, with labels in English and French |
 | `sql/02-registry.sql`, `03-cadastre.sql`, `04-municipality.sql` | One schema per agency, each with the same tables and views |
 | `sql/05-baseline.sql` | The registers on 1 January 2027 |
-| `sql/events/E1.sql` to `E5.sql` | The five events of 2027, one transaction per agency |
+| `sql/events/E1.sql` to `E6.sql` | The six events of 2027, one transaction per agency |
 | `test/run.py`, `test/compare.py` | The round-trip test (see Testing); `test/run.sh` calls it from bash |
 | `demo/queries.sql` | Queries for a demo in pgAdmin (see Demo in pgAdmin) |
 | `test/postgis-shim.sql` | Stand-in for PostGIS, for running the test on plain PostgreSQL |
@@ -27,8 +27,12 @@ Run the files in that order with `psql`, then the events in order.
 - **Identifiers**: `object` lists every identifier the agency has minted. References inside the schema are
   foreign keys to it. References to another agency's objects are URIs without a foreign key, because another
   agency's database cannot be referenced; the view `dangling_reference` lists own references that do not resolve.
-- **Versions**: each versioned table has a `lifespan` range and an exclusion constraint, so two versions of one
-  object cannot overlap in time. A version that has ended must name the source that ended it.
+- **Versions**: a versioned table has one row per version, keyed by `id` and `version`; the `feature` view
+  publishes the version URI (`{id}/v/{version}`) as `versionId`. A `lifespan` range with an exclusion constraint
+  makes sure that two versions of one object cannot overlap in time. A version that has ended must name the source
+  that ended it. In E6 the garden parcel A-109 and the BAUnit B-105 get a second version.
+- **Rules on the data**: ISO 19152-1 gives a BAUnit 1..* RRRs, but each RRR holds the reference to its BAUnit.
+  The view `baunit_without_rrr` lists current BAUnits without a current RRR; it must be empty.
 - **Code values** are concept URIs with a foreign key to `codelist.concept`. Labels are looked up, not stored.
 - **Publishing**: the view `feature` turns every row into a feature exactly as the blocks define it, and
   `collection()` returns the agency's data as one feature collection.
@@ -37,6 +41,7 @@ Run the files in that order with `psql`, then the events in order.
 
 | Block | Property | Table and column |
 | --- | --- | --- |
+| all versioned classes | `versionId` | `id` + `version` |
 | all versioned classes | `beginLifespanVersion`, `endLifespanVersion`, `beginEvent`, `endEvent`, `derivedFrom` | `begin_lifespan`, `end_lifespan`, `begin_event`, `end_event`, `derived_from` |
 | LA_Party, LA_GroupParty | `pID`, `type`, `name`, `extPID`, `role`, `unit` | `party.pid_ns` + `pid_local`, `party_type`, `name`, `ext_pid`, `roles`, `units` |
 | LA_GroupParty | `groupID`, `groupType`, `parties` | `party.group_id_ns` + `group_id_local`, `group_type`; table `party_member` |
@@ -62,10 +67,10 @@ or a custom provider to produce block-conformant output.
 
 ## Testing
 
-`test/run.py` loads everything into a new database, applies the five events, exports `collection()` of every
+`test/run.py` loads everything into a new database, applies the six events, exports `collection()` of every
 agency after each step and compares the exports with the scenario datasets in `scenario/tellaria/snapshots`,
-feature by feature. It also checks that no own reference dangles and that the exclusion constraint refuses an
-overlapping version, and it fails if any check fails. It needs Python 3 and `psql`, nothing else.
+version by version. It also checks that no own reference dangles, that every current BAUnit has a current RRR,
+and that the exclusion constraint refuses an overlapping version, and it fails if any check fails. It needs Python 3 and `psql`, nothing else.
 
 The workflow `.github/workflows/postgis-example.yml` runs the test on PostGIS, using the `postgis/postgis`
 Docker image, whenever this folder or the scenario changes. The result is in the summary of the run under

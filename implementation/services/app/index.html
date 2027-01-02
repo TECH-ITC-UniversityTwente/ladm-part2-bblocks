@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tellaria: three agencies, one set of building blocks</title>
+<style>
+  :root { --reg: #c0504d; --cad: #1f6fb2; --mun: #d98a00; --ink: #222; --muted: #666; --line: #d8d8d8; --bg: #fafafa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.4 "Segoe UI", Aptos, Arial, sans-serif; color: var(--ink); display: grid;
+         grid-template-rows: auto auto 430px minmax(160px, 1fr); height: 100vh; }   /* map and details 430 px; the console gets the rest */
+  header { padding: 10px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: baseline; }
+  header h1 { font-size: 17px; margin: 0; }
+  header .note { color: var(--muted); font-size: 12px; }
+  #timeline { display: flex; gap: 6px; padding: 8px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; align-items: center; }
+  #timeline button { border: 1px solid var(--line); background: white; border-radius: 14px; padding: 3px 10px; cursor: pointer; font-size: 12px; }
+  #timeline button.on { background: var(--ink); color: white; border-color: var(--ink); }
+  #timeline .label { color: var(--muted); font-size: 12px; margin-right: 4px; }
+  main { display: grid; grid-template-columns: 1.15fr 1fr; min-height: 0; height: 430px; }
+  #map { border-right: 1px solid var(--line); position: relative; background: var(--bg); }
+  #map svg { width: 100%; height: 100%; }
+  .parcel { fill: #e8f0f8; fill-opacity: 0.72; stroke: var(--cad); stroke-width: 0.35; cursor: pointer; }
+  .parcel:hover { fill: #cfe0f1; }
+  .parcel.sel { fill: #7fb0df; fill-opacity: 0.85; stroke-width: 0.7; }
+  .parcel.also { fill: #b3cfe9; fill-opacity: 0.85; stroke-dasharray: 1 0.6; stroke-width: 0.6; }
+  .bu { fill: none; stroke: var(--cad); stroke-width: 0.25; stroke-dasharray: 1 0.7; pointer-events: none; }
+  .zonefill { fill: rgba(217, 138, 0, 0.16); stroke: none; pointer-events: none; }
+  .zone { fill: none; stroke: var(--mun); stroke-width: 0.45; stroke-dasharray: 2 1; pointer-events: none; }
+  .lbl { font-size: 3px; fill: var(--ink); pointer-events: none; text-anchor: middle; font-weight: 600; }
+  .zlbl { font-size: 2.6px; fill: var(--mun); pointer-events: none; }
+  #legend { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.85); padding: 4px 8px; border-radius: 4px; }
+  #legend span { display: inline-block; width: 12px; height: 8px; margin: 0 4px 0 10px; vertical-align: middle; }
+  #details { padding: 12px 16px; overflow: auto; }
+  #details h2 { font-size: 15px; margin: 0 0 6px; }
+  #details h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; margin: 14px 0 4px; }
+  #details h3.reg { color: var(--reg); } #details h3.cad { color: var(--cad); } #details h3.mun { color: var(--mun); }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; margin: 5px 0; background: white; }
+  .card .t { font-weight: 600; } .card .s { color: var(--muted); font-size: 12px; }
+  .hint { color: var(--muted); }
+  a.uri { color: inherit; text-decoration: underline dotted; cursor: pointer; font-size: 12px; word-break: break-all; }
+  #console { border-top: 2px solid var(--ink); display: grid; grid-template-rows: auto 1fr; min-height: 0; background: #1e1e1e; color: #ddd; font: 12px/1.45 Consolas, "Cascadia Mono", monospace; }
+  #console form { display: flex; gap: 6px; padding: 6px 10px; background: #2a2a2a; }
+  #console input { flex: 1; background: #111; color: #eee; border: 1px solid #444; padding: 4px 6px; font: inherit; }
+  #console button { background: #444; color: #eee; border: 0; padding: 4px 10px; cursor: pointer; font: inherit; }
+  #log { overflow: auto; padding: 4px 10px; }
+  .req { border-bottom: 1px solid #333; padding: 2px 0; }
+  .req summary { cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .req .ok { color: #7ec27e; } .req .bad { color: #ef7b7b; } .req .ag { display: inline-block; width: 92px; }
+  .req .ag.registry { color: #f08a87; } .req .ag.cadastre { color: #7db7ea; } .req .ag.municipality { color: #f0b54a; } .req .ag.resolve { color: #bbb; }
+  .req pre { margin: 4px 0 6px 18px; color: #cfcfcf; white-space: pre-wrap; max-height: 320px; overflow: auto; }
+  .req .n { display: inline-block; width: 26px; color: #888; text-align: right; margin-right: 6px; }
+  .req .why { color: #9db39d; font-style: italic; margin-left: 8px; }
+  .step { color: #eee; background: #333; margin: 8px 0 2px; padding: 3px 8px; border-left: 3px solid #bbb; }
+  .step small { color: #999; margin-left: 8px; }
+  .jk { color: #8fb8de; } .jpk { color: #ffd479; font-weight: 700; } .js { color: #b5cea8; } .jnum { color: #d7a6f0; }
+  .jn { color: #888; } .jlink { color: #b5cea8; text-decoration: underline dotted; cursor: pointer; }
+  .jlink:hover { color: #fff; } .jprops { background: rgba(255, 212, 121, 0.06); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Tellaria: three agencies, one set of building blocks</h1>
+  <span class="note">Fictional jurisdiction and data. Each panel reads the services of the agency that holds the data.</span>
+</header>
+<div id="timeline"><span class="label">Show the data as at</span></div>
+<main>
+  <div id="map"><svg id="svg"></svg>
+    <div id="legend"><span style="background:#e8f0f8;border:1px solid var(--cad)"></span>parcel (Cadastre)
+      <span style="border:1px dashed var(--cad)"></span>building unit
+      <span style="background:rgba(217,138,0,.15);border:1px dashed var(--mun)"></span>zone (Municipality)
+      <span style="background:#b3cfe9;border:1px dashed var(--cad)"></span>another spatial unit of the same BAUnit</div>
+  </div>
+  <div id="details"><p class="hint">Click a parcel. The app then asks the Registry which BAUnits refer to it and
+    with which rights, restrictions and parties, and asks the Municipality which zones overlap it. Every request
+    and its answer appears in the console below.</p></div>
+</main>
+<section id="console">
+  <form id="form"><span style="align-self:center">GET</span><input id="path" value="/registry/collections/rrr/items?limit=3" spellcheck="false"><button>Send</button><button type="button" id="clear" title="Empty the console">Clear</button></form>
+  <div id="log"></div>
+</section>
+<script>
+const S = { at: null, parcels: [], zones: [], sel: null };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const local = uri => uri ? uri.replace(/\/v\/\d+$/, "").split("/").pop() : "";
+const label = uri => uri ? decodeURIComponent(uri.split(/[#/]/).pop()).replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase() : "";
+const q = o => Object.entries(o).filter(([, v]) => v != null).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&");
+const REL_RRR = "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#LA_BAUnit.rrr";
+const rel = (f, r) => ((f && f.links) || []).find(l => l.rel === r);            // a link of a feature, by relation type
+const path = href => { const u = new URL(href, location.href); return u.pathname + u.search; };
+const ver = uri => (uri.match(/\/v\/(\d+)$/) || [])[1];
+
+// ---------------------------------------------------------------- every request goes through here, and into the console
+let step = 0;
+function interaction(title, note) {                 // a heading in the console: one user action and the requests it causes
+  step = 0;
+  const d = document.createElement("div"); d.className = "step";
+  d.innerHTML = `${esc(title)}${note ? `<small>${esc(note)}</small>` : ""}`;
+  $("log").append(d); d.scrollIntoView({ block: "nearest" });
+}
+async function get(path, why) {
+  const t0 = performance.now();
+  let status = 0, body;
+  try { const r = await fetch(path); status = r.status; body = await r.json(); } catch (e) { body = { error: String(e) }; }
+  const ms = Math.round(performance.now() - t0);
+  const ag = path.split("/")[1].split("?")[0];
+  const n = body && body.numberReturned !== undefined ? `${body.numberReturned} of ${body.numberMatched}` : (body && body.featureType) || "";
+  const d = document.createElement("details"); d.className = "req";
+  d.innerHTML = `<summary><span class="n">${++step}</span><span class="${status === 200 ? "ok" : "bad"}">${status}</span> <span class="ag ${esc(ag)}">${esc(ag)}</span> GET ${esc(decodeURIComponent(path))} <span style="color:#888">${ms} ms ${esc(n)}</span>${why ? `<span class="why">${esc(why)}</span>` : ""}</summary><pre>${json(body)}</pre>`;
+  $("log").append(d); d.scrollIntoView({ block: "nearest" });
+  return body;
+}
+
+// JSON with colours: keys, the keys inside "properties" (bold), strings, numbers, null. Tellaria URIs are links:
+// a click resolves them, which is following a reference to the agency that holds the object.
+function json(v, ind = "", inProps = false) {
+  if (v === null) return `<span class="jn">null</span>`;
+  if (typeof v === "number" || typeof v === "boolean") return `<span class="jnum">${v}</span>`;
+  if (typeof v === "string")
+    return /^https:\/\/id\.[a-z]+\.tellaria\.example\/.+[^/]$/.test(v)       // an object URI, not a namespace ending in /
+      ? `"<span class="jlink" data-uri="${esc(v)}" title="Resolve this URI">${esc(v)}</span>"`
+      : `<span class="js">"${esc(v)}"</span>`;
+  const next = ind + "  ";
+  if (Array.isArray(v)) {
+    if (!v.length) return "[]";
+    if (v.every(x => x === null || typeof x !== "object") && JSON.stringify(v).length < 90)
+      return "[" + v.map(x => json(x, next, inProps)).join(", ") + "]";
+    return "[\n" + v.map(x => next + json(x, next, inProps)).join(",\n") + "\n" + ind + "]";
+  }
+  const keys = Object.keys(v);
+  if (!keys.length) return "{}";
+  return "{\n" + keys.map(k => {
+    const val = json(v[k], next, inProps || k === "properties");
+    const key = `<span class="${inProps ? "jpk" : "jk"}">"${esc(k)}"</span>`;
+    return k === "properties" && v[k] && typeof v[k] === "object"
+      ? `${next}${key}: <span class="jprops">${val}</span>` : `${next}${key}: ${val}`;
+  }).join(",\n") + "\n" + ind + "}";
+}
+
+// ---------------------------------------------------------------- timeline from the change events the agencies announced
+async function timeline() {
+  const evs = [];
+  for (const a of ["registry", "cadastre", "municipality"]) {
+    const r = await get(`/${a}/changes`, `the change events the ${a} announced: they make the timeline`);
+    (r.events || []).forEach(e => evs.push({ time: e.time, agency: a, subject: local(e.subject) }));
+  }
+  evs.sort((x, y) => x.time.localeCompare(y.time));
+  const stops = [{ at: "2027-01-01T00:00:00Z", text: "1 Jan 2027 (baseline)" }]
+    .concat(evs.map(e => ({ at: e.time, text: `${e.time.slice(0, 10)} ${e.agency}: ${e.subject}` })))
+    .concat([{ at: null, text: "latest" }]);
+  for (const s of stops) {
+    const b = document.createElement("button"); b.textContent = s.text; b.title = s.at || "versions that have not ended";
+    b.onclick = () => { document.querySelectorAll("#timeline button").forEach(x => x.classList.remove("on")); b.classList.add("on"); S.at = s.at;
+      interaction(`Show the data as at ${s.text}`, s.at ? `at=${s.at}` : "the versions that have not ended"); return draw(); };
+    $("timeline").append(b);
+  }
+  return stops;
+}
+
+// ---------------------------------------------------------------- the map: Cadastre and Municipality, in EPSG:25832
+async function draw() {
+  const [c, m] = await Promise.all([
+    get(`/cadastre/collections/spatialunits/items?${q({ at: S.at, limit: 1000 })}`, "the parcels and building units, for the map"),
+    get(`/municipality/collections/spatialunits/items?${q({ at: S.at, limit: 1000 })}`, "the zones, for the map")]);
+  S.parcels = (c.features || []).filter(f => f.place);
+  S.zones = (m.features || []).filter(f => f.place);
+  const all = S.parcels.concat(S.zones).flatMap(f => f.place.coordinates[0]);
+  if (!all.length) { $("svg").innerHTML = ""; return; }
+  const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+  const x0 = Math.min(...xs) - 6, x1 = Math.max(...xs) + 6, y0 = Math.min(...ys) - 6, y1 = Math.max(...ys) + 9;
+  const pts = f => f.place.coordinates[0].map(p => `${p[0] - x0},${y1 - p[1]}`).join(" ");
+  const ctr = f => { const r = f.place.coordinates[0].slice(0, -1); return [r.reduce((s, p) => s + p[0], 0) / r.length - x0, y1 - r.reduce((s, p) => s + p[1], 0) / r.length]; };
+  let h = "";
+  for (const f of S.zones) h += `<polygon class="zonefill" points="${pts(f)}"/>`;          // zones under the parcels
+  for (const f of S.parcels.filter(f => f.featureType !== "LA_LegalSpaceBuildingUnit")) {
+    const [cx, cy] = ctr(f);
+    h += `<polygon class="parcel${S.sel === f.id ? " sel" : ""}" data-id="${esc(f.id)}" points="${pts(f)}"><title>${esc(f.id)}</title></polygon>`;
+    h += `<text class="lbl" x="${cx}" y="${cy + 1}">${esc(local(f.id))}</text>`;
+  }
+  for (const f of S.parcels.filter(f => f.featureType === "LA_LegalSpaceBuildingUnit")) h += `<polygon class="bu" points="${pts(f)}"/>`;
+  for (const f of S.zones) {
+    const r = f.place.coordinates[0];
+    h += `<polygon class="zone" points="${pts(f)}"/><text class="zlbl" x="${Math.min(...r.map(p => p[0])) - x0}" y="${y1 - Math.max(...r.map(p => p[1])) - 1}">${esc((f.properties.label || local(f.id)))}</text>`;
+  }
+  $("svg").setAttribute("viewBox", `0 0 ${x1 - x0} ${y1 - y0}`);
+  $("svg").innerHTML = h;
+  document.querySelectorAll(".parcel").forEach(p => p.onclick = () => select(p.dataset.id));
+  if (S.sel) { if (S.parcels.some(f => f.id === S.sel)) await select(S.sel, true); else $("details").innerHTML = `<p class="hint">${esc(local(S.sel))} has no version at this time.</p>`; }
+}
+
+// ---------------------------------------------------------------- a parcel: what the other agencies hold about it
+async function select(id, quiet) {
+  S.sel = id;
+  if (!quiet) interaction(`Click on ${local(id)}`, "the app follows the references from the Cadastre to the Registry and the Municipality");
+  document.querySelectorAll(".parcel").forEach(p => p.classList.toggle("sel", p.dataset.id === id));
+  const su = S.parcels.find(f => f.id === id);
+  const p = su.properties;
+  let h = `<h2>${esc(p.label || local(id))}</h2><a class="uri" data-uri="${esc(id)}">${esc(id)}</a>`;
+  h += `<h3 class="cad">Cadastre</h3><div class="card"><div class="t">${esc(su.featureType)}</div><div class="s">` +
+       `${(p.area || []).map(a => `${a.areaSize} m² (${label(a.type)})`).join(", ")}${p.type ? " · use: " + [].concat(p.type).map(label).join(", ") : ""}` +
+       `<br>since ${esc((p.beginLifespanVersion || "").slice(0, 10))}${p.derivedFrom ? " · derived from " + p.derivedFrom.map(local).join(", ") : ""}</div></div>`;
+  $("details").innerHTML = h + `<p class="hint">Asking the Registry and the Municipality…</p>`;
+
+  // Registry: BAUnits that refer to (a version of) this spatial unit, then their RRRs, then the parties, by URI
+  const bu = await get(`/registry/collections/baunits/items?${q({ su: id, at: S.at })}`,
+                       `Registry: the BAUnits whose su refers to ${local(id)} (su is one of the Registry's queryables; the parcel has no link to them)`);
+  h += `<h3 class="reg">Registry</h3>`;
+  if (!(bu.features || []).length) h += `<p class="hint">No BAUnit refers to this spatial unit at this time.</p>`;
+  const mine = new Set((bu.features || []).flatMap(b => (b.properties.su || []).map(u => u.replace(/\/v\/\d+$/, ""))));
+  document.querySelectorAll(".parcel").forEach(p => p.classList.toggle("also", p.dataset.id !== id && mine.has(p.dataset.id)));
+  for (const b of bu.features || []) {
+    // a reference to a version that is no longer the Cadastre's version at this time: legal evidence of what was registered
+    const note = u => { const f = S.parcels.find(x => x.id === u.replace(/\/v\/\d+$/, "")); const v = ver(u);
+      return f && f.versionId && v && ver(f.versionId) !== v ? ` <span class="hint">(the Cadastre now has v/${ver(f.versionId)})</span>` : ""; };
+    h += `<div class="card"><div class="t">BAUnit ${esc(local(b.id))}${b.versionId ? " v/" + ver(b.versionId) : ""}${b.properties.name ? " · " + esc(b.properties.name) : ""}</div>` +
+         `<div class="s">refers to ${(b.properties.su || []).map(u => `<a class="uri" data-uri="${esc(u)}">${esc(u.replace(/^https:\/\/[^/]+\//, ""))}</a>${note(u)}`).join(", ")}</div></div>`;
+    const link = rel(b, REL_RRR);
+    const rrr = link ? await get(path(link.href), `Registry: the RRRs of ${local(b.id)}, by following the BAUnit's link (rel LA_BAUnit.rrr)`)
+                     : await get(`/registry/collections/rrr/items?${q({ unit: b.id, at: S.at })}`, `Registry: the RRRs whose unit is ${local(b.id)}`);
+    for (const r of rrr.features || []) {
+      const rp = r.properties;
+      const party = rp.party ? await get(`/resolve?${q({ uri: rp.party, at: S.at })}`, `the party of ${local(r.id)}, by its URI`) : null;
+      const who = party && party.properties ? party.properties.name : local(rp.party);
+      const share = rp.share ? ` · share ${rp.share.numerator}/${rp.share.denominator}` : "";
+      const amt = rp.amount ? ` · ${rp.amount.value.toLocaleString()} ${rp.amount.currency}` : "";
+      h += `<div class="card"><div class="t">${esc(r.featureType.replace("LA_", ""))}: ${esc(label(rp.type))}${share}${amt}</div>` +
+           `<div class="s">${esc(who || "")} · since ${esc((rp.beginLifespanVersion || "").slice(0, 10))} · <a class="uri" data-uri="${esc(r.id)}">${esc(local(r.id))}</a></div></div>`;
+    }
+  }
+  $("details").innerHTML = h + `<p class="hint">Asking the Municipality…</p>`;
+
+  // Municipality: zones whose extent overlaps the parcel (bbox), then their BAUnits and restrictions of public law
+  const r = su.place.coordinates[0], xs = r.map(p => p[0]), ys = r.map(p => p[1]);
+  const z = await get(`/municipality/collections/spatialunits/items?${q({ bbox: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].join(","), at: S.at })}`,
+                      `Municipality: the zones that overlap the extent of ${local(id)}`);
+  h += `<h3 class="mun">Municipality</h3>`;
+  if (!(z.features || []).length) h += `<p class="hint">No zone overlaps this spatial unit at this time.</p>`;
+  for (const zone of z.features || []) {
+    const zb = await get(`/municipality/collections/baunits/items?${q({ su: zone.id, at: S.at })}`, `Municipality: the BAUnits whose su refers to zone ${local(zone.id)}`);
+    for (const b of zb.features || []) {
+      const link = rel(b, REL_RRR);
+      const rs = link ? await get(path(link.href), `Municipality: the restrictions of ${local(b.id)}, by following the BAUnit's link (rel LA_BAUnit.rrr)`)
+                      : await get(`/municipality/collections/rrr/items?${q({ unit: b.id, at: S.at })}`, `Municipality: the restrictions whose unit is ${local(b.id)}`);
+      for (const x of rs.features || [])
+        h += `<div class="card"><div class="t">${esc(x.featureType.replace("LA_", ""))}: ${esc(label(x.properties.type))}</div>` +
+             `<div class="s">${[zone.properties.label || local(zone.id), x.properties.description, "since " + (x.properties.beginLifespanVersion || "").slice(0, 10)].filter(Boolean).map(esc).join(" · ")}</div></div>`;
+    }
+  }
+  $("details").innerHTML = h;
+}
+
+// URIs are links: clicking one dereferences it through /resolve, like following an identifier to its agency
+document.addEventListener("click", e => {
+  const u = e.target.closest("a.uri, .jlink");
+  if (!u) return;
+  e.preventDefault();
+  interaction(`Follow ${u.dataset.uri.replace(/^https:\/\//, "")}`, "resolve the URI at the agency that holds it");
+  get(`/resolve?${q({ uri: u.dataset.uri, at: S.at })}`, "the object this URI identifies");
+});
+$("form").onsubmit = e => { e.preventDefault(); interaction("Your request"); get($("path").value.trim()); };
+$("clear").onclick = () => { $("log").innerHTML = ""; step = 0; };
+
+(async () => {
+  interaction("Start", "read the timeline, the filters the Registry offers, then the map");
+  const stops = await timeline();
+  await get("/registry/collections/baunits/queryables", "the properties the Registry lets others filter BAUnits on: su finds the BAUnits of a spatial unit");
+  const params = new URLSearchParams(location.search);
+  const at = params.get("at");
+  const i = at ? stops.findIndex(s => s.at && s.at.startsWith(at)) : stops.length - 1;
+  const b = document.querySelectorAll("#timeline button")[Math.max(i, 0)];
+  b.classList.add("on"); S.at = stops[Math.max(i, 0)].at; await draw();
+  const f = S.parcels.find(f => local(f.id) === params.get("select"));
+  if (f) await select(f.id);
+})();
+</script>
+</body>
+</html>

@@ -11,9 +11,9 @@
       "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E5/municipality.json",
       "created": [
         "https://id.ashford.tellaria.example/decision/DEC-2027-11",
-        "https://id.ashford.tellaria.example/zone/HZ-01",
-        "https://id.ashford.tellaria.example/baunit/HZ-01",
-        "https://id.ashford.tellaria.example/restriction/HZ-01"
+        "https://id.ashford.tellaria.example/zone/HZ-01/v/1",
+        "https://id.ashford.tellaria.example/baunit/HZ-01/v/1",
+        "https://id.ashford.tellaria.example/restriction/HZ-01/v/1"
       ],
       "ended": []
     }

@@ -11,7 +11,7 @@
       "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E2/registry.json",
       "created": [
         "https://id.registry.tellaria.example/source/M-2027-0102",
-        "https://id.registry.tellaria.example/rrr/R-0013"
+        "https://id.registry.tellaria.example/rrr/R-0013/v/1"
       ],
       "ended": []
     }

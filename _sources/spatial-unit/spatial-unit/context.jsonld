@@ -6,6 +6,7 @@
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
+    "dct": "http://purl.org/dc/terms/",
     "LA_SpatialUnit": "part1:LA_SpatialUnit",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",
@@ -19,7 +20,6 @@
       "@id": "part1:LA_VolumeValue.type",
       "@type": "@id"
     },
-    "dct": "http://purl.org/dc/terms/",
     "LA_SpatialUnit.suID": "part1:LA_SpatialUnit.suID",
     "LA_SpatialUnit.label": "part1:LA_SpatialUnit.label",
     "LA_SpatialUnit.area": "part1:LA_SpatialUnit.area",

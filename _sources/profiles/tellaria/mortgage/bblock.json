@@ -1,6 +1,6 @@
 {
   "name": "Tellaria LA_Mortgage",
-  "abstract": "Tellaria profile of LA_Mortgage. Mortgages are held by the Registry; amounts are in euro. Every version records when it began.",
+  "abstract": "Tellaria profile of LA_Mortgage. Mortgages are held by the Registry; amounts are in euro. Every version records when it began and states its version URI.",
   "status": "under-development",
   "dateTimeAddition": "2026-12-31T00:00:00Z",
   "itemClass": "schema",

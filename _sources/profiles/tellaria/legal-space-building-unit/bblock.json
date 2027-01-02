@@ -1,6 +1,6 @@
 {
   "name": "Tellaria LA_LegalSpaceBuildingUnit",
-  "abstract": "Tellaria profile of LA_LegalSpaceBuildingUnit. Apartments are held by the Cadastre. Every version records when it began.",
+  "abstract": "Tellaria profile of LA_LegalSpaceBuildingUnit. Apartments are held by the Cadastre. Every version records when it began and states its version URI.",
   "status": "under-development",
   "dateTimeAddition": "2026-12-31T00:00:00Z",
   "itemClass": "schema",

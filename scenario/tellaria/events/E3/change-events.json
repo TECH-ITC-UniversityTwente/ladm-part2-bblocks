@@ -27,11 +27,11 @@
       "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/cadastre.json",
       "created": [
         "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
-        "https://id.cadastre.tellaria.example/spatialunit/A-107",
-        "https://id.cadastre.tellaria.example/spatialunit/A-108"
+        "https://id.cadastre.tellaria.example/spatialunit/A-107/v/1",
+        "https://id.cadastre.tellaria.example/spatialunit/A-108/v/1"
       ],
       "ended": [
-        "https://id.cadastre.tellaria.example/spatialunit/A-104"
+        "https://id.cadastre.tellaria.example/spatialunit/A-104/v/1"
       ]
     }
   },
@@ -47,16 +47,16 @@
       "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/registry.json",
       "created": [
         "https://id.registry.tellaria.example/source/D-2027-0240",
-        "https://id.registry.tellaria.example/baunit/B-107",
-        "https://id.registry.tellaria.example/baunit/B-108",
-        "https://id.registry.tellaria.example/rrr/R-0014",
-        "https://id.registry.tellaria.example/rrr/R-0015",
-        "https://id.registry.tellaria.example/rrr/R-0016"
+        "https://id.registry.tellaria.example/baunit/B-107/v/1",
+        "https://id.registry.tellaria.example/baunit/B-108/v/1",
+        "https://id.registry.tellaria.example/rrr/R-0014/v/1",
+        "https://id.registry.tellaria.example/rrr/R-0015/v/1",
+        "https://id.registry.tellaria.example/rrr/R-0016/v/1"
       ],
       "ended": [
-        "https://id.registry.tellaria.example/baunit/B-104",
-        "https://id.registry.tellaria.example/rrr/R-0005",
-        "https://id.registry.tellaria.example/rrr/R-0006"
+        "https://id.registry.tellaria.example/baunit/B-104/v/1",
+        "https://id.registry.tellaria.example/rrr/R-0005/v/1",
+        "https://id.registry.tellaria.example/rrr/R-0006/v/1"
       ]
     }
   }

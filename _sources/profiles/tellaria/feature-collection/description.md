@@ -1,6 +1,6 @@
-The scenario datasets of Tellaria: the Registry and the Cadastre at baseline, the change set of each
-agency for each event in 2027, and each agency's data at the end of 2027. Every feature must conform to
-the Tellaria profile of its class.
+Any collection of Tellaria objects. The examples are the change sets of each agency for each event in 2027.
+Every feature must conform to the Tellaria profile of its class. A whole dataset, with rules that only a
+complete dataset can satisfy, is the Tellaria dataset block.
 
 ### Semantic uplift
 

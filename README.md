@@ -41,10 +41,11 @@ are **built**. The Tellaria profile and the PostGIS example in this register sho
 | `_sources/vocabulary` | Provisional LADM terms (OWL) and code lists (SKOS), with SHACL rules for code values and shares |
 | `_sources/exchange` | A feature collection for publishing data and sending change sets, and a change event (CloudEvents 1.0) |
 | `_sources/profiles/tellaria` | The profile for **Tellaria**, a fictional jurisdiction where land administration is split over several agencies: rules per agency, national code lists, and the scenario datasets as examples |
-| `scenario/tellaria` | The Tellaria datasets: each agency's data at baseline and after each of the five events of 2027, and the change sets and change events of each event |
+| `scenario/tellaria` | The Tellaria datasets: each agency's data at baseline and after each of the six events of 2027, and the change sets and change events of each event |
 | `implementation/postgis` | An informative example of the *publish* path: one PostGIS schema per agency, the scenario loaded, and views that emit block-conformant JSON |
 | `implementation/filegdb` | An informative example with ESRI file geodatabases: one per agency, written with GDAL, the events recorded, and every export identical to the scenario datasets |
-| `workflows` | Informative process models of the five events: BPMN 2.0 files (one pool per organisation, with message flows between agencies) and a README with Mermaid views and the life cycles of sources, rights and spatial units |
+| `implementation/services` | Informative data services, one per agency, over the PostGIS example, and a small app with a map, a timeline and a console that shows every request |
+| `workflows` | Informative process models of the six events: BPMN 2.0 files (one pool per organisation, with message flows between agencies) and a README with Mermaid views and the life cycles of sources, rights and spatial units |
 | `tools` | Small scripts: checking a JSON file against a block, and redrawing the dependency diagrams (run automatically after every build) |
 | `def` | Resolvable pages and Turtle for the provisional namespace |
 

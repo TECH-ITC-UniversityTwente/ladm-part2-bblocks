@@ -2,6 +2,7 @@
   "type": "Feature",
   "featureType": "LA_Party",
   "id": "https://id.registry.tellaria.example/party/P-01",
+  "versionId": "https://id.registry.tellaria.example/party/P-01/v/1",
   "geometry": null,
   "place": null,
   "time": null,

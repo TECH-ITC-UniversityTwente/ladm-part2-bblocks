@@ -140,6 +140,7 @@ CREATE INDEX ON registry.spatial_unit USING gist (geom);
 CREATE VIEW registry.feature AS
 SELECT p.id, p.version, jsonb_build_object(
     'type', 'Feature', 'featureType', CASE WHEN p.group_type IS NULL THEN 'LA_Party' ELSE 'LA_GroupParty' END, 'id', p.id,
+    'versionId', p.id || '/v/' || p.version,
     'geometry', NULL, 'place', NULL, 'time', NULL,
     'properties', jsonb_strip_nulls(jsonb_build_object(
         'pID', jsonb_build_object('namespace', p.pid_ns, 'localId', p.pid_local), 'type', p.party_type, 'name', p.name,
@@ -155,7 +156,7 @@ SELECT p.id, p.version, jsonb_build_object(
 FROM registry.party p
 UNION ALL
 SELECT b.id, b.version, jsonb_build_object(
-    'type', 'Feature', 'featureType', 'LA_BAUnit', 'id', b.id, 'geometry', NULL, 'place', NULL, 'time', NULL,
+    'type', 'Feature', 'featureType', 'LA_BAUnit', 'id', b.id, 'versionId', b.id || '/v/' || b.version, 'geometry', NULL, 'place', NULL, 'time', NULL,
     'properties', jsonb_strip_nulls(jsonb_build_object(
         'uID', jsonb_build_object('namespace', b.uid_ns, 'localId', b.uid_local), 'name', b.name, 'type', b.baunit_type,
         'su', to_jsonb(b.su), 'rrr', to_jsonb(b.rrr), 'source', to_jsonb(b.sources),
@@ -164,7 +165,7 @@ SELECT b.id, b.version, jsonb_build_object(
 FROM registry.baunit b
 UNION ALL
 SELECT r.id, r.version, jsonb_build_object(
-    'type', 'Feature', 'featureType', r.feature_type, 'id', r.id, 'geometry', NULL, 'place', NULL, 'time', NULL,
+    'type', 'Feature', 'featureType', r.feature_type, 'id', r.id, 'versionId', r.id || '/v/' || r.version, 'geometry', NULL, 'place', NULL, 'time', NULL,
     'properties', jsonb_strip_nulls(jsonb_build_object(
         'rID', jsonb_build_object('namespace', r.rid_ns, 'localId', r.rid_local), 'type', r.rrr_type, 'description', r.description,
         'share', CASE WHEN r.share_num IS NOT NULL THEN jsonb_build_object('numerator', r.share_num, 'denominator', r.share_den) END,
@@ -194,7 +195,7 @@ SELECT ss.id, 1, jsonb_build_object(
 FROM registry.spatial_source ss
 UNION ALL
 SELECT u.id, u.version, jsonb_strip_nulls(jsonb_build_object('coordRefSys', u.coord_ref_sys)) || jsonb_build_object(
-    'type', 'Feature', 'featureType', u.feature_type, 'id', u.id, 'geometry', NULL,
+    'type', 'Feature', 'featureType', u.feature_type, 'id', u.id, 'versionId', u.id || '/v/' || u.version, 'geometry', NULL,
     'place', ST_AsGeoJSON(u.geom, 9, 0)::jsonb, 'time', NULL,
     'properties', jsonb_strip_nulls(jsonb_build_object(
         'suID', jsonb_build_object('namespace', u.suid_ns, 'localId', u.suid_local), 'label', u.label,
@@ -222,3 +223,11 @@ WITH refs AS (
     WHERE jsonb_typeof(v) = 'array' AND k IN ('source', 'conveyancer', 'unit', 'su', 'rrr', 'right', 'derivedFrom'))
 SELECT id, ref FROM refs
 WHERE ref LIKE 'https://id.registry.tellaria.example/%' AND regexp_replace(ref, '/v/[0-9]+$', '') NOT IN (SELECT id FROM registry.object);
+
+-- ISO 19152-1 gives a BAUnit 1..* RRRs (unitRrr), but the RRR holds the reference ('unit'), so the multiplicity is
+-- a rule on the data: every current BAUnit needs at least one current RRR. Lists those that have none. An agency
+-- checks its own BAUnits against its own RRRs; in Tellaria no agency holds RRRs on another agency's BAUnits.
+CREATE VIEW registry.baunit_without_rrr AS
+SELECT b.id, b.version FROM registry.baunit b
+WHERE b.end_lifespan IS NULL
+  AND NOT EXISTS (SELECT 1 FROM registry.rrr r WHERE r.unit = b.id AND r.end_lifespan IS NULL);

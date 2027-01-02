@@ -8,10 +8,11 @@ and where a file geodatabase needs help to keep the rules.
 ## What it does
 
 `run.py` creates one file geodatabase per agency (`registry.gdb`, `cadastre.gdb`, `municipality.gdb`), loads each
-agency's baseline, and records the five events by applying the agency's change sets in order, as its own system
-would. After every step it exports the agency's data as block JSON and compares it, feature by feature, with the
+agency's baseline, and records the six events by applying the agency's change sets in order, as its own system
+would. After every step it exports the agency's data as block JSON and compares it, version by version, with the
 scenario datasets in `scenario/tellaria/snapshots`. It also checks that no reference inside an agency dangles, that
-every code value is in its coded-value domain, and that a version overlapping another is refused.
+every code value is in its coded-value domain, that every current BAUnit has a current RRR, and that a version
+overlapping another is refused.
 
 ```shell
 python implementation/filegdb/run.py --out gdb      # keeps gdb/registry.gdb, gdb/cadastre.gdb, gdb/municipality.gdb
@@ -27,7 +28,7 @@ scenario, and keeps the three geodatabases as a download of the run, to open in 
 | Block JSON | File geodatabase |
 | --- | --- |
 | An agency's objects | One geodatabase per agency, with the same tables in each: `party`, `baunit`, `rrr`, `admin_source`, `spatial_source`, and the feature class `spatial_unit` (polygons, EPSG:25832) |
-| `id` (a URI) | `object_uri`, with `version` and `version_uri` (`{URI}/v/{n}`); ObjectID and GlobalID stay internal |
+| `id` and `versionId` (URIs) | `object_uri`, `version` and `version_uri` (`{URI}/v/{n}`): one row per version; ObjectID and GlobalID stay internal |
 | Oid (`rID`, `suID` …) | Two fields: `rid_ns`, `rid_local` |
 | Fraction, amount | Two fields: `share_num`, `share_den`; `amount_value`, `amount_currency` |
 | Lists (`source`, `su`, `parties`, `area` …) | Related tables, one row per item with its position, keyed by the parent's `version_uri`; composite one-to-many relationship classes where GDAL can create them |
@@ -54,6 +55,11 @@ scenario, and keeps the three geodatabases as a download of the run, to open in 
 - **Record each event as one transaction.** In a first version the loader read the geodatabase while still writing
   to it, and two exports came back with wrong list items. Now each event is written and the geodatabase closed
   before anything is read, as an agency's system would commit; exports read committed data only.
+- **A new version is a new row.** In E6 the garden parcel A-109 and the BAUnit B-105 get a second version: the
+  loader closes version 1 and adds version 2, with new rows in the related tables, because the rows of a recorded
+  version do not change. The loader takes the version number from `versionId` and refuses one that does not follow.
+- **The BAUnit's RRRs are found by query.** The RRR table holds the reference to the BAUnit; the rule that every
+  current BAUnit has a current RRR is checked on the agency's data, as the PostGIS view `baunit_without_rrr` does.
 - **Lists become related tables.** The blocks' lists have no place in a row; the related tables carry the position,
   so that the order of a list survives the round trip.
 

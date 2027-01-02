@@ -8,6 +8,7 @@ examples:
         "type": "Feature",
         "featureType": "LA_Responsibility",
         "id": "https://id.registry.tellaria.example/rrr/R-0011",
+        "versionId": "https://id.registry.tellaria.example/rrr/R-0011/v/1",
         "geometry": null,
         "place": null,
         "time": null,

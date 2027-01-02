@@ -1,7 +1,10 @@
-"""Compare the collections exported by the test with the scenario snapshots, feature by feature."""
+"""Compare the collections exported by the test with the scenario snapshots, version by version."""
 import json, pathlib, sys
 
-SNAPSHOTS = ["baseline", "after-E1", "after-E2", "after-E3", "after-E4", "after-E5"]
+def snapshots(expected_dir):
+    """baseline, then after-E1, after-E2, ... in the order of the events."""
+    after = sorted((d.name for d in expected_dir.iterdir() if d.name.startswith("after-E")), key=lambda n: int(n[7:]))
+    return ["baseline"] + after
 STEWARDS = ["registry", "cadastre", "municipality"]
 
 
@@ -28,12 +31,13 @@ MISSING = object()
 def compare(expected_dir, got_dir):
     expected_dir, got_dir = pathlib.Path(expected_dir), pathlib.Path(got_dir)
     bad = checked = 0
-    for snap in SNAPSHOTS:
+    key = lambda x: x.get("versionId", x["id"])      # every version of an object is compared on its own
+    for snap in snapshots(expected_dir):
         for steward in STEWARDS:
             f = expected_dir / snap / f"{steward}.json"
-            exp = {x["id"]: x for x in json.loads(f.read_text(encoding="utf-8"))["features"]} if f.exists() else {}
+            exp = {key(x): x for x in json.loads(f.read_text(encoding="utf-8"))["features"]} if f.exists() else {}
             got_f = got_dir / f"{snap}-{steward}.json"
-            got = {x["id"]: x for x in json.loads(got_f.read_text(encoding="utf-8"))["features"]}
+            got = {key(x): x for x in json.loads(got_f.read_text(encoding="utf-8"))["features"]}
             checked += 1
             if exp != got:
                 bad += 1

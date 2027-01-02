@@ -27,6 +27,7 @@
       "type": "Feature",
       "featureType": "LA_SpatialUnit",
       "id": "https://id.ashford.tellaria.example/zone/HZ-01",
+      "versionId": "https://id.ashford.tellaria.example/zone/HZ-01/v/1",
       "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
       "place": {
         "type": "Polygon",
@@ -72,6 +73,7 @@
       "type": "Feature",
       "featureType": "LA_BAUnit",
       "id": "https://id.ashford.tellaria.example/baunit/HZ-01",
+      "versionId": "https://id.ashford.tellaria.example/baunit/HZ-01/v/1",
       "geometry": null,
       "place": null,
       "time": null,
@@ -93,6 +95,7 @@
       "type": "Feature",
       "featureType": "LA_Restriction",
       "id": "https://id.ashford.tellaria.example/restriction/HZ-01",
+      "versionId": "https://id.ashford.tellaria.example/restriction/HZ-01/v/1",
       "geometry": null,
       "place": null,
       "time": null,

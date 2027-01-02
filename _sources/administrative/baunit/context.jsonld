@@ -6,6 +6,7 @@
     "prov": "http://www.w3.org/ns/prov#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
+    "dct": "http://purl.org/dc/terms/",
     "LA_BAUnit": "part1:LA_BAUnit",
     "namespace": "part1:Oid.namespace",
     "localId": "part1:Oid.localId",

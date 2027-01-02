@@ -1,6 +1,6 @@
 {
   "name": "Tellaria LA_SpatialUnit",
-  "abstract": "Tellaria profile of LA_SpatialUnit. Spatial units are held by the Cadastre, zones of public-law restrictions by the Municipality. Every version records when it began.",
+  "abstract": "Tellaria profile of LA_SpatialUnit. Spatial units are held by the Cadastre, zones of public-law restrictions by the Municipality. Every version records when it began and states its version URI.",
   "status": "under-development",
   "dateTimeAddition": "2026-12-31T00:00:00Z",
   "itemClass": "schema",

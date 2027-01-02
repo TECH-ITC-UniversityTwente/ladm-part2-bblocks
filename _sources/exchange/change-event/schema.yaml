@@ -45,8 +45,10 @@ properties:
         items:
           type: string
           format: uri
+        description: Version URIs of the versions started, and URIs of new sources.
       ended:
         type: array
         items:
           type: string
           format: uri
+        description: Version URIs of the versions ended.

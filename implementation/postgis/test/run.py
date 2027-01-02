@@ -1,9 +1,9 @@
 """Round-trip test of the PostGIS example, on any system with Python 3 and psql (Windows, macOS, Linux).
 
-Loads the agency schemas and the baseline into a new database, applies the five events of the Tellaria
-scenario, exports each agency's feature collection after every step, and compares the exports with
-scenario/tellaria/snapshots. Also checks that no reference dangles and that two versions of one object
-cannot overlap in time. Exit code 0 when everything holds, 1 otherwise.
+Loads the agency schemas and the baseline into a new database, applies the events of the Tellaria scenario,
+exports each agency's feature collection after every step, and compares the exports with
+scenario/tellaria/snapshots. Also checks that no reference dangles, that every current BAUnit has a current RRR,
+and that two versions of one object cannot overlap in time. Exit code 0 when everything holds, 1 otherwise.
 
     python implementation/postgis/test/run.py                  # PostgreSQL with PostGIS
     python implementation/postgis/test/run.py --shim           # plain PostgreSQL, geometry kept as GeoJSON
@@ -58,7 +58,7 @@ def main():
     psql = find_psql(a.psql)
 
     def run(db, sql=None, file=None, value=False, check=True):
-        cmd = [psql, "-X", "-q", "-v", "ON_ERROR_STOP=1", "-d", db]
+        cmd = [psql, "-X", "-q", "-w", "-v", "ON_ERROR_STOP=1", "-d", db]   # -w: never prompt; the password comes from here
         if value:
             cmd += ["-A", "-t"]
         if file:
@@ -130,15 +130,20 @@ def main():
             out = run(a.db, value=True, sql=f"SELECT {st}.collection()").stdout.decode("utf-8")
             (work / f"{snap}-{st}.json").write_text(out, encoding="utf-8")
     export("baseline")
-    for e in ("E1", "E2", "E3", "E4", "E5"):
-        run(a.db, file=sqldir / "events" / f"{e}.sql")
-        export(f"after-{e}")
+    for ev in sorted((sqldir / "events").glob("E*.sql"), key=lambda f: int(f.stem[1:])):
+        run(a.db, file=ev)
+        export(f"after-{ev.stem}")
 
     ok = True
     n = run(a.db, value=True, sql="SELECT count(*) FROM (SELECT * FROM registry.dangling_reference UNION ALL "
             "SELECT * FROM cadastre.dangling_reference UNION ALL SELECT * FROM municipality.dangling_reference) d")
     n = n.stdout.decode().strip()
     print(f"Dangling references: {n}")
+    ok &= n == "0"
+    n = run(a.db, value=True, sql="SELECT count(*) FROM (SELECT * FROM registry.baunit_without_rrr UNION ALL "
+            "SELECT * FROM cadastre.baunit_without_rrr UNION ALL SELECT * FROM municipality.baunit_without_rrr) b")
+    n = n.stdout.decode().strip()
+    print(f"Current BAUnits without a current RRR: {n}")
     ok &= n == "0"
 
     # A second open version of R-0002 overlaps the current one: the exclusion constraint must refuse it.

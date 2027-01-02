@@ -16,3 +16,8 @@ allOf:
           minItems: 1
           items:
             pattern: /v/[0-9]+$
+    versionId:
+      type: string
+      pattern: ^(https://id\.registry\.tellaria\.example/baunit/|https://id\.ashford\.tellaria\.example/baunit/)
+  required:
+  - versionId

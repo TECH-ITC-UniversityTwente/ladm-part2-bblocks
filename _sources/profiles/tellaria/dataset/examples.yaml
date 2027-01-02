@@ -1,0 +1,26 @@
+examples:
+- title: Registry at baseline
+  content: All objects held by the Registry on 1 January 2027.
+  snippets:
+  - language: json
+    ref: examples/baseline-registry.json
+- title: Cadastre at baseline
+  content: All objects held by the Cadastre on 1 January 2027.
+  snippets:
+  - language: json
+    ref: examples/baseline-cadastre.json
+- title: Registry at the end of 2027
+  content: All objects and versions held by the Registry after the six events of 2027, ended versions included.
+  snippets:
+  - language: json
+    ref: examples/after-E6-registry.json
+- title: Cadastre at the end of 2027
+  content: All objects and versions held by the Cadastre after the six events of 2027, ended versions included.
+  snippets:
+  - language: json
+    ref: examples/after-E6-cadastre.json
+- title: Municipality at the end of 2027
+  content: All objects and versions held by the Municipality after the six events of 2027, ended versions included.
+  snippets:
+  - language: json
+    ref: examples/after-E6-municipality.json

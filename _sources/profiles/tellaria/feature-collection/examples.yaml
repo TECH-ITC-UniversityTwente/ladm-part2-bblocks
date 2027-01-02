@@ -1,14 +1,4 @@
 examples:
-- title: Registry at baseline
-  content: All objects held by the Registry on 1 January 2027.
-  snippets:
-  - language: json
-    ref: examples/baseline-registry.json
-- title: Cadastre at baseline
-  content: All objects held by the Cadastre on 1 January 2027.
-  snippets:
-  - language: json
-    ref: examples/baseline-cadastre.json
 - title: 'E1 Transfer of A-101: change set of the Registry'
   content: The versions that event E1 started or ended in the Registry.
   snippets:
@@ -44,18 +34,13 @@ examples:
   snippets:
   - language: json
     ref: examples/E5-municipality.json
-- title: Registry after E5
-  content: All objects and versions held by the Registry at the end of 2027.
+- title: 'E6 Boundary correction of the garden of 7 Mill Lane: change set of the Cadastre'
+  content: The versions that event E6 started or ended in the Cadastre.
   snippets:
   - language: json
-    ref: examples/after-E5-registry.json
-- title: Cadastre after E5
-  content: All objects and versions held by the Cadastre at the end of 2027.
+    ref: examples/E6-cadastre.json
+- title: 'E6 Boundary correction of the garden of 7 Mill Lane: change set of the Registry'
+  content: The versions that event E6 started or ended in the Registry.
   snippets:
   - language: json
-    ref: examples/after-E5-cadastre.json
-- title: Municipality after E5
-  content: All objects and versions held by the Municipality at the end of 2027.
-  snippets:
-  - language: json
-    ref: examples/after-E5-municipality.json
+    ref: examples/E6-registry.json

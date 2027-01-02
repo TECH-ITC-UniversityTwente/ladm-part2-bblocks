@@ -16,7 +16,8 @@
 
 -- =====================================================================================================
 -- 1. The RRRs of a spatial unit or of a BAUnit
---    key = a spatial unit of the Cadastre (A-102, A-104, U-106-1) or a BAUnit of the Registry (B-102)
+--    key = a spatial unit of the Cadastre (A-102, A-104, U-106-1, A-109) or a BAUnit of the Registry (B-102;
+--          B-105 has two spatial units, the house A-105 and the garden A-109)
 --    Returns the spatial units, the BAUnits that refer to them with their rights, restrictions and
 --    responsibilities, and the public-law restrictions of the Municipality whose zone overlaps them.
 -- =====================================================================================================

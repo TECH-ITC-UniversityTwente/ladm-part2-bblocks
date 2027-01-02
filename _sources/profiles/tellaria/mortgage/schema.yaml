@@ -16,3 +16,8 @@ allOf:
           properties:
             currency:
               const: EUR
+    versionId:
+      type: string
+      pattern: ^https://id\.registry\.tellaria\.example/rrr/
+  required:
+  - versionId

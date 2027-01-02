@@ -17,3 +17,8 @@ allOf:
             properties:
               namespace:
                 const: https://id.persons.tellaria.example/
+    versionId:
+      type: string
+      pattern: ^https://id\.registry\.tellaria\.example/party/
+  required:
+  - versionId

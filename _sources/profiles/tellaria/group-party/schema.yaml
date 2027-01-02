@@ -11,3 +11,8 @@ allOf:
       type: object
       required:
       - beginLifespanVersion
+    versionId:
+      type: string
+      pattern: ^https://id\.registry\.tellaria\.example/party/
+  required:
+  - versionId

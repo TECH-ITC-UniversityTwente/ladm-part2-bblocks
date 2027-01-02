@@ -4,5 +4,6 @@ additionalSteps:
     as $M | (.featureType) as $ft | (if (.properties | type) == "object" then .properties |= ((if has("area") then .area |= map(if type == "object" and has("type") then (.areaType = .type | del(.type))
     else . end) else . end) | (if has("volume") then .volume |= map(if type == "object" and has("type") then (.volumeType = .type | del(.type)) else . end) else . end) | (if has("parties") then .parties
     |= map(with_entries(if .key == "party" or .key == "share" then .key = ("LA_PartyMember." + .key) else . end)) else . end) | with_entries(if ($M[$ft] // {})[.key] then .key = ($M[$ft][.key]) else . end))
-    else . end) | (if (.place | type) == "object" then .["dct:spatial"] = (.place | .["@type"] = .type | del(.type)) else . end) | {"@id": .id, "@type": [.type, .featureType]} + del(.id, .type, .featureType,
-    .geometry, .place, .time, .coordRefSys); if .type == "FeatureCollection" then {"@type": .type, "features": (.features | map(ladm))} else ladm end'
+    else . end) | (if (.place | type) == "object" then .["dct:spatial"] = (.place | .["@type"] = .type | del(.type)) else . end) | {"@id": (.versionId // .id), "@type": [.type, .featureType]} + (if .versionId
+    then {"dct:isVersionOf": {"@id": .id}} else {} end) + del(.id, .versionId, .type, .featureType, .geometry, .place, .time, .coordRefSys); if .type == "FeatureCollection" then {"@type": .type, "features":
+    (.features | map(ladm))} else ladm end'

@@ -1,0 +1,25 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/dataset-shapes> sh:declare
+        [ sh:prefix "part1" ; sh:namespace "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#"^^xsd:anyURI ] ,
+        [ sh:prefix "dct" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] .
+
+<https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#BAUnitHasRRRShape> a sh:NodeShape ;
+    sh:targetClass part1:LA_BAUnit ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A current BAUnit must have at least one current RRR (unitRrr 1..*)." ;
+        sh:prefixes <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/dataset-shapes> ;
+        sh:select """
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this part1:VersionedObject.endLifespanVersion ?end }
+                OPTIONAL { $this dct:isVersionOf ?o }
+                BIND (COALESCE(?o, $this) AS ?unit)
+                FILTER NOT EXISTS {
+                    ?r part1:LA_RRR.unit ?unit .
+                    FILTER NOT EXISTS { ?r part1:VersionedObject.endLifespanVersion ?rend }
+                }
+            }""" ;
+    ] .

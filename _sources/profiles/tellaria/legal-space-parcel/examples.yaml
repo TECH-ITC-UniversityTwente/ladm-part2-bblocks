@@ -7,6 +7,7 @@ examples:
         "type": "Feature",
         "featureType": "LA_LegalSpaceParcel",
         "id": "https://id.cadastre.tellaria.example/spatialunit/A-102",
+        "versionId": "https://id.cadastre.tellaria.example/spatialunit/A-102/v/1",
         "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
         "place": {
           "type": "Polygon",

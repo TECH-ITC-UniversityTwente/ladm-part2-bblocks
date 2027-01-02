@@ -24,6 +24,7 @@
       "type": "Feature",
       "featureType": "LA_LegalSpaceParcel",
       "id": "https://id.cadastre.tellaria.example/spatialunit/A-104",
+      "versionId": "https://id.cadastre.tellaria.example/spatialunit/A-104/v/1",
       "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
       "place": {
         "type": "Polygon",
@@ -80,6 +81,7 @@
       "type": "Feature",
       "featureType": "LA_LegalSpaceParcel",
       "id": "https://id.cadastre.tellaria.example/spatialunit/A-107",
+      "versionId": "https://id.cadastre.tellaria.example/spatialunit/A-107/v/1",
       "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
       "place": {
         "type": "Polygon",
@@ -137,6 +139,7 @@
       "type": "Feature",
       "featureType": "LA_LegalSpaceParcel",
       "id": "https://id.cadastre.tellaria.example/spatialunit/A-108",
+      "versionId": "https://id.cadastre.tellaria.example/spatialunit/A-108/v/1",
       "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
       "place": {
         "type": "Polygon",

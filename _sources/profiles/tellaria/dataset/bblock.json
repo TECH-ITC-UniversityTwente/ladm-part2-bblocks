@@ -1,0 +1,24 @@
+{
+  "name": "Tellaria dataset",
+  "abstract": "Everything one Tellaria agency publishes, with all versions. Adds the rule that every current BAUnit has at least one current RRR, which only a complete dataset can satisfy.",
+  "status": "under-development",
+  "dateTimeAddition": "2026-12-31T00:00:00Z",
+  "itemClass": "schema",
+  "version": "0.1",
+  "sources": [
+    {
+      "title": "LADM Part 2 implementation example: scenario (Tellaria)",
+      "link": "https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E"
+    }
+  ],
+  "tags": [
+    "ladm",
+    "tellaria",
+    "collection"
+  ],
+  "group": "Tellaria profile",
+  "isProfileOf": "bblocks://ogc.ladm.swg.profiles.tellaria.feature-collection",
+  "dependsOn": [
+    "bblocks://ogc.ladm.swg.profiles.tellaria.codelists"
+  ]
+}
