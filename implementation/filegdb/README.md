@@ -51,6 +51,9 @@ scenario, and keeps the three geodatabases as a download of the run, to open in 
 - **One domain per field, one label per value.** An RRR table that holds rights, restrictions and responsibilities
   needs a field per code list, or ArcGIS subtypes, which GDAL cannot create. A coded-value domain has one label per
   value, so the multilingual labels of the code lists stay in the code lists, not in the geodatabase.
+- **Record each event as one transaction.** In a first version the loader read the geodatabase while still writing
+  to it, and two exports came back with wrong list items. Now each event is written and the geodatabase closed
+  before anything is read, as an agency's system would commit; exports read committed data only.
 - **Lists become related tables.** The blocks' lists have no place in a row; the related tables carry the position,
   so that the order of a list survives the round trip.
 

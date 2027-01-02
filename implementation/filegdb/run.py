@@ -238,7 +238,7 @@ def main():
     shutil.rmtree(work, ignore_errors=True)
     if a.store == "gdal":
         if a.out:
-            print(f"Geodatabases kept in {out}")
+            print(f"Geodatabases kept in {out.resolve()}")
         else:
             shutil.rmtree(out, ignore_errors=True)
     print("PASSED" if ok else "FAILED")
