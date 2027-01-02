@@ -56,14 +56,16 @@
           "items": {
             "type": "string",
             "format": "uri"
-          }
+          },
+          "description": "Version URIs of the versions started, and URIs of new sources."
         },
         "ended": {
           "type": "array",
           "items": {
             "type": "string",
             "format": "uri"
-          }
+          },
+          "description": "Version URIs of the versions ended."
         }
       }
     }
@@ -72,6 +74,6 @@
     "itemIdentifier": "ogc.ladm.swg.exchange.change-event",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2027-01-01"
+    "dateOfLastChange": "2027-01-02"
   }
 }

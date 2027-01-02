@@ -1,10 +1,13 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/baunit/B-102",
+  "@id": "https://id.registry.tellaria.example/baunit/B-102/v/1",
   "@type": [
     "Feature",
     "LA_BAUnit"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/baunit/B-102"
+  },
   "properties": {
     "LA_BAUnit.uID": {
       "namespace": "https://id.registry.tellaria.example/baunit/",

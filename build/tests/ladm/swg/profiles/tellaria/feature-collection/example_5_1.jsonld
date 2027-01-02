@@ -3,23 +3,252 @@
   "@type": "FeatureCollection",
   "features": [
     {
-      "@id": "https://id.ashford.tellaria.example/permit/SUB-2027-03",
+      "@id": "https://id.registry.tellaria.example/source/D-2027-0240",
       "@type": [
         "Feature",
         "LA_AdministrativeSource"
       ],
       "properties": {
         "LA_Source.sID": {
-          "namespace": "https://id.ashford.tellaria.example/permit/",
-          "localId": "SUB-2027-03"
+          "namespace": "https://id.registry.tellaria.example/source/",
+          "localId": "D-2027-0240"
         },
-        "LA_AdministrativeSource.type": "https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/subdivisionPermit",
+        "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed",
         "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-        "LA_Source.acceptance": "2027-05-10T09:00:00Z",
-        "LA_Source.recordation": "2027-05-10T09:00:00Z",
+        "LA_Source.acceptance": "2027-07-01T09:00:00Z",
+        "LA_Source.recordation": "2027-07-01T09:00:00Z",
         "LA_Source.maintype": "documentDigital",
         "LA_AdministrativeSource.conveyancer": [
-          "https://id.registry.tellaria.example/party/P-05"
+          "https://id.registry.tellaria.example/party/P-12"
+        ]
+      }
+    },
+    {
+      "@id": "https://id.registry.tellaria.example/baunit/B-104/v/1",
+      "@type": [
+        "Feature",
+        "LA_BAUnit"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-104"
+      },
+      "properties": {
+        "LA_BAUnit.uID": {
+          "namespace": "https://id.registry.tellaria.example/baunit/",
+          "localId": "B-104"
+        },
+        "LA_BAUnit.name": "Mill Lane, lot A-104",
+        "LA_BAUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit",
+        "LA_BAUnit.su": [
+          "https://id.cadastre.tellaria.example/spatialunit/A-104/v/1"
+        ],
+        "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-1998-0007",
+        "VersionedObject.endLifespanVersion": "2027-07-01T09:00:00Z",
+        "VersionedObject.endEvent": "https://id.registry.tellaria.example/source/D-2027-0240"
+      }
+    },
+    {
+      "@id": "https://id.registry.tellaria.example/rrr/R-0005/v/1",
+      "@type": [
+        "Feature",
+        "LA_Right"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0005"
+      },
+      "properties": {
+        "LA_RRR.rID": {
+          "namespace": "https://id.registry.tellaria.example/rrr/",
+          "localId": "R-0005"
+        },
+        "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
+        "LA_RRR.share": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "LA_RRR.shareCheck": true,
+        "LA_RRR.party": "https://id.registry.tellaria.example/party/P-06",
+        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-104",
+        "LA_RRR.source": [
+          "https://id.registry.tellaria.example/source/D-2021-0310"
+        ],
+        "VersionedObject.beginLifespanVersion": "2021-10-11T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2021-0310",
+        "VersionedObject.endLifespanVersion": "2027-07-01T09:00:00Z",
+        "VersionedObject.endEvent": "https://id.registry.tellaria.example/source/D-2027-0240"
+      }
+    },
+    {
+      "@id": "https://id.registry.tellaria.example/rrr/R-0006/v/1",
+      "@type": [
+        "Feature",
+        "LA_Restriction"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0006"
+      },
+      "properties": {
+        "LA_RRR.rID": {
+          "namespace": "https://id.registry.tellaria.example/rrr/",
+          "localId": "R-0006"
+        },
+        "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude",
+        "LA_RRR.description": "Right of way along the footpath to A-105",
+        "LA_Restriction.partyRequired": true,
+        "LA_RRR.party": "https://id.registry.tellaria.example/party/P-15",
+        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-104",
+        "LA_RRR.source": [
+          "https://id.registry.tellaria.example/source/D-2004-0118"
+        ],
+        "VersionedObject.beginLifespanVersion": "2004-03-08T11:00:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2004-0118",
+        "VersionedObject.endLifespanVersion": "2027-07-01T09:00:00Z",
+        "VersionedObject.endEvent": "https://id.registry.tellaria.example/source/D-2027-0240"
+      }
+    },
+    {
+      "@id": "https://id.registry.tellaria.example/baunit/B-107/v/1",
+      "@type": [
+        "Feature",
+        "LA_BAUnit"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-107"
+      },
+      "properties": {
+        "LA_BAUnit.uID": {
+          "namespace": "https://id.registry.tellaria.example/baunit/",
+          "localId": "B-107"
+        },
+        "LA_BAUnit.name": "Mill Lane, lot A-107",
+        "LA_BAUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit",
+        "LA_BAUnit.su": [
+          "https://id.cadastre.tellaria.example/spatialunit/A-107/v/1"
+        ],
+        "VersionedObject.beginLifespanVersion": "2027-07-01T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2027-0240",
+        "VersionedObject.derivedFrom": [
+          "https://id.registry.tellaria.example/baunit/B-104"
+        ]
+      }
+    },
+    {
+      "@id": "https://id.registry.tellaria.example/baunit/B-108/v/1",
+      "@type": [
+        "Feature",
+        "LA_BAUnit"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-108"
+      },
+      "properties": {
+        "LA_BAUnit.uID": {
+          "namespace": "https://id.registry.tellaria.example/baunit/",
+          "localId": "B-108"
+        },
+        "LA_BAUnit.name": "Mill Lane, lot A-108",
+        "LA_BAUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit",
+        "LA_BAUnit.su": [
+          "https://id.cadastre.tellaria.example/spatialunit/A-108/v/1"
+        ],
+        "VersionedObject.beginLifespanVersion": "2027-07-01T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2027-0240",
+        "VersionedObject.derivedFrom": [
+          "https://id.registry.tellaria.example/baunit/B-104"
+        ]
+      }
+    },
+    {
+      "@id": "https://id.registry.tellaria.example/rrr/R-0014/v/1",
+      "@type": [
+        "Feature",
+        "LA_Right"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0014"
+      },
+      "properties": {
+        "LA_RRR.rID": {
+          "namespace": "https://id.registry.tellaria.example/rrr/",
+          "localId": "R-0014"
+        },
+        "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
+        "LA_RRR.share": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "LA_RRR.shareCheck": true,
+        "LA_RRR.party": "https://id.registry.tellaria.example/party/P-06",
+        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-107",
+        "LA_RRR.source": [
+          "https://id.registry.tellaria.example/source/D-2027-0240"
+        ],
+        "VersionedObject.beginLifespanVersion": "2027-07-01T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2027-0240",
+        "VersionedObject.derivedFrom": [
+          "https://id.registry.tellaria.example/rrr/R-0005"
+        ]
+      }
+    },
+    {
+      "@id": "https://id.registry.tellaria.example/rrr/R-0015/v/1",
+      "@type": [
+        "Feature",
+        "LA_Right"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0015"
+      },
+      "properties": {
+        "LA_RRR.rID": {
+          "namespace": "https://id.registry.tellaria.example/rrr/",
+          "localId": "R-0015"
+        },
+        "LA_Right.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership",
+        "LA_RRR.share": {
+          "numerator": 1,
+          "denominator": 1
+        },
+        "LA_RRR.shareCheck": true,
+        "LA_RRR.party": "https://id.registry.tellaria.example/party/P-06",
+        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-108",
+        "LA_RRR.source": [
+          "https://id.registry.tellaria.example/source/D-2027-0240"
+        ],
+        "VersionedObject.beginLifespanVersion": "2027-07-01T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2027-0240",
+        "VersionedObject.derivedFrom": [
+          "https://id.registry.tellaria.example/rrr/R-0005"
+        ]
+      }
+    },
+    {
+      "@id": "https://id.registry.tellaria.example/rrr/R-0016/v/1",
+      "@type": [
+        "Feature",
+        "LA_Restriction"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0016"
+      },
+      "properties": {
+        "LA_RRR.rID": {
+          "namespace": "https://id.registry.tellaria.example/rrr/",
+          "localId": "R-0016"
+        },
+        "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude",
+        "LA_RRR.description": "Right of way along the footpath to A-105",
+        "LA_Restriction.partyRequired": true,
+        "LA_RRR.party": "https://id.registry.tellaria.example/party/P-15",
+        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-108",
+        "LA_RRR.source": [
+          "https://id.registry.tellaria.example/source/D-2027-0240"
+        ],
+        "VersionedObject.beginLifespanVersion": "2027-07-01T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-2027-0240",
+        "VersionedObject.derivedFrom": [
+          "https://id.registry.tellaria.example/rrr/R-0006"
         ]
       }
     }

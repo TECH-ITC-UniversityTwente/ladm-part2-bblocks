@@ -3,113 +3,50 @@
   "features": [
     {
       "type": "Feature",
-      "featureType": "LA_AdministrativeSource",
-      "id": "https://id.ashford.tellaria.example/decision/DEC-2027-11",
-      "geometry": null,
-      "place": null,
-      "time": null,
-      "properties": {
-        "sID": {
-          "namespace": "https://id.ashford.tellaria.example/decision/",
-          "localId": "DEC-2027-11"
-        },
-        "type": "https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision",
-        "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-        "acceptance": "2027-11-01T09:00:00Z",
-        "recordation": "2027-11-01T09:00:00Z",
-        "maintype": "documentDigital",
-        "conveyancer": [
-          "https://id.registry.tellaria.example/party/P-05"
-        ]
-      }
-    },
-    {
-      "type": "Feature",
-      "featureType": "LA_SpatialUnit",
-      "id": "https://id.ashford.tellaria.example/zone/HZ-01",
-      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
-      "place": {
-        "type": "Polygon",
-        "coordinates": [
-          [
-            [
-              500076,
-              5799998
-            ],
-            [
-              500154,
-              5799998
-            ],
-            [
-              500154,
-              5800052
-            ],
-            [
-              500076,
-              5800052
-            ],
-            [
-              500076,
-              5799998
-            ]
-          ]
-        ]
-      },
-      "geometry": null,
-      "time": null,
-      "properties": {
-        "suID": {
-          "namespace": "https://id.ashford.tellaria.example/zone/",
-          "localId": "HZ-01"
-        },
-        "label": "Mill Lane heritage zone",
-        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
-        "beginLifespanVersion": "2027-11-01T09:00:00Z",
-        "beginEvent": "https://id.ashford.tellaria.example/decision/DEC-2027-11"
-      }
-    },
-    {
-      "type": "Feature",
       "featureType": "LA_BAUnit",
-      "id": "https://id.ashford.tellaria.example/baunit/HZ-01",
+      "id": "https://id.registry.tellaria.example/baunit/B-105",
+      "versionId": "https://id.registry.tellaria.example/baunit/B-105/v/1",
       "geometry": null,
       "place": null,
       "time": null,
       "properties": {
         "uID": {
-          "namespace": "https://id.ashford.tellaria.example/baunit/",
-          "localId": "HZ-01"
+          "namespace": "https://id.registry.tellaria.example/baunit/",
+          "localId": "B-105"
         },
-        "name": "Mill Lane heritage zone",
+        "name": "7 Mill Lane",
         "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit",
         "su": [
-          "https://id.ashford.tellaria.example/zone/HZ-01/v/1"
+          "https://id.cadastre.tellaria.example/spatialunit/A-105/v/1",
+          "https://id.cadastre.tellaria.example/spatialunit/A-109/v/1"
         ],
-        "beginLifespanVersion": "2027-11-01T09:00:00Z",
-        "beginEvent": "https://id.ashford.tellaria.example/decision/DEC-2027-11"
+        "beginLifespanVersion": "1998-05-14T09:00:00Z",
+        "beginEvent": "https://id.registry.tellaria.example/source/D-1998-0007",
+        "endLifespanVersion": "2027-12-08T09:00:00Z",
+        "endEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012"
       }
     },
     {
       "type": "Feature",
-      "featureType": "LA_Restriction",
-      "id": "https://id.ashford.tellaria.example/restriction/HZ-01",
+      "featureType": "LA_BAUnit",
+      "id": "https://id.registry.tellaria.example/baunit/B-105",
+      "versionId": "https://id.registry.tellaria.example/baunit/B-105/v/2",
       "geometry": null,
       "place": null,
       "time": null,
       "properties": {
-        "rID": {
-          "namespace": "https://id.ashford.tellaria.example/restriction/",
-          "localId": "HZ-01"
+        "uID": {
+          "namespace": "https://id.registry.tellaria.example/baunit/",
+          "localId": "B-105"
         },
-        "type": "https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone",
-        "partyRequired": true,
-        "party": "https://id.registry.tellaria.example/party/P-05",
-        "unit": "https://id.ashford.tellaria.example/baunit/HZ-01",
-        "source": [
-          "https://id.ashford.tellaria.example/decision/DEC-2027-11"
+        "name": "7 Mill Lane",
+        "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit",
+        "su": [
+          "https://id.cadastre.tellaria.example/spatialunit/A-105/v/1",
+          "https://id.cadastre.tellaria.example/spatialunit/A-109/v/2"
         ],
-        "beginLifespanVersion": "2027-11-01T09:00:00Z",
-        "beginEvent": "https://id.ashford.tellaria.example/decision/DEC-2027-11"
+        "beginLifespanVersion": "2027-12-08T09:00:00Z",
+        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012"
       }
     }
   ]

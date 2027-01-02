@@ -1,9 +1,9 @@
-Validation report for ogc.ladm.swg.profiles.tellaria.feature-collection - Tellaria feature collection
+Validation report for ogc.ladm.swg.profiles.tellaria.dataset - Tellaria dataset
 === Files ===
-Using examples/after-E5-municipality.json from examples
+Using examples/after-E6-municipality.json from examples
 JSON-LD context is present - uplifting
-Output JSON-LD example_12_1.jsonld created
-Output Turtle example_12_1.ttl created
+Output JSON-LD example_5_1.jsonld created
+Output Turtle example_5_1.ttl created
 === End Files ===
 
 === JSON Schema ===
@@ -16,13 +16,13 @@ Using SHACL closure graph sources (declared closures, ontologies and RDF data re
  - /github/workspace/_sources/vocabulary/codelists/codelists.ttl
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl
-Validation result for _sources/profiles/tellaria/feature-collection/shapes.shacl: no results
-Focus nodes for _sources/profiles/tellaria/feature-collection/shapes.shacl:
- - Shape <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#OwnershipSharesShape>: <https://id.ashford.tellaria.example/baunit/HZ-01>
+Validation result for _sources/profiles/tellaria/dataset/shapes.shacl: no results
+Focus nodes for _sources/profiles/tellaria/dataset/shapes.shacl:
+ - Shape <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#BAUnitHasRRRShape>: <https://id.ashford.tellaria.example/baunit/HZ-01/v/1>
 
 Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: <https://id.ashford.tellaria.example/baunit/HZ-01>,<https://id.ashford.tellaria.example/decision/DEC-2027-11>,<https://id.ashford.tellaria.example/permit/SUB-2027-03>,<https://id.ashford.tellaria.example/restriction/HZ-01>,<https://id.ashford.tellaria.example/zone/HZ-01>
+ - Shape geojson:FeatureShape: <https://id.ashford.tellaria.example/baunit/HZ-01/v/1>,<https://id.ashford.tellaria.example/decision/DEC-2027-11>,<https://id.ashford.tellaria.example/permit/SUB-2027-03>,<https://id.ashford.tellaria.example/restriction/HZ-01/v/1>,<https://id.ashford.tellaria.example/zone/HZ-01/v/1>
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -32,7 +32,7 @@ Validation result for _sources/vocabulary/part1/shapes.shacl: no results
 Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.ashford.tellaria.example/decision/DEC-2027-11>,<https://id.ashford.tellaria.example/permit/SUB-2027-03>
  - Shape part1:LA_AreaValue.type-codeShape: *none*
- - Shape part1:LA_BAUnit.type-codeShape: <https://id.ashford.tellaria.example/baunit/HZ-01>
+ - Shape part1:LA_BAUnit.type-codeShape: <https://id.ashford.tellaria.example/baunit/HZ-01/v/1>
  - Shape part1:LA_GroupParty-sharesShape: *none*
  - Shape part1:LA_GroupParty.type-codeShape: *none*
  - Shape part1:LA_Party.civilStatus-codeShape: *none*
@@ -40,12 +40,16 @@ Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_Party.role-codeShape: *none*
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
- - Shape part1:LA_Restriction.type-codeShape: <https://id.ashford.tellaria.example/restriction/HZ-01>
+ - Shape part1:LA_Restriction.type-codeShape: <https://id.ashford.tellaria.example/restriction/HZ-01/v/1>
  - Shape part1:LA_Right.type-codeShape: *none*
  - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.ashford.tellaria.example/decision/DEC-2027-11>,<https://id.ashford.tellaria.example/permit/SUB-2027-03>
- - Shape part1:LA_SpatialUnit.dimension-codeShape: <https://id.ashford.tellaria.example/zone/HZ-01>
+ - Shape part1:LA_SpatialUnit.dimension-codeShape: <https://id.ashford.tellaria.example/zone/HZ-01/v/1>
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*
+
+Validation result for _sources/profiles/tellaria/feature-collection/shapes.shacl: no results
+Focus nodes for _sources/profiles/tellaria/feature-collection/shapes.shacl:
+ - Shape <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#OwnershipSharesShape>: <https://id.ashford.tellaria.example/baunit/HZ-01>
 
 Validation result for _sources/vocabulary/part2/shapes.shacl: no results
 Focus nodes for _sources/vocabulary/part2/shapes.shacl:

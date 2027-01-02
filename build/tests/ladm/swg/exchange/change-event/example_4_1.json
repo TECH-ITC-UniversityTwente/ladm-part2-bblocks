@@ -10,11 +10,11 @@
     "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/cadastre.json",
     "created": [
       "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
-      "https://id.cadastre.tellaria.example/spatialunit/A-107",
-      "https://id.cadastre.tellaria.example/spatialunit/A-108"
+      "https://id.cadastre.tellaria.example/spatialunit/A-107/v/1",
+      "https://id.cadastre.tellaria.example/spatialunit/A-108/v/1"
     ],
     "ended": [
-      "https://id.cadastre.tellaria.example/spatialunit/A-104"
+      "https://id.cadastre.tellaria.example/spatialunit/A-104/v/1"
     ]
   }
 }

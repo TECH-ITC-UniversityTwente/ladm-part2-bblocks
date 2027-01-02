@@ -13,7 +13,8 @@ The UML attribute `geometry` of LA_SpatialUnit is encoded with JSON-FG: `place` 
 CRS named by `coordRefSys`, and `geometry` may carry a WGS 84 copy for GeoJSON clients.
 
 References to other objects are URIs. A reference that serves as legal evidence may point to a specific
-version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
+version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version. Each
+version states its own version URI in `versionId`.
 Code values are concept URIs; labels are looked up from the code list.
 
 ### Semantic uplift
@@ -44,6 +45,13 @@ allOf:
       type: string
       format: uri
       description: URI of this object, minted by its steward.
+    versionId:
+      type: string
+      format: uri
+      pattern: /v/[0-9]+$
+      description: 'Implementation extension, not in ISO 19152-1: the version URI
+        of this version ({id}/v/{n}). Versioned objects only. In RDF it identifies
+        the version, which is linked to the object by dct:isVersionOf.'
     featureType:
       enum:
       - LA_SpatialUnit
@@ -124,7 +132,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.spatial-unit.spatial-unit
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

@@ -3,185 +3,39 @@
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix part2: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.cadastre.tellaria.example/spatialsource/S-2004-0009> a geojson:Feature,
-        part2:LA_SpatialSource ;
-    part1:LA_Source.acceptance "2004-03-08T09:00:00+00:00"^^xsd:dateTime ;
+<https://id.registry.tellaria.example/rrr/R-0013/v/1> a geojson:Feature,
+        part2:LA_Mortgage ;
+    dct:isVersionOf <https://id.registry.tellaria.example/rrr/R-0013> ;
+    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-04> ;
+    part1:LA_RRR.rID [ part1:Oid.localId "R-0013" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
+    part1:LA_RRR.source <https://id.registry.tellaria.example/source/M-2027-0102> ;
+    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-101> ;
+    part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage> ;
+    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/M-2027-0102> ;
+    part1:VersionedObject.beginLifespanVersion "2027-03-15T10:30:00+00:00"^^xsd:dateTime ;
+    part2:LA_Mortgage.amount [ rdf:value 310000 ;
+            schema:currency "EUR" ] ;
+    part2:LA_Mortgage.interestRate 3.4e+00 ;
+    part2:LA_Mortgage.ranking 1 ;
+    part2:LA_Mortgage.right <https://id.registry.tellaria.example/rrr/R-0012> ;
+    part2:LA_Mortgage.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#linear> .
+
+<https://id.registry.tellaria.example/source/M-2027-0102> a geojson:Feature,
+        part1:LA_AdministrativeSource ;
+    part1:LA_AdministrativeSource.conveyancer <https://id.registry.tellaria.example/party/P-12> ;
+    part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#mortgage> ;
+    part1:LA_Source.acceptance "2027-03-15T10:30:00+00:00"^^xsd:dateTime ;
     part1:LA_Source.availabilityStatus <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> ;
-    part1:LA_Source.recordation "2004-03-08T09:00:00+00:00"^^xsd:dateTime ;
-    part1:LA_Source.sID [ part1:Oid.localId "S-2004-0009" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialsource/" ] ;
-    part2:LA_SpatialSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#analogueMap> .
-
-<https://id.cadastre.tellaria.example/spatialunit/A-101> a geojson:Feature,
-        part2:LA_LegalSpaceParcel ;
-    dct:spatial [ a geojson:Polygon ;
-            geojson:coordinates ( ( ( 500000 5800000 ) ( 500018 5800000 ) ( 500018 5800025 ) ( 500000 5800025 ) ( 500000 5800000 ) ) ) ] ;
-    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 450 ;
-            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea> ] ;
-    part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;
-    part1:LA_SpatialUnit.extAddressID <https://id.ashford.tellaria.example/address/ML-1> ;
-    part1:LA_SpatialUnit.label "A-101" ;
-    part1:LA_SpatialUnit.suID [ part1:Oid.localId "A-101" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031> ;
-    part1:VersionedObject.beginLifespanVersion "1998-05-14T09:00:00+00:00"^^xsd:dateTime ;
-    part2:LA_LegalSpaceParcel.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential> .
-
-<https://id.cadastre.tellaria.example/spatialunit/A-102> a geojson:Feature,
-        part2:LA_LegalSpaceParcel ;
-    dct:spatial [ a geojson:Polygon ;
-            geojson:coordinates ( ( ( 500018 5800000 ) ( 500038 5800000 ) ( 500038 5800024 ) ( 500018 5800024 ) ( 500018 5800000 ) ) ) ] ;
-    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 480 ;
-            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea> ] ;
-    part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;
-    part1:LA_SpatialUnit.extAddressID <https://id.ashford.tellaria.example/address/ML-3> ;
-    part1:LA_SpatialUnit.label "A-102" ;
-    part1:LA_SpatialUnit.suID [ part1:Oid.localId "A-102" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031> ;
-    part1:VersionedObject.beginLifespanVersion "1998-05-14T09:00:00+00:00"^^xsd:dateTime ;
-    part2:LA_LegalSpaceParcel.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential> .
-
-<https://id.cadastre.tellaria.example/spatialunit/A-103> a geojson:Feature,
-        part2:LA_LegalSpaceParcel ;
-    dct:spatial [ a geojson:Polygon ;
-            geojson:coordinates ( ( ( 500038 5800000 ) ( 500078 5800000 ) ( 500078 5800030 ) ( 500038 5800030 ) ( 500038 5800000 ) ) ) ] ;
-    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 1200 ;
-            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea> ] ;
-    part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;
-    part1:LA_SpatialUnit.label "A-103" ;
-    part1:LA_SpatialUnit.suID [ part1:Oid.localId "A-103" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031> ;
-    part1:VersionedObject.beginLifespanVersion "1998-05-14T09:00:00+00:00"^^xsd:dateTime ;
-    part2:LA_LegalSpaceParcel.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#other> .
-
-<https://id.cadastre.tellaria.example/spatialunit/A-104> a geojson:Feature,
-        part2:LA_LegalSpaceParcel ;
-    dct:spatial [ a geojson:Polygon ;
-            geojson:coordinates ( ( ( 500078 5800000 ) ( 500108 5800000 ) ( 500108 5800030 ) ( 500078 5800030 ) ( 500078 5800000 ) ) ) ] ;
-    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 900 ;
-            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea> ] ;
-    part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;
-    part1:LA_SpatialUnit.label "A-104" ;
-    part1:LA_SpatialUnit.suID [ part1:Oid.localId "A-104" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031> ;
-    part1:VersionedObject.beginLifespanVersion "1998-05-14T09:00:00+00:00"^^xsd:dateTime ;
-    part2:LA_LegalSpaceParcel.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#vacant> .
-
-<https://id.cadastre.tellaria.example/spatialunit/A-105> a geojson:Feature,
-        part2:LA_LegalSpaceParcel ;
-    dct:spatial [ a geojson:Polygon ;
-            geojson:coordinates ( ( ( 500078 5800030 ) ( 500104 5800030 ) ( 500104 5800050 ) ( 500078 5800050 ) ( 500078 5800030 ) ) ) ] ;
-    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 520 ;
-            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea> ] ;
-    part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;
-    part1:LA_SpatialUnit.extAddressID <https://id.ashford.tellaria.example/address/ML-7> ;
-    part1:LA_SpatialUnit.label "A-105" ;
-    part1:LA_SpatialUnit.suID [ part1:Oid.localId "A-105" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031> ;
-    part1:VersionedObject.beginLifespanVersion "1998-05-14T09:00:00+00:00"^^xsd:dateTime ;
-    part2:LA_LegalSpaceParcel.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential> .
-
-<https://id.cadastre.tellaria.example/spatialunit/A-106> a geojson:Feature,
-        part2:LA_LegalSpaceParcel ;
-    dct:spatial [ a geojson:Polygon ;
-            geojson:coordinates ( ( ( 500108 5800000 ) ( 500152 5800000 ) ( 500152 5800025 ) ( 500108 5800025 ) ( 500108 5800000 ) ) ) ] ;
-    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 1100 ;
-            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea> ] ;
-    part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;
-    part1:LA_SpatialUnit.extAddressID <https://id.ashford.tellaria.example/address/ML-9> ;
-    part1:LA_SpatialUnit.label "A-106" ;
-    part1:LA_SpatialUnit.suID [ part1:Oid.localId "A-106" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031> ;
-    part1:VersionedObject.beginLifespanVersion "1998-05-14T09:00:00+00:00"^^xsd:dateTime ;
-    part2:LA_LegalSpaceParcel.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential> .
-
-<https://id.cadastre.tellaria.example/spatialunit/U-106-1> a geojson:Feature,
-        part2:LA_LegalSpaceBuildingUnit ;
-    dct:spatial [ a geojson:Polygon ;
-            geojson:coordinates ( ( ( 500110 5800002 ) ( 500120 5800002 ) ( 500120 5.80001e+06 ) ( 500110 5.80001e+06 ) ( 500110 5800002 ) ) ) ] ;
-    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 85 ;
-            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> ] ;
-    part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D> ;
-    part1:LA_SpatialUnit.extAddressID <https://id.ashford.tellaria.example/address/ML-9A> ;
-    part1:LA_SpatialUnit.label "9A" ;
-    part1:LA_SpatialUnit.level <https://id.cadastre.tellaria.example/level/L-106-0> ;
-    part1:LA_SpatialUnit.suID [ part1:Oid.localId "U-106-1" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.cadastre.tellaria.example/spatialsource/S-2010-0012> ;
-    part1:VersionedObject.beginLifespanVersion "2010-09-20T09:00:00+00:00"^^xsd:dateTime ;
-    part2:LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID <https://id.ashford.tellaria.example/building/MC-9A> ;
-    part2:LA_LegalSpaceBuildingUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual> .
-
-<https://id.cadastre.tellaria.example/spatialunit/U-106-2> a geojson:Feature,
-        part2:LA_LegalSpaceBuildingUnit ;
-    dct:spatial [ a geojson:Polygon ;
-            geojson:coordinates ( ( ( 500110 5800002 ) ( 500120 5800002 ) ( 500120 5.80001e+06 ) ( 500110 5.80001e+06 ) ( 500110 5800002 ) ) ) ] ;
-    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 85 ;
-            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> ] ;
-    part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D> ;
-    part1:LA_SpatialUnit.extAddressID <https://id.ashford.tellaria.example/address/ML-9B> ;
-    part1:LA_SpatialUnit.label "9B" ;
-    part1:LA_SpatialUnit.level <https://id.cadastre.tellaria.example/level/L-106-1> ;
-    part1:LA_SpatialUnit.suID [ part1:Oid.localId "U-106-2" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.cadastre.tellaria.example/spatialsource/S-2010-0012> ;
-    part1:VersionedObject.beginLifespanVersion "2010-09-20T09:00:00+00:00"^^xsd:dateTime ;
-    part2:LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID <https://id.ashford.tellaria.example/building/MC-9B> ;
-    part2:LA_LegalSpaceBuildingUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual> .
-
-<https://id.cadastre.tellaria.example/spatialunit/U-106-3> a geojson:Feature,
-        part2:LA_LegalSpaceBuildingUnit ;
-    dct:spatial [ a geojson:Polygon ;
-            geojson:coordinates ( ( ( 500110 5800002 ) ( 500120 5800002 ) ( 500120 5.80001e+06 ) ( 500110 5.80001e+06 ) ( 500110 5800002 ) ) ) ] ;
-    part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 85 ;
-            part1:LA_AreaValue.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#surveyedArea> ] ;
-    part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#3D> ;
-    part1:LA_SpatialUnit.extAddressID <https://id.ashford.tellaria.example/address/ML-9C> ;
-    part1:LA_SpatialUnit.label "9C" ;
-    part1:LA_SpatialUnit.level <https://id.cadastre.tellaria.example/level/L-106-2> ;
-    part1:LA_SpatialUnit.suID [ part1:Oid.localId "U-106-3" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.cadastre.tellaria.example/spatialsource/S-2010-0012> ;
-    part1:VersionedObject.beginLifespanVersion "2010-09-20T09:00:00+00:00"^^xsd:dateTime ;
-    part2:LA_LegalSpaceBuildingUnit.extPhysicalBuildingUnitID <https://id.ashford.tellaria.example/building/MC-9C> ;
-    part2:LA_LegalSpaceBuildingUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BuildingUnitType#individual> .
-
-<https://id.cadastre.tellaria.example/spatialsource/S-2010-0012> a geojson:Feature,
-        part2:LA_SpatialSource ;
-    part1:LA_Source.acceptance "2010-09-20T09:00:00+00:00"^^xsd:dateTime ;
-    part1:LA_Source.availabilityStatus <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> ;
-    part1:LA_Source.recordation "2010-09-20T09:00:00+00:00"^^xsd:dateTime ;
-    part1:LA_Source.sID [ part1:Oid.localId "S-2010-0012" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialsource/" ] ;
-    part2:LA_SpatialSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile> .
-
-<https://id.cadastre.tellaria.example/spatialsource/S-1998-0031> a geojson:Feature,
-        part2:LA_SpatialSource ;
-    part1:LA_Source.acceptance "1998-05-14T09:00:00+00:00"^^xsd:dateTime ;
-    part1:LA_Source.availabilityStatus <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> ;
-    part1:LA_Source.recordation "1998-05-14T09:00:00+00:00"^^xsd:dateTime ;
-    part1:LA_Source.sID [ part1:Oid.localId "S-1998-0031" ;
-            part1:Oid.namespace "https://id.cadastre.tellaria.example/spatialsource/" ] ;
-    part2:LA_SpatialSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#analogueMap> .
+    part1:LA_Source.maintype "documentDigital" ;
+    part1:LA_Source.recordation "2027-03-15T10:30:00+00:00"^^xsd:dateTime ;
+    part1:LA_Source.sID [ part1:Oid.localId "M-2027-0102" ;
+            part1:Oid.namespace "https://id.registry.tellaria.example/source/" ] .
 
 [] a geojson:FeatureCollection ;
-    geojson:features <https://id.cadastre.tellaria.example/spatialsource/S-1998-0031>,
-        <https://id.cadastre.tellaria.example/spatialsource/S-2004-0009>,
-        <https://id.cadastre.tellaria.example/spatialsource/S-2010-0012>,
-        <https://id.cadastre.tellaria.example/spatialunit/A-101>,
-        <https://id.cadastre.tellaria.example/spatialunit/A-102>,
-        <https://id.cadastre.tellaria.example/spatialunit/A-103>,
-        <https://id.cadastre.tellaria.example/spatialunit/A-104>,
-        <https://id.cadastre.tellaria.example/spatialunit/A-105>,
-        <https://id.cadastre.tellaria.example/spatialunit/A-106>,
-        <https://id.cadastre.tellaria.example/spatialunit/U-106-1>,
-        <https://id.cadastre.tellaria.example/spatialunit/U-106-2>,
-        <https://id.cadastre.tellaria.example/spatialunit/U-106-3> .
+    geojson:features <https://id.registry.tellaria.example/rrr/R-0013/v/1>,
+        <https://id.registry.tellaria.example/source/M-2027-0102> .
 

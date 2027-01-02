@@ -95,12 +95,13 @@
     "prov": "http://www.w3.org/ns/prov#",
     "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
-    "schema": "https://schema.org/"
+    "schema": "https://schema.org/",
+    "dct": "http://purl.org/dc/terms/"
   },
   "x-bblocks-metadata": {
     "itemIdentifier": "ogc.ladm.swg.core.versioned-object",
     "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
     "version": "0.1",
-    "dateOfLastChange": "2027-01-01"
+    "dateOfLastChange": "2027-01-02"
   }
 }

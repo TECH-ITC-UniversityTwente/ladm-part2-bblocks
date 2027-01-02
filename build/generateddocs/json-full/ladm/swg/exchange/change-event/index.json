@@ -21,7 +21,7 @@
   ],
   "group": "Exchange",
   "shaclShapes": {},
-  "dateOfLastChange": "2027-01-01",
+  "dateOfLastChange": "2027-01-02",
   "schema": {
     "application/yaml": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/exchange/change-event/schema.yaml",
     "application/json": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/exchange/change-event/schema.json"
@@ -39,8 +39,8 @@
         {
           "language": "json",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/exchange/change-event/example_1_1.json",
-          "sizeBytes": 712,
-          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"registry-E1\",\n  \"source\": \"https://id.registry.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-03-15T10:00:00Z\",\n  \"subject\": \"https://id.registry.tellaria.example/source/D-2027-0101\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E1/registry.json\",\n    \"created\": [\n      \"https://id.registry.tellaria.example/source/D-2027-0101\",\n      \"https://id.registry.tellaria.example/party/P-14\",\n      \"https://id.registry.tellaria.example/rrr/R-0012\"\n    ],\n    \"ended\": [\n      \"https://id.registry.tellaria.example/rrr/R-0001\"\n    ]\n  }\n}\n"
+          "sizeBytes": 724,
+          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"registry-E1\",\n  \"source\": \"https://id.registry.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-03-15T10:00:00Z\",\n  \"subject\": \"https://id.registry.tellaria.example/source/D-2027-0101\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E1/registry.json\",\n    \"created\": [\n      \"https://id.registry.tellaria.example/source/D-2027-0101\",\n      \"https://id.registry.tellaria.example/party/P-14/v/1\",\n      \"https://id.registry.tellaria.example/rrr/R-0012/v/1\"\n    ],\n    \"ended\": [\n      \"https://id.registry.tellaria.example/rrr/R-0001/v/1\"\n    ]\n  }\n}\n"
         }
       ]
     },
@@ -50,8 +50,8 @@
         {
           "language": "json",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/exchange/change-event/example_2_1.json",
-          "sizeBytes": 594,
-          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"registry-E2\",\n  \"source\": \"https://id.registry.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-03-15T10:30:00Z\",\n  \"subject\": \"https://id.registry.tellaria.example/source/M-2027-0102\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E2/registry.json\",\n    \"created\": [\n      \"https://id.registry.tellaria.example/source/M-2027-0102\",\n      \"https://id.registry.tellaria.example/rrr/R-0013\"\n    ],\n    \"ended\": []\n  }\n}\n"
+          "sizeBytes": 598,
+          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"registry-E2\",\n  \"source\": \"https://id.registry.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-03-15T10:30:00Z\",\n  \"subject\": \"https://id.registry.tellaria.example/source/M-2027-0102\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E2/registry.json\",\n    \"created\": [\n      \"https://id.registry.tellaria.example/source/M-2027-0102\",\n      \"https://id.registry.tellaria.example/rrr/R-0013/v/1\"\n    ],\n    \"ended\": []\n  }\n}\n"
         }
       ]
     },
@@ -72,8 +72,8 @@
         {
           "language": "json",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/exchange/change-event/example_4_1.json",
-          "sizeBytes": 747,
-          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"cadastre-E3\",\n  \"source\": \"https://id.cadastre.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-06-20T09:00:00Z\",\n  \"subject\": \"https://id.cadastre.tellaria.example/spatialsource/S-2027-0007\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/cadastre.json\",\n    \"created\": [\n      \"https://id.cadastre.tellaria.example/spatialsource/S-2027-0007\",\n      \"https://id.cadastre.tellaria.example/spatialunit/A-107\",\n      \"https://id.cadastre.tellaria.example/spatialunit/A-108\"\n    ],\n    \"ended\": [\n      \"https://id.cadastre.tellaria.example/spatialunit/A-104\"\n    ]\n  }\n}\n"
+          "sizeBytes": 759,
+          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"cadastre-E3\",\n  \"source\": \"https://id.cadastre.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-06-20T09:00:00Z\",\n  \"subject\": \"https://id.cadastre.tellaria.example/spatialsource/S-2027-0007\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/cadastre.json\",\n    \"created\": [\n      \"https://id.cadastre.tellaria.example/spatialsource/S-2027-0007\",\n      \"https://id.cadastre.tellaria.example/spatialunit/A-107/v/1\",\n      \"https://id.cadastre.tellaria.example/spatialunit/A-108/v/1\"\n    ],\n    \"ended\": [\n      \"https://id.cadastre.tellaria.example/spatialunit/A-104/v/1\"\n    ]\n  }\n}\n"
         }
       ]
     },
@@ -83,8 +83,8 @@
         {
           "language": "json",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/exchange/change-event/example_5_1.json",
-          "sizeBytes": 1003,
-          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"registry-E3\",\n  \"source\": \"https://id.registry.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-07-01T09:00:00Z\",\n  \"subject\": \"https://id.registry.tellaria.example/source/D-2027-0240\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/registry.json\",\n    \"created\": [\n      \"https://id.registry.tellaria.example/source/D-2027-0240\",\n      \"https://id.registry.tellaria.example/baunit/B-107\",\n      \"https://id.registry.tellaria.example/baunit/B-108\",\n      \"https://id.registry.tellaria.example/rrr/R-0014\",\n      \"https://id.registry.tellaria.example/rrr/R-0015\",\n      \"https://id.registry.tellaria.example/rrr/R-0016\"\n    ],\n    \"ended\": [\n      \"https://id.registry.tellaria.example/baunit/B-104\",\n      \"https://id.registry.tellaria.example/rrr/R-0005\",\n      \"https://id.registry.tellaria.example/rrr/R-0006\"\n    ]\n  }\n}\n"
+          "sizeBytes": 1035,
+          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"registry-E3\",\n  \"source\": \"https://id.registry.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-07-01T09:00:00Z\",\n  \"subject\": \"https://id.registry.tellaria.example/source/D-2027-0240\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/registry.json\",\n    \"created\": [\n      \"https://id.registry.tellaria.example/source/D-2027-0240\",\n      \"https://id.registry.tellaria.example/baunit/B-107/v/1\",\n      \"https://id.registry.tellaria.example/baunit/B-108/v/1\",\n      \"https://id.registry.tellaria.example/rrr/R-0014/v/1\",\n      \"https://id.registry.tellaria.example/rrr/R-0015/v/1\",\n      \"https://id.registry.tellaria.example/rrr/R-0016/v/1\"\n    ],\n    \"ended\": [\n      \"https://id.registry.tellaria.example/baunit/B-104/v/1\",\n      \"https://id.registry.tellaria.example/rrr/R-0005/v/1\",\n      \"https://id.registry.tellaria.example/rrr/R-0006/v/1\"\n    ]\n  }\n}\n"
         }
       ]
     },
@@ -94,8 +94,8 @@
         {
           "language": "json",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/exchange/change-event/example_6_1.json",
-          "sizeBytes": 598,
-          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"registry-E4\",\n  \"source\": \"https://id.registry.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-09-01T09:00:00Z\",\n  \"subject\": \"https://id.registry.tellaria.example/source/M-2027-0305\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E4/registry.json\",\n    \"created\": [\n      \"https://id.registry.tellaria.example/source/M-2027-0305\"\n    ],\n    \"ended\": [\n      \"https://id.registry.tellaria.example/rrr/R-0003\"\n    ]\n  }\n}\n"
+          "sizeBytes": 602,
+          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"registry-E4\",\n  \"source\": \"https://id.registry.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-09-01T09:00:00Z\",\n  \"subject\": \"https://id.registry.tellaria.example/source/M-2027-0305\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E4/registry.json\",\n    \"created\": [\n      \"https://id.registry.tellaria.example/source/M-2027-0305\"\n    ],\n    \"ended\": [\n      \"https://id.registry.tellaria.example/rrr/R-0003/v/1\"\n    ]\n  }\n}\n"
         }
       ]
     },
@@ -105,13 +105,35 @@
         {
           "language": "json",
           "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/exchange/change-event/example_7_1.json",
-          "sizeBytes": 723,
-          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"municipality-E5\",\n  \"source\": \"https://id.ashford.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-11-01T09:00:00Z\",\n  \"subject\": \"https://id.ashford.tellaria.example/decision/DEC-2027-11\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E5/municipality.json\",\n    \"created\": [\n      \"https://id.ashford.tellaria.example/decision/DEC-2027-11\",\n      \"https://id.ashford.tellaria.example/zone/HZ-01\",\n      \"https://id.ashford.tellaria.example/baunit/HZ-01\",\n      \"https://id.ashford.tellaria.example/restriction/HZ-01\"\n    ],\n    \"ended\": []\n  }\n}\n"
+          "sizeBytes": 735,
+          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"municipality-E5\",\n  \"source\": \"https://id.ashford.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-11-01T09:00:00Z\",\n  \"subject\": \"https://id.ashford.tellaria.example/decision/DEC-2027-11\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E5/municipality.json\",\n    \"created\": [\n      \"https://id.ashford.tellaria.example/decision/DEC-2027-11\",\n      \"https://id.ashford.tellaria.example/zone/HZ-01/v/1\",\n      \"https://id.ashford.tellaria.example/baunit/HZ-01/v/1\",\n      \"https://id.ashford.tellaria.example/restriction/HZ-01/v/1\"\n    ],\n    \"ended\": []\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "title": "cadastre-E6: Boundary correction of the garden of 7 Mill Lane",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/exchange/change-event/example_8_1.json",
+          "sizeBytes": 691,
+          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"cadastre-E6\",\n  \"source\": \"https://id.cadastre.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-12-06T09:00:00Z\",\n  \"subject\": \"https://id.cadastre.tellaria.example/spatialsource/S-2027-0012\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E6/cadastre.json\",\n    \"created\": [\n      \"https://id.cadastre.tellaria.example/spatialsource/S-2027-0012\",\n      \"https://id.cadastre.tellaria.example/spatialunit/A-109/v/2\"\n    ],\n    \"ended\": [\n      \"https://id.cadastre.tellaria.example/spatialunit/A-109/v/1\"\n    ]\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "title": "registry-E6: Boundary correction of the garden of 7 Mill Lane",
+      "snippets": [
+        {
+          "language": "json",
+          "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/tests/ladm/swg/exchange/change-event/example_9_1.json",
+          "sizeBytes": 609,
+          "code": "{\n  \"specversion\": \"1.0\",\n  \"id\": \"registry-E6\",\n  \"source\": \"https://id.registry.tellaria.example/\",\n  \"type\": \"org.ogc.ladm.swg.change\",\n  \"time\": \"2027-12-08T09:00:00Z\",\n  \"subject\": \"https://id.cadastre.tellaria.example/spatialsource/S-2027-0012\",\n  \"datacontenttype\": \"application/geo+json\",\n  \"data\": {\n    \"changeSet\": \"https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E6/registry.json\",\n    \"created\": [\n      \"https://id.registry.tellaria.example/baunit/B-105/v/2\"\n    ],\n    \"ended\": [\n      \"https://id.registry.tellaria.example/baunit/B-105/v/1\"\n    ]\n  }\n}\n"
         }
       ]
     }
   ],
-  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM change event\ntype: object\nrequired:\n- specversion\n- id\n- source\n- type\n- time\n- subject\n- data\nproperties:\n  specversion:\n    const: '1.0'\n  id:\n    type: string\n  source:\n    type: string\n    format: uri\n    description: The steward that publishes the change.\n  type:\n    const: org.ogc.ladm.swg.change\n  time:\n    type: string\n    format: date-time\n  subject:\n    type: string\n    format: uri\n    description: The LA_Source that records the change.\n  datacontenttype:\n    type: string\n  data:\n    type: object\n    required:\n    - changeSet\n    - created\n    - ended\n    properties:\n      changeSet:\n        type: string\n        format: uri\n        description: Where the change set (a feature collection) can be read.\n      created:\n        type: array\n        items:\n          type: string\n          format: uri\n      ended:\n        type: array\n        items:\n          type: string\n          format: uri\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.exchange.change-event\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2027-01-01'\n",
+  "annotatedSchema": "$schema: https://json-schema.org/draft/2020-12/schema\ntitle: LADM change event\ntype: object\nrequired:\n- specversion\n- id\n- source\n- type\n- time\n- subject\n- data\nproperties:\n  specversion:\n    const: '1.0'\n  id:\n    type: string\n  source:\n    type: string\n    format: uri\n    description: The steward that publishes the change.\n  type:\n    const: org.ogc.ladm.swg.change\n  time:\n    type: string\n    format: date-time\n  subject:\n    type: string\n    format: uri\n    description: The LA_Source that records the change.\n  datacontenttype:\n    type: string\n  data:\n    type: object\n    required:\n    - changeSet\n    - created\n    - ended\n    properties:\n      changeSet:\n        type: string\n        format: uri\n        description: Where the change set (a feature collection) can be read.\n      created:\n        type: array\n        items:\n          type: string\n          format: uri\n        description: Version URIs of the versions started, and URIs of new sources.\n      ended:\n        type: array\n        items:\n          type: string\n          format: uri\n        description: Version URIs of the versions ended.\nx-bblocks-metadata:\n  itemIdentifier: ogc.ladm.swg.exchange.change-event\n  register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json\n  version: '0.1'\n  dateOfLastChange: '2027-01-02'\n",
   "gitRepository": "https://github.com/TECH-ITC-UniversityTwente/ladm-part2-bblocks",
   "gitPath": "_sources/exchange/change-event"
 }

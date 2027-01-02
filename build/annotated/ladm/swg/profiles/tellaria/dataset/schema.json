@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tellaria dataset",
+  "type": "object",
+  "required": [
+    "type",
+    "features"
+  ],
+  "properties": {
+    "type": {
+      "const": "FeatureCollection"
+    },
+    "coordRefSys": {
+      "type": "string"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/mortgage/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/schema.json"
+          },
+          {
+            "$ref": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/schema.json"
+          }
+        ]
+      }
+    }
+  },
+  "x-bblocks-metadata": {
+    "itemIdentifier": "ogc.ladm.swg.profiles.tellaria.dataset",
+    "register": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json",
+    "version": "0.1",
+    "dateOfLastChange": "2027-01-02"
+  }
+}

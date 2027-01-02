@@ -20,6 +20,12 @@ because `source` is also the role name of the associations from RRRs and BAUnits
 parent parcel to the parcels created by a subdivision. A correction that keeps the identifier is a new
 version of the same object instead.
 
+**Versions and identifiers.** A feature's `id` is the URI of the object; every version of it has the same `id`.
+Each version also has a version URI, `{id}/v/{n}`, numbered from 1, which the feature gives in the top-level
+member `versionId` (an implementation extension, not in ISO 19152-1). References that are legal evidence point to
+a version URI. In RDF the version URI identifies the version, and `dct:isVersionOf` links it to the object, so two
+versions of one object stay two resources with their own lifespans instead of merging into one.
+
 ## Schema
 
 ```yaml
@@ -103,11 +109,12 @@ x-jsonld-prefixes:
   part2: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   schema: https://schema.org/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.core.versioned-object
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 
@@ -159,6 +166,7 @@ Links to the schema:
     "part2": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part2#",
     "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
     "schema": "https://schema.org/",
+    "dct": "http://purl.org/dc/terms/",
     "@version": 1.1
   }
 }

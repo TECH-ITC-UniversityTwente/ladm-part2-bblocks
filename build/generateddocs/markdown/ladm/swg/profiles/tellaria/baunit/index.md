@@ -3,7 +3,7 @@
 
 `ogc.ladm.swg.profiles.tellaria.baunit` *v0.1*
 
-Tellaria profile of LA_BAUnit. BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence. Every version records when it began.
+Tellaria profile of LA_BAUnit. BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence; when one of them gets a new version, the Registry records a new version of the BAUnit. Every version records when it began and states its version URI.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -11,8 +11,8 @@ Tellaria profile of LA_BAUnit. BAUnits are held by the Registry, or by the Munic
 
 Profile of `ogc.ladm.swg.administrative.baunit` for Tellaria, the fictional jurisdiction of the worked example.
 
-- BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence.
-- Every version records `beginLifespanVersion`.
+- BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence; when one of them gets a new version, the Registry records a new version of the BAUnit.
+- Every version records `beginLifespanVersion` and states its version URI in `versionId`.
 - Code values may come from the generic LADM code lists or from the Tellaria extensions.
 
 ## Examples
@@ -24,6 +24,7 @@ Profile of `ogc.ladm.swg.administrative.baunit` for Tellaria, the fictional juri
   "type": "Feature",
   "featureType": "LA_BAUnit",
   "id": "https://id.registry.tellaria.example/baunit/B-102",
+  "versionId": "https://id.registry.tellaria.example/baunit/B-102/v/1",
   "geometry": null,
   "place": null,
   "time": null,
@@ -48,11 +49,14 @@ Profile of `ogc.ladm.swg.administrative.baunit` for Tellaria, the fictional juri
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/baunit/B-102",
+  "@id": "https://id.registry.tellaria.example/baunit/B-102/v/1",
   "@type": [
     "Feature",
     "LA_BAUnit"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/baunit/B-102"
+  },
   "properties": {
     "LA_BAUnit.uID": {
       "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -71,12 +75,14 @@ Profile of `ogc.ladm.swg.administrative.baunit` for Tellaria, the fictional juri
 
 #### ttl
 ```ttl
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/baunit/B-102> a geojson:Feature,
+<https://id.registry.tellaria.example/baunit/B-102/v/1> a geojson:Feature,
         part1:LA_BAUnit ;
+    dct:isVersionOf <https://id.registry.tellaria.example/baunit/B-102> ;
     part1:LA_BAUnit.name "3 Mill Lane" ;
     part1:LA_BAUnit.su <https://id.cadastre.tellaria.example/spatialunit/A-102/v/1> ;
     part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;
@@ -109,11 +115,16 @@ allOf:
           minItems: 1
           items:
             pattern: /v/[0-9]+$
+    versionId:
+      type: string
+      pattern: ^(https://id\.registry\.tellaria\.example/baunit/|https://id\.ashford\.tellaria\.example/baunit/)
+  required:
+  - versionId
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.profiles.tellaria.baunit
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

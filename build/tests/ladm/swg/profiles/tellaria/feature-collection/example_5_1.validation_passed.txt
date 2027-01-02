@@ -1,6 +1,6 @@
 Validation report for ogc.ladm.swg.profiles.tellaria.feature-collection - Tellaria feature collection
 === Files ===
-Using examples/E3-municipality.json from examples
+Using examples/E3-registry.json from examples
 JSON-LD context is present - uplifting
 Output JSON-LD example_5_1.jsonld created
 Output Turtle example_5_1.ttl created
@@ -18,11 +18,11 @@ Using SHACL closure graph sources (declared closures, ontologies and RDF data re
  - /github/workspace/_sources/vocabulary/part2/ontology.ttl
 Validation result for _sources/profiles/tellaria/feature-collection/shapes.shacl: no results
 Focus nodes for _sources/profiles/tellaria/feature-collection/shapes.shacl:
- - Shape <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#OwnershipSharesShape>: *none*
+ - Shape <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/tellaria/shapes#OwnershipSharesShape>: <https://id.registry.tellaria.example/baunit/B-104>,<https://id.registry.tellaria.example/baunit/B-107>,<https://id.registry.tellaria.example/baunit/B-108>
 
 Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: <https://id.ashford.tellaria.example/permit/SUB-2027-03>
+ - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/baunit/B-104/v/1>,<https://id.registry.tellaria.example/baunit/B-107/v/1>,<https://id.registry.tellaria.example/baunit/B-108/v/1>,<https://id.registry.tellaria.example/rrr/R-0005/v/1>,<https://id.registry.tellaria.example/rrr/R-0006/v/1>,<https://id.registry.tellaria.example/rrr/R-0014/v/1>,<https://id.registry.tellaria.example/rrr/R-0015/v/1>,<https://id.registry.tellaria.example/rrr/R-0016/v/1>,<https://id.registry.tellaria.example/source/D-2027-0240>
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -30,9 +30,9 @@ Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/fea
 
 Validation result for _sources/vocabulary/part1/shapes.shacl: no results
 Focus nodes for _sources/vocabulary/part1/shapes.shacl:
- - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.ashford.tellaria.example/permit/SUB-2027-03>
+ - Shape part1:LA_AdministrativeSource.type-codeShape: <https://id.registry.tellaria.example/source/D-2027-0240>
  - Shape part1:LA_AreaValue.type-codeShape: *none*
- - Shape part1:LA_BAUnit.type-codeShape: *none*
+ - Shape part1:LA_BAUnit.type-codeShape: <https://id.registry.tellaria.example/baunit/B-104/v/1>,<https://id.registry.tellaria.example/baunit/B-107/v/1>,<https://id.registry.tellaria.example/baunit/B-108/v/1>
  - Shape part1:LA_GroupParty-sharesShape: *none*
  - Shape part1:LA_GroupParty.type-codeShape: *none*
  - Shape part1:LA_Party.civilStatus-codeShape: *none*
@@ -40,9 +40,9 @@ Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_Party.role-codeShape: *none*
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
- - Shape part1:LA_Restriction.type-codeShape: *none*
- - Shape part1:LA_Right.type-codeShape: *none*
- - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.ashford.tellaria.example/permit/SUB-2027-03>
+ - Shape part1:LA_Restriction.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0006/v/1>,<https://id.registry.tellaria.example/rrr/R-0016/v/1>
+ - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0005/v/1>,<https://id.registry.tellaria.example/rrr/R-0014/v/1>,<https://id.registry.tellaria.example/rrr/R-0015/v/1>
+ - Shape part1:LA_Source.availabilityStatus-codeShape: <https://id.registry.tellaria.example/source/D-2027-0240>
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*
  - Shape part1:LA_VolumeValue.type-codeShape: *none*

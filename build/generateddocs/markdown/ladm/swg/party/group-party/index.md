@@ -34,6 +34,7 @@ Ben and Clara Okafor, each with a share of 1/2. The group type is a Tellaria val
   "type": "Feature",
   "featureType": "LA_GroupParty",
   "id": "https://id.registry.tellaria.example/party/G-01",
+  "versionId": "https://id.registry.tellaria.example/party/G-01/v/1",
   "geometry": null,
   "place": null,
   "time": null,
@@ -76,11 +77,14 @@ Ben and Clara Okafor, each with a share of 1/2. The group type is a Tellaria val
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/group-party/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/party/G-01",
+  "@id": "https://id.registry.tellaria.example/party/G-01/v/1",
   "@type": [
     "Feature",
     "LA_GroupParty"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/party/G-01"
+  },
   "properties": {
     "LA_Party.pID": {
       "namespace": "https://id.registry.tellaria.example/party/",
@@ -117,12 +121,14 @@ Ben and Clara Okafor, each with a share of 1/2. The group type is a Tellaria val
 
 #### ttl
 ```ttl
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/party/G-01> a geojson:Feature,
+<https://id.registry.tellaria.example/party/G-01/v/1> a geojson:Feature,
         part1:LA_GroupParty ;
+    dct:isVersionOf <https://id.registry.tellaria.example/party/G-01> ;
     part1:LA_GroupParty.groupID [ part1:Oid.localId "G-01" ;
             part1:Oid.namespace "https://id.registry.tellaria.example/group/" ] ;
     part1:LA_GroupParty.parties [ part1:LA_PartyMember.party <https://id.registry.tellaria.example/party/P-02> ;
@@ -207,11 +213,12 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   schema: https://schema.org/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.party.group-party
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

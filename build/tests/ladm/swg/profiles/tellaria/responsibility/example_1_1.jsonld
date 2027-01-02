@@ -1,10 +1,13 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/rrr/R-0011",
+  "@id": "https://id.registry.tellaria.example/rrr/R-0011/v/1",
   "@type": [
     "Feature",
     "LA_Responsibility"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/rrr/R-0011"
+  },
   "properties": {
     "LA_RRR.rID": {
       "namespace": "https://id.registry.tellaria.example/rrr/",

@@ -10,7 +10,8 @@ The legal space of a building unit, such as an apartment (ISO 19152-2 LA_LegalSp
 ## Description
 
 References to other objects are URIs. A reference that serves as legal evidence may point to a specific
-version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
+version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version. Each
+version states its own version URI in `versionId`.
 Code values are concept URIs; labels are looked up from the code list.
 
 ### Semantic uplift
@@ -34,6 +35,7 @@ Ground-floor apartment of Mill Court. The footprint is in place; the height rang
   "type": "Feature",
   "featureType": "LA_LegalSpaceBuildingUnit",
   "id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1",
+  "versionId": "https://id.cadastre.tellaria.example/spatialunit/U-106-1/v/1",
   "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
   "place": {
     "type": "Polygon",
@@ -94,11 +96,14 @@ Ground-floor apartment of Mill Court. The footprint is in place; the height rang
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-building-unit/context.jsonld",
-  "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1",
+  "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1/v/1",
   "@type": [
     "Feature",
     "LA_LegalSpaceBuildingUnit"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1"
+  },
   "properties": {
     "LA_SpatialUnit.suID": {
       "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -160,8 +165,9 @@ Ground-floor apartment of Mill Court. The footprint is in place; the height rang
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.cadastre.tellaria.example/spatialunit/U-106-1> a geojson:Feature,
+<https://id.cadastre.tellaria.example/spatialunit/U-106-1/v/1> a geojson:Feature,
         part2:LA_LegalSpaceBuildingUnit ;
+    dct:isVersionOf <https://id.cadastre.tellaria.example/spatialunit/U-106-1> ;
     dct:spatial [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 500110 5800002 ) ( 500120 5800002 ) ( 500120 5.80001e+06 ) ( 500110 5.80001e+06 ) ( 500110 5800002 ) ) ) ] ;
     part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 85 ;
@@ -215,11 +221,12 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   schema: https://schema.org/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.spatial-unit.legal-space-building-unit
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

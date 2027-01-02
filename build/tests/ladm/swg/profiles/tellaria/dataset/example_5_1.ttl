@@ -4,6 +4,17 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+<https://id.ashford.tellaria.example/baunit/HZ-01/v/1> a geojson:Feature,
+        part1:LA_BAUnit ;
+    dct:isVersionOf <https://id.ashford.tellaria.example/baunit/HZ-01> ;
+    part1:LA_BAUnit.name "Mill Lane heritage zone" ;
+    part1:LA_BAUnit.su <https://id.ashford.tellaria.example/zone/HZ-01/v/1> ;
+    part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;
+    part1:LA_BAUnit.uID [ part1:Oid.localId "HZ-01" ;
+            part1:Oid.namespace "https://id.ashford.tellaria.example/baunit/" ] ;
+    part1:VersionedObject.beginEvent <https://id.ashford.tellaria.example/decision/DEC-2027-11> ;
+    part1:VersionedObject.beginLifespanVersion "2027-11-01T09:00:00+00:00"^^xsd:dateTime .
+
 <https://id.ashford.tellaria.example/permit/SUB-2027-03> a geojson:Feature,
         part1:LA_AdministrativeSource ;
     part1:LA_AdministrativeSource.conveyancer <https://id.registry.tellaria.example/party/P-05> ;
@@ -15,8 +26,9 @@
     part1:LA_Source.sID [ part1:Oid.localId "SUB-2027-03" ;
             part1:Oid.namespace "https://id.ashford.tellaria.example/permit/" ] .
 
-<https://id.ashford.tellaria.example/restriction/HZ-01> a geojson:Feature,
+<https://id.ashford.tellaria.example/restriction/HZ-01/v/1> a geojson:Feature,
         part1:LA_Restriction ;
+    dct:isVersionOf <https://id.ashford.tellaria.example/restriction/HZ-01> ;
     part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-05> ;
     part1:LA_RRR.rID [ part1:Oid.localId "HZ-01" ;
             part1:Oid.namespace "https://id.ashford.tellaria.example/restriction/" ] ;
@@ -27,24 +39,15 @@
     part1:VersionedObject.beginEvent <https://id.ashford.tellaria.example/decision/DEC-2027-11> ;
     part1:VersionedObject.beginLifespanVersion "2027-11-01T09:00:00+00:00"^^xsd:dateTime .
 
-<https://id.ashford.tellaria.example/zone/HZ-01> a geojson:Feature,
+<https://id.ashford.tellaria.example/zone/HZ-01/v/1> a geojson:Feature,
         part1:LA_SpatialUnit ;
+    dct:isVersionOf <https://id.ashford.tellaria.example/zone/HZ-01> ;
     dct:spatial [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 500076 5799998 ) ( 500154 5799998 ) ( 500154 5800052 ) ( 500076 5800052 ) ( 500076 5799998 ) ) ) ] ;
     part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;
     part1:LA_SpatialUnit.label "Mill Lane heritage zone" ;
     part1:LA_SpatialUnit.suID [ part1:Oid.localId "HZ-01" ;
             part1:Oid.namespace "https://id.ashford.tellaria.example/zone/" ] ;
-    part1:VersionedObject.beginEvent <https://id.ashford.tellaria.example/decision/DEC-2027-11> ;
-    part1:VersionedObject.beginLifespanVersion "2027-11-01T09:00:00+00:00"^^xsd:dateTime .
-
-<https://id.ashford.tellaria.example/baunit/HZ-01> a geojson:Feature,
-        part1:LA_BAUnit ;
-    part1:LA_BAUnit.name "Mill Lane heritage zone" ;
-    part1:LA_BAUnit.su <https://id.ashford.tellaria.example/zone/HZ-01/v/1> ;
-    part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;
-    part1:LA_BAUnit.uID [ part1:Oid.localId "HZ-01" ;
-            part1:Oid.namespace "https://id.ashford.tellaria.example/baunit/" ] ;
     part1:VersionedObject.beginEvent <https://id.ashford.tellaria.example/decision/DEC-2027-11> ;
     part1:VersionedObject.beginLifespanVersion "2027-11-01T09:00:00+00:00"^^xsd:dateTime .
 
@@ -60,9 +63,9 @@
             part1:Oid.namespace "https://id.ashford.tellaria.example/decision/" ] .
 
 [] a geojson:FeatureCollection ;
-    geojson:features <https://id.ashford.tellaria.example/baunit/HZ-01>,
+    geojson:features <https://id.ashford.tellaria.example/baunit/HZ-01/v/1>,
         <https://id.ashford.tellaria.example/decision/DEC-2027-11>,
         <https://id.ashford.tellaria.example/permit/SUB-2027-03>,
-        <https://id.ashford.tellaria.example/restriction/HZ-01>,
-        <https://id.ashford.tellaria.example/zone/HZ-01> .
+        <https://id.ashford.tellaria.example/restriction/HZ-01/v/1>,
+        <https://id.ashford.tellaria.example/zone/HZ-01/v/1> .
 

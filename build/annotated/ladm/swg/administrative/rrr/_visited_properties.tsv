@@ -150,6 +150,7 @@ path	@id	schema
 /place/_oneOf/16/geometries/_oneOf/2/type		https://beta.schemas.opengis.net/json-fg/geometry-object.json
 /place/_oneOf/16/bbox		https://beta.schemas.opengis.net/json-fg/geometry-object.json
 /place/_oneOf/17/type		https://beta.schemas.opengis.net/json-fg/geometry-object.json
+/versionId		/github/workspace/build/annotated/ladm/swg/administrative/rrr/schema.yaml
 /properties/beginLifespanVersion		https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
 /properties/endLifespanVersion		https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml
 /properties/beginRealWorldLifespanVersion		https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/versioned-object/schema.yaml

@@ -33,7 +33,7 @@ Focus nodes for _sources/profiles/tellaria/feature-collection/shapes.shacl:
 
 Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0002>,<https://id.registry.tellaria.example/rrr/R-0098>
+ - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0002/v/1>
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -52,7 +52,7 @@ Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
  - Shape part1:LA_Restriction.type-codeShape: *none*
- - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0002>,<https://id.registry.tellaria.example/rrr/R-0098>
+ - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0002/v/1>
  - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*

@@ -10,7 +10,8 @@ A source with spatial content, such as a survey (ISO 19152-2 LA_SpatialSource), 
 ## Description
 
 References to other objects are URIs. A reference that serves as legal evidence may point to a specific
-version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
+version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version. Each
+version states its own version URI in `versionId`.
 Code values are concept URIs; labels are looked up from the code list.
 
 ### Semantic uplift
@@ -125,11 +126,12 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   schema: https://schema.org/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.survey.spatial-source
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

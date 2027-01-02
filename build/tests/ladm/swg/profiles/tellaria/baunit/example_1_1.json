@@ -2,6 +2,7 @@
   "type": "Feature",
   "featureType": "LA_BAUnit",
   "id": "https://id.registry.tellaria.example/baunit/B-102",
+  "versionId": "https://id.registry.tellaria.example/baunit/B-102/v/1",
   "geometry": null,
   "place": null,
   "time": null,

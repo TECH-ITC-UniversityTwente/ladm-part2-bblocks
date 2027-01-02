@@ -12,6 +12,13 @@ allOf:
       type: string
       format: uri
       description: URI of this object, minted by its steward.
+    versionId:
+      type: string
+      format: uri
+      pattern: /v/[0-9]+$
+      description: 'Implementation extension, not in ISO 19152-1: the version URI
+        of this version ({id}/v/{n}). Versioned objects only. In RDF it identifies
+        the version, which is linked to the object by dct:isVersionOf.'
     featureType:
       enum:
       - LA_AdministrativeSource
@@ -82,8 +89,9 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   schema: https://schema.org/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.core.source
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'

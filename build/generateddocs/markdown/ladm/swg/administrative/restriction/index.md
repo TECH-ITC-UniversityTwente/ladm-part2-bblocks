@@ -10,7 +10,8 @@ A restriction (ISO 19152-1 LA_Restriction), such as a servitude, with its LA_Res
 ## Description
 
 References to other objects are URIs. A reference that serves as legal evidence may point to a specific
-version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
+version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version. Each
+version states its own version URI in `versionId`.
 Code values are concept URIs; labels are looked up from the code list.
 
 ### Semantic uplift
@@ -34,6 +35,7 @@ The party is P-15, a party of type baunit that stands for B-105.
   "type": "Feature",
   "featureType": "LA_Restriction",
   "id": "https://id.registry.tellaria.example/rrr/R-0006",
+  "versionId": "https://id.registry.tellaria.example/rrr/R-0006/v/1",
   "geometry": null,
   "place": null,
   "time": null,
@@ -61,11 +63,14 @@ The party is P-15, a party of type baunit that stands for B-105.
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/restriction/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/rrr/R-0006",
+  "@id": "https://id.registry.tellaria.example/rrr/R-0006/v/1",
   "@type": [
     "Feature",
     "LA_Restriction"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/rrr/R-0006"
+  },
   "properties": {
     "LA_RRR.rID": {
       "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -87,12 +92,14 @@ The party is P-15, a party of type baunit that stands for B-105.
 
 #### ttl
 ```ttl
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/rrr/R-0006> a geojson:Feature,
+<https://id.registry.tellaria.example/rrr/R-0006/v/1> a geojson:Feature,
         part1:LA_Restriction ;
+    dct:isVersionOf <https://id.registry.tellaria.example/rrr/R-0006> ;
     part1:LA_RRR.description "Right of way along the footpath to A-105" ;
     part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-15> ;
     part1:LA_RRR.rID [ part1:Oid.localId "R-0006" ;
@@ -140,11 +147,12 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   schema: https://schema.org/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.restriction
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

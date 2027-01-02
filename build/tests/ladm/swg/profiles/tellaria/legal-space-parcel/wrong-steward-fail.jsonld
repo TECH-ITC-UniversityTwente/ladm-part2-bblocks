@@ -1,10 +1,13 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/spatialunit/A-102",
+  "@id": "https://id.cadastre.tellaria.example/spatialunit/A-102/v/1",
   "@type": [
     "Feature",
     "LA_LegalSpaceParcel"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/spatialunit/A-102"
+  },
   "properties": {
     "LA_SpatialUnit.suID": {
       "namespace": "https://id.cadastre.tellaria.example/spatialunit/",

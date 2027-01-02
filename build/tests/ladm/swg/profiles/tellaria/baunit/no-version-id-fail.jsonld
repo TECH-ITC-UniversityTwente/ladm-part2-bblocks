@@ -1,0 +1,22 @@
+{
+  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/context.jsonld",
+  "@id": "https://id.registry.tellaria.example/baunit/B-105",
+  "@type": [
+    "Feature",
+    "LA_BAUnit"
+  ],
+  "properties": {
+    "LA_BAUnit.uID": {
+      "namespace": "https://id.registry.tellaria.example/baunit/",
+      "localId": "B-105"
+    },
+    "LA_BAUnit.name": "7 Mill Lane",
+    "LA_BAUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit",
+    "LA_BAUnit.su": [
+      "https://id.cadastre.tellaria.example/spatialunit/A-105/v/1",
+      "https://id.cadastre.tellaria.example/spatialunit/A-109/v/1"
+    ],
+    "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
+    "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-1998-0007"
+  }
+}

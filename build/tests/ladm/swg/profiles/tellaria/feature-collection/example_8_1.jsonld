@@ -3,57 +3,135 @@
   "@type": "FeatureCollection",
   "features": [
     {
-      "@id": "https://id.registry.tellaria.example/source/M-2027-0305",
+      "@id": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012",
       "@type": [
         "Feature",
-        "LA_AdministrativeSource"
+        "LA_SpatialSource"
       ],
       "properties": {
         "LA_Source.sID": {
-          "namespace": "https://id.registry.tellaria.example/source/",
-          "localId": "M-2027-0305"
+          "namespace": "https://id.cadastre.tellaria.example/spatialsource/",
+          "localId": "S-2027-0012"
         },
-        "LA_AdministrativeSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#mortgage",
+        "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile",
         "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-        "LA_Source.acceptance": "2027-09-01T09:00:00Z",
-        "LA_Source.recordation": "2027-09-01T09:00:00Z",
-        "LA_Source.maintype": "documentDigital",
-        "LA_AdministrativeSource.conveyancer": [
-          "https://id.registry.tellaria.example/party/P-12"
-        ]
+        "LA_Source.acceptance": "2027-12-06T09:00:00Z",
+        "LA_Source.recordation": "2027-12-06T09:00:00Z",
+        "LA_Source.submission": "2027-11-22T09:00:00Z"
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0003",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-109/v/1",
       "@type": [
         "Feature",
-        "LA_Mortgage"
+        "LA_LegalSpaceParcel"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-109"
+      },
       "properties": {
-        "LA_RRR.rID": {
-          "namespace": "https://id.registry.tellaria.example/rrr/",
-          "localId": "R-0003"
+        "LA_SpatialUnit.suID": {
+          "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
+          "localId": "A-109"
         },
-        "LA_Restriction.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage",
-        "LA_Mortgage.amount": {
-          "value": 240000,
-          "currency": "EUR"
+        "LA_SpatialUnit.label": "A-109",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
+        ],
+        "LA_SpatialUnit.area": [
+          {
+            "areaSize": 288,
+            "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
+          }
+        ],
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
+        "VersionedObject.endLifespanVersion": "2027-12-06T09:00:00Z",
+        "VersionedObject.endEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012"
+      },
+      "dct:spatial": {
+        "coordinates": [
+          [
+            [
+              500130,
+              5800030
+            ],
+            [
+              500148,
+              5800030
+            ],
+            [
+              500148,
+              5800046
+            ],
+            [
+              500130,
+              5800046
+            ],
+            [
+              500130,
+              5800030
+            ]
+          ]
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-109/v/2",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceParcel"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-109"
+      },
+      "properties": {
+        "LA_SpatialUnit.suID": {
+          "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
+          "localId": "A-109"
         },
-        "LA_Mortgage.interestRate": 2.9,
-        "LA_Mortgage.ranking": 1,
-        "LA_Mortgage.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment",
-        "LA_Mortgage.right": [
-          "https://id.registry.tellaria.example/rrr/R-0002"
+        "LA_SpatialUnit.label": "A-109",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
         ],
-        "LA_RRR.party": "https://id.registry.tellaria.example/party/P-04",
-        "LA_RRR.unit": "https://id.registry.tellaria.example/baunit/B-102",
-        "LA_RRR.source": [
-          "https://id.registry.tellaria.example/source/M-2018-0234"
+        "LA_SpatialUnit.area": [
+          {
+            "areaSize": 315,
+            "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
+          }
         ],
-        "VersionedObject.beginLifespanVersion": "2018-06-12T09:30:00Z",
-        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234",
-        "VersionedObject.endLifespanVersion": "2027-09-01T09:00:00Z",
-        "VersionedObject.endEvent": "https://id.registry.tellaria.example/source/M-2027-0305"
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "VersionedObject.beginLifespanVersion": "2027-12-06T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012"
+      },
+      "dct:spatial": {
+        "coordinates": [
+          [
+            [
+              500130,
+              5800030
+            ],
+            [
+              500148,
+              5800030
+            ],
+            [
+              500148,
+              5800047.5
+            ],
+            [
+              500130,
+              5800047.5
+            ],
+            [
+              500130,
+              5800030
+            ]
+          ]
+        ],
+        "@type": "Polygon"
       }
     }
   ]

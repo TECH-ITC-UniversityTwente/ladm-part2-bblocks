@@ -1,8 +1,10 @@
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 
-<https://id.registry.tellaria.example/rrr/R-0099> a geojson:Feature,
+<https://id.registry.tellaria.example/rrr/R-0099/v/1> a geojson:Feature,
         part1:LA_Right ;
+    dct:isVersionOf <https://id.registry.tellaria.example/rrr/R-0099> ;
     part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-01> ;
     part1:LA_RRR.rID [ part1:Oid.localId "R-0099" ;
             part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;

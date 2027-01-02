@@ -4,8 +4,9 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.ashford.tellaria.example/zone/HZ-01> a geojson:Feature,
+<https://id.ashford.tellaria.example/zone/HZ-01/v/1> a geojson:Feature,
         part1:LA_SpatialUnit ;
+    dct:isVersionOf <https://id.ashford.tellaria.example/zone/HZ-01> ;
     dct:spatial [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 500076 5799998 ) ( 500154 5799998 ) ( 500154 5800052 ) ( 500076 5800052 ) ( 500076 5799998 ) ) ) ] ;
     part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;

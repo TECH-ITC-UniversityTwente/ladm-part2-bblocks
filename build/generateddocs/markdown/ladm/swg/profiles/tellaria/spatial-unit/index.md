@@ -3,7 +3,7 @@
 
 `ogc.ladm.swg.profiles.tellaria.spatial-unit` *v0.1*
 
-Tellaria profile of LA_SpatialUnit. Spatial units are held by the Cadastre, zones of public-law restrictions by the Municipality. Every version records when it began.
+Tellaria profile of LA_SpatialUnit. Spatial units are held by the Cadastre, zones of public-law restrictions by the Municipality. Every version records when it began and states its version URI.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -12,7 +12,7 @@ Tellaria profile of LA_SpatialUnit. Spatial units are held by the Cadastre, zone
 Profile of `ogc.ladm.swg.spatial-unit.spatial-unit` for Tellaria, the fictional jurisdiction of the worked example.
 
 - Spatial units are held by the Cadastre, zones of public-law restrictions by the Municipality.
-- Every version records `beginLifespanVersion`.
+- Every version records `beginLifespanVersion` and states its version URI in `versionId`.
 - Code values may come from the generic LADM code lists or from the Tellaria extensions.
 
 ## Examples
@@ -24,6 +24,7 @@ Profile of `ogc.ladm.swg.spatial-unit.spatial-unit` for Tellaria, the fictional 
   "type": "Feature",
   "featureType": "LA_SpatialUnit",
   "id": "https://id.ashford.tellaria.example/zone/HZ-01",
+  "versionId": "https://id.ashford.tellaria.example/zone/HZ-01/v/1",
   "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
   "place": {
     "type": "Polygon",
@@ -72,11 +73,14 @@ Profile of `ogc.ladm.swg.spatial-unit.spatial-unit` for Tellaria, the fictional 
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/context.jsonld",
-  "@id": "https://id.ashford.tellaria.example/zone/HZ-01",
+  "@id": "https://id.ashford.tellaria.example/zone/HZ-01/v/1",
   "@type": [
     "Feature",
     "LA_SpatialUnit"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.ashford.tellaria.example/zone/HZ-01"
+  },
   "properties": {
     "LA_SpatialUnit.suID": {
       "namespace": "https://id.ashford.tellaria.example/zone/",
@@ -125,8 +129,9 @@ Profile of `ogc.ladm.swg.spatial-unit.spatial-unit` for Tellaria, the fictional 
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.ashford.tellaria.example/zone/HZ-01> a geojson:Feature,
+<https://id.ashford.tellaria.example/zone/HZ-01/v/1> a geojson:Feature,
         part1:LA_SpatialUnit ;
+    dct:isVersionOf <https://id.ashford.tellaria.example/zone/HZ-01> ;
     dct:spatial [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 500076 5799998 ) ( 500154 5799998 ) ( 500154 5800052 ) ( 500076 5800052 ) ( 500076 5799998 ) ) ) ] ;
     part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;
@@ -155,11 +160,16 @@ allOf:
       type: object
       required:
       - beginLifespanVersion
+    versionId:
+      type: string
+      pattern: ^(https://id\.cadastre\.tellaria\.example/spatialunit/|https://id\.ashford\.tellaria\.example/zone/)
+  required:
+  - versionId
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.profiles.tellaria.spatial-unit
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

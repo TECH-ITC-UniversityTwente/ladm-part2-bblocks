@@ -10,7 +10,8 @@ A person, organisation or BAUnit that plays a role in land administration (ISO 1
 ## Description
 
 References to other objects are URIs. A reference that serves as legal evidence may point to a specific
-version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
+version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version. Each
+version states its own version URI in `versionId`.
 Code values are concept URIs; labels are looked up from the code list.
 
 ### Semantic uplift
@@ -34,6 +35,7 @@ A natural person in the Registry. Her identity is held by the Base registers and
   "type": "Feature",
   "featureType": "LA_Party",
   "id": "https://id.registry.tellaria.example/party/P-01",
+  "versionId": "https://id.registry.tellaria.example/party/P-01/v/1",
   "geometry": null,
   "place": null,
   "time": null,
@@ -61,11 +63,14 @@ A natural person in the Registry. Her identity is held by the Base registers and
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/party/P-01",
+  "@id": "https://id.registry.tellaria.example/party/P-01/v/1",
   "@type": [
     "Feature",
     "LA_Party"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/party/P-01"
+  },
   "properties": {
     "LA_Party.pID": {
       "namespace": "https://id.registry.tellaria.example/party/",
@@ -87,12 +92,14 @@ A natural person in the Registry. Her identity is held by the Base registers and
 
 #### ttl
 ```ttl
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/party/P-01> a geojson:Feature,
+<https://id.registry.tellaria.example/party/P-01/v/1> a geojson:Feature,
         part1:LA_Party ;
+    dct:isVersionOf <https://id.registry.tellaria.example/party/P-01> ;
     part1:LA_Party.extPID [ part1:Oid.localId "7f3k9q" ;
             part1:Oid.namespace "https://id.persons.tellaria.example/" ] ;
     part1:LA_Party.name "Anna Berg" ;
@@ -113,6 +120,7 @@ A natural person in the Registry. Her identity is held by the Base registers and
   "type": "Feature",
   "featureType": "LA_Party",
   "id": "https://id.registry.tellaria.example/party/P-04",
+  "versionId": "https://id.registry.tellaria.example/party/P-04/v/1",
   "geometry": null,
   "place": null,
   "time": null,
@@ -137,11 +145,14 @@ A natural person in the Registry. Her identity is held by the Base registers and
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/party/P-04",
+  "@id": "https://id.registry.tellaria.example/party/P-04/v/1",
   "@type": [
     "Feature",
     "LA_Party"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/party/P-04"
+  },
   "properties": {
     "LA_Party.pID": {
       "namespace": "https://id.registry.tellaria.example/party/",
@@ -160,12 +171,14 @@ A natural person in the Registry. Her identity is held by the Base registers and
 
 #### ttl
 ```ttl
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/party/P-04> a geojson:Feature,
+<https://id.registry.tellaria.example/party/P-04/v/1> a geojson:Feature,
         part1:LA_Party ;
+    dct:isVersionOf <https://id.registry.tellaria.example/party/P-04> ;
     part1:LA_Party.name "Northbank Ltd" ;
     part1:LA_Party.pID [ part1:Oid.localId "P-04" ;
             part1:Oid.namespace "https://id.registry.tellaria.example/party/" ] ;
@@ -186,6 +199,7 @@ The right of way R-0006 benefits whoever owns B-105. The party has type baunit a
   "type": "Feature",
   "featureType": "LA_Party",
   "id": "https://id.registry.tellaria.example/party/P-15",
+  "versionId": "https://id.registry.tellaria.example/party/P-15/v/1",
   "geometry": null,
   "place": null,
   "time": null,
@@ -210,11 +224,14 @@ The right of way R-0006 benefits whoever owns B-105. The party has type baunit a
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/party/P-15",
+  "@id": "https://id.registry.tellaria.example/party/P-15/v/1",
   "@type": [
     "Feature",
     "LA_Party"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/party/P-15"
+  },
   "properties": {
     "LA_Party.pID": {
       "namespace": "https://id.registry.tellaria.example/party/",
@@ -233,12 +250,14 @@ The right of way R-0006 benefits whoever owns B-105. The party has type baunit a
 
 #### ttl
 ```ttl
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/party/P-15> a geojson:Feature,
+<https://id.registry.tellaria.example/party/P-15/v/1> a geojson:Feature,
         part1:LA_Party ;
+    dct:isVersionOf <https://id.registry.tellaria.example/party/P-15> ;
     part1:LA_Party.name "Owner of B-105" ;
     part1:LA_Party.pID [ part1:Oid.localId "P-15" ;
             part1:Oid.namespace "https://id.registry.tellaria.example/party/" ] ;
@@ -267,6 +286,13 @@ allOf:
       type: string
       format: uri
       description: URI of this object, minted by its steward.
+    versionId:
+      type: string
+      format: uri
+      pattern: /v/[0-9]+$
+      description: 'Implementation extension, not in ISO 19152-1: the version URI
+        of this version ({id}/v/{n}). Versioned objects only. In RDF it identifies
+        the version, which is linked to the object by dct:isVersionOf.'
     featureType:
       enum:
       - LA_Party
@@ -357,11 +383,12 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   schema: https://schema.org/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.party.party
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

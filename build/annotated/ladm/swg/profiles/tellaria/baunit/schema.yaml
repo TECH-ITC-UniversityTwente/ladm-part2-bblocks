@@ -16,8 +16,13 @@ allOf:
           minItems: 1
           items:
             pattern: /v/[0-9]+$
+    versionId:
+      type: string
+      pattern: ^(https://id\.registry\.tellaria\.example/baunit/|https://id\.ashford\.tellaria\.example/baunit/)
+  required:
+  - versionId
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.profiles.tellaria.baunit
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'

@@ -3,58 +3,133 @@
   "features": [
     {
       "type": "Feature",
-      "featureType": "LA_AdministrativeSource",
-      "id": "https://id.registry.tellaria.example/source/M-2027-0305",
+      "featureType": "LA_SpatialSource",
+      "id": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012",
       "geometry": null,
       "place": null,
       "time": null,
       "properties": {
         "sID": {
-          "namespace": "https://id.registry.tellaria.example/source/",
-          "localId": "M-2027-0305"
+          "namespace": "https://id.cadastre.tellaria.example/spatialsource/",
+          "localId": "S-2027-0012"
         },
-        "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#mortgage",
+        "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile",
         "availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
-        "acceptance": "2027-09-01T09:00:00Z",
-        "recordation": "2027-09-01T09:00:00Z",
-        "maintype": "documentDigital",
-        "conveyancer": [
-          "https://id.registry.tellaria.example/party/P-12"
-        ]
+        "acceptance": "2027-12-06T09:00:00Z",
+        "recordation": "2027-12-06T09:00:00Z",
+        "submission": "2027-11-22T09:00:00Z"
       }
     },
     {
       "type": "Feature",
-      "featureType": "LA_Mortgage",
-      "id": "https://id.registry.tellaria.example/rrr/R-0003",
+      "featureType": "LA_LegalSpaceParcel",
+      "id": "https://id.cadastre.tellaria.example/spatialunit/A-109",
+      "versionId": "https://id.cadastre.tellaria.example/spatialunit/A-109/v/1",
+      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
+      "place": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              500130,
+              5800030
+            ],
+            [
+              500148,
+              5800030
+            ],
+            [
+              500148,
+              5800046
+            ],
+            [
+              500130,
+              5800046
+            ],
+            [
+              500130,
+              5800030
+            ]
+          ]
+        ]
+      },
       "geometry": null,
-      "place": null,
       "time": null,
       "properties": {
-        "rID": {
-          "namespace": "https://id.registry.tellaria.example/rrr/",
-          "localId": "R-0003"
+        "suID": {
+          "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
+          "localId": "A-109"
         },
-        "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#mortgage",
-        "amount": {
-          "value": 240000,
-          "currency": "EUR"
+        "label": "A-109",
+        "type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
+        ],
+        "area": [
+          {
+            "areaSize": 288,
+            "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
+          }
+        ],
+        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "beginLifespanVersion": "1998-05-14T09:00:00Z",
+        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
+        "endLifespanVersion": "2027-12-06T09:00:00Z",
+        "endEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012"
+      }
+    },
+    {
+      "type": "Feature",
+      "featureType": "LA_LegalSpaceParcel",
+      "id": "https://id.cadastre.tellaria.example/spatialunit/A-109",
+      "versionId": "https://id.cadastre.tellaria.example/spatialunit/A-109/v/2",
+      "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
+      "place": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              500130,
+              5800030
+            ],
+            [
+              500148,
+              5800030
+            ],
+            [
+              500148,
+              5800047.5
+            ],
+            [
+              500130,
+              5800047.5
+            ],
+            [
+              500130,
+              5800030
+            ]
+          ]
+        ]
+      },
+      "geometry": null,
+      "time": null,
+      "properties": {
+        "suID": {
+          "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
+          "localId": "A-109"
         },
-        "interestRate": 2.9,
-        "ranking": 1,
-        "mortgageType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_MortgageType#levelPayment",
-        "right": [
-          "https://id.registry.tellaria.example/rrr/R-0002"
+        "label": "A-109",
+        "type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
         ],
-        "party": "https://id.registry.tellaria.example/party/P-04",
-        "unit": "https://id.registry.tellaria.example/baunit/B-102",
-        "source": [
-          "https://id.registry.tellaria.example/source/M-2018-0234"
+        "area": [
+          {
+            "areaSize": 315,
+            "type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
+          }
         ],
-        "beginLifespanVersion": "2018-06-12T09:30:00Z",
-        "beginEvent": "https://id.registry.tellaria.example/source/M-2018-0234",
-        "endLifespanVersion": "2027-09-01T09:00:00Z",
-        "endEvent": "https://id.registry.tellaria.example/source/M-2027-0305"
+        "dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "beginLifespanVersion": "2027-12-06T09:00:00Z",
+        "beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012"
       }
     }
   ]

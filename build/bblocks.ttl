@@ -32,7 +32,7 @@
             dct:identifier "markdown" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/exchange/change-event/index.md> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://github.com/cloudevents/spec> ;
     skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
     skos:prefLabel "LADM change event" ;
@@ -57,149 +57,48 @@
     dct:format "text/turtle" ;
     prov:wasAttributedTo _:cb33436c83f8e8686a9c6a6fcee091d3bde37ab072bf9dcd1e6493c45d85b71429c ;
     prov:wasGeneratedBy [ a prov:Activity ;
-            prov:endedAtTime "2027-01-02T08:07:27.973607"^^xsd:dateTime ;
-            prov:startedAtTime "2027-01-02T08:07:27.648457"^^xsd:dateTime ;
+            prov:endedAtTime "2027-01-02T14:29:05.427328"^^xsd:dateTime ;
+            prov:startedAtTime "2027-01-02T14:29:05.114138"^^xsd:dateTime ;
             prov:used [ a prov:Entity ;
                     dct:format "application/json" ;
-                    dct:hasVersion "git:d58ef8d8c603282aae8e8ed5860e46c8937e7d2a" ;
+                    dct:hasVersion "git:33a87a3c991961cc055b7c123a3cfec20db34440" ;
                     rdfs:seeAlso <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json> ],
                 [ a prov:Entity ;
                     dct:format "application/yaml" ;
                     rdfs:seeAlso <file:///src/ogc/bblocks/register-context.yaml> ] ;
             prov:wasAssociatedWith _:cb33436c83f8e8686a9c6a6fcee091d3bde37ab072bf9dcd1e6493c45d85b71429c ] .
 
-<bblocks://ogc.ladm.swg.profiles.tellaria.administrative-source> a skos:Concept,
+<bblocks://ogc.ladm.swg.profiles.tellaria.dataset> a skos:Concept,
         dcat:Dataset,
         bblocks:BBlock,
         bblocks:Schema ;
-    rdfs:label "Tellaria LA_AdministrativeSource" ;
-    dct:abstract "Tellaria profile of LA_AdministrativeSource. Deeds are held by the Registry; permits and decisions by the Municipality."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.administrative-source> ],
-        [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/administrative-source/index.md> ],
-        [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/administrative-source/index.json> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_AdministrativeSource" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/context.jsonld> ;
-            prof:hasRole role:mapping ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.administrative-source> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.administrative-source>,
-        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.baunit> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria LA_BAUnit" ;
-    dct:abstract "Tellaria profile of LA_BAUnit. BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence. Every version records when it began."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    rdfs:label "Tellaria dataset" ;
+    dct:abstract "Everything one Tellaria agency publishes, with all versions. Adds the rule that every current BAUnit has at least one current RRR, which only a complete dataset can satisfy."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
     dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
     dct:description [ dct:format "application/json" ;
             dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/baunit/index.json> ],
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/dataset/index.json> ],
         [ dct:format "text/html" ;
             dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.baunit> ],
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.dataset> ],
         [ dct:format "text/markdown" ;
             dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/baunit/index.md> ] ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/dataset/index.md> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
     skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_BAUnit" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/context.jsonld> ;
-            prof:hasRole role:mapping ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.baunit> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.baunit>,
-        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.feature-collection> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria feature collection" ;
-    dct:abstract "A collection of Tellaria objects: what one agency publishes, or the change set it sends after an event. Includes the rule that current ownership shares of a BAUnit add up to 1."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/feature-collection/index.json> ],
-        [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.feature-collection> ],
-        [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/feature-collection/index.md> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria feature collection" ;
+    skos:prefLabel "Tellaria dataset" ;
     skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
     dcat:keyword "collection",
         "ladm",
         "tellaria" ;
     prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.profiles.tellaria.dataset> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/dataset/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
             dct:format "text/turtle" ;
             rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
             prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
@@ -221,21 +120,21 @@
             prof:hasRole role:validation ],
         [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
             dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/schema.json> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/dataset/schema.json> ;
             prof:hasRole role:schema ],
         [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
             dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/schema.yaml> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/dataset/schema.yaml> ;
             prof:hasRole role:schema ],
         [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
             dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/context.jsonld> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/dataset/context.jsonld> ;
             prof:hasRole role:mapping ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.exchange.feature-collection> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.exchange.feature-collection>,
-        <bblocks://ogc.ladm.swg.profiles.tellaria.administrative-source>,
+    prof:isProfileOf <bblocks://ogc.ladm.swg.profiles.tellaria.feature-collection> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.profiles.tellaria.administrative-source>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.baunit>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.codelists>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.feature-collection>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.group-party>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-building-unit>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-parcel>,
@@ -246,556 +145,6 @@
         <bblocks://ogc.ladm.swg.profiles.tellaria.right>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.spatial-source>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.spatial-unit> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.group-party> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria LA_GroupParty" ;
-    dct:abstract "Tellaria profile of LA_GroupParty. Group parties are held by the Registry. Every version records when it began."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.group-party> ],
-        [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/group-party/index.md> ],
-        [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/group-party/index.json> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_GroupParty" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/context.jsonld> ;
-            prof:hasRole role:mapping ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.party.group-party> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.party.group-party>,
-        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-building-unit> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria LA_LegalSpaceBuildingUnit" ;
-    dct:abstract "Tellaria profile of LA_LegalSpaceBuildingUnit. Apartments are held by the Cadastre. Every version records when it began."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/legal-space-building-unit/index.json> ],
-        [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.legal-space-building-unit> ],
-        [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/legal-space-building-unit/index.md> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_LegalSpaceBuildingUnit" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part2> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/context.jsonld> ;
-            prof:hasRole role:mapping ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.profiles.tellaria.codelists>,
-        <bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-parcel> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria LA_LegalSpaceParcel" ;
-    dct:abstract "Tellaria profile of LA_LegalSpaceParcel. Parcels are held by the Cadastre. Every version records when it began."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/legal-space-parcel/index.md> ],
-        [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/legal-space-parcel/index.json> ],
-        [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.legal-space-parcel> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_LegalSpaceParcel" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part2> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/context.jsonld> ;
-            prof:hasRole role:mapping ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.profiles.tellaria.codelists>,
-        <bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.mortgage> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria LA_Mortgage" ;
-    dct:abstract "Tellaria profile of LA_Mortgage. Mortgages are held by the Registry; amounts are in euro. Every version records when it began."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/mortgage/index.md> ],
-        [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/mortgage/index.json> ],
-        [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.mortgage> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_Mortgage" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part2> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/mortgage/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/mortgage/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/mortgage/context.jsonld> ;
-            prof:hasRole role:mapping ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.mortgage> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.mortgage>,
-        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.party> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria LA_Party" ;
-    dct:abstract "Tellaria profile of LA_Party. Parties are held by the Registry. External identifiers must be pseudonymous identifiers of the Base registers; national identification numbers are not allowed. Every version records when it began."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.party> ],
-        [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/party/index.md> ],
-        [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/party/index.json> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_Party" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/context.jsonld> ;
-            prof:hasRole role:mapping ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.party.party> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.party.party>,
-        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.responsibility> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria LA_Responsibility" ;
-    dct:abstract "Tellaria profile of LA_Responsibility. Responsibilities are held by the Registry. Every version records when it began."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/responsibility/index.json> ],
-        [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.responsibility> ],
-        [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/responsibility/index.md> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_Responsibility" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/context.jsonld> ;
-            prof:hasRole role:mapping ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.responsibility> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.responsibility>,
-        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.restriction> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria LA_Restriction" ;
-    dct:abstract "Tellaria profile of LA_Restriction. Private-law restrictions are held by the Registry, public-law restrictions by the Municipality. Every version records when it began."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/restriction/index.json> ],
-        [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.restriction> ],
-        [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/restriction/index.md> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_Restriction" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/context.jsonld> ;
-            prof:hasRole role:mapping ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.restriction> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.restriction>,
-        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.right> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria LA_Right" ;
-    dct:abstract "Tellaria profile of LA_Right. Rights are held by the Registry. Every version records when it began."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/right/index.json> ],
-        [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.right> ],
-        [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/right/index.md> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_Right" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/context.jsonld> ;
-            prof:hasRole role:mapping ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.right> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.right>,
-        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.spatial-source> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria LA_SpatialSource" ;
-    dct:abstract "Tellaria profile of LA_SpatialSource. Spatial sources are held by the Cadastre."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/spatial-source/index.json> ],
-        [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.spatial-source> ],
-        [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/spatial-source/index.md> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_SpatialSource" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part2> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/context.jsonld> ;
-            prof:hasRole role:mapping ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.survey.spatial-source> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.profiles.tellaria.codelists>,
-        <bblocks://ogc.ladm.swg.survey.spatial-source> ;
-    bblocks:status <http://www.opengis.net/def/status/under-development> ;
-    bblocks:validationPassed true .
-
-<bblocks://ogc.ladm.swg.profiles.tellaria.spatial-unit> a skos:Concept,
-        dcat:Dataset,
-        bblocks:BBlock,
-        bblocks:Schema ;
-    rdfs:label "Tellaria LA_SpatialUnit" ;
-    dct:abstract "Tellaria profile of LA_SpatialUnit. Spatial units are held by the Cadastre, zones of public-law restrictions by the Municipality. Every version records when it began."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
-    dct:description [ dct:format "application/json" ;
-            dct:identifier "json-full" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/spatial-unit/index.json> ],
-        [ dct:format "text/html" ;
-            dct:identifier "bblocks-viewer" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.spatial-unit> ],
-        [ dct:format "text/markdown" ;
-            dct:identifier "markdown" ;
-            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/spatial-unit/index.md> ] ;
-    dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
-    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
-    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    skos:prefLabel "Tellaria LA_SpatialUnit" ;
-    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
-    dcat:keyword "ladm",
-        "profile",
-        "tellaria" ;
-    prof:hasResource [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
-            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo shacl: ;
-            dct:format "text/turtle" ;
-            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
-            prof:hasRole role:validation ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/schema.json> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
-            dct:format "application/yaml" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/schema.yaml> ;
-            prof:hasRole role:schema ],
-        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
-            dct:format "application/ld+json" ;
-            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/context.jsonld> ;
-            prof:hasRole role:mapping ] ;
-    prof:isProfileOf <bblocks://ogc.ladm.swg.spatial-unit.spatial-unit> ;
-    bblocks:dependsOn <bblocks://ogc.ladm.swg.profiles.tellaria.codelists>,
-        <bblocks://ogc.ladm.swg.spatial-unit.spatial-unit> ;
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
 
@@ -818,7 +167,7 @@
             dct:identifier "markdown" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/core/source/index.md> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1> ;
@@ -873,7 +222,7 @@
             dct:identifier "json-full" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/exchange/feature-collection/index.json> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1>,
@@ -928,6 +277,662 @@
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
 
+<bblocks://ogc.ladm.swg.profiles.tellaria.administrative-source> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_AdministrativeSource" ;
+    dct:abstract "Tellaria profile of LA_AdministrativeSource. Deeds are held by the Registry; permits and decisions by the Municipality."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.administrative-source> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/administrative-source/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/administrative-source/index.json> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_AdministrativeSource" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/administrative-source/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.administrative-source> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.administrative-source>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.profiles.tellaria.baunit> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_BAUnit" ;
+    dct:abstract "Tellaria profile of LA_BAUnit. BAUnits are held by the Registry, or by the Municipality for public-law zones. A BAUnit refers to a specific version of each of its spatial units, because the reference is legal evidence; when one of them gets a new version, the Registry records a new version of the BAUnit. Every version records when it began and states its version URI."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/baunit/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.baunit> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/baunit/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_BAUnit" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/baunit/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.baunit> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.baunit>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.profiles.tellaria.group-party> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_GroupParty" ;
+    dct:abstract "Tellaria profile of LA_GroupParty. Group parties are held by the Registry. Every version records when it began and states its version URI."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.group-party> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/group-party/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/group-party/index.json> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_GroupParty" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/group-party/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.party.group-party> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.party.group-party>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-building-unit> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_LegalSpaceBuildingUnit" ;
+    dct:abstract "Tellaria profile of LA_LegalSpaceBuildingUnit. Apartments are held by the Cadastre. Every version records when it began and states its version URI."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/legal-space-building-unit/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.legal-space-building-unit> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/legal-space-building-unit/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_LegalSpaceBuildingUnit" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part2> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.profiles.tellaria.codelists>,
+        <bblocks://ogc.ladm.swg.spatial-unit.legal-space-building-unit> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-parcel> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_LegalSpaceParcel" ;
+    dct:abstract "Tellaria profile of LA_LegalSpaceParcel. Parcels are held by the Cadastre. Every version records when it began and states its version URI."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/legal-space-parcel/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/legal-space-parcel/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.legal-space-parcel> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_LegalSpaceParcel" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part2> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-parcel/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.profiles.tellaria.codelists>,
+        <bblocks://ogc.ladm.swg.spatial-unit.legal-space-parcel> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.profiles.tellaria.mortgage> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_Mortgage" ;
+    dct:abstract "Tellaria profile of LA_Mortgage. Mortgages are held by the Registry; amounts are in euro. Every version records when it began and states its version URI."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/mortgage/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/mortgage/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.mortgage> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_Mortgage" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part2> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/mortgage/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/mortgage/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/mortgage/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.mortgage> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.mortgage>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.profiles.tellaria.party> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_Party" ;
+    dct:abstract "Tellaria profile of LA_Party. Parties are held by the Registry. External identifiers must be pseudonymous identifiers of the Base registers; national identification numbers are not allowed. Every version records when it began and states its version URI."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.party> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/party/index.md> ],
+        [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/party/index.json> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_Party" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/party/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.party.party> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.party.party>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.profiles.tellaria.responsibility> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_Responsibility" ;
+    dct:abstract "Tellaria profile of LA_Responsibility. Responsibilities are held by the Registry. Every version records when it began and states its version URI."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/responsibility/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.responsibility> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/responsibility/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_Responsibility" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.responsibility> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.responsibility>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.profiles.tellaria.restriction> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_Restriction" ;
+    dct:abstract "Tellaria profile of LA_Restriction. Private-law restrictions are held by the Registry, public-law restrictions by the Municipality. Every version records when it began and states its version URI."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/restriction/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.restriction> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/restriction/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_Restriction" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/restriction/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.restriction> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.restriction>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.profiles.tellaria.right> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_Right" ;
+    dct:abstract "Tellaria profile of LA_Right. Rights are held by the Registry. Every version records when it began and states its version URI."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/right/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.right> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/right/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_Right" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/right/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.administrative.right> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.administrative.right>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.profiles.tellaria.spatial-source> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_SpatialSource" ;
+    dct:abstract "Tellaria profile of LA_SpatialSource. Spatial sources are held by the Cadastre."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/spatial-source/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.spatial-source> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/spatial-source/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_SpatialSource" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part2> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-source/context.jsonld> ;
+            prof:hasRole role:mapping ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.survey.spatial-source> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.profiles.tellaria.codelists>,
+        <bblocks://ogc.ladm.swg.survey.spatial-source> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
+<bblocks://ogc.ladm.swg.profiles.tellaria.spatial-unit> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria LA_SpatialUnit" ;
+    dct:abstract "Tellaria profile of LA_SpatialUnit. Spatial units are held by the Cadastre, zones of public-law restrictions by the Municipality. Every version records when it began and states its version URI."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/spatial-unit/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.spatial-unit> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/spatial-unit/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria LA_SpatialUnit" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "ladm",
+        "profile",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/spatial-unit/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.spatial-unit.spatial-unit> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.profiles.tellaria.codelists>,
+        <bblocks://ogc.ladm.swg.spatial-unit.spatial-unit> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
 <bblocks://ogc.ladm.swg.administrative.administrative-source> a skos:Concept,
         dcat:Dataset,
         bblocks:BBlock,
@@ -945,7 +950,7 @@
             dct:identifier "json-full" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/administrative-source/index.json> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1> ;
@@ -1000,7 +1005,7 @@
             dct:identifier "markdown" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/baunit/index.md> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1> ;
@@ -1056,7 +1061,7 @@
             dct:identifier "markdown" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/mortgage/index.md> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1>,
@@ -1118,7 +1123,7 @@
             dct:identifier "json-full" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/responsibility/index.json> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1> ;
@@ -1172,7 +1177,7 @@
             dct:identifier "json-full" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/right/index.json> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1> ;
@@ -1226,7 +1231,7 @@
             dct:identifier "json-full" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/administrative/rrr/index.json> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1> ;
@@ -1282,7 +1287,7 @@
             dct:identifier "json-full" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/party/group-party/index.json> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1> ;
@@ -1337,7 +1342,7 @@
             dct:identifier "markdown" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/spatial-unit/legal-space-building-unit/index.md> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1>,
@@ -1400,7 +1405,7 @@
             dct:identifier "bblocks-viewer" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.spatial-unit.legal-space-parcel> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1>,
@@ -1463,7 +1468,7 @@
             dct:identifier "markdown" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/survey/spatial-source/index.md> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1>,
@@ -1562,7 +1567,7 @@
             dct:identifier "markdown" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/administrative/restriction/index.md> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1> ;
@@ -1616,7 +1621,7 @@
             dct:identifier "json-full" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/core/versioned-object/index.json> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1> ;
@@ -1665,7 +1670,7 @@
             dct:identifier "bblocks-viewer" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.party.party> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1> ;
@@ -1704,6 +1709,81 @@
     bblocks:status <http://www.opengis.net/def/status/under-development> ;
     bblocks:validationPassed true .
 
+<bblocks://ogc.ladm.swg.profiles.tellaria.feature-collection> a skos:Concept,
+        dcat:Dataset,
+        bblocks:BBlock,
+        bblocks:Schema ;
+    rdfs:label "Tellaria feature collection" ;
+    dct:abstract "A collection of Tellaria objects, such as the change set an agency sends after an event. Includes the rule that current ownership shares of a BAUnit add up to 1."^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
+    dct:created "2026-12-31T00:00:00+00:00"^^xsd:dateTime ;
+    dct:description [ dct:format "application/json" ;
+            dct:identifier "json-full" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/json-full/ladm/swg/profiles/tellaria/feature-collection/index.json> ],
+        [ dct:format "text/html" ;
+            dct:identifier "bblocks-viewer" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/bblock/ogc.ladm.swg.profiles.tellaria.feature-collection> ],
+        [ dct:format "text/markdown" ;
+            dct:identifier "markdown" ;
+            rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/profiles/tellaria/feature-collection/index.md> ] ;
+    dct:hasVersion "0.1" ;
+    dct:modified "2027-01-02"^^xsd:date ;
+    dct:source <https://claude.ai/artifact/YFHrcWtScrNWtWETrVvL6E> ;
+    skos:inScheme <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    skos:prefLabel "Tellaria feature collection" ;
+    skos:topConceptOf <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/> ;
+    dcat:keyword "collection",
+        "ladm",
+        "tellaria" ;
+    prof:hasResource [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.geo.features.feature> ;
+            prof:hasArtifact <https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.profiles.tellaria.feature-collection> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/feature-collection/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part2> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part2/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo shacl: ;
+            dct:format "text/turtle" ;
+            rdfs:seeAlso <bblocks://ogc.ladm.swg.vocabulary.part1> ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/vocabulary/part1/shapes.shacl> ;
+            prof:hasRole role:validation ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/schema.json> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://json-schema.org/draft/2020-12/schema> ;
+            dct:format "application/yaml" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/schema.yaml> ;
+            prof:hasRole role:schema ],
+        [ dct:conformsTo <https://www.w3.org/TR/json-ld11/> ;
+            dct:format "application/ld+json" ;
+            prof:hasArtifact <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/context.jsonld> ;
+            prof:hasRole role:mapping ] ;
+    prof:isProfileOf <bblocks://ogc.ladm.swg.exchange.feature-collection> ;
+    bblocks:dependsOn <bblocks://ogc.ladm.swg.exchange.feature-collection>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.administrative-source>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.baunit>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.codelists>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.group-party>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-building-unit>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-parcel>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.mortgage>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.party>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.responsibility>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.restriction>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.right>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.spatial-source>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.spatial-unit> ;
+    bblocks:status <http://www.opengis.net/def/status/under-development> ;
+    bblocks:validationPassed true .
+
 <bblocks://ogc.ladm.swg.spatial-unit.spatial-unit> a skos:Concept,
         dcat:Dataset,
         bblocks:BBlock,
@@ -1721,7 +1801,7 @@
             dct:identifier "markdown" ;
             rdfs:isDefinedBy <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/generateddocs/markdown/ladm/swg/spatial-unit/spatial-unit/index.md> ] ;
     dct:hasVersion "0.1" ;
-    dct:modified "2027-01-01"^^xsd:date ;
+    dct:modified "2027-01-02"^^xsd:date ;
     dct:source <https://www.iso.org/standard/81263.html>,
         <https://www.iso.org/standard/81264.html> ;
     linkrel:describedby <bblocks://ogc.ladm.swg.vocabulary.part1> ;
@@ -1932,7 +2012,7 @@ plus a profile for a fictional multi-agency jurisdiction (Tellaria) used as a sh
 The blocks define how land registration data is exchanged between and within organisations, not how systems store it.
 The examples are informative, not normative. Work in progress.
 """^^<https://www.w3.org/ns/iana/media-types/text/markdown> ;
-    dct:modified "2027-01-02T08:07:08.529395"^^xsd:dateTime ;
+    dct:modified "2027-01-02T14:28:39.556166"^^xsd:dateTime ;
     owl:imports <https://opengeospatial.github.io/bblocks/register.json> ;
     skos:hasTopConcept <bblocks://ogc.ladm.swg.administrative.administrative-source>,
         <bblocks://ogc.ladm.swg.administrative.baunit>,
@@ -1951,6 +2031,7 @@ The examples are informative, not normative. Work in progress.
         <bblocks://ogc.ladm.swg.profiles.tellaria.administrative-source>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.baunit>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.codelists>,
+        <bblocks://ogc.ladm.swg.profiles.tellaria.dataset>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.feature-collection>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.group-party>,
         <bblocks://ogc.ladm.swg.profiles.tellaria.legal-space-building-unit>,

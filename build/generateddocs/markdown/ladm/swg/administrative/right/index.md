@@ -10,7 +10,8 @@ A right (ISO 19152-1 LA_Right), such as ownership, with its LA_RightType.
 ## Description
 
 References to other objects are URIs. A reference that serves as legal evidence may point to a specific
-version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
+version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version. Each
+version states its own version URI in `versionId`.
 Code values are concept URIs; labels are looked up from the code list.
 
 ### Semantic uplift
@@ -33,6 +34,7 @@ same step; it is published with the block. Area and volume values use `areaType`
   "type": "Feature",
   "featureType": "LA_Right",
   "id": "https://id.registry.tellaria.example/rrr/R-0002",
+  "versionId": "https://id.registry.tellaria.example/rrr/R-0002/v/1",
   "geometry": null,
   "place": null,
   "time": null,
@@ -63,11 +65,14 @@ same step; it is published with the block. Area and volume values use `areaType`
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/rrr/R-0002",
+  "@id": "https://id.registry.tellaria.example/rrr/R-0002/v/1",
   "@type": [
     "Feature",
     "LA_Right"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/rrr/R-0002"
+  },
   "properties": {
     "LA_RRR.rID": {
       "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -92,12 +97,14 @@ same step; it is published with the block. Area and volume values use `areaType`
 
 #### ttl
 ```ttl
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/rrr/R-0002> a geojson:Feature,
+<https://id.registry.tellaria.example/rrr/R-0002/v/1> a geojson:Feature,
         part1:LA_Right ;
+    dct:isVersionOf <https://id.registry.tellaria.example/rrr/R-0002> ;
     part1:LA_RRR.party <https://id.registry.tellaria.example/party/G-01> ;
     part1:LA_RRR.rID [ part1:Oid.localId "R-0002" ;
             part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
@@ -122,6 +129,7 @@ A Tellaria right type, narrower than the generic value ownership.
   "type": "Feature",
   "featureType": "LA_Right",
   "id": "https://id.registry.tellaria.example/rrr/R-0008",
+  "versionId": "https://id.registry.tellaria.example/rrr/R-0008/v/1",
   "geometry": null,
   "place": null,
   "time": null,
@@ -152,11 +160,14 @@ A Tellaria right type, narrower than the generic value ownership.
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/right/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/rrr/R-0008",
+  "@id": "https://id.registry.tellaria.example/rrr/R-0008/v/1",
   "@type": [
     "Feature",
     "LA_Right"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/rrr/R-0008"
+  },
   "properties": {
     "LA_RRR.rID": {
       "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -181,12 +192,14 @@ A Tellaria right type, narrower than the generic value ownership.
 
 #### ttl
 ```ttl
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/rrr/R-0008> a geojson:Feature,
+<https://id.registry.tellaria.example/rrr/R-0008/v/1> a geojson:Feature,
         part1:LA_Right ;
+    dct:isVersionOf <https://id.registry.tellaria.example/rrr/R-0008> ;
     part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-09> ;
     part1:LA_RRR.rID [ part1:Oid.localId "R-0008" ;
             part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
@@ -230,11 +243,12 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   schema: https://schema.org/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.right
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

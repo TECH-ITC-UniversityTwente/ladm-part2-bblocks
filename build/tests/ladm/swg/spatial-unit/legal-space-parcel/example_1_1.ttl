@@ -5,8 +5,9 @@
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.cadastre.tellaria.example/spatialunit/A-102> a geojson:Feature,
+<https://id.cadastre.tellaria.example/spatialunit/A-102/v/1> a geojson:Feature,
         part2:LA_LegalSpaceParcel ;
+    dct:isVersionOf <https://id.cadastre.tellaria.example/spatialunit/A-102> ;
     dct:spatial [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 500018 5800000 ) ( 500038 5800000 ) ( 500038 5800024 ) ( 500018 5800024 ) ( 500018 5800000 ) ) ) ] ;
     part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 480 ;

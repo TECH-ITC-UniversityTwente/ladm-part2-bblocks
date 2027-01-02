@@ -1,0 +1,19 @@
+{
+  "specversion": "1.0",
+  "id": "cadastre-E6",
+  "source": "https://id.cadastre.tellaria.example/",
+  "type": "org.ogc.ladm.swg.change",
+  "time": "2027-12-06T09:00:00Z",
+  "subject": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012",
+  "datacontenttype": "application/geo+json",
+  "data": {
+    "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E6/cadastre.json",
+    "created": [
+      "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012",
+      "https://id.cadastre.tellaria.example/spatialunit/A-109/v/2"
+    ],
+    "ended": [
+      "https://id.cadastre.tellaria.example/spatialunit/A-109/v/1"
+    ]
+  }
+}

@@ -108,7 +108,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.profiles.tellaria.administrative-source
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

@@ -31,11 +31,11 @@ read the new versions from the steward.
     "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E1/registry.json",
     "created": [
       "https://id.registry.tellaria.example/source/D-2027-0101",
-      "https://id.registry.tellaria.example/party/P-14",
-      "https://id.registry.tellaria.example/rrr/R-0012"
+      "https://id.registry.tellaria.example/party/P-14/v/1",
+      "https://id.registry.tellaria.example/rrr/R-0012/v/1"
     ],
     "ended": [
-      "https://id.registry.tellaria.example/rrr/R-0001"
+      "https://id.registry.tellaria.example/rrr/R-0001/v/1"
     ]
   }
 }
@@ -58,7 +58,7 @@ read the new versions from the steward.
     "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E2/registry.json",
     "created": [
       "https://id.registry.tellaria.example/source/M-2027-0102",
-      "https://id.registry.tellaria.example/rrr/R-0013"
+      "https://id.registry.tellaria.example/rrr/R-0013/v/1"
     ],
     "ended": []
   }
@@ -105,11 +105,11 @@ read the new versions from the steward.
     "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/cadastre.json",
     "created": [
       "https://id.cadastre.tellaria.example/spatialsource/S-2027-0007",
-      "https://id.cadastre.tellaria.example/spatialunit/A-107",
-      "https://id.cadastre.tellaria.example/spatialunit/A-108"
+      "https://id.cadastre.tellaria.example/spatialunit/A-107/v/1",
+      "https://id.cadastre.tellaria.example/spatialunit/A-108/v/1"
     ],
     "ended": [
-      "https://id.cadastre.tellaria.example/spatialunit/A-104"
+      "https://id.cadastre.tellaria.example/spatialunit/A-104/v/1"
     ]
   }
 }
@@ -132,16 +132,16 @@ read the new versions from the steward.
     "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E3/registry.json",
     "created": [
       "https://id.registry.tellaria.example/source/D-2027-0240",
-      "https://id.registry.tellaria.example/baunit/B-107",
-      "https://id.registry.tellaria.example/baunit/B-108",
-      "https://id.registry.tellaria.example/rrr/R-0014",
-      "https://id.registry.tellaria.example/rrr/R-0015",
-      "https://id.registry.tellaria.example/rrr/R-0016"
+      "https://id.registry.tellaria.example/baunit/B-107/v/1",
+      "https://id.registry.tellaria.example/baunit/B-108/v/1",
+      "https://id.registry.tellaria.example/rrr/R-0014/v/1",
+      "https://id.registry.tellaria.example/rrr/R-0015/v/1",
+      "https://id.registry.tellaria.example/rrr/R-0016/v/1"
     ],
     "ended": [
-      "https://id.registry.tellaria.example/baunit/B-104",
-      "https://id.registry.tellaria.example/rrr/R-0005",
-      "https://id.registry.tellaria.example/rrr/R-0006"
+      "https://id.registry.tellaria.example/baunit/B-104/v/1",
+      "https://id.registry.tellaria.example/rrr/R-0005/v/1",
+      "https://id.registry.tellaria.example/rrr/R-0006/v/1"
     ]
   }
 }
@@ -166,7 +166,7 @@ read the new versions from the steward.
       "https://id.registry.tellaria.example/source/M-2027-0305"
     ],
     "ended": [
-      "https://id.registry.tellaria.example/rrr/R-0003"
+      "https://id.registry.tellaria.example/rrr/R-0003/v/1"
     ]
   }
 }
@@ -189,11 +189,62 @@ read the new versions from the steward.
     "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E5/municipality.json",
     "created": [
       "https://id.ashford.tellaria.example/decision/DEC-2027-11",
-      "https://id.ashford.tellaria.example/zone/HZ-01",
-      "https://id.ashford.tellaria.example/baunit/HZ-01",
-      "https://id.ashford.tellaria.example/restriction/HZ-01"
+      "https://id.ashford.tellaria.example/zone/HZ-01/v/1",
+      "https://id.ashford.tellaria.example/baunit/HZ-01/v/1",
+      "https://id.ashford.tellaria.example/restriction/HZ-01/v/1"
     ],
     "ended": []
+  }
+}
+
+```
+
+
+### cadastre-E6: Boundary correction of the garden of 7 Mill Lane
+#### json
+```json
+{
+  "specversion": "1.0",
+  "id": "cadastre-E6",
+  "source": "https://id.cadastre.tellaria.example/",
+  "type": "org.ogc.ladm.swg.change",
+  "time": "2027-12-06T09:00:00Z",
+  "subject": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012",
+  "datacontenttype": "application/geo+json",
+  "data": {
+    "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E6/cadastre.json",
+    "created": [
+      "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012",
+      "https://id.cadastre.tellaria.example/spatialunit/A-109/v/2"
+    ],
+    "ended": [
+      "https://id.cadastre.tellaria.example/spatialunit/A-109/v/1"
+    ]
+  }
+}
+
+```
+
+
+### registry-E6: Boundary correction of the garden of 7 Mill Lane
+#### json
+```json
+{
+  "specversion": "1.0",
+  "id": "registry-E6",
+  "source": "https://id.registry.tellaria.example/",
+  "type": "org.ogc.ladm.swg.change",
+  "time": "2027-12-08T09:00:00Z",
+  "subject": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012",
+  "datacontenttype": "application/geo+json",
+  "data": {
+    "changeSet": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/scenario/tellaria/events/E6/registry.json",
+    "created": [
+      "https://id.registry.tellaria.example/baunit/B-105/v/2"
+    ],
+    "ended": [
+      "https://id.registry.tellaria.example/baunit/B-105/v/1"
+    ]
   }
 }
 
@@ -249,16 +300,18 @@ properties:
         items:
           type: string
           format: uri
+        description: Version URIs of the versions started, and URIs of new sources.
       ended:
         type: array
         items:
           type: string
           format: uri
+        description: Version URIs of the versions ended.
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.exchange.change-event
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

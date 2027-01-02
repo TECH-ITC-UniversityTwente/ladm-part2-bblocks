@@ -1,136 +1,59 @@
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/rrr/R-0014> a geojson:Feature,
-        part1:LA_Right ;
-    prov:wasDerivedFrom <https://id.registry.tellaria.example/rrr/R-0005> ;
-    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-06> ;
-    part1:LA_RRR.rID [ part1:Oid.localId "R-0014" ;
-            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
-    part1:LA_RRR.share [ part1:Fraction.denominator 1 ;
-            part1:Fraction.numerator 1 ] ;
-    part1:LA_RRR.shareCheck true ;
-    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2027-0240> ;
-    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-107> ;
-    part1:LA_Right.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> ;
-    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2027-0240> ;
-    part1:VersionedObject.beginLifespanVersion "2027-07-01T09:00:00+00:00"^^xsd:dateTime .
+<https://id.ashford.tellaria.example/baunit/HZ-01/v/1> a geojson:Feature,
+        part1:LA_BAUnit ;
+    dct:isVersionOf <https://id.ashford.tellaria.example/baunit/HZ-01> ;
+    part1:LA_BAUnit.name "Mill Lane heritage zone" ;
+    part1:LA_BAUnit.su <https://id.ashford.tellaria.example/zone/HZ-01/v/1> ;
+    part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;
+    part1:LA_BAUnit.uID [ part1:Oid.localId "HZ-01" ;
+            part1:Oid.namespace "https://id.ashford.tellaria.example/baunit/" ] ;
+    part1:VersionedObject.beginEvent <https://id.ashford.tellaria.example/decision/DEC-2027-11> ;
+    part1:VersionedObject.beginLifespanVersion "2027-11-01T09:00:00+00:00"^^xsd:dateTime .
 
-<https://id.registry.tellaria.example/rrr/R-0015> a geojson:Feature,
-        part1:LA_Right ;
-    prov:wasDerivedFrom <https://id.registry.tellaria.example/rrr/R-0005> ;
-    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-06> ;
-    part1:LA_RRR.rID [ part1:Oid.localId "R-0015" ;
-            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
-    part1:LA_RRR.share [ part1:Fraction.denominator 1 ;
-            part1:Fraction.numerator 1 ] ;
-    part1:LA_RRR.shareCheck true ;
-    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2027-0240> ;
-    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-108> ;
-    part1:LA_Right.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> ;
-    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2027-0240> ;
-    part1:VersionedObject.beginLifespanVersion "2027-07-01T09:00:00+00:00"^^xsd:dateTime .
-
-<https://id.registry.tellaria.example/rrr/R-0016> a geojson:Feature,
+<https://id.ashford.tellaria.example/restriction/HZ-01/v/1> a geojson:Feature,
         part1:LA_Restriction ;
-    prov:wasDerivedFrom <https://id.registry.tellaria.example/rrr/R-0006> ;
-    part1:LA_RRR.description "Right of way along the footpath to A-105" ;
-    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-15> ;
-    part1:LA_RRR.rID [ part1:Oid.localId "R-0016" ;
-            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
-    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2027-0240> ;
-    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-108> ;
+    dct:isVersionOf <https://id.ashford.tellaria.example/restriction/HZ-01> ;
+    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-05> ;
+    part1:LA_RRR.rID [ part1:Oid.localId "HZ-01" ;
+            part1:Oid.namespace "https://id.ashford.tellaria.example/restriction/" ] ;
+    part1:LA_RRR.source <https://id.ashford.tellaria.example/decision/DEC-2027-11> ;
+    part1:LA_RRR.unit <https://id.ashford.tellaria.example/baunit/HZ-01> ;
     part1:LA_Restriction.partyRequired true ;
-    part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude> ;
-    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2027-0240> ;
-    part1:VersionedObject.beginLifespanVersion "2027-07-01T09:00:00+00:00"^^xsd:dateTime .
+    part1:LA_Restriction.type <https://defs.tellaria.example/codelist/LA_RestrictionType/heritageZone> ;
+    part1:VersionedObject.beginEvent <https://id.ashford.tellaria.example/decision/DEC-2027-11> ;
+    part1:VersionedObject.beginLifespanVersion "2027-11-01T09:00:00+00:00"^^xsd:dateTime .
 
-<https://id.registry.tellaria.example/baunit/B-107> a geojson:Feature,
-        part1:LA_BAUnit ;
-    prov:wasDerivedFrom <https://id.registry.tellaria.example/baunit/B-104> ;
-    part1:LA_BAUnit.name "Mill Lane, lot A-107" ;
-    part1:LA_BAUnit.su <https://id.cadastre.tellaria.example/spatialunit/A-107/v/1> ;
-    part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;
-    part1:LA_BAUnit.uID [ part1:Oid.localId "B-107" ;
-            part1:Oid.namespace "https://id.registry.tellaria.example/baunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2027-0240> ;
-    part1:VersionedObject.beginLifespanVersion "2027-07-01T09:00:00+00:00"^^xsd:dateTime .
+<https://id.ashford.tellaria.example/zone/HZ-01/v/1> a geojson:Feature,
+        part1:LA_SpatialUnit ;
+    dct:isVersionOf <https://id.ashford.tellaria.example/zone/HZ-01> ;
+    dct:spatial [ a geojson:Polygon ;
+            geojson:coordinates ( ( ( 500076 5799998 ) ( 500154 5799998 ) ( 500154 5800052 ) ( 500076 5800052 ) ( 500076 5799998 ) ) ) ] ;
+    part1:LA_SpatialUnit.dimension <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D> ;
+    part1:LA_SpatialUnit.label "Mill Lane heritage zone" ;
+    part1:LA_SpatialUnit.suID [ part1:Oid.localId "HZ-01" ;
+            part1:Oid.namespace "https://id.ashford.tellaria.example/zone/" ] ;
+    part1:VersionedObject.beginEvent <https://id.ashford.tellaria.example/decision/DEC-2027-11> ;
+    part1:VersionedObject.beginLifespanVersion "2027-11-01T09:00:00+00:00"^^xsd:dateTime .
 
-<https://id.registry.tellaria.example/rrr/R-0006> a geojson:Feature,
-        part1:LA_Restriction ;
-    part1:LA_RRR.description "Right of way along the footpath to A-105" ;
-    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-15> ;
-    part1:LA_RRR.rID [ part1:Oid.localId "R-0006" ;
-            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
-    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2004-0118> ;
-    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-104> ;
-    part1:LA_Restriction.partyRequired true ;
-    part1:LA_Restriction.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude> ;
-    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2004-0118> ;
-    part1:VersionedObject.beginLifespanVersion "2004-03-08T11:00:00+00:00"^^xsd:dateTime ;
-    part1:VersionedObject.endEvent <https://id.registry.tellaria.example/source/D-2027-0240> ;
-    part1:VersionedObject.endLifespanVersion "2027-07-01T09:00:00+00:00"^^xsd:dateTime .
-
-<https://id.registry.tellaria.example/baunit/B-108> a geojson:Feature,
-        part1:LA_BAUnit ;
-    prov:wasDerivedFrom <https://id.registry.tellaria.example/baunit/B-104> ;
-    part1:LA_BAUnit.name "Mill Lane, lot A-108" ;
-    part1:LA_BAUnit.su <https://id.cadastre.tellaria.example/spatialunit/A-108/v/1> ;
-    part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;
-    part1:LA_BAUnit.uID [ part1:Oid.localId "B-108" ;
-            part1:Oid.namespace "https://id.registry.tellaria.example/baunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2027-0240> ;
-    part1:VersionedObject.beginLifespanVersion "2027-07-01T09:00:00+00:00"^^xsd:dateTime .
-
-<https://id.registry.tellaria.example/rrr/R-0005> a geojson:Feature,
-        part1:LA_Right ;
-    part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-06> ;
-    part1:LA_RRR.rID [ part1:Oid.localId "R-0005" ;
-            part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
-    part1:LA_RRR.share [ part1:Fraction.denominator 1 ;
-            part1:Fraction.numerator 1 ] ;
-    part1:LA_RRR.shareCheck true ;
-    part1:LA_RRR.source <https://id.registry.tellaria.example/source/D-2021-0310> ;
-    part1:LA_RRR.unit <https://id.registry.tellaria.example/baunit/B-104> ;
-    part1:LA_Right.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RightType#ownership> ;
-    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-2021-0310> ;
-    part1:VersionedObject.beginLifespanVersion "2021-10-11T09:00:00+00:00"^^xsd:dateTime ;
-    part1:VersionedObject.endEvent <https://id.registry.tellaria.example/source/D-2027-0240> ;
-    part1:VersionedObject.endLifespanVersion "2027-07-01T09:00:00+00:00"^^xsd:dateTime .
-
-<https://id.registry.tellaria.example/baunit/B-104> a geojson:Feature,
-        part1:LA_BAUnit ;
-    part1:LA_BAUnit.name "Mill Lane, lot A-104" ;
-    part1:LA_BAUnit.su <https://id.cadastre.tellaria.example/spatialunit/A-104/v/1> ;
-    part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;
-    part1:LA_BAUnit.uID [ part1:Oid.localId "B-104" ;
-            part1:Oid.namespace "https://id.registry.tellaria.example/baunit/" ] ;
-    part1:VersionedObject.beginEvent <https://id.registry.tellaria.example/source/D-1998-0007> ;
-    part1:VersionedObject.beginLifespanVersion "1998-05-14T09:00:00+00:00"^^xsd:dateTime ;
-    part1:VersionedObject.endEvent <https://id.registry.tellaria.example/source/D-2027-0240> ;
-    part1:VersionedObject.endLifespanVersion "2027-07-01T09:00:00+00:00"^^xsd:dateTime .
-
-<https://id.registry.tellaria.example/source/D-2027-0240> a geojson:Feature,
+<https://id.ashford.tellaria.example/decision/DEC-2027-11> a geojson:Feature,
         part1:LA_AdministrativeSource ;
-    part1:LA_AdministrativeSource.conveyancer <https://id.registry.tellaria.example/party/P-12> ;
-    part1:LA_AdministrativeSource.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AdministrativeSourceType#deed> ;
-    part1:LA_Source.acceptance "2027-07-01T09:00:00+00:00"^^xsd:dateTime ;
+    part1:LA_AdministrativeSource.conveyancer <https://id.registry.tellaria.example/party/P-05> ;
+    part1:LA_AdministrativeSource.type <https://defs.tellaria.example/codelist/LA_AdministrativeSourceType/municipalDecision> ;
+    part1:LA_Source.acceptance "2027-11-01T09:00:00+00:00"^^xsd:dateTime ;
     part1:LA_Source.availabilityStatus <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable> ;
     part1:LA_Source.maintype "documentDigital" ;
-    part1:LA_Source.recordation "2027-07-01T09:00:00+00:00"^^xsd:dateTime ;
-    part1:LA_Source.sID [ part1:Oid.localId "D-2027-0240" ;
-            part1:Oid.namespace "https://id.registry.tellaria.example/source/" ] .
+    part1:LA_Source.recordation "2027-11-01T09:00:00+00:00"^^xsd:dateTime ;
+    part1:LA_Source.sID [ part1:Oid.localId "DEC-2027-11" ;
+            part1:Oid.namespace "https://id.ashford.tellaria.example/decision/" ] .
 
 [] a geojson:FeatureCollection ;
-    geojson:features <https://id.registry.tellaria.example/baunit/B-104>,
-        <https://id.registry.tellaria.example/baunit/B-107>,
-        <https://id.registry.tellaria.example/baunit/B-108>,
-        <https://id.registry.tellaria.example/rrr/R-0005>,
-        <https://id.registry.tellaria.example/rrr/R-0006>,
-        <https://id.registry.tellaria.example/rrr/R-0014>,
-        <https://id.registry.tellaria.example/rrr/R-0015>,
-        <https://id.registry.tellaria.example/rrr/R-0016>,
-        <https://id.registry.tellaria.example/source/D-2027-0240> .
+    geojson:features <https://id.ashford.tellaria.example/baunit/HZ-01/v/1>,
+        <https://id.ashford.tellaria.example/decision/DEC-2027-11>,
+        <https://id.ashford.tellaria.example/restriction/HZ-01/v/1>,
+        <https://id.ashford.tellaria.example/zone/HZ-01/v/1> .
 

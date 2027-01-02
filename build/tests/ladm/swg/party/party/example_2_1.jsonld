@@ -1,10 +1,13 @@
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/party/party/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/party/P-04",
+  "@id": "https://id.registry.tellaria.example/party/P-04/v/1",
   "@type": [
     "Feature",
     "LA_Party"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/party/P-04"
+  },
   "properties": {
     "LA_Party.pID": {
       "namespace": "https://id.registry.tellaria.example/party/",

@@ -20,7 +20,7 @@ Using SHACL closure graph sources (declared closures, ontologies and RDF data re
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
 Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0099>
+ - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/rrr/R-0099/v/1>
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -31,7 +31,7 @@ Validation result for _sources/vocabulary/part1/shapes.shacl: 1 violation
 ** Validation error **
 Violation (sh:SPARQLConstraintComponent):
   Source shape: part1:LA_Right.type-codeShape
-  Focus node: <https://id.registry.tellaria.example/rrr/R-0099>
+  Focus node: <https://id.registry.tellaria.example/rrr/R-0099/v/1>
   Value: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_RestrictionType#servitude>
   Message: Value of LA_Right.type is not a concept of LA_RightType, nor of a code list derived from it.
 Focus nodes for _sources/vocabulary/part1/shapes.shacl:
@@ -46,7 +46,7 @@ Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_Party.type-codeShape: *none*
  - Shape part1:LA_Responsibility.type-codeShape: *none*
  - Shape part1:LA_Restriction.type-codeShape: *none*
- - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0099>
+ - Shape part1:LA_Right.type-codeShape: <https://id.registry.tellaria.example/rrr/R-0099/v/1>
  - Shape part1:LA_Source.availabilityStatus-codeShape: *none*
  - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*
  - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*

@@ -16,7 +16,7 @@ Using SHACL closure graph sources (declared closures, ontologies and RDF data re
  - /github/workspace/_sources/vocabulary/part1/ontology.ttl
 Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/party/P-04>
+ - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/party/P-04/v/1>
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
  - Shape geojson:GeometryShape: *none*
@@ -31,8 +31,8 @@ Focus nodes for _sources/vocabulary/part1/shapes.shacl:
  - Shape part1:LA_GroupParty.type-codeShape: *none*
  - Shape part1:LA_Party.civilStatus-codeShape: *none*
  - Shape part1:LA_Party.humanSex-codeShape: *none*
- - Shape part1:LA_Party.role-codeShape: <https://id.registry.tellaria.example/party/P-04>
- - Shape part1:LA_Party.type-codeShape: <https://id.registry.tellaria.example/party/P-04>
+ - Shape part1:LA_Party.role-codeShape: <https://id.registry.tellaria.example/party/P-04/v/1>
+ - Shape part1:LA_Party.type-codeShape: <https://id.registry.tellaria.example/party/P-04/v/1>
  - Shape part1:LA_Responsibility.type-codeShape: *none*
  - Shape part1:LA_Restriction.type-codeShape: *none*
  - Shape part1:LA_Right.type-codeShape: *none*

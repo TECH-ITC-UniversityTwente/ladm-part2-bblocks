@@ -10,7 +10,8 @@ Basic administrative unit (ISO 19152-1 LA_BAUnit): the unit to which rights, res
 ## Description
 
 References to other objects are URIs. A reference that serves as legal evidence may point to a specific
-version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
+version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version. Each
+version states its own version URI in `versionId`.
 Code values are concept URIs; labels are looked up from the code list.
 
 ### Semantic uplift
@@ -34,6 +35,7 @@ The Registry's BAUnit refers to parcel A-102 in the Cadastre. Because the refere
   "type": "Feature",
   "featureType": "LA_BAUnit",
   "id": "https://id.registry.tellaria.example/baunit/B-102",
+  "versionId": "https://id.registry.tellaria.example/baunit/B-102/v/1",
   "geometry": null,
   "place": null,
   "time": null,
@@ -58,11 +60,14 @@ The Registry's BAUnit refers to parcel A-102 in the Cadastre. Because the refere
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/administrative/baunit/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/baunit/B-102",
+  "@id": "https://id.registry.tellaria.example/baunit/B-102/v/1",
   "@type": [
     "Feature",
     "LA_BAUnit"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/baunit/B-102"
+  },
   "properties": {
     "LA_BAUnit.uID": {
       "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -81,12 +86,14 @@ The Registry's BAUnit refers to parcel A-102 in the Cadastre. Because the refere
 
 #### ttl
 ```ttl
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/baunit/B-102> a geojson:Feature,
+<https://id.registry.tellaria.example/baunit/B-102/v/1> a geojson:Feature,
         part1:LA_BAUnit ;
+    dct:isVersionOf <https://id.registry.tellaria.example/baunit/B-102> ;
     part1:LA_BAUnit.name "3 Mill Lane" ;
     part1:LA_BAUnit.su <https://id.cadastre.tellaria.example/spatialunit/A-102/v/1> ;
     part1:LA_BAUnit.type <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit> ;
@@ -115,6 +122,13 @@ allOf:
       type: string
       format: uri
       description: URI of this object, minted by its steward.
+    versionId:
+      type: string
+      format: uri
+      pattern: /v/[0-9]+$
+      description: 'Implementation extension, not in ISO 19152-1: the version URI
+        of this version ({id}/v/{n}). Versioned objects only. In RDF it identifies
+        the version, which is linked to the object by dct:isVersionOf.'
     featureType:
       const: LA_BAUnit
     properties:
@@ -143,7 +157,9 @@ allOf:
             items:
               $ref: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/core/datatypes/schema.yaml#/$defs/Ref
             description: Association unitRrr. Optional here because each RRR names
-              its BAUnit in 'unit'.
+              its BAUnit in 'unit'; a service can publish the RRRs of a BAUnit as
+              a link with this association role (part1:LA_BAUnit.rrr) as its relation
+              type.
           source:
             type: array
             items:
@@ -174,11 +190,12 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   schema: https://schema.org/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.administrative.baunit
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

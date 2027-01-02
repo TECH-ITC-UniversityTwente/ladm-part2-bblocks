@@ -1,5 +1,5 @@
 {
-  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/context.jsonld",
+  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/dataset/context.jsonld",
   "@type": "FeatureCollection",
   "features": [
     {
@@ -234,11 +234,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-01",
+      "@id": "https://id.registry.tellaria.example/party/P-01/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-01"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -257,11 +260,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-02",
+      "@id": "https://id.registry.tellaria.example/party/P-02/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-02"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -280,11 +286,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-03",
+      "@id": "https://id.registry.tellaria.example/party/P-03/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-03"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -303,11 +312,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/G-01",
+      "@id": "https://id.registry.tellaria.example/party/G-01/v/1",
       "@type": [
         "Feature",
         "LA_GroupParty"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/G-01"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -341,11 +353,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-04",
+      "@id": "https://id.registry.tellaria.example/party/P-04/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-04"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -367,11 +382,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-05",
+      "@id": "https://id.registry.tellaria.example/party/P-05/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-05"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -390,11 +408,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-06",
+      "@id": "https://id.registry.tellaria.example/party/P-06/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-06"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -413,11 +434,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-07",
+      "@id": "https://id.registry.tellaria.example/party/P-07/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-07"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -436,11 +460,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-08",
+      "@id": "https://id.registry.tellaria.example/party/P-08/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-08"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -459,11 +486,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-09",
+      "@id": "https://id.registry.tellaria.example/party/P-09/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-09"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -482,11 +512,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-10",
+      "@id": "https://id.registry.tellaria.example/party/P-10/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-10"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -505,11 +538,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-11",
+      "@id": "https://id.registry.tellaria.example/party/P-11/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-11"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -528,11 +564,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-12",
+      "@id": "https://id.registry.tellaria.example/party/P-12/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-12"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -554,11 +593,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-13",
+      "@id": "https://id.registry.tellaria.example/party/P-13/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-13"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -580,11 +622,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-15",
+      "@id": "https://id.registry.tellaria.example/party/P-15/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-15"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -600,11 +645,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/baunit/B-101",
+      "@id": "https://id.registry.tellaria.example/baunit/B-101/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-101"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -620,11 +668,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/baunit/B-102",
+      "@id": "https://id.registry.tellaria.example/baunit/B-102/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-102"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -640,11 +691,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/baunit/B-103",
+      "@id": "https://id.registry.tellaria.example/baunit/B-103/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-103"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -660,11 +714,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/baunit/B-104",
+      "@id": "https://id.registry.tellaria.example/baunit/B-104/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-104"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -682,11 +739,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/baunit/B-105",
+      "@id": "https://id.registry.tellaria.example/baunit/B-105/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-105"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -695,18 +755,24 @@
         "LA_BAUnit.name": "7 Mill Lane",
         "LA_BAUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit",
         "LA_BAUnit.su": [
-          "https://id.cadastre.tellaria.example/spatialunit/A-105/v/1"
+          "https://id.cadastre.tellaria.example/spatialunit/A-105/v/1",
+          "https://id.cadastre.tellaria.example/spatialunit/A-109/v/1"
         ],
         "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
-        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-1998-0007"
+        "VersionedObject.beginEvent": "https://id.registry.tellaria.example/source/D-1998-0007",
+        "VersionedObject.endLifespanVersion": "2027-12-08T09:00:00Z",
+        "VersionedObject.endEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012"
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/baunit/B-106",
+      "@id": "https://id.registry.tellaria.example/baunit/B-106/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-106"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -722,11 +788,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/baunit/B-106-1",
+      "@id": "https://id.registry.tellaria.example/baunit/B-106-1/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-106-1"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -742,11 +811,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/baunit/B-106-2",
+      "@id": "https://id.registry.tellaria.example/baunit/B-106-2/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-106-2"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -762,11 +834,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/baunit/B-106-3",
+      "@id": "https://id.registry.tellaria.example/baunit/B-106-3/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-106-3"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -782,11 +857,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0001",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0001/v/1",
       "@type": [
         "Feature",
         "LA_Right"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0001"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -810,11 +888,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0002",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0002/v/1",
       "@type": [
         "Feature",
         "LA_Right"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0002"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -836,11 +917,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0003",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0003/v/1",
       "@type": [
         "Feature",
         "LA_Mortgage"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0003"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -869,11 +953,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0004",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0004/v/1",
       "@type": [
         "Feature",
         "LA_Right"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0004"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -895,11 +982,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0005",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0005/v/1",
       "@type": [
         "Feature",
         "LA_Right"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0005"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -923,11 +1013,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0006",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0006/v/1",
       "@type": [
         "Feature",
         "LA_Restriction"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0006"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -948,11 +1041,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0007",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0007/v/1",
       "@type": [
         "Feature",
         "LA_Right"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0007"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -974,11 +1070,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0008",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0008/v/1",
       "@type": [
         "Feature",
         "LA_Right"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0008"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -1000,11 +1099,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0009",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0009/v/1",
       "@type": [
         "Feature",
         "LA_Right"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0009"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -1026,11 +1128,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0010",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0010/v/1",
       "@type": [
         "Feature",
         "LA_Right"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0010"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -1052,11 +1157,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0011",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0011/v/1",
       "@type": [
         "Feature",
         "LA_Responsibility"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0011"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -1094,11 +1202,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/party/P-14",
+      "@id": "https://id.registry.tellaria.example/party/P-14/v/1",
       "@type": [
         "Feature",
         "LA_Party"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/party/P-14"
+      },
       "properties": {
         "LA_Party.pID": {
           "namespace": "https://id.registry.tellaria.example/party/",
@@ -1117,11 +1228,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0012",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0012/v/1",
       "@type": [
         "Feature",
         "LA_Right"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0012"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -1164,11 +1278,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0013",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0013/v/1",
       "@type": [
         "Feature",
         "LA_Mortgage"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0013"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -1216,11 +1333,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/baunit/B-107",
+      "@id": "https://id.registry.tellaria.example/baunit/B-107/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-107"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -1239,11 +1359,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/baunit/B-108",
+      "@id": "https://id.registry.tellaria.example/baunit/B-108/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-108"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.registry.tellaria.example/baunit/",
@@ -1262,11 +1385,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0014",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0014/v/1",
       "@type": [
         "Feature",
         "LA_Right"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0014"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -1291,11 +1417,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0015",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0015/v/1",
       "@type": [
         "Feature",
         "LA_Right"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0015"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -1320,11 +1449,14 @@
       }
     },
     {
-      "@id": "https://id.registry.tellaria.example/rrr/R-0016",
+      "@id": "https://id.registry.tellaria.example/rrr/R-0016/v/1",
       "@type": [
         "Feature",
         "LA_Restriction"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/rrr/R-0016"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -1364,6 +1496,30 @@
         "LA_AdministrativeSource.conveyancer": [
           "https://id.registry.tellaria.example/party/P-12"
         ]
+      }
+    },
+    {
+      "@id": "https://id.registry.tellaria.example/baunit/B-105/v/2",
+      "@type": [
+        "Feature",
+        "LA_BAUnit"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.registry.tellaria.example/baunit/B-105"
+      },
+      "properties": {
+        "LA_BAUnit.uID": {
+          "namespace": "https://id.registry.tellaria.example/baunit/",
+          "localId": "B-105"
+        },
+        "LA_BAUnit.name": "7 Mill Lane",
+        "LA_BAUnit.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit",
+        "LA_BAUnit.su": [
+          "https://id.cadastre.tellaria.example/spatialunit/A-105/v/1",
+          "https://id.cadastre.tellaria.example/spatialunit/A-109/v/2"
+        ],
+        "VersionedObject.beginLifespanVersion": "2027-12-08T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012"
       }
     }
   ]

@@ -3,7 +3,7 @@
 
 `ogc.ladm.swg.profiles.tellaria.responsibility` *v0.1*
 
-Tellaria profile of LA_Responsibility. Responsibilities are held by the Registry. Every version records when it began.
+Tellaria profile of LA_Responsibility. Responsibilities are held by the Registry. Every version records when it began and states its version URI.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -12,7 +12,7 @@ Tellaria profile of LA_Responsibility. Responsibilities are held by the Registry
 Profile of `ogc.ladm.swg.administrative.responsibility` for Tellaria, the fictional jurisdiction of the worked example.
 
 - Responsibilities are held by the Registry.
-- Every version records `beginLifespanVersion`.
+- Every version records `beginLifespanVersion` and states its version URI in `versionId`.
 - Code values may come from the generic LADM code lists or from the Tellaria extensions.
 
 ## Examples
@@ -24,6 +24,7 @@ Profile of `ogc.ladm.swg.administrative.responsibility` for Tellaria, the fictio
   "type": "Feature",
   "featureType": "LA_Responsibility",
   "id": "https://id.registry.tellaria.example/rrr/R-0011",
+  "versionId": "https://id.registry.tellaria.example/rrr/R-0011/v/1",
   "geometry": null,
   "place": null,
   "time": null,
@@ -49,11 +50,14 @@ Profile of `ogc.ladm.swg.administrative.responsibility` for Tellaria, the fictio
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/responsibility/context.jsonld",
-  "@id": "https://id.registry.tellaria.example/rrr/R-0011",
+  "@id": "https://id.registry.tellaria.example/rrr/R-0011/v/1",
   "@type": [
     "Feature",
     "LA_Responsibility"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.registry.tellaria.example/rrr/R-0011"
+  },
   "properties": {
     "LA_RRR.rID": {
       "namespace": "https://id.registry.tellaria.example/rrr/",
@@ -73,12 +77,14 @@ Profile of `ogc.ladm.swg.administrative.responsibility` for Tellaria, the fictio
 
 #### ttl
 ```ttl
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix part1: <https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/part1#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.registry.tellaria.example/rrr/R-0011> a geojson:Feature,
+<https://id.registry.tellaria.example/rrr/R-0011/v/1> a geojson:Feature,
         part1:LA_Responsibility ;
+    dct:isVersionOf <https://id.registry.tellaria.example/rrr/R-0011> ;
     part1:LA_RRR.party <https://id.registry.tellaria.example/party/P-08> ;
     part1:LA_RRR.rID [ part1:Oid.localId "R-0011" ;
             part1:Oid.namespace "https://id.registry.tellaria.example/rrr/" ] ;
@@ -107,11 +113,16 @@ allOf:
       type: object
       required:
       - beginLifespanVersion
+    versionId:
+      type: string
+      pattern: ^https://id\.registry\.tellaria\.example/rrr/
+  required:
+  - versionId
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.profiles.tellaria.responsibility
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

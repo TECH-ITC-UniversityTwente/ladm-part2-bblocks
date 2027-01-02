@@ -3,7 +3,7 @@
 
 `ogc.ladm.swg.profiles.tellaria.legal-space-building-unit` *v0.1*
 
-Tellaria profile of LA_LegalSpaceBuildingUnit. Apartments are held by the Cadastre. Every version records when it began.
+Tellaria profile of LA_LegalSpaceBuildingUnit. Apartments are held by the Cadastre. Every version records when it began and states its version URI.
 
 [*Status*](http://www.opengis.net/def/status): Under development
 
@@ -12,7 +12,7 @@ Tellaria profile of LA_LegalSpaceBuildingUnit. Apartments are held by the Cadast
 Profile of `ogc.ladm.swg.spatial-unit.legal-space-building-unit` for Tellaria, the fictional jurisdiction of the worked example.
 
 - Apartments are held by the Cadastre.
-- Every version records `beginLifespanVersion`.
+- Every version records `beginLifespanVersion` and states its version URI in `versionId`.
 - Code values may come from the generic LADM code lists or from the Tellaria extensions.
 
 ## Examples
@@ -24,6 +24,7 @@ Profile of `ogc.ladm.swg.spatial-unit.legal-space-building-unit` for Tellaria, t
   "type": "Feature",
   "featureType": "LA_LegalSpaceBuildingUnit",
   "id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1",
+  "versionId": "https://id.cadastre.tellaria.example/spatialunit/U-106-1/v/1",
   "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
   "place": {
     "type": "Polygon",
@@ -84,11 +85,14 @@ Profile of `ogc.ladm.swg.spatial-unit.legal-space-building-unit` for Tellaria, t
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/legal-space-building-unit/context.jsonld",
-  "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1",
+  "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1/v/1",
   "@type": [
     "Feature",
     "LA_LegalSpaceBuildingUnit"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1"
+  },
   "properties": {
     "LA_SpatialUnit.suID": {
       "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -150,8 +154,9 @@ Profile of `ogc.ladm.swg.spatial-unit.legal-space-building-unit` for Tellaria, t
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.cadastre.tellaria.example/spatialunit/U-106-1> a geojson:Feature,
+<https://id.cadastre.tellaria.example/spatialunit/U-106-1/v/1> a geojson:Feature,
         part2:LA_LegalSpaceBuildingUnit ;
+    dct:isVersionOf <https://id.cadastre.tellaria.example/spatialunit/U-106-1> ;
     dct:spatial [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 500110 5800002 ) ( 500120 5800002 ) ( 500120 5.80001e+06 ) ( 500110 5.80001e+06 ) ( 500110 5800002 ) ) ) ] ;
     part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 85 ;
@@ -186,11 +191,16 @@ allOf:
       type: object
       required:
       - beginLifespanVersion
+    versionId:
+      type: string
+      pattern: ^https://id\.cadastre\.tellaria\.example/spatialunit/
+  required:
+  - versionId
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.profiles.tellaria.legal-space-building-unit
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

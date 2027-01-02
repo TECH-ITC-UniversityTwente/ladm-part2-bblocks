@@ -11,7 +11,9 @@ A collection of LADM features of mixed classes, as published by one steward or e
 
 A JSON-FG style feature collection whose features are LADM objects of any class. A steward uses it to
 publish its data, and to send a **change set**: the versions that one event started or ended. A version
-that ended carries `endLifespanVersion` and `endEvent`; a new object or version carries `beginEvent`.
+that ended carries `endLifespanVersion` and `endEvent`; a new object or version carries `beginEvent`. When an
+object gets a new version, the change set holds both: the ended version and the new one, with the same `id`
+and different `versionId`.
 
 ### Semantic uplift
 
@@ -58,7 +60,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.exchange.feature-collection
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 

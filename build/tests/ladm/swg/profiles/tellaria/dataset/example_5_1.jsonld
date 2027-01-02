@@ -1,5 +1,5 @@
 {
-  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/context.jsonld",
+  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/dataset/context.jsonld",
   "@type": "FeatureCollection",
   "features": [
     {
@@ -45,11 +45,14 @@
       }
     },
     {
-      "@id": "https://id.ashford.tellaria.example/zone/HZ-01",
+      "@id": "https://id.ashford.tellaria.example/zone/HZ-01/v/1",
       "@type": [
         "Feature",
         "LA_SpatialUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.ashford.tellaria.example/zone/HZ-01"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.ashford.tellaria.example/zone/",
@@ -89,11 +92,14 @@
       }
     },
     {
-      "@id": "https://id.ashford.tellaria.example/baunit/HZ-01",
+      "@id": "https://id.ashford.tellaria.example/baunit/HZ-01/v/1",
       "@type": [
         "Feature",
         "LA_BAUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.ashford.tellaria.example/baunit/HZ-01"
+      },
       "properties": {
         "LA_BAUnit.uID": {
           "namespace": "https://id.ashford.tellaria.example/baunit/",
@@ -109,11 +115,14 @@
       }
     },
     {
-      "@id": "https://id.ashford.tellaria.example/restriction/HZ-01",
+      "@id": "https://id.ashford.tellaria.example/restriction/HZ-01/v/1",
       "@type": [
         "Feature",
         "LA_Restriction"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.ashford.tellaria.example/restriction/HZ-01"
+      },
       "properties": {
         "LA_RRR.rID": {
           "namespace": "https://id.ashford.tellaria.example/restriction/",

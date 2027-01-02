@@ -1,5 +1,5 @@
 {
-  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/feature-collection/context.jsonld",
+  "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/profiles/tellaria/dataset/context.jsonld",
   "@type": "FeatureCollection",
   "features": [
     {
@@ -54,11 +54,14 @@
       }
     },
     {
-      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-101",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-101/v/1",
       "@type": [
         "Feature",
         "LA_LegalSpaceParcel"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-101"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -110,11 +113,14 @@
       }
     },
     {
-      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-102",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-102/v/1",
       "@type": [
         "Feature",
         "LA_LegalSpaceParcel"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-102"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -166,11 +172,14 @@
       }
     },
     {
-      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-103",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-103/v/1",
       "@type": [
         "Feature",
         "LA_LegalSpaceParcel"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-103"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -219,11 +228,14 @@
       }
     },
     {
-      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-104",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-104/v/1",
       "@type": [
         "Feature",
         "LA_LegalSpaceParcel"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-104"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -274,11 +286,14 @@
       }
     },
     {
-      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-105",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-105/v/1",
       "@type": [
         "Feature",
         "LA_LegalSpaceParcel"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-105"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -330,11 +345,14 @@
       }
     },
     {
-      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-106",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-106/v/1",
       "@type": [
         "Feature",
         "LA_LegalSpaceParcel"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-106"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -386,11 +404,72 @@
       }
     },
     {
-      "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-109/v/1",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceParcel"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-109"
+      },
+      "properties": {
+        "LA_SpatialUnit.suID": {
+          "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
+          "localId": "A-109"
+        },
+        "LA_SpatialUnit.label": "A-109",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
+        ],
+        "LA_SpatialUnit.area": [
+          {
+            "areaSize": 288,
+            "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
+          }
+        ],
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "VersionedObject.beginLifespanVersion": "1998-05-14T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-1998-0031",
+        "VersionedObject.endLifespanVersion": "2027-12-06T09:00:00Z",
+        "VersionedObject.endEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012"
+      },
+      "dct:spatial": {
+        "coordinates": [
+          [
+            [
+              500130,
+              5800030
+            ],
+            [
+              500148,
+              5800030
+            ],
+            [
+              500148,
+              5800046
+            ],
+            [
+              500130,
+              5800046
+            ],
+            [
+              500130,
+              5800030
+            ]
+          ]
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1/v/1",
       "@type": [
         "Feature",
         "LA_LegalSpaceBuildingUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-1"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -442,11 +521,14 @@
       }
     },
     {
-      "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-2",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-2/v/1",
       "@type": [
         "Feature",
         "LA_LegalSpaceBuildingUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-2"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -498,11 +580,14 @@
       }
     },
     {
-      "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-3",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-3/v/1",
       "@type": [
         "Feature",
         "LA_LegalSpaceBuildingUnit"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/U-106-3"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -572,11 +657,14 @@
       }
     },
     {
-      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-107",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-107/v/1",
       "@type": [
         "Feature",
         "LA_LegalSpaceParcel"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-107"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -628,11 +716,14 @@
       }
     },
     {
-      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-108",
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-108/v/1",
       "@type": [
         "Feature",
         "LA_LegalSpaceParcel"
       ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-108"
+      },
       "properties": {
         "LA_SpatialUnit.suID": {
           "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -677,6 +768,80 @@
             [
               500098,
               5800000
+            ]
+          ]
+        ],
+        "@type": "Polygon"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012",
+      "@type": [
+        "Feature",
+        "LA_SpatialSource"
+      ],
+      "properties": {
+        "LA_Source.sID": {
+          "namespace": "https://id.cadastre.tellaria.example/spatialsource/",
+          "localId": "S-2027-0012"
+        },
+        "LA_SpatialSource.type": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_SpatialSourceType#GNSSSurveyFile",
+        "LA_Source.availabilityStatus": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AvailabilityStatusType#documentAvailable",
+        "LA_Source.acceptance": "2027-12-06T09:00:00Z",
+        "LA_Source.recordation": "2027-12-06T09:00:00Z",
+        "LA_Source.submission": "2027-11-22T09:00:00Z"
+      }
+    },
+    {
+      "@id": "https://id.cadastre.tellaria.example/spatialunit/A-109/v/2",
+      "@type": [
+        "Feature",
+        "LA_LegalSpaceParcel"
+      ],
+      "dct:isVersionOf": {
+        "@id": "https://id.cadastre.tellaria.example/spatialunit/A-109"
+      },
+      "properties": {
+        "LA_SpatialUnit.suID": {
+          "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
+          "localId": "A-109"
+        },
+        "LA_SpatialUnit.label": "A-109",
+        "LA_LegalSpaceParcel.type": [
+          "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_ParcelUseType#residential"
+        ],
+        "LA_SpatialUnit.area": [
+          {
+            "areaSize": 315,
+            "areaType": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_AreaType#officialArea"
+          }
+        ],
+        "LA_SpatialUnit.dimension": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_DimensionType#2D",
+        "VersionedObject.beginLifespanVersion": "2027-12-06T09:00:00Z",
+        "VersionedObject.beginEvent": "https://id.cadastre.tellaria.example/spatialsource/S-2027-0012"
+      },
+      "dct:spatial": {
+        "coordinates": [
+          [
+            [
+              500130,
+              5800030
+            ],
+            [
+              500148,
+              5800030
+            ],
+            [
+              500148,
+              5800047.5
+            ],
+            [
+              500130,
+              5800047.5
+            ],
+            [
+              500130,
+              5800030
             ]
           ]
         ],

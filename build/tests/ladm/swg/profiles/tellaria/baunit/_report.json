@@ -8,8 +8,8 @@
       "source": {
         "type": "TEST_RESOURCE",
         "requireFail": true,
-        "filename": "_sources/profiles/tellaria/baunit/tests/unversioned-spatial-unit-fail.json",
-        "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/baunit/tests/unversioned-spatial-unit-fail.json",
+        "filename": "_sources/profiles/tellaria/baunit/tests/no-version-id-fail.json",
+        "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/baunit/tests/no-version-id-fail.json",
         "language": "json"
       },
       "result": true,
@@ -32,7 +32,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using unversioned-spatial-unit-fail.json from test resources"
+              "message": "Using no-version-id-fail.json from test resources"
             },
             {
               "op": "jsonld-uplift",
@@ -41,17 +41,17 @@
             },
             {
               "op": "jsonld-create",
-              "filename": "unversioned-spatial-unit-fail.jsonld",
+              "filename": "no-version-id-fail.jsonld",
               "isError": false,
-              "message": "Output JSON-LD unversioned-spatial-unit-fail.jsonld created"
+              "message": "Output JSON-LD no-version-id-fail.jsonld created"
             },
             {
               "op": "ttl-create",
               "empty": false,
-              "filename": "unversioned-spatial-unit-fail.ttl",
-              "size": 10,
+              "filename": "no-version-id-fail.ttl",
+              "size": 11,
               "isError": false,
-              "message": "Output Turtle unversioned-spatial-unit-fail.ttl created"
+              "message": "Output Turtle no-version-id-fail.ttl created"
             }
           ]
         },
@@ -63,9 +63,9 @@
               "op": "validation",
               "result": false,
               "exception": "ValidationError",
-              "errorMessage": "'https://id.cadastre.tellaria.example/spatialunit/A-102' does not match '/v/[0-9]+$'",
+              "errorMessage": "'versionId' is a required property",
               "isError": true,
-              "message": "ValidationError: 'https://id.cadastre.tellaria.example/spatialunit/A-102' does not match '/v/[0-9]+$'\n\nFailed validating 'pattern' in schema['allOf'][1]['properties']['properties']['properties']['su']['items']:\n    {'pattern': '/v/[0-9]+$'}\n\nOn instance['properties']['su'][0]:\n    'https://id.cadastre.tellaria.example/spatialunit/A-102'"
+              "message": "ValidationError: 'versionId' is a required property\n\nFailed validating 'required' in schema['allOf'][1]:\n    {'type': 'object',\n     'properties': {'id': {'type': 'string',\n                           'pattern': '^(https://id\\\\.registry\\\\.tellaria\\\\.example/baunit/|https://id\\\\.ashford\\\\.tellaria\\\\.example/baunit/)'},\n                    'properties': {'type': 'object',\n                                   'required': ['beginLifespanVersion'],\n                                   'properties': {'su': {'minItems': 1,\n                                                         'items': {'pattern': '/v/[0-9]+$'}}}},\n                    'versionId': {'type': 'string',\n                                  'pattern': '^(https://id\\\\.registry\\\\.tellaria\\\\.example/baunit/|https://id\\\\.ashford\\\\.tellaria\\\\.example/baunit/)'}},\n     'required': ['versionId']}\n\nOn instance:\n    {'type': 'Feature',\n     'featureType': 'LA_BAUnit',\n     'id': 'https://id.registry.tellaria.example/baunit/B-105',\n     'geometry': None,\n     'place': None,\n     'time': None,\n     'properties': {'uID': {'namespace': 'https://id.registry.tellaria.example/baunit/',\n                            'localId': 'B-105'},\n                    'name': '7 Mill Lane',\n                    'type': 'https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/def/codelist/LA_BAUnitType#basicAdministrativeUnit',\n                    'su': ['https://id.cadastre.tellaria.example/spatialunit/A-105/v/1',\n                           'https://id.cadastre.tellaria.example/spatialunit/A-109/v/1'],\n                    'beginLifespanVersion': '1998-05-14T09:00:00Z',\n                    'beginEvent': 'https://id.registry.tellaria.example/source/D-1998-0007'}}"
             }
           ]
         },
@@ -89,7 +89,7 @@
               "focusNodes": {
                 "geojson:FeatureShape": {
                   "nodes": [
-                    "<https://id.registry.tellaria.example/baunit/B-102>"
+                    "<https://id.registry.tellaria.example/baunit/B-105>"
                   ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
@@ -106,7 +106,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/baunit/B-102>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/baunit/B-105>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -126,7 +126,7 @@
                 },
                 "part1:LA_BAUnit.type-codeShape": {
                   "nodes": [
-                    "<https://id.registry.tellaria.example/baunit/B-102>"
+                    "<https://id.registry.tellaria.example/baunit/B-105>"
                   ]
                 },
                 "part1:LA_GroupParty-sharesShape": {
@@ -170,7 +170,189 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: <https://id.registry.tellaria.example/baunit/B-102>\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: <https://id.registry.tellaria.example/baunit/B-105>\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+            }
+          ]
+        },
+        {
+          "name": "SEMANTIC_UPLIFT",
+          "title": "Semantic Uplift",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Running pre-uplift jq transform step from inline code"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "type": "TEST_RESOURCE",
+        "requireFail": true,
+        "filename": "_sources/profiles/tellaria/baunit/tests/unversioned-spatial-unit-fail.json",
+        "url": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/_sources/profiles/tellaria/baunit/tests/unversioned-spatial-unit-fail.json",
+        "language": "json"
+      },
+      "result": true,
+      "hasWarnings": false,
+      "sections": [
+        {
+          "name": "GENERAL",
+          "title": "General",
+          "entries": [
+            {
+              "op": "require-fail",
+              "isError": false,
+              "message": "Test was expected to fail and it did."
+            }
+          ]
+        },
+        {
+          "name": "FILES",
+          "title": "Files",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using unversioned-spatial-unit-fail.json from test resources"
+            },
+            {
+              "op": "jsonld-uplift",
+              "isError": false,
+              "message": "JSON-LD context is present - uplifting"
+            },
+            {
+              "op": "jsonld-create",
+              "filename": "unversioned-spatial-unit-fail.jsonld",
+              "isError": false,
+              "message": "Output JSON-LD unversioned-spatial-unit-fail.jsonld created"
+            },
+            {
+              "op": "ttl-create",
+              "empty": false,
+              "filename": "unversioned-spatial-unit-fail.ttl",
+              "size": 11,
+              "isError": false,
+              "message": "Output Turtle unversioned-spatial-unit-fail.ttl created"
+            }
+          ]
+        },
+        {
+          "name": "JSON_SCHEMA",
+          "title": "JSON Schema",
+          "entries": [
+            {
+              "op": "validation",
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'https://id.cadastre.tellaria.example/spatialunit/A-102' does not match '/v/[0-9]+$'",
+              "isError": true,
+              "message": "ValidationError: 'https://id.cadastre.tellaria.example/spatialunit/A-102' does not match '/v/[0-9]+$'\n\nFailed validating 'pattern' in schema['allOf'][1]['properties']['properties']['properties']['su']['items']:\n    {'pattern': '/v/[0-9]+$'}\n\nOn instance['properties']['su'][0]:\n    'https://id.cadastre.tellaria.example/spatialunit/A-102'"
+            }
+          ]
+        },
+        {
+          "name": "SHACL",
+          "title": "SHACL",
+          "entries": [
+            {
+              "isError": false,
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/profiles/tellaria/codelists/data.ttl\n - /github/workspace/_sources/vocabulary/codelists/codelists.ttl\n - /github/workspace/_sources/vocabulary/part1/ontology.ttl"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
+              "focusNodes": {
+                "geojson:FeatureShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/baunit/B-102/v/1>"
+                  ]
+                },
+                "geojson:GeometryShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape": {
+                  "nodes": []
+                },
+                "geojson:LinkShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/baunit/B-102/v/1>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for _sources/vocabulary/part1/shapes.shacl: no results"
+            },
+            {
+              "shaclFile": "_sources/vocabulary/part1/shapes.shacl",
+              "focusNodes": {
+                "part1:LA_AdministrativeSource.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_AreaValue.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_BAUnit.type-codeShape": {
+                  "nodes": [
+                    "<https://id.registry.tellaria.example/baunit/B-102/v/1>"
+                  ]
+                },
+                "part1:LA_GroupParty-sharesShape": {
+                  "nodes": []
+                },
+                "part1:LA_GroupParty.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.civilStatus-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.humanSex-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.role-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Party.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Responsibility.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Restriction.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Right.type-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_Source.availabilityStatus-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_SpatialUnit.dimension-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_SpatialUnit.surfaceRelation-codeShape": {
+                  "nodes": []
+                },
+                "part1:LA_VolumeValue.type-codeShape": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: <https://id.registry.tellaria.example/baunit/B-102/v/1>\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             }
           ]
         },
@@ -222,7 +404,7 @@
               "op": "ttl-create",
               "empty": false,
               "filename": "example_1_1.ttl",
-              "size": 10,
+              "size": 11,
               "isError": false,
               "message": "Output Turtle example_1_1.ttl created"
             }
@@ -260,7 +442,7 @@
               "focusNodes": {
                 "geojson:FeatureShape": {
                   "nodes": [
-                    "<https://id.registry.tellaria.example/baunit/B-102>"
+                    "<https://id.registry.tellaria.example/baunit/B-102/v/1>"
                   ]
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
@@ -277,7 +459,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/baunit/B-102>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <https://id.registry.tellaria.example/baunit/B-102/v/1>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -297,7 +479,7 @@
                 },
                 "part1:LA_BAUnit.type-codeShape": {
                   "nodes": [
-                    "<https://id.registry.tellaria.example/baunit/B-102>"
+                    "<https://id.registry.tellaria.example/baunit/B-102/v/1>"
                   ]
                 },
                 "part1:LA_GroupParty-sharesShape": {
@@ -341,7 +523,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: <https://id.registry.tellaria.example/baunit/B-102>\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
+              "message": "Focus nodes for _sources/vocabulary/part1/shapes.shacl:\n - Shape part1:LA_AdministrativeSource.type-codeShape: *none*\n - Shape part1:LA_AreaValue.type-codeShape: *none*\n - Shape part1:LA_BAUnit.type-codeShape: <https://id.registry.tellaria.example/baunit/B-102/v/1>\n - Shape part1:LA_GroupParty-sharesShape: *none*\n - Shape part1:LA_GroupParty.type-codeShape: *none*\n - Shape part1:LA_Party.civilStatus-codeShape: *none*\n - Shape part1:LA_Party.humanSex-codeShape: *none*\n - Shape part1:LA_Party.role-codeShape: *none*\n - Shape part1:LA_Party.type-codeShape: *none*\n - Shape part1:LA_Responsibility.type-codeShape: *none*\n - Shape part1:LA_Restriction.type-codeShape: *none*\n - Shape part1:LA_Right.type-codeShape: *none*\n - Shape part1:LA_Source.availabilityStatus-codeShape: *none*\n - Shape part1:LA_SpatialUnit.dimension-codeShape: *none*\n - Shape part1:LA_SpatialUnit.surfaceRelation-codeShape: *none*\n - Shape part1:LA_VolumeValue.type-codeShape: *none*\n"
             }
           ]
         },
@@ -361,8 +543,8 @@
   "globalErrors": {},
   "hasWarnings": false,
   "counts": {
-    "total": 2,
-    "passed": 2,
+    "total": 3,
+    "passed": 3,
     "failed": 0
   }
 }

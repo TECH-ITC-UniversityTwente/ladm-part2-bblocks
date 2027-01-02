@@ -10,7 +10,8 @@ A parcel (ISO 19152-2 LA_LegalSpaceParcel): a spatial unit with its parcel use t
 ## Description
 
 References to other objects are URIs. A reference that serves as legal evidence may point to a specific
-version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version.
+version (`{URI}/v/{n}`); otherwise it points to the bare URI, which resolves to the current version. Each
+version states its own version URI in `versionId`.
 Code values are concept URIs; labels are looked up from the code list.
 
 ### Semantic uplift
@@ -34,6 +35,7 @@ Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the
   "type": "Feature",
   "featureType": "LA_LegalSpaceParcel",
   "id": "https://id.cadastre.tellaria.example/spatialunit/A-102",
+  "versionId": "https://id.cadastre.tellaria.example/spatialunit/A-102/v/1",
   "coordRefSys": "http://www.opengis.net/def/crs/EPSG/0/25832",
   "place": {
     "type": "Polygon",
@@ -94,11 +96,14 @@ Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the
 ```jsonld
 {
   "@context": "https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/annotated/ladm/swg/spatial-unit/legal-space-parcel/context.jsonld",
-  "@id": "https://id.cadastre.tellaria.example/spatialunit/A-102",
+  "@id": "https://id.cadastre.tellaria.example/spatialunit/A-102/v/1",
   "@type": [
     "Feature",
     "LA_LegalSpaceParcel"
   ],
+  "dct:isVersionOf": {
+    "@id": "https://id.cadastre.tellaria.example/spatialunit/A-102"
+  },
   "properties": {
     "LA_SpatialUnit.suID": {
       "namespace": "https://id.cadastre.tellaria.example/spatialunit/",
@@ -160,8 +165,9 @@ Invented coordinates in ETRS89 / UTM zone 32N (EPSG:25832), a stand-in until the
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://id.cadastre.tellaria.example/spatialunit/A-102> a geojson:Feature,
+<https://id.cadastre.tellaria.example/spatialunit/A-102/v/1> a geojson:Feature,
         part2:LA_LegalSpaceParcel ;
+    dct:isVersionOf <https://id.cadastre.tellaria.example/spatialunit/A-102> ;
     dct:spatial [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 500018 5800000 ) ( 500038 5800000 ) ( 500038 5800024 ) ( 500018 5800024 ) ( 500018 5800000 ) ) ) ] ;
     part1:LA_SpatialUnit.area [ part1:LA_AreaValue.areaSize 480 ;
@@ -209,11 +215,12 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
   schema: https://schema.org/
+  dct: http://purl.org/dc/terms/
 x-bblocks-metadata:
   itemIdentifier: ogc.ladm.swg.spatial-unit.legal-space-parcel
   register: https://tech-itc-universitytwente.github.io/ladm-part2-bblocks/build/register.json
   version: '0.1'
-  dateOfLastChange: '2027-01-01'
+  dateOfLastChange: '2027-01-02'
 
 ```
 
